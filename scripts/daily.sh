@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Paper Alpha daily session (weekdays 4:30pm ET): Opus Claude Code run on the subscription (not the API)
+# that reviews the book, trades, journals, pushes and deploys. Prompt: scripts/daily.md.
+# Scheduled by Windows Task Scheduler (task "PaperAlphaDaily"). Run by hand: bash scripts/daily.sh
+set -e
+cd "$(dirname "$0")/.."
+mkdir -p scripts/logs
+LOG="scripts/logs/$(date +%F).log"
+git pull --rebase --autostash -q || true
+"$HOME/.local/bin/claude.exe" -p "Today is $(date +%F). $(cat scripts/daily.md)" \
+  --model opus --dangerously-skip-permissions >"$LOG" 2>&1
+tail -6 "$LOG"
