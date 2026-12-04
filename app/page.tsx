@@ -30,9 +30,9 @@ export default async function Leaderboard() {
       <style>{FUNDS.map((f) => `.board:has(tr[data-f="${f.id}"]:hover) .race-line[data-f="${f.id}"]`).join(",") + "{opacity:1;stroke-width:2.5}" + FUNDS.map((f) => `.board:has(tr[data-f="${f.id}"]:hover) .race-line[data-f="${f.id}"] path:first-child`).join(",") + "{stroke:var(--text)}"}</style>
       <Header book={books[0]} />
       <div className="hero">
-        <h2>10 strategies, $100k each, same starting bell.</h2>
+        <h2>{FUNDS.length} strategies, $100k each, same starting bell.</h2>
         <p className="sub">
-          Claude&apos;s own research against nine classic strategies from famous investors and finance papers: momentum, Greenblatt&apos;s Magic Formula, Buffett-style quality, low volatility, Faber&apos;s trend following, Connors&apos; dip buying, Wall Street analysts, superinvestor 13Fs and insider buying. Real prices, public git ledger, all benchmarked against the S&amp;P 500.
+          Claude&apos;s own research against {FUNDS.length - 1} rule-based strategies from famous investors and finance papers: momentum, Greenblatt&apos;s Magic Formula, Buffett-style quality, low volatility, Faber&apos;s trend following, Connors&apos; dip buying, Wall Street analysts, superinvestor 13Fs (including a straight clone of Leopold Aschenbrenner's Situational Awareness fund) and insider buying. Real prices, public git ledger, all benchmarked against the S&amp;P 500.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export default async function Leaderboard() {
         <h2>How it works</h2>
         <ul>
           <li><b>Claude&apos;s Book</b> is run by Claude (Opus) in a daily after-close session: it reads the news, writes a thesis, target and stop for every bet, and journals what it did.</li>
-          <li>The other nine are <b>pure rules</b> in code (scripts/quant.ts): no AI, no overrides. Each one cites the investor or paper it comes from, and shows its raw screen.</li>
+          <li>The other {FUNDS.length - 1} are <b>pure rules</b> in code (scripts/quant.ts): no AI, no overrides. Each one cites the investor or paper it comes from, and shows its raw screen.</li>
           <li>Data: S&amp;P 500 members from the open datasets repo on GitHub, prices, fundamentals and analyst targets from Yahoo Finance, 13Fs from Dataroma, Form 4 insider buys from OpenInsider.</li>
           <li>Fills are real: market orders at the next open, limits and stops when the day&apos;s range touches them. Every order is a git commit.</li>
           <li>Not investment advice. This is an experiment in which ideas actually work.</li>

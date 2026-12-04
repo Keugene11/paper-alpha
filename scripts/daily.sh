@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Paper Alpha daily session (weekdays 4:30pm ET): Opus Claude Code run on the subscription (not the API)
 # that reviews the book, trades, journals, pushes and deploys. Prompt: scripts/daily.md.
-# First the nine quant funds rebalance by pure rules (scripts/quant.ts, no LLM tokens).
+# First the eleven quant funds rebalance by pure rules (scripts/quant.ts, no LLM tokens).
 # Scheduled by Windows Task Scheduler (task "PaperAlphaDaily"). Run by hand: bash scripts/daily.sh
 set -e
 cd "$(dirname "$0")/.."

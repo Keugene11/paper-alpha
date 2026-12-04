@@ -1,4 +1,4 @@
-// All ten funds' % return on one axis. Ten hues would be unreadable, so every fund is a thin
+// Every fund's % return on one axis. Ten hues would be unreadable, so every fund is a thin
 // gray line, Claude's Book is drawn in ink, SPY is dashed, and hovering a line (or its
 // leaderboard row, via the :has() rules on the page) lights it up.
 import type { ChartPoint } from "@/lib/series";

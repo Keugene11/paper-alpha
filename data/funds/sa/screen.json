@@ -1,0 +1,111 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Situational Awareness LP 13F for the quarter ending 2026-09-30 (filed 2026-11-16), $1.6B reported",
+  "columns": [
+    "13F value",
+    "% of 13F",
+    "Held as",
+    "Our weight"
+  ],
+  "rows": [
+    {
+      "symbol": "SHAZ",
+      "name": "SHARONAI HOLDINGS INC",
+      "cells": [
+        "$441M",
+        "27.9%",
+        "shares",
+        "31.6%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "BE",
+      "name": "BLOOM ENERGY CORP",
+      "cells": [
+        "$389M",
+        "24.7%",
+        "via call options",
+        "27.9%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NBIS",
+      "name": "NEBIUS GROUP N.V.",
+      "cells": [
+        "$333M",
+        "21.1%",
+        "via call options",
+        "23.8%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "SNDK",
+      "name": "SANDISK CORP",
+      "cells": [
+        "$183M",
+        "11.6%",
+        "via call options",
+        "skipped (no clean price data)"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DRAM",
+      "name": "ROUNDHILL ETF TRUST",
+      "cells": [
+        "$140M",
+        "8.9%",
+        "via call options",
+        "10.1%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "CLSK",
+      "name": "CLEANSPARK INC",
+      "cells": [
+        "$39M",
+        "2.5%",
+        "shares",
+        "2.8%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "IREN",
+      "name": "IREN LIMITED",
+      "cells": [
+        "$22M",
+        "1.4%",
+        "shares",
+        "1.5%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "BTDR",
+      "name": "BITDEER TECHNOLOGIES GROUP",
+      "cells": [
+        "$20M",
+        "1.3%",
+        "shares",
+        "1.5%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "FRMI",
+      "name": "FERMI INC",
+      "cells": [
+        "$11M",
+        "0.7%",
+        "shares",
+        "0.8%"
+      ],
+      "picked": true
+    }
+  ]
+}

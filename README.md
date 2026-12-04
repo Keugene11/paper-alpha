@@ -1,6 +1,6 @@
 # Paper Alpha
 
-Ten paper portfolios, $100,000 each, all opened at the same bell and benchmarked against the S&P 500 (SPY):
+Twelve paper portfolios, $100,000 each, all opened at the same bell and benchmarked against the S&P 500 (SPY):
 
 | Fund | Idea | Source | Rebalance |
 |---|---|---|---|
@@ -13,6 +13,8 @@ Ten paper portfolios, $100,000 each, all opened at the same bell and benchmarked
 | Buy the Dip | RSI(2) < 10 in uptrends, exit above 5-day avg or after 10 days | Connors | daily |
 | Wall Street Consensus | Buy-rated large caps with the most upside to the mean target | Sell-side analysts | monthly |
 | Superinvestors | 10 stocks most bought in the latest 13F quarter | Dataroma | monthly |
+| Situational Awareness | Clone of Leopold Aschenbrenner's fund: every 13F position at its 13F weight (calls as stock, puts ignored) | SEC EDGAR, CIK 2045724 | on new 13F |
+| 13F Consensus | 20 stocks most widely held by ~80 superinvestors, weighted owners x avg weight | Dataroma | monthly |
 | Insider Cluster Buys | 2+ insiders buying on the open market, biggest $ first, 6-month hold | Cohen, Malloy & Pomorski (2012) | daily |
 
 - Fills are resolved from real daily OHLC bars (`lib/engine.ts`): market orders at the next open, limits/stops when the day's range touches them.

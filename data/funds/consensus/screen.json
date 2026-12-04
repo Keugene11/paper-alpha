@@ -1,0 +1,280 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Most widely held across ~80 superinvestor 13Fs",
+  "columns": [
+    "Owners",
+    "Our weight"
+  ],
+  "rows": [
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "cells": [
+        "37",
+        "20.0%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc.",
+      "cells": [
+        "37",
+        "15.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "cells": [
+        "37",
+        "11.7%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms Inc.",
+      "cells": [
+        "35",
+        "10.1%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "V",
+      "name": "Visa Inc.",
+      "cells": [
+        "29",
+        "6.5%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "BRK-B",
+      "name": "Berkshire Hathaway",
+      "cells": [
+        "27",
+        "12.6%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor S.A.",
+      "cells": [
+        "25",
+        "3.6%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MA",
+      "name": "Mastercard Inc.",
+      "cells": [
+        "24",
+        "4.2%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "cells": [
+        "23",
+        "4.0%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "DIS",
+      "name": "Walt Disney Co.",
+      "cells": [
+        "22",
+        "1.3%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp.",
+      "cells": [
+        "21",
+        "2.9%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AXP",
+      "name": "American Express",
+      "cells": [
+        "18",
+        "1.0%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "UNH",
+      "name": "United Health Group Inc.",
+      "cells": [
+        "18",
+        "0.7%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "BAC",
+      "name": "Bank of America Corp.",
+      "cells": [
+        "17",
+        "0.6%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "JPM",
+      "name": "JPMorgan Chase & Co.",
+      "cells": [
+        "17",
+        "0.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MCO",
+      "name": "Moody's Corp.",
+      "cells": [
+        "16",
+        "1.9%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "COF",
+      "name": "Capital One Financial",
+      "cells": [
+        "16",
+        "0.9%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "ELV",
+      "name": "Elevance Health Inc.",
+      "cells": [
+        "15",
+        "1.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "WFC",
+      "name": "Wells Fargo",
+      "cells": [
+        "15",
+        "0.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "Comcast Corp.",
+      "cells": [
+        "15",
+        "0.3%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "SPGI",
+      "name": "S&P Global Inc.",
+      "cells": [
+        "14",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TMO",
+      "name": "Thermo Fisher Scientific",
+      "cells": [
+        "14",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "cells": [
+        "14",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corp.",
+      "cells": [
+        "14",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SUNB",
+      "name": "Sunbelt Rentals Holdings Inc",
+      "cells": [
+        "13",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DHR",
+      "name": "Danaher Corp.",
+      "cells": [
+        "13",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TXN",
+      "name": "Texas Instruments",
+      "cells": [
+        "13",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PEP",
+      "name": "PepsiCo Inc.",
+      "cells": [
+        "13",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ACN",
+      "name": "Accenture",
+      "cells": [
+        "13",
+        "—"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UBER",
+      "name": "Uber Technologies Inc.",
+      "cells": [
+        "12",
+        "—"
+      ],
+      "picked": false
+    }
+  ]
+}

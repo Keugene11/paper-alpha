@@ -27,7 +27,7 @@ export default async function FundView({ fund, book, journal, screen }: { fund: 
 
       <div className="grid-main">
         <div>
-          <Link href="/" className="back"><ArrowLeft size={15} /> All 10 funds</Link>
+          <Link href="/" className="back"><ArrowLeft size={15} /> All funds</Link>
           <div className="fund-head">
             <span className={`chip ${fund.kind}`}>{fund.kind === "claude" ? "Claude" : "Quant rules"}</span>
             <h2>{fund.name}</h2>

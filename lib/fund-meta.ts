@@ -1,4 +1,4 @@
-// The ten funds. Each starts with $100k on the same open and is benchmarked against SPY.
+// The funds. Each starts with $100k on the same open and is benchmarked against SPY.
 // "claude" funds are run by a Claude session; "quant" funds are pure rules in scripts/quant.ts (no LLM).
 export type FundMeta = {
   id: string;
@@ -136,6 +136,35 @@ export const FUNDS: FundMeta[] = [
       "Source: Dataroma's list of stocks bought by the most superinvestors in the latest 13F quarter.",
       "Hold the 10 most-bought (one share class per company), 10% each.",
       "Checked monthly; it changes when new 13Fs land (mid-Feb, May, Aug, Nov). 13Fs are up to 45 days stale, so this is follow-the-experts, not front-running them.",
+    ],
+  },
+  {
+    id: "sa",
+    name: "Situational Awareness",
+    tagline: "Clone Leopold Aschenbrenner's AGI hedge fund: copy every position in its latest 13F, at the same weights.",
+    kind: "quant",
+    source: "Situational Awareness LP 13F-HR filings (SEC EDGAR, CIK 2045724)",
+    sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002045724&type=13F-HR",
+    cadence: "daily",
+    rules: [
+      "Source: the fund's latest 13F, pulled straight from SEC EDGAR. Each position is copied at its share of the filing's reported value, with no caps, so it's as concentrated as the original.",
+      "Call options count as stock exposure (a 13F reports calls at the value of the underlying shares). Puts are ignored because this fund is long only.",
+      "Checked every weekday; it only trades when a new 13F is filed (mid-Feb, May, Aug, Nov). 13Fs arrive up to 45 days after the quarter ends, so this copies their book with a lag.",
+      "Positions without clean daily price data are skipped and the rest re-weighted.",
+    ],
+  },
+  {
+    id: "consensus",
+    name: "13F Consensus",
+    tagline: "The average superinvestor portfolio: the 20 stocks most widely held across ~80 famous funds' 13Fs.",
+    kind: "quant",
+    source: "13F filings of ~80 superinvestors, via Dataroma's combined portfolio",
+    sourceUrl: "https://www.dataroma.com/m/g/portfolio.php",
+    cadence: "monthly",
+    rules: [
+      "Source: Dataroma's combined holdings of ~80 tracked superinvestors (Buffett, Ackman, Klarman, Li Lu, Pabrai, Tepper and others).",
+      "Hold the 20 stocks owned by the most of them (share classes merged). Weight = number of owners × their average portfolio weight, so conviction counts, not just popularity.",
+      "Rebalanced monthly. Different from Superinvestors, which buys what they bought last quarter; this holds what they own.",
     ],
   },
   {

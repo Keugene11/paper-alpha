@@ -213,3 +213,79 @@ export function vol(adj: number[], n = 252) {
   const m = r.reduce((a, b) => a + b, 0) / r.length;
   return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1)) * Math.sqrt(252);
 }
+
+// ---- SEC 13F (EDGAR) ----
+// SEC asks automated clients for a descriptive User-Agent; this one is generic on purpose.
+const SEC_UA = { "User-Agent": "PaperAlpha research script admin@paperalpha.example" };
+
+export type Holding13F = { name: string; cusip: string; value: number; shares: number; putCall: "" | "Put" | "Call" };
+export type Filing13F = { fund: string; filed: string; period: string; accession: string; holdings: Holding13F[] };
+
+/** Latest 13F-HR (or amendment) for a filer CIK, parsed from its information table XML. */
+export async function latest13F(cik: number): Promise<Filing13F> {
+  const pad = String(cik).padStart(10, "0");
+  const sub = await retry(async () => (await fetch(`https://data.sec.gov/submissions/CIK${pad}.json`, { headers: SEC_UA })).json());
+  const r = sub.filings.recent;
+  const i = (r.form as string[]).findIndex((f) => f === "13F-HR" || f === "13F-HR/A");
+  if (i < 0) throw new Error(`no 13F for CIK ${cik}`);
+  const acc = (r.accessionNumber[i] as string).replace(/-/g, "");
+  const base = `https://www.sec.gov/Archives/edgar/data/${cik}/${acc}`;
+  const ix = await retry(async () => (await fetch(`${base}/index.json`, { headers: SEC_UA })).json());
+  const xml = (ix.directory.item as { name: string }[]).find((x) => /\.xml$/i.test(x.name) && !/primary_doc/i.test(x.name));
+  if (!xml) throw new Error("no info table");
+  const t = await (await fetch(`${base}/${xml.name}`, { headers: SEC_UA })).text();
+  const holdings = [...t.matchAll(/<(?:\w+:)?infoTable>([\s\S]*?)<\/(?:\w+:)?infoTable>/g)].map((m) => {
+    const g = (k: string) => new RegExp(`<(?:\w+:)?${k}>([^<]*)<`).exec(m[1])?.[1]?.trim() ?? "";
+    return { name: g("nameOfIssuer"), cusip: g("cusip"), value: Number(g("value")), shares: Number(g("sshPrnamt")), putCall: g("putCall") as Holding13F["putCall"] };
+  });
+  return { fund: sub.name, filed: r.filingDate[i], period: r.reportDate[i], accession: r.accessionNumber[i], holdings };
+}
+
+/** CUSIP -> US ticker via OpenFIGI (free, no key). Foreign-domiciled CUSIPs retry without the exchange filter. */
+export async function cusipTickers(cusips: string[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  const ask = async (list: string[], us: boolean) => {
+    for (let i = 0; i < list.length; i += 10) {
+      const batch = list.slice(i, i + 10);
+      const j = await retry(async () => {
+        const r = await fetch("https://api.openfigi.com/v3/mapping", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(batch.map((c) => ({ idType: "ID_CUSIP", idValue: c, ...(us ? { exchCode: "US" } : {}) }))),
+        });
+        if (!r.ok) throw new Error("openfigi " + r.status);
+        return r.json();
+      });
+      j.forEach((x: { data?: { ticker: string; exchCode: string }[] }, k: number) => {
+        const d = x.data?.find((e) => e.exchCode === "US") ?? (us ? x.data?.[0] : undefined);
+        if (d?.ticker) out[batch[k]] = d.ticker.replace("/", "-");
+      });
+    }
+  };
+  await ask(cusips, true);
+  const missing = cusips.filter((c) => !out[c]);
+  if (missing.length) await ask(missing, false);
+  return out;
+}
+
+// SEC's own ticker list, for issuer-name matching when a CUSIP isn't in OpenFIGI (e.g. N.V./Ltd. issuers).
+const norm = (n: string) =>
+  n.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\b(inc|corp|corporation|co|ltd|limited|nv|n v|plc|sa|ag|group|holdings?|class|cl|a|the)\b/g, " ").replace(/\s+/g, " ").trim();
+let secTickers: { name: string; ticker: string }[] | null = null;
+export async function tickerByName(issuer: string): Promise<string | undefined> {
+  secTickers ??= Object.values((await (await fetch("https://www.sec.gov/files/company_tickers.json", { headers: SEC_UA })).json()) as Record<string, { title: string; ticker: string }>).map((x) => ({ name: norm(x.title), ticker: x.ticker }));
+  const want = norm(issuer);
+  const hit = secTickers.find((x) => x.name === want) ?? secTickers.find((x) => x.ticker.toLowerCase() === want); // "IREN LIMITED" -> IREN
+  return hit?.ticker.replace(".", "-");
+}
+
+/** Dataroma: the combined superinvestor portfolio, by how many hold each stock. */
+export async function superinvestorConsensus(): Promise<{ symbol: string; name: string; pct: number; owners: number }[]> {
+  const html = await (await fetch("https://www.dataroma.com/m/g/portfolio.php?pct=0&o=c", { headers: UA })).text();
+  const body = html.slice(html.indexOf("<tbody>"), html.indexOf("</tbody>"));
+  return body
+    .split("</tr>")
+    .map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => strip(m[1])))
+    .filter((c) => c.length >= 4 && c[0])
+    .map((c) => ({ symbol: c[0].replace(".", "-"), name: c[1], pct: num(c[2]), owners: num(c[3]) }));
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "SHAZ",
+    "side": "buy",
+    "notional": 31437,
+    "reason": "27.9% of Situational Awareness's 2026-09-30 13F ($441M, shares). Copied at 31.6% of this fund."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "BE",
+    "side": "buy",
+    "notional": 27762,
+    "reason": "24.7% of Situational Awareness's 2026-09-30 13F ($389M, via call options). Copied at 27.9% of this fund."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "NBIS",
+    "side": "buy",
+    "notional": 23726,
+    "reason": "21.1% of Situational Awareness's 2026-09-30 13F ($333M, via call options). Copied at 23.8% of this fund."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "DRAM",
+    "side": "buy",
+    "notional": 10011,
+    "reason": "8.9% of Situational Awareness's 2026-09-30 13F ($140M, via call options). Copied at 10.1% of this fund."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "CLSK",
+    "side": "buy",
+    "notional": 2774,
+    "reason": "2.5% of Situational Awareness's 2026-09-30 13F ($39M, shares). Copied at 2.8% of this fund."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "IREN",
+    "side": "buy",
+    "notional": 1539,
+    "reason": "1.4% of Situational Awareness's 2026-09-30 13F ($22M, shares). Copied at 1.5% of this fund."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "BTDR",
+    "side": "buy",
+    "notional": 1448,
+    "reason": "1.3% of Situational Awareness's 2026-09-30 13F ($20M, shares). Copied at 1.5% of this fund."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T09:36:28.139Z",
+    "type": "market",
+    "symbol": "FRMI",
+    "side": "buy",
+    "notional": 802,
+    "reason": "0.7% of Situational Awareness's 2026-09-30 13F ($11M, shares). Copied at 0.8% of this fund."
+  }
+]

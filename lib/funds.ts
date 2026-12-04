@@ -30,6 +30,12 @@ import gurusS from "@/data/funds/gurus/screen.json";
 import insidersO from "@/data/funds/insiders/orders.json";
 import insidersJ from "@/data/funds/insiders/journal.json";
 import insidersS from "@/data/funds/insiders/screen.json";
+import saO from "@/data/funds/sa/orders.json";
+import saJ from "@/data/funds/sa/journal.json";
+import saS from "@/data/funds/sa/screen.json";
+import consensusO from "@/data/funds/consensus/orders.json";
+import consensusJ from "@/data/funds/consensus/journal.json";
+import consensusS from "@/data/funds/consensus/screen.json";
 
 export type Journal = { date: string; title: string; body: string[] }[];
 export type Screen = { asOf: string; title: string; columns: string[]; rows: { symbol: string; name: string; cells: string[]; picked: boolean }[] };
@@ -46,6 +52,8 @@ const DATA: Record<string, Data> = {
   street: { orders: streetO as Order[], journal: streetJ as Journal, screen: streetS as Screen },
   gurus: { orders: gurusO as Order[], journal: gurusJ as Journal, screen: gurusS as Screen },
   insiders: { orders: insidersO as Order[], journal: insidersJ as Journal, screen: insidersS as Screen },
+  sa: { orders: saO as Order[], journal: saJ as Journal, screen: saS as Screen },
+  consensus: { orders: consensusO as Order[], journal: consensusJ as Journal, screen: consensusS as Screen },
 };
 
 export { FUNDS, type FundMeta };

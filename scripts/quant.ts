@@ -1,4 +1,4 @@
-// Runs the nine quant funds (everything except Claude's Book). Pure rules, no LLM.
+// Runs the quant funds (everything except Claude's Book). Pure rules, no LLM.
 // Run after the close (daily.sh does it); market orders fill at the next open.
 //   npx tsx scripts/quant.ts            run every fund that's due
 //   npx tsx scripts/quant.ts --dry      print what it would trade, write nothing
@@ -25,7 +25,9 @@ const bn = (x: number) => (x >= 1e9 ? `$${(x / 1e9).toFixed(1)}B` : `$${(x / 1e6
 const dir = (id: string) => join(ROOT, "data", "funds", id);
 const readJson = <T>(p: string, d: T): T => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : d);
 const writeJson = (p: string, v: unknown) => !DRY && writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
-type State = { lastRebalance?: string; lastRun?: string };
+type State = { lastRebalance?: string; lastRun?: string; filing?: string };
+let stateExtra: Partial<State> = {};
+let curState: State = {};
 type Pick = { symbol: string; weight: number; signal: string };
 type Screen = { asOf: string; title: string; columns: string[]; rows: { symbol: string; name: string; cells: string[]; picked: boolean }[] };
 
@@ -347,6 +349,68 @@ const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
     );
   },
 
+  async sa(f) {
+    const filing = await M.latest13F(2045724);
+    if (curState.filing === filing.accession && !FORCE) {
+      console.log(`  no new 13F (latest ${filing.period}, filed ${filing.filed})`);
+      return false;
+    }
+    const map = await M.cusipTickers([...new Set(filing.holdings.map((h) => h.cusip))]);
+    for (const h of filing.holdings) if (!map[h.cusip]) map[h.cusip] = (await M.tickerByName(h.name)) ?? "";
+    const agg = new Map<string, { symbol: string; name: string; value: number; calls: number; shares: number }>();
+    const total = filing.holdings.reduce((a, h) => a + h.value, 0);
+    for (const h of filing.holdings) {
+      if (h.putCall === "Put" || !map[h.cusip]) continue;
+      const a = agg.get(map[h.cusip]) ?? { symbol: map[h.cusip], name: h.name, value: 0, calls: 0, shares: 0 };
+      a.value += h.value;
+      if (h.putCall === "Call") a.calls += h.value;
+      else a.shares += h.value;
+      agg.set(a.symbol, a);
+    }
+    const all = [...agg.values()].sort((a, b) => b.value - a.value);
+    const ok = await takeClean(all, 99, 99);
+    const sum = ok.reduce((a, r) => a + r.value, 0);
+    const how = (r: { calls: number; shares: number }) => (r.calls && r.shares ? `${Math.round((r.calls / (r.calls + r.shares)) * 100)}% via calls` : r.calls ? "via call options" : "shares");
+    const puts = filing.holdings.filter((h) => h.putCall === "Put").reduce((a, h) => a + h.value, 0);
+    saveScreen(f.id, {
+      asOf: TODAY, title: `${filing.fund} 13F for the quarter ending ${filing.period} (filed ${filing.filed}), ${bn(total)} reported${puts ? `, ${bn(puts)} in puts ignored` : ""}`,
+      columns: ["13F value", "% of 13F", "Held as", "Our weight"],
+      rows: all.map((r) => ({ symbol: r.symbol, name: r.name, cells: [bn(r.value), ((r.value / total) * 100).toFixed(1) + "%", how(r), ok.includes(r) ? ((r.value / sum) * 100).toFixed(1) + "%" : "skipped (no clean price data)"], picked: ok.includes(r) })),
+    });
+    stateExtra = { filing: filing.accession };
+    return rebalance(
+      f,
+      ok.map((r) => ({ symbol: r.symbol, weight: r.value / sum, signal: `${((r.value / total) * 100).toFixed(1)}% of Situational Awareness's ${filing.period} 13F (${bn(r.value)}, ${how(r)}). Copied at ${((r.value / sum) * 100).toFixed(1)}% of this fund.` })),
+      () => `Situational Awareness no longer reports it in its ${filing.period} 13F (filed ${filing.filed}).`
+    );
+  },
+
+  async consensus(f) {
+    const rows = await M.superinvestorConsensus();
+    const merged = new Map<string, { symbol: string; name: string; owners: number; score: number }>();
+    for (const r of rows) {
+      const k = r.name.replace(/\s+(CL|Class)\s+\w+\.?$/i, "").toLowerCase();
+      const m = merged.get(k);
+      if (!m) merged.set(k, { symbol: r.symbol === "BRK-A" ? "BRK-B" : r.symbol, name: r.name.replace(/\s+(CL|Class)\s+\w+\.?$/i, ""), owners: r.owners, score: r.owners * r.pct });
+      else {
+        m.owners = Math.max(m.owners, r.owners);
+        m.score += r.owners * r.pct;
+      }
+    }
+    const list = [...merged.values()].sort((a, b) => b.owners - a.owners || b.score - a.score);
+    const picks = await takeClean(list, 20, 99);
+    const sum = picks.reduce((a, r) => a + r.score, 0);
+    saveScreen(f.id, {
+      asOf: TODAY, title: "Most widely held across ~80 superinvestor 13Fs", columns: ["Owners", "Our weight"],
+      rows: list.slice(0, 30).map((r) => ({ symbol: r.symbol, name: r.name, cells: [String(r.owners), picks.includes(r) ? ((r.score / sum) * 100).toFixed(1) + "%" : "—"], picked: picks.includes(r) })),
+    });
+    return rebalance(
+      f,
+      picks.map((r, i) => ({ symbol: r.symbol, weight: r.score / sum, signal: `Held by ${r.owners} of ~80 tracked superinvestors (#${i + 1} most widely held). Weighted ${((r.score / sum) * 100).toFixed(1)}% by owners × their average position size.` })),
+      () => "No longer among the 20 stocks most widely held by superinvestors."
+    );
+  },
+
   async insiders(f) {
     spySessions = (await M.daily("SPY", "1y"))!.t;
     const rows = await M.clusterBuys();
@@ -385,6 +449,8 @@ const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
     mkdirSync(dir(fund.id), { recursive: true });
     const sp = join(dir(fund.id), "state.json");
     const st = readJson<State>(sp, {});
+    curState = st;
+    stateExtra = {};
     if (!due(fund, st)) {
       console.log(`${fund.name}: not due (last rebalance ${st.lastRebalance})`);
       continue;
@@ -392,7 +458,7 @@ const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
     console.log(`${fund.name}:`);
     try {
       const traded = await STRATS[fund.id](fund);
-      writeJson(sp, { ...st, lastRun: TODAY, ...(traded ? { lastRebalance: TODAY } : {}) });
+      writeJson(sp, { ...st, ...(traded ? stateExtra : {}), lastRun: TODAY, ...(traded ? { lastRebalance: TODAY } : {}) });
     } catch (e) {
       console.error(`  FAILED: ${(e as Error).stack}`);
     }
