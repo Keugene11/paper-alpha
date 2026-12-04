@@ -185,3 +185,16 @@ section { margin-top: 40px; }
 .screen tr.picked td { background: color-mix(in srgb, var(--up) 9%, transparent); }
 .ext { display: inline-flex; gap: 4px; align-items: center; text-decoration: underline; }
 @media (max-width: 900px) { .head-nav { margin-left: 8px; gap: 10px; } .hero h2 { font-size: 22px; } }
+
+/* trade justifications */
+.why { margin-top: 6px; font-size: 14px; }
+.why summary { cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; list-style: none; display: inline-flex; gap: 4px; align-items: center; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary::before { content: "▸"; transition: transform .15s; display: inline-block; }
+.why[open] summary::before { transform: rotate(90deg); }
+.why > p, .why ul { margin: 8px 0 0; max-width: 680px; }
+.why h4 { margin: 12px 0 0; font-size: 13px; }
+.why ul { padding-left: 18px; }
+.why-src { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
+.why-src a { color: var(--muted); text-decoration: underline; display: inline-flex; gap: 3px; align-items: center; }
+.why-head { font-size: 16px; margin: 0 0 4px; }

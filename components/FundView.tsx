@@ -77,7 +77,7 @@ export default async function FundView({ fund, book, journal, screen }: { fund: 
                         <span className="muted">{entry ? `in at ${usd(entry, 2)}` : "last price"}</span>
                       </div>
                     </div>
-                    <p className="summary">{t?.summary ?? o.reason}</p>
+                    <p className="summary">{t?.summary ?? o.why?.headline ?? o.reason}</p>
                     {(t || stop) && (
                       <div className="levels">
                         {t && <span>Target {usd(t.target)} ({pct(t.target / ref - 1)})</span>}

@@ -6,7 +6,32 @@
     "symbol": "SHAZ",
     "side": "buy",
     "notional": 31437,
-    "reason": "27.9% of Situational Awareness's 2026-09-30 13F ($441M, shares). Copied at 31.6% of this fund."
+    "reason": "27.9% of Situational Awareness's 2026-09-30 13F ($441M, shares). Copied at 31.6% of this fund.",
+    "why": {
+      "headline": "The rule bought SharonAI because it was 27.9% of Situational Awareness's 9/30 13F, so it gets 31.6% of this fund after SanDisk was dropped and the rest re-weighted.",
+      "reasoning": [
+        "SharonAI Holdings (SHAZ) sells GPU cloud and AI infrastructure capacity to AI labs. Revenue grew 1,859.7% y/y, but the operating margin is -421.75% and forward P/E is -6.76.",
+        "The rule copies every long position in the latest 13F. The filing, made 2026-11-16, showed 8.07M SHAZ shares worth $441M, the largest line in a $1.6B book. The price here is a copy at the same weight, not a view on valuation.",
+        "The stock fell 51.4% over 3 months and is 72% below its 52-week high of $97.48. It rose 59.8% last week to $26.70. A prospectus showed it at $19.41 on Nov 23, and its 2026 IPO priced at $30. It also sold stock in a private placement at $68.73. Shares outstanding rose from 11.8M to 35.7M between Dec 2025 and Jun 2026, and the company has issued convertible notes.",
+        "The 13F shows Situational Awareness's fund cut its book from about $20B to $1.6B during Q3, and one report says it lost 65% in the quarter. This fund is copying what is left after that."
+      ],
+      "risks": [
+        "The 13F is a 9/30 snapshot filed 47 days later. The fund may have sold or added since, and this copy can't see that.",
+        "This is a $1B company with a 6.4 beta and ongoing share and convertible-note issuance. One position takes 31.6% of this fund, so a further drop in a thinly traded stock would hit the whole fund.",
+        "Operating losses are heavy and the stock is far below its $68.73 placement price. If the converts or new shares come to market, the stock could keep falling."
+      ],
+      "sources": [
+        {
+          "title": "AI Investor Leopold's Fund Q3 Report Reveals Significant SHAZ Exposure Amid Steep Losses",
+          "url": "https://www.kucoin.com/news/flash/ai-investor-leopold-s-fund-q3-report-shows-heavy-shaz-exposure-amid-sharp-losses"
+        },
+        {
+          "title": "SharonAI Holdings Inc. - Form 424B3",
+          "url": "https://www.sec.gov/Archives/edgar/data/0002068385/000149315226054222/form424b3.htm"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +40,32 @@
     "symbol": "BE",
     "side": "buy",
     "notional": 27762,
-    "reason": "24.7% of Situational Awareness's 2026-09-30 13F ($389M, via call options). Copied at 27.9% of this fund."
+    "reason": "24.7% of Situational Awareness's 2026-09-30 13F ($389M, via call options). Copied at 27.9% of this fund.",
+    "why": {
+      "headline": "The rule bought Bloom Energy because call options on it were 24.7% of Situational Awareness's 9/30 13F, copied here at 27.9%.",
+      "reasoning": [
+        "Bloom Energy (BE) makes solid oxide fuel cell servers that generate on-site power from natural gas, biogas or hydrogen. Revenue grew 138.1% y/y and the gross margin is 31.8%.",
+        "The 13F listed calls on about 1.4M underlying shares worth $389M. A 13F values calls at the underlying shares, so this fund buys the stock itself and not the options. Situational Awareness exited its Bloom common shares and moved to calls. Strikes, expiries and premiums are not disclosed.",
+        "The stock is up 48.6% in a week to $227.18. Bloomberg reported that SpaceX told Texas regulators it plans about 4.3 GW of Bloom fuel cells at its Starbase AI data center. Bloom has not confirmed the deal, and Bloomberg Intelligence says scaling could take four years.",
+        "The stock is at 42x forward earnings, free cash flow is -$1.7M, and the price is 35% below the 52-week high of $351.28."
+      ],
+      "risks": [
+        "The week's rally rests on a regulatory filing and a Bloomberg report that the company has not confirmed. If no contract is announced, the stock could give back the gain. One article said it could slide to about $150.",
+        "The fund's calls may have a short life. A call position can expire or be closed, and the 13F doesn't show this. This fund owns plain shares with no expiry and a 3.62 beta, so the outcomes can differ.",
+        "Free cash flow is slightly negative and debt/equity is 142% while the company scales production. Any delay in manufacturing would hurt a stock at 42x forward earnings."
+      ],
+      "sources": [
+        {
+          "title": "Why Bloom Energy Exploded Higher Today",
+          "url": "https://www.fool.com/investing/2026/12/01/why-bloom-energy-exploded-higher-today/"
+        },
+        {
+          "title": "Bloom Energy's 2027 Bull Case: A 4.3GW SpaceX Catalyst",
+          "url": "https://247wallst.com/investing/2026/12/02/bloom-energys-2027-bull-case-a-4-3gw-spacex-catalyst-could-turn-todays-220-price-into-350/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +74,32 @@
     "symbol": "NBIS",
     "side": "buy",
     "notional": 23726,
-    "reason": "21.1% of Situational Awareness's 2026-09-30 13F ($333M, via call options). Copied at 23.8% of this fund."
+    "reason": "21.1% of Situational Awareness's 2026-09-30 13F ($333M, via call options). Copied at 23.8% of this fund.",
+    "why": {
+      "headline": "The rule bought Nebius because new call options on it were 21.1% of Situational Awareness's 9/30 13F, copied here at 23.8%.",
+      "reasoning": [
+        "Nebius Group (NBIS) rents GPU clusters and AI cloud tools to developers and AI companies. Revenue grew 571.3% y/y to $980.8M in Q3, and the operating margin is -18.7%.",
+        "The 13F showed new calls worth $333M. Situational Awareness exited its Nebius common shares, so this fund buys the stock rather than the options.",
+        "The stock is down 45.5% in 3 months at $114.85, against a 52-week high of $299.86. After Q3 results on Nov 12 it fell 16.8%. Some revenue expected in December moved into 2027, guidance sat at the low end of $3B to $3.4B, and 2026 capex rose to about $27B, with $40B to $45B planned for 2027. A wider tech selloff followed, and it closed at $77.69 on Nov 25. It has bounced 35% in the last week.",
+        "Free cash flow is -$20.4B and debt/equity is 131%, because the buildout costs are far above current cash flow."
+      ],
+      "risks": [
+        "Spending is running far ahead of revenue: $27B of capex this year against about $3B of revenue. If financing gets more expensive, as rate-hike worries suggest, the buildout could be hard to fund.",
+        "The 13F is from 9/30 and the stock fell about 24% in the month after. The fund's calls may have been sold or have expired, which this copy can't see.",
+        "The latest bounce of 35% in a week came after a drop to near the 52-week low of $73.52. A further slide in AI stocks would erase it."
+      ],
+      "sources": [
+        {
+          "title": "Nebius Posts Strong Q3 Results but Cuts 2026 Outlook, Shares Slide - Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-12/nebius-shares-drop-on-neocloud-s-disappointing-revenue-outlook"
+        },
+        {
+          "title": "Nebius Stock Fell Despite 571% Revenue Growth. Here's Why.",
+          "url": "https://www.fool.com/investing/2026/11/25/nebius-stock-fell-despite-571-revenue-growth-here-s-why/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +108,22 @@
     "symbol": "DRAM",
     "side": "buy",
     "notional": 10011,
-    "reason": "8.9% of Situational Awareness's 2026-09-30 13F ($140M, via call options). Copied at 10.1% of this fund."
+    "reason": "8.9% of Situational Awareness's 2026-09-30 13F ($140M, via call options). Copied at 10.1% of this fund.",
+    "why": {
+      "headline": "The rule bought the Roundhill Memory ETF (DRAM) because call options on it were 8.9% of Situational Awareness's 9/30 13F, copied here at 10.1%.",
+      "reasoning": [
+        "DRAM is an ETF that holds, or gets swap exposure to, memory-chip companies. It has at least 80% of its assets in this theme.",
+        "The 13F showed calls on DRAM worth $140M. This fund buys the ETF itself. The ETF has a trailing P/E of 7.05, and there is no 200-day average because it is a new fund.",
+        "The ETF is up 28% in a week to $44.57, but down 20.4% over 3 months and 45% below its 52-week high of $81.34. I did not find a specific cause for the move in memory stocks, so I can't say what drove the swings.",
+        "The fund also held SanDisk calls (about 11.6% of the 13F). SanDisk is not in this fund's orders, and the other positions were re-weighted."
+      ],
+      "risks": [
+        "The ETF is narrow and uses swaps and forwards, so it can move more than a basket of memory stocks and carries counterparty and tracking risk.",
+        "Memory stocks are cyclical. This ETF has fallen 20% in 3 months, and the 13F positions may already have been closed.",
+        "Skipping SanDisk means this fund isn't a true copy of the original. DRAM's weight is higher than it would be otherwise."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +132,32 @@
     "symbol": "CLSK",
     "side": "buy",
     "notional": 2774,
-    "reason": "2.5% of Situational Awareness's 2026-09-30 13F ($39M, shares). Copied at 2.8% of this fund."
+    "reason": "2.5% of Situational Awareness's 2026-09-30 13F ($39M, shares). Copied at 2.8% of this fund.",
+    "why": {
+      "headline": "The rule bought CleanSpark because shares were 2.5% of Situational Awareness's 9/30 13F, copied here at 2.8%.",
+      "reasoning": [
+        "CleanSpark (CLSK) mines bitcoin and is developing data centers for AI and high-performance computing hosting. Revenue fell 45.9% y/y, the operating margin is -118.6% and debt/equity is 520%.",
+        "The 13F showed $39M of CleanSpark shares. CoinDesk reported that Situational Awareness cut its CleanSpark position by 75% in Q3, so this is a small remainder of a big sale.",
+        "The stock is down 55.4% in 3 months and 62.7% in a year, at $5.61. Bitcoin fell below $59,000 around Nov 20 and miners fell 12% to 13% that day. CleanSpark's fiscal Q4 report on Nov 24 showed about $1.3B of liquidity and its first planned data hall on track for November 2027.",
+        "The stock is up 8.3% in the last week."
+      ],
+      "risks": [
+        "Its AI pivot won't produce revenue until at least late 2027, while bitcoin mining revenue depends on a bitcoin price that has fallen to under $60,000.",
+        "Debt is 5.2 times equity. A weak bitcoin price makes refinancing harder.",
+        "The original fund sold most of this holding. The copy buys the remainder at the same time the source decided to leave."
+      ],
+      "sources": [
+        {
+          "title": "Ex-OpenAI researcher fund dumps bitcoin miners, cuts IREN 94% after portfolio slump",
+          "url": "https://www.coindesk.com/business/2026/11/17/ex-openai-researcher-fund-dumps-bitcoin-miners-cuts-iren-94-after-portfolio-slump"
+        },
+        {
+          "title": "CleanSpark Sinks Another 17%, IREN Down 17% as Bitcoin Tumbles",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/cleanspark-sinks-another-17-iren-003627429.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +166,28 @@
     "symbol": "IREN",
     "side": "buy",
     "notional": 1539,
-    "reason": "1.4% of Situational Awareness's 2026-09-30 13F ($22M, shares). Copied at 1.5% of this fund."
+    "reason": "1.4% of Situational Awareness's 2026-09-30 13F ($22M, shares). Copied at 1.5% of this fund.",
+    "why": {
+      "headline": "The rule bought IREN because shares were 1.4% of Situational Awareness's 9/30 13F, copied here at 1.5%.",
+      "reasoning": [
+        "IREN builds and runs AI cloud data centers and GPU capacity in Australia and Canada, with a Texas build. Revenue fell 5% y/y, the operating margin is -72.9% and debt/equity is 200%.",
+        "The 13F showed $22M of IREN. CoinDesk reported the fund cut IREN by 94% in Q3, so this is a sliver of what it once held.",
+        "The stock is down 60.9% in 3 months and 64.9% in a year, at $16.30, against a 52-week high of $70.71. It fell 17% on Nov 5 before earnings and about 12% on Nov 20 as bitcoin and AI stocks sold off together. It is up 26.8% in the last week.",
+        "Free cash flow is -$8.78B because of data center and GPU spending."
+      ],
+      "risks": [
+        "The company is spending billions on GPUs and sites with negative operating income, so the stock depends on capital markets staying open and on customer contracts.",
+        "The source fund cut 94% of its IREN stake. The copy buys what the original treated as nearly worthless to hold.",
+        "A 4.43 beta means that if the AI and crypto selloff resumes, this stock falls further than the market."
+      ],
+      "sources": [
+        {
+          "title": "Ex-OpenAI researcher fund dumps bitcoin miners, cuts IREN 94% after portfolio slump",
+          "url": "https://www.coindesk.com/business/2026/11/17/ex-openai-researcher-fund-dumps-bitcoin-miners-cuts-iren-94-after-portfolio-slump"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +196,27 @@
     "symbol": "BTDR",
     "side": "buy",
     "notional": 1448,
-    "reason": "1.3% of Situational Awareness's 2026-09-30 13F ($20M, shares). Copied at 1.5% of this fund."
+    "reason": "1.3% of Situational Awareness's 2026-09-30 13F ($20M, shares). Copied at 1.5% of this fund.",
+    "why": {
+      "headline": "The rule bought Bitdeer because shares were 1.3% of Situational Awareness's 9/30 13F, copied here at 1.5%.",
+      "reasoning": [
+        "Bitdeer (BTDR) sells bitcoin mining hash rate and hosting, and is moving into high-performance computing. Revenue grew 89% y/y but gross margin is -2.4% and free cash flow is -$591M.",
+        "The 13F showed $20M of Bitdeer. CoinDesk reported Situational Awareness cut it by 44% in Q3.",
+        "The stock is down 67.7% in 3 months and 69.6% in a year, at $3.85. Bitcoin fell below $59,000 around Nov 20 and Bitdeer fell more than 13% that day. I did not find Bitdeer-specific news beyond its Q3 report around Nov 10. The stock is up 26.2% in the last week."
+      ],
+      "risks": [
+        "Mining at a negative gross margin means each further drop in bitcoin makes the business worse, and debt is 199% of equity.",
+        "The original fund only trimmed 44% here, so some of the stake may already be sold. This copy can't tell.",
+        "At $1.06B market cap and a 2.7 beta, the stock moves sharply on bitcoin swings, and there is no proven AI hosting revenue behind the target of $19."
+      ],
+      "sources": [
+        {
+          "title": "Ex-OpenAI researcher fund dumps bitcoin miners, cuts IREN 94% after portfolio slump",
+          "url": "https://www.coindesk.com/business/2026/11/17/ex-openai-researcher-fund-dumps-bitcoin-miners-cuts-iren-94-after-portfolio-slump"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,6 +225,31 @@
     "symbol": "FRMI",
     "side": "buy",
     "notional": 802,
-    "reason": "0.7% of Situational Awareness's 2026-09-30 13F ($11M, shares). Copied at 0.8% of this fund."
+    "reason": "0.7% of Situational Awareness's 2026-09-30 13F ($11M, shares). Copied at 0.8% of this fund.",
+    "why": {
+      "headline": "The rule bought Fermi because shares were 0.7% of Situational Awareness's 9/30 13F, copied here at 0.8%.",
+      "reasoning": [
+        "Fermi (FRMI) is developing a large private power grid and data center campus, Project Matador in Texas, for AI customers. It has no meaningful revenue yet.",
+        "The 13F showed $11M of Fermi shares.",
+        "The stock is down 83.2% in a year to $2.68, against a 52-week high of $16.66, and up 31.7% in the last month. In August it jumped 21% on a roughly $6.5B, 222 MW lease with TensorWave. In October AMD backed that lease with credit support. In November it signed agreements with an unnamed hyperscaler for 600 MW with a $200M prepayment, but no lease. A headline said Fermi ended the TensorWave lease, but I could not confirm why.",
+        "Background includes a terminated anchor tenant in December 2025, removal of its CEO for cause in April, and class actions over claims about tenant demand. The Q3 loss was $141.6M."
+      ],
+      "risks": [
+        "The company had $62.5M of cash in October against a $738M trailing loss, so it needs financing to build anything.",
+        "The hyperscaler deal is not a signed lease, and the TensorWave lease status is unclear. Without a tenant, the stock has little support.",
+        "Legal claims, a board fight over the CEO and a push for a sale could change the company's direction, with unclear value to current shareholders."
+      ],
+      "sources": [
+        {
+          "title": "Fermi Signs TensorWave Lease for About $6.5B Revenue",
+          "url": "https://www.stocktitan.net/news/FRMI/fermi-announces-binding-lease-agreement-with-tensor-61xewkzezm15.html"
+        },
+        {
+          "title": "Fermi Inc. (FRMI) Stock: Surges 13% as Hyperscaler Commits $200M to Project Matador",
+          "url": "https://blockonomi.com/fermi-inc-frmi-stock-surges-13-as-hyperscaler-commits-200m-to-project-matador/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { labelOf, type Book, type OrderState } from "@/lib/engine";
 import { usd, pct, tone, when } from "@/lib/format";
+import WhyBox, { whyHeadline } from "./WhyBox";
 
 const verb: Record<string, string> = { buy: "Buy", sell: "Sell", short: "Short", cover: "Cover" };
 
@@ -38,7 +39,8 @@ export default function Decisions({ book, symbol, limit, fund = "alpha" }: { boo
                 </span>
                 <time>{when(o.fill?.at ?? Date.parse(o.placedAt))}</time>
               </div>
-              <p>{o.reason ?? o.thesis?.summary}</p>
+              <p>{whyHeadline(o)}</p>
+              <WhyBox o={o} />
               <div className="outcome">
                 {o.status === "filled" && o.fill && (
                   <>

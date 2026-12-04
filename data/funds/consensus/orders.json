@@ -6,7 +6,27 @@
     "symbol": "GOOGL",
     "side": "buy",
     "notional": 19934,
-    "reason": "Held by 37 of ~80 tracked superinvestors (#1 most widely held). Weighted 20.0% by owners × their average position size."
+    "reason": "Held by 37 of ~80 tracked superinvestors (#1 most widely held). Weighted 20.0% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Alphabet because 37 of ~80 superinvestors own it, the joint-most of any stock, giving it the top 20.0% weight.",
+      "reasoning": [
+        "Alphabet owns Google Search, YouTube, Android and Google Cloud, and makes most of its money from advertising, with Cloud growing fast.",
+        "The rule ranks by number of 13F owners, then weights by owners times average position size. Alphabet's 37 owners and large positions put it first, so it gets $19,934.",
+        "Q3 revenue was $127.58B, up 24.7% y/y. The stock fell about 10% after the Oct 28 earnings report because Alphabet said 2027 capex would rise significantly. It rebounded 7.35% on Nov 30 and sits at 291.71, about 29% below its 52-week high of 408.61 and below its 200-day average of 335.93."
+      ],
+      "risks": [
+        "Capex is rising sharply and trailing free cash flow is already negative at -1.16B, so returns on AI spending have to show up or the stock stays under pressure.",
+        "The rule buys what the superinvestors already own, and the stock is below its 200-day average, so the downtrend may not be over.",
+        "A securities class action and ad-search disruption from AI products are open issues I could not size."
+      ],
+      "sources": [
+        {
+          "title": "GOOGL Stock News: AI Rally Lifts Alphabet as Capex Spending Concerns Remain",
+          "url": "https://www.fxleaders.com/news/2026/12/01/googl-stock-ai-rally-capex-spending-price-target/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +35,27 @@
     "symbol": "AMZN",
     "side": "buy",
     "notional": 15345,
-    "reason": "Held by 37 of ~80 tracked superinvestors (#2 most widely held). Weighted 15.4% by owners × their average position size."
+    "reason": "Held by 37 of ~80 tracked superinvestors (#2 most widely held). Weighted 15.4% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Amazon because 37 of ~80 superinvestors own it, tied for most, which gives it a 15.4% weight.",
+      "reasoning": [
+        "Amazon runs online retail, advertising and subscriptions, and AWS, its cloud arm, which produces most of its operating profit.",
+        "Its 37 owners tie it with Alphabet and Microsoft, and its larger average position gives it the second-biggest weight, $15,345.",
+        "Q3 sales rose 12% to $201.9B. AWS revenue grew 39% to $46.0B and AWS operating income rose 55%. Q3 capex was $77.26B, and 2026 capex is guided to about $220B, which pushed free cash flow to -34.73B on the fact sheet. The price of 258.78 is 10% below the 52-week high of 287.20."
+      ],
+      "risks": [
+        "Capex is expected to rise again in 2027 while free cash flow is deeply negative, so a slowdown in AWS growth would hurt badly.",
+        "The 23.7x forward P/E assumes AWS acceleration continues. A miss would probably cause a bigger drop than the market's muted reaction so far.",
+        "Ownership is the only reason for the buy, so a fall in AI sentiment would hit this position along with Alphabet and Microsoft."
+      ],
+      "sources": [
+        {
+          "title": "Amazon's AWS Profit Rose 55%. Can It Absorb a $220 Billion Capex Bill?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-aws-profit-rose-55-191859418.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +64,31 @@
     "symbol": "MSFT",
     "side": "buy",
     "notional": 11610,
-    "reason": "Held by 37 of ~80 tracked superinvestors (#3 most widely held). Weighted 11.7% by owners × their average position size."
+    "reason": "Held by 37 of ~80 tracked superinvestors (#3 most widely held). Weighted 11.7% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Microsoft because 37 of ~80 superinvestors own it, and the stock is 16% below its November high.",
+      "reasoning": [
+        "Microsoft sells Windows, Office, Azure cloud, LinkedIn, and Xbox, mostly through business subscriptions.",
+        "It ties for most owners at 37, so the rule buys $11,610 for an 11.7% weight. The rule does not look at price.",
+        "The stock peaked near $559 on Nov 4 and is now 467.11, down 10.3% in a month. The reports I found cite a near-24-hour global outage and an internal Code Red, Anthropic's Claude Sheets launch, worries over capex at about 49% of revenue, and a software selloff on Nov 30. Revenue still grew 18.8% y/y and operating margin is 47.1%."
+      ],
+      "risks": [
+        "AI tools from Anthropic and others could erode Office and software seat revenue, and this is a trend rather than a one-off.",
+        "Outages that damage trust in Azure or Copilot could slow enterprise adoption.",
+        "The stock is below its 200-day average of 446.86 only slightly, so a further drop to that level is easy to imagine."
+      ],
+      "sources": [
+        {
+          "title": "Microsoft Stock Falls 7% in a Month as 24-Hour Outage Triggers Code Red",
+          "url": "https://coinpaper.com/39362/microsoft-stock-falls-7-in-a-month-as-24-hour-outage-triggers-code-red"
+        },
+        {
+          "title": "Why Microsoft Fell on the Dow as Legacy Software Stocks Were Sold",
+          "url": "https://kalkine.com/news/technology/why-microsoft-nasdaqmsft-fell-on-the-dow-as-legacy-software-stocks-were-sold"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +97,21 @@
     "symbol": "META",
     "side": "buy",
     "notional": 10054,
-    "reason": "Held by 35 of ~80 tracked superinvestors (#4 most widely held). Weighted 10.1% by owners × their average position size."
+    "reason": "Held by 35 of ~80 tracked superinvestors (#4 most widely held). Weighted 10.1% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Meta because 35 of ~80 superinvestors own it, the fourth-most, for a 10.1% weight.",
+      "reasoning": [
+        "Meta makes nearly all its money from ads on Facebook, Instagram, WhatsApp and Messenger, and spends heavily on Reality Labs and AI.",
+        "With 35 owners it ranks fourth, so the rule buys $10,054.",
+        "The fact sheet shows revenue up 26.1% y/y, a 37.8% operating margin, and free cash flow of 16.85B at 627.51, 20% below the 52-week high of 779.82. The price is flat against its 200-day average of 627.25. I did not search Meta specifically, so I cannot say what is behind the drop from the high."
+      ],
+      "risks": [
+        "Meta's AI capex is large and I did not verify its current guidance, so spending could outrun ad growth.",
+        "Ad revenue depends on the economy and on regulation, and a slowdown would show up quickly.",
+        "The stock is 20% below its high for reasons I did not confirm, so the market may know something this fact sheet does not."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +120,21 @@
     "symbol": "V",
     "side": "buy",
     "notional": 6452,
-    "reason": "Held by 29 of ~80 tracked superinvestors (#5 most widely held). Weighted 6.5% by owners × their average position size."
+    "reason": "Held by 29 of ~80 tracked superinvestors (#5 most widely held). Weighted 6.5% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Visa because 29 of ~80 superinvestors own it, giving it a 6.5% weight.",
+      "reasoning": [
+        "Visa runs the VisaNet payments network and earns fees on card transactions without lending money itself.",
+        "It is the fifth most widely held at 29 owners, so the rule buys $6,452.",
+        "The fact sheet shows revenue up 13.2%, an operating margin of 66.3%, and free cash flow of 20.98B. The stock is up 13.6% in three months and 31.6% in a year to 430.33, near the 52-week high of 442.23. I did not search for the reason behind the rally."
+      ],
+      "risks": [
+        "The stock trades at 34.9x trailing earnings, near its high, so there is little cushion if growth slows.",
+        "Regulation of card fees or competition from account-to-account payments could cut the take rate.",
+        "The rule buys after a 31.6% run-up, so some of the gain may already be priced in."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +143,21 @@
     "symbol": "BRK-B",
     "side": "buy",
     "notional": 12539,
-    "reason": "Held by 27 of ~80 tracked superinvestors (#6 most widely held). Weighted 12.6% by owners × their average position size."
+    "reason": "Held by 27 of ~80 tracked superinvestors (#6 most widely held). Weighted 12.6% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Berkshire Hathaway because 27 of ~80 superinvestors own it, giving it a 12.6% weight.",
+      "reasoning": [
+        "Berkshire owns insurers such as GEICO, the BNSF railroad, utilities, and many other businesses, plus a large stock portfolio and cash.",
+        "With 27 owners it ranks sixth, but investors hold it in large positions, so its weight of 12.6% is larger than Meta's and Visa's.",
+        "The price is 574.46, up 13.1% in three months and 14.2% in a year, with a low beta of 0.57. Forward P/E of 25.18 is higher than trailing 16.12, which reflects lumpy investment gains. The analyst target of 564.67 is below the price and only 3 analysts cover it."
+      ],
+      "risks": [
+        "The price is already above the thin analyst mean target of 564.67.",
+        "Earnings swing with insurance losses and investment marks, so the P/E figures are not a reliable guide.",
+        "I did not check recent Berkshire news, including leadership or cash deployment, so I cannot say what drove the recent 13% rise."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +166,31 @@
     "symbol": "TSM",
     "side": "buy",
     "notional": 3596,
-    "reason": "Held by 25 of ~80 tracked superinvestors (#7 most widely held). Weighted 3.6% by owners × their average position size."
+    "reason": "Held by 25 of ~80 tracked superinvestors (#7 most widely held). Weighted 3.6% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought TSMC because 25 of ~80 superinvestors own it, even though the stock is 9.8% lower over three months.",
+      "reasoning": [
+        "TSMC is the world's largest contract chipmaker and manufactures advanced chips for Nvidia, Apple, AMD and others.",
+        "It ranks seventh with 25 owners, so the rule buys $3,596, which is a 3.6% weight.",
+        "October revenue rose 59.7% y/y to a record NT$586.89B, and Q4 guidance is $52.3B to $54.3B. Management said demand is far above its capacity. The stock fell double digits in the AI selloff and is now 376.05, 23% below its 52-week high of 487.47."
+      ],
+      "risks": [
+        "TSMC is tied to AI chip demand, so a cut in orders from Nvidia or other customers would hit revenue.",
+        "Export restrictions and Taiwan geopolitical risk could change the business sharply.",
+        "The price is below its 200-day average of 403.55, so the AI selloff may not be finished."
+      ],
+      "sources": [
+        {
+          "title": "TSMC's Revenue Rises 60% in a Sign of Resilient AI Chip Demand",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-10/tsmc-taiwan-semiconductor-manufacturing-revenue-earnings-ai-chip-demand"
+        },
+        {
+          "title": "TSMC Stock: My Price Target After Its 51% Revenue Growth",
+          "url": "https://247wallst.com/investing/2026/12/02/tsmc-stock-my-price-target-after-its-51-revenue-growth/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +199,21 @@
     "symbol": "MA",
     "side": "buy",
     "notional": 4206,
-    "reason": "Held by 24 of ~80 tracked superinvestors (#8 most widely held). Weighted 4.2% by owners × their average position size."
+    "reason": "Held by 24 of ~80 tracked superinvestors (#8 most widely held). Weighted 4.2% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Mastercard because 24 of ~80 superinvestors own it, giving it a 4.2% weight.",
+      "reasoning": [
+        "Mastercard runs a card payments network and earns fees on transactions, without taking credit risk.",
+        "It ranks eighth with 24 owners, so the rule buys $4,206.",
+        "The fact sheet shows revenue up 14%, a 60.1% operating margin, and a price of 666.83, up 13.8% in three months and 23% in a year. It is near the 52-week high of 681.99. I did not search for the reason behind the rally. The ROE of 231% and debt/equity of 355% reflect buybacks shrinking equity, not unusual operating strength."
+      ],
+      "risks": [
+        "The stock trades at 34.9x trailing earnings after a strong run, leaving little room for a growth miss.",
+        "Regulation of interchange fees or competition from alternative payment systems could cut revenue.",
+        "It is highly correlated with Visa, so the fund holds the same bet twice."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +222,21 @@
     "symbol": "AAPL",
     "side": "buy",
     "notional": 4003,
-    "reason": "Held by 23 of ~80 tracked superinvestors (#9 most widely held). Weighted 4.0% by owners × their average position size."
+    "reason": "Held by 23 of ~80 tracked superinvestors (#9 most widely held). Weighted 4.0% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Apple because 23 of ~80 superinvestors own it, giving it only a 4.0% weight despite its $5.04T size.",
+      "reasoning": [
+        "Apple sells iPhones, Macs, iPads and wearables, and earns growing, high-margin revenue from services such as the App Store and iCloud.",
+        "It ranks ninth with 23 owners, so the rule buys $4,003. The weight is small because many superinvestors hold it in small positions.",
+        "Revenue is up 11.7%, free cash flow is 105.66B, and the price is 346.85, close to the 52-week high of 360.83 and 13% above the 200-day average. At 39x trailing earnings it is the most expensive stock in the fund. The mean analyst target of 347.36 is just about the current price. I did not search for current Apple news."
+      ],
+      "risks": [
+        "With the price at the mean analyst target and 39x trailing earnings, there is little valuation cushion.",
+        "iPhone demand is still the main driver and I did not verify the current product cycle.",
+        "Tariffs and China exposure could hit margins, and I did not check recent developments."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,7 +245,31 @@
     "symbol": "DIS",
     "side": "buy",
     "notional": 1332,
-    "reason": "Held by 22 of ~80 tracked superinvestors (#10 most widely held). Weighted 1.3% by owners × their average position size."
+    "reason": "Held by 22 of ~80 tracked superinvestors (#10 most widely held). Weighted 1.3% by owners × their average position size.",
+    "why": {
+      "headline": "The rule bought Disney because 22 of ~80 superinvestors own it, giving it a 1.3% weight after a 21.3% three-month rally.",
+      "reasoning": [
+        "Disney owns the ABC network, ESPN, Disney+ and Hulu, theme parks and cruises, and film studios such as Pixar and Marvel.",
+        "It ranks tenth with 22 owners, so the rule buys only $1,332, because the average position among holders is small.",
+        "Fiscal Q4 results on Nov 17 beat, with adjusted EPS of $1.77 against $1.67 expected and revenue up 16% to $25.95B. Disney announced $3B in cost savings by fiscal 2029, parks operating income rose 20%, and streaming profit doubled to $824M. The stock reached its highest level since April 2022."
+      ],
+      "risks": [
+        "The price of 129.95 is already close to the mean analyst target of 131.34, and one broker cut its rating on valuation.",
+        "The rally depends on the cost-cutting plan and streaming profit growth continuing, and I could not verify the details of the regulatory ruling.",
+        "The stock is 13.8% above where it was a month ago and 24% above its 200-day average, so a pullback is likely if growth disappoints."
+      ],
+      "sources": [
+        {
+          "title": "Disney Stock Just Closed at Its Highest Level Since April 2022",
+          "url": "https://247wallst.com/investing/2026/11/26/disney-stock-just-closed-at-its-highest-level-since-april-2022/"
+        },
+        {
+          "title": "Disney Stock Jumps After Earnings Beat as Company Reveals $3 Billion Cost-Cutting Plan",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/disney-stock-jumps-earnings-beat-160147107.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "011",
@@ -96,7 +278,36 @@
     "symbol": "NVDA",
     "side": "buy",
     "notional": 2901,
-    "reason": "Held by 21 of ~80 tracked superinvestors (#11 most widely held). Weighted 2.9% by owners × their average position size."
+    "reason": "Held by 21 of ~80 tracked superinvestors (#11 most widely held). Weighted 2.9% by owners × their average position size.",
+    "why": {
+      "headline": "NVDA is the 11th most widely held stock among ~80 superinvestors (21 owners), so it got a 2.9% weight after a 27% one-month drop.",
+      "reasoning": [
+        "NVIDIA sells the GPUs, networking gear and software that power AI data centers. Revenue is up 103% y/y with a 66% operating margin.",
+        "The rule buys the 20 most widely held names, and 21 owners ranked NVDA 11th. Weight is owners times their average position size, which gave 2.9%. The rule ignores price, so the 27.2% one-month and 34.1% three-month falls played no part.",
+        "Search results describe a rough November. The stock fell 9.3% on Nov 5 on post-election fears of tougher AI regulation and a data center slowdown. Jensen Huang's resignation was announced Nov 12 and the board reinstated him Nov 23. On Nov 20, Reuters reported the SEC is exploring potential accounting issues, and shares fell 14% that day, ending a seven-week losing streak. The stock then jumped 31.5% on Nov 23. Sources disagree on some closing prices, so treat the exact levels loosely.",
+        "At 150.57 the stock trades at 9.1x forward earnings, against a 243.37 52-week high and a 200-day average of 202."
+      ],
+      "risks": [
+        "The SEC accounting inquiry is only a press report so far. A formal finding or restatement could hit the stock harder.",
+        "Customers are spreading chip spending across Alphabet, Amazon, AMD and others, and Nvidia's accelerator share is estimated to be falling from 80-90% to about 75%.",
+        "The stock moved 14% and 31% in single days this month. A 2.9% position can swing the fund's results in either direction on one headline."
+      ],
+      "sources": [
+        {
+          "title": "Nvidia stock plunges 14%, wraps up longest weekly losing streak since 2008 financial crisis",
+          "url": "https://www.cnbc.com/2026/11/20/nvidias-7-week-losing-streak-is-longest-since-2008-financial-crisis.html"
+        },
+        {
+          "title": "Why Nvidia Stock Is Falling Again",
+          "url": "https://www.fool.com/investing/2026/11/25/why-nvidia-stock-is-falling-again/"
+        },
+        {
+          "title": "Nvidia's stock swung sharply in 2026 as Jensen Huang resigned and returned",
+          "url": "https://qz.com/timeline-nvidia-stock-spy-report-to-jensen-huang-reinstatement"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "012",
@@ -105,7 +316,21 @@
     "symbol": "AXP",
     "side": "buy",
     "notional": 1017,
-    "reason": "Held by 18 of ~80 tracked superinvestors (#12 most widely held). Weighted 1.0% by owners × their average position size."
+    "reason": "Held by 18 of ~80 tracked superinvestors (#12 most widely held). Weighted 1.0% by owners × their average position size.",
+    "why": {
+      "headline": "AXP is held by 18 of ~80 superinvestors (#12), earning a 1.0% weight at 15.5x forward earnings.",
+      "reasoning": [
+        "American Express runs a card network and lends to its own cardholders. It earns discount fees from merchants, interest and card fees. Revenue is up 11.3% y/y and ROE is 36%.",
+        "The rule picked it on ownership count alone: 18 owners, weighted by their average position size, gave 1.0%.",
+        "The stock is down 15.7% over a year and sits at 313.06, below its 200-day average of 321.78 and its 387.49 high. I did not search for a specific cause. Credit card names fell in 2026 on talk of a 10% rate cap, but that was reported for Capital One and I found nothing tying it to AXP."
+      ],
+      "risks": [
+        "A credit card interest rate cap would hit card lenders. AXP depends less on interest than Capital One does, but it is not immune.",
+        "Debt/equity is 168% and the stock trades below its 200-day average, so a consumer credit downturn would hit earnings and the multiple together.",
+        "The rule buys what is widely owned, not what is cheap. At 15.5x forward earnings there is little valuation cushion."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "013",
@@ -114,7 +339,31 @@
     "symbol": "UNH",
     "side": "buy",
     "notional": 675,
-    "reason": "Held by 18 of ~80 tracked superinvestors (#13 most widely held). Weighted 0.7% by owners × their average position size."
+    "reason": "Held by 18 of ~80 tracked superinvestors (#13 most widely held). Weighted 0.7% by owners × their average position size.",
+    "why": {
+      "headline": "UNH is held by 18 of ~80 superinvestors (#13) and was bought at a 0.7% weight despite a 10% one-month drop.",
+      "reasoning": [
+        "UnitedHealth is the largest US health insurer, through UnitedHealthcare, and it also runs Optum, which covers pharmacy benefits, care delivery and data services. Revenue is down 0.4% y/y and operating margin is 5.9%.",
+        "The rule bought it because 18 owners put it 13th. Weighted by their average position size, that is 0.7%. The price drop did not enter the decision.",
+        "At 362.97 the stock is about 21% below its 461.62 high. News from searches: Goldman Sachs removed UNH from its conviction list, which knocked the stock down 3.4% on one Monday. The company said it would sue the government over a lowered star rating. The stock also fell after a government signal of a Medicare Advantage fraud crackdown. TD Cowen upgraded it to Buy. The ex-dividend date is Dec 7 for $2.32 per share."
+      ],
+      "risks": [
+        "Medicare Advantage is the profit engine, and a government crackdown on risk-adjustment payments or lower star ratings could cut margins further.",
+        "Revenue is shrinking and margin is only 5.9%, so small increases in medical costs can erase much of the profit.",
+        "Antitrust investigations and scrutiny of coverage denials remain unresolved."
+      ],
+      "sources": [
+        {
+          "title": "UnitedHealth stock slips to $351.30 as monthly losses deepen",
+          "url": "https://journalarta.com/en/2026/12/01/unitedhealth-stock-slips-to-351-30-as-monthly-losses-deepen/"
+        },
+        {
+          "title": "UnitedHealth Group (NYSE:UNH) Stock Jumps 2.5%",
+          "url": "https://www.marketbeat.com/instant-alerts/price-unitedhealth-group-nyse-unh-stock-jumps-25-time-to-buy-2026-12-02/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "014",
@@ -123,7 +372,31 @@
     "symbol": "BAC",
     "side": "buy",
     "notional": 601,
-    "reason": "Held by 17 of ~80 tracked superinvestors (#14 most widely held). Weighted 0.6% by owners × their average position size."
+    "reason": "Held by 17 of ~80 tracked superinvestors (#14 most widely held). Weighted 0.6% by owners × their average position size.",
+    "why": {
+      "headline": "BAC is held by 17 of ~80 superinvestors (#14), bought at a 0.6% weight after a 24.7% three-month drop.",
+      "reasoning": [
+        "Bank of America takes deposits, lends to consumers and companies, and earns from wealth management (Merrill) and trading. Operating margin is 35% and revenue is up 3.4% y/y.",
+        "The rule bought it because 17 owners ranked it 14th, giving a 0.6% weight. The price decline was not a factor.",
+        "Search results show the slide came in steps. In September, CEO Moynihan's conference comments and the Fed's first rate hike since 2023 hit the stock. On Oct 14 it fell 8.3% after Q3 EPS of 0.91 against about 1.10 expected, with a 1.2B regulatory charge. Then on Nov 25 it fell 2.2% to 47.49 in a broad selloff, close to its 46.12 52-week low. Management guides to net interest income growth of about 8% in 2026."
+      ],
+      "risks": [
+        "The stock sits within about 3% of its 52-week low, so the downtrend could simply continue.",
+        "Regulatory penalties hurt Q3, and the Merrill Lynch legal headline could mean more of them.",
+        "Higher Treasury yields, a flatter yield curve and credit quality concerns weigh on bank earnings."
+      ],
+      "sources": [
+        {
+          "title": "Bank of America shares plunge 8.3% in biggest drop since April 2025 as earnings disappoint",
+          "url": "https://businessupturn.com/usa/money/us-markets/bank-of-america-shares-plunge-8-3-in-biggest-drop-since-april-2025-as-earnings-disappoint/"
+        },
+        {
+          "title": "Bank stocks sell off ahead of Q3 earnings",
+          "url": "https://www.cnbc.com/2026/10/09/bank-stocks-selloff-q3-earnings.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "015",
@@ -132,7 +405,27 @@
     "symbol": "JPM",
     "side": "buy",
     "notional": 372,
-    "reason": "Held by 17 of ~80 tracked superinvestors (#15 most widely held). Weighted 0.4% by owners × their average position size."
+    "reason": "Held by 17 of ~80 tracked superinvestors (#15 most widely held). Weighted 0.4% by owners × their average position size.",
+    "why": {
+      "headline": "JPM is held by 17 of ~80 superinvestors (#15), bought at a small 0.4% weight at 12.5x forward earnings.",
+      "reasoning": [
+        "JPMorgan is the largest US bank by market cap (852B), with consumer banking, investment banking and asset management. Revenue is up 10.2% y/y and ROE is 18%.",
+        "The rule bought it because 17 owners ranked it 15th. Their average position size is small, so the weight is only 0.4%.",
+        "The stock is down 11.4% over three months and 5.1% over one month, at 320.91 against a 366.50 high. Search results show big banks fell in the fall on a hawkish Fed, persistent inflation and higher Treasury yields. JPM fell 5.4% in November."
+      ],
+      "risks": [
+        "If rates stay high and the yield curve stays flat, bank earnings could keep disappointing.",
+        "Credit quality concerns could force bigger loan loss provisions.",
+        "The 0.4% position is small, so even a good outcome barely moves the fund."
+      ],
+      "sources": [
+        {
+          "title": "Bank stocks sell off ahead of Q3 earnings",
+          "url": "https://www.cnbc.com/2026/10/09/bank-stocks-selloff-q3-earnings.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "016",
@@ -141,7 +434,21 @@
     "symbol": "MCO",
     "side": "buy",
     "notional": 1875,
-    "reason": "Held by 16 of ~80 tracked superinvestors (#16 most widely held). Weighted 1.9% by owners × their average position size."
+    "reason": "Held by 16 of ~80 tracked superinvestors (#16 most widely held). Weighted 1.9% by owners × their average position size.",
+    "why": {
+      "headline": "MCO is held by 16 of ~80 superinvestors (#16), bought at a 1.9% weight, the largest of this batch after NVDA.",
+      "reasoning": [
+        "Moody's rates debt through Moody's Investors Service and sells risk analytics and data through Moody's Analytics. Operating margin is 46% and ROE is 77%.",
+        "The rule bought it because 16 owners ranked it 16th. Those owners hold it in large positions, which gave it a 1.9% weight, higher than larger names like JPM or BAC.",
+        "The stock is at 484.27, down 1.1% over a year, and trades at 26x forward earnings. Revenue growth of 0.8% y/y looks low for that multiple. I did not search for why growth is so low."
+      ],
+      "risks": [
+        "At 26x forward earnings with 0.8% revenue growth, the stock needs growth to pick up to justify its price.",
+        "Ratings revenue depends on debt issuance, which could drop if credit markets seize up.",
+        "Debt/equity is 223%, a high level of leverage."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "017",
@@ -150,7 +457,31 @@
     "symbol": "COF",
     "side": "buy",
     "notional": 887,
-    "reason": "Held by 16 of ~80 tracked superinvestors (#17 most widely held). Weighted 0.9% by owners × their average position size."
+    "reason": "Held by 16 of ~80 tracked superinvestors (#17 most widely held). Weighted 0.9% by owners × their average position size.",
+    "why": {
+      "headline": "COF is held by 16 of ~80 superinvestors (#17), bought at 0.9% after a 14% one-month drop to 7.5x forward earnings.",
+      "reasoning": [
+        "Capital One is a big credit card issuer that also does consumer and commercial banking. Revenue is up 6.2% y/y.",
+        "The rule bought it because 16 owners ranked it 17th, for a 0.9% weight. Price did not matter.",
+        "The stock is down 14% in a month and 21.9% over a year, at 179.46 against a 259.64 high. Search results point to rate cap fears. Trump called for a 10% cap on card rates in January, and the stock fell 6.4% that day. It fell nearly 3% on Nov 4 as Democrats' midterm wins raised the odds of a cap, and Trump said on Nov 21 he would work with Democrats on a 10% cap. A cap needs Congress."
+      ],
+      "risks": [
+        "A 10% cap on card rates would directly cut Capital One's main profit source, and the Nov 21 comments make it more credible than in January.",
+        "Card lenders suffer most when consumer credit worsens, and charge-offs would hit the forward P/E of 7.5.",
+        "The stock is near its 52-week low of 174.24 and below its 200-day average, so the trend is still down."
+      ],
+      "sources": [
+        {
+          "title": "Trump says he'd work with Democrats on a 10% credit card interest rate cap",
+          "url": "https://startupfortune.com/trump-says-hed-work-with-democrats-on-a-10-credit-card-interest-rate-cap/"
+        },
+        {
+          "title": "Capital One drops 6%, other banks hit after Trump calls for credit card rate cap",
+          "url": "https://www.cnbc.com/2026/01/12/trump-credit-card-limit-banks-jpmorgan-citi.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "018",
@@ -159,7 +490,21 @@
     "symbol": "ELV",
     "side": "buy",
     "notional": 1344,
-    "reason": "Held by 15 of ~80 tracked superinvestors (#18 most widely held). Weighted 1.4% by owners × their average position size."
+    "reason": "Held by 15 of ~80 tracked superinvestors (#18 most widely held). Weighted 1.4% by owners × their average position size.",
+    "why": {
+      "headline": "ELV is held by 15 of ~80 superinvestors (#18), bought at a 1.4% weight at 12.8x forward earnings.",
+      "reasoning": [
+        "Elevance Health is a health insurer, running Blue Cross Blue Shield plans, Medicare and Medicaid plans, and the CarelonRx pharmacy business. Revenue is up 1.4% y/y and operating margin is 4%.",
+        "The rule bought it because 15 owners ranked it 18th. Those owners hold it in relatively big positions, which gave it a 1.4% weight.",
+        "The stock is at 387.47, up 16.2% over a year but down 6.4% in a month and below its 450.69 high. I did not search for the specific cause. UnitedHealth's drop on Medicare Advantage scrutiny suggests the sector is under pressure, but I have not confirmed it for Elevance."
+      ],
+      "risks": [
+        "Operating margin is 4%, so a small rise in medical costs, especially in Medicaid, could remove much of the profit.",
+        "Government action on Medicare or Medicaid payments could hit insurers as a group.",
+        "The fund now holds UNH and ELV together, so a sector hit would count twice."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "019",
@@ -168,7 +513,27 @@
     "symbol": "WFC",
     "side": "buy",
     "notional": 426,
-    "reason": "Held by 15 of ~80 tracked superinvestors (#19 most widely held). Weighted 0.4% by owners × their average position size."
+    "reason": "Held by 15 of ~80 tracked superinvestors (#19 most widely held). Weighted 0.4% by owners × their average position size.",
+    "why": {
+      "headline": "WFC is held by 15 of ~80 superinvestors (#19), bought at a 0.4% weight at 10x forward earnings.",
+      "reasoning": [
+        "Wells Fargo is a large US bank with consumer, commercial, investment banking and wealth businesses. Operating margin is 33% and revenue is up 0.4% y/y.",
+        "The rule bought it because 15 owners ranked it 19th, with a small 0.4% weight.",
+        "The stock is at 81.06, down 9.1% over three months and 15% below its 97.76 high. Search results show big banks sold off in the fall on a hawkish Fed, persistent inflation and higher yields. Wells Fargo was down about 9% in the month to early October."
+      ],
+      "risks": [
+        "Revenue growth of 0.4% leaves little room if loan losses rise.",
+        "The bank group is trending down together, so the fund holds several banks that will fall on the same news.",
+        "Higher yields and a flatter curve squeeze net interest income."
+      ],
+      "sources": [
+        {
+          "title": "Bank stocks sell off ahead of Q3 earnings",
+          "url": "https://www.cnbc.com/2026/10/09/bank-stocks-selloff-q3-earnings.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "020",
@@ -177,6 +542,20 @@
     "symbol": "CMCSA",
     "side": "buy",
     "notional": 334,
-    "reason": "Held by 15 of ~80 tracked superinvestors (#20 most widely held). Weighted 0.3% by owners × their average position size."
+    "reason": "Held by 15 of ~80 tracked superinvestors (#20 most widely held). Weighted 0.3% by owners × their average position size.",
+    "why": {
+      "headline": "CMCSA is held by 15 of ~80 superinvestors (#20, the last slot), bought at a 0.3% weight at 7x forward earnings and a 5.3% dividend yield.",
+      "reasoning": [
+        "Comcast sells broadband, wireless and video to homes and businesses, and owns NBCUniversal media, studios and theme parks. Revenue is down 6.1% y/y and free cash flow is 13.1B.",
+        "The rule bought it because 15 owners placed it 20th, the last slot in the top 20. The weight is only 0.3%, since the owners' average position size is small.",
+        "The stock is at 24.91, up 5.2% over a month but down 6.5% over three. It trades at about 8x trailing earnings. I did not search for the cause of the revenue decline. Falling revenue and low multiples often mean investors expect broadband customers to keep leaving."
+      ],
+      "risks": [
+        "Revenue is down 6.1%, and cheap stocks with shrinking sales can stay cheap.",
+        "It only just made the list. A few owners selling could drop it out at the next monthly rebalance.",
+        "Debt/equity is 94% and the 5.3% dividend relies on stable cash flow."
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

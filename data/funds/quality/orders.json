@@ -6,7 +6,31 @@
     "symbol": "ADBE",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 62%, gross margin 89%, free-cash-flow yield 11.0%, debt/equity 58%: #1 of 81 that pass the quality filters."
+    "reason": "ROE 62%, gross margin 89%, free-cash-flow yield 11.0%, debt/equity 58%: #1 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Adobe because it ranked #1 of 81 quality stocks, with 62% ROE, 89% gross margin and an 11.0% free-cash-flow yield after a 34% one-year price drop.",
+      "reasoning": [
+        "Adobe sells Creative Cloud, Acrobat and marketing software on subscription. Its Digital Media and Digital Experience segments make most of its money.",
+        "The rule ranks on ROE, gross margin and free-cash-flow yield. Adobe's 11.0% FCF yield, on $9.35B of free cash flow and an $84.8B market cap, is the highest in the screen. Debt/equity is 58% and revenue grew 12.9%. Most of the #1 rank comes from the price falling, not from the business getting better.",
+        "Adobe fell 9.5% in November, its worst November since 2008. Reports tie that to fears that AI will displace creative and software tools, including Anthropic CEO comments on Nov 30, and to a Citi downgrade to Sell with a $207 target. Guidance points to growth slowing to about 10%, and third-quarter operating expenses grew about 14.8%, faster than revenue. Adobe reports fourth-quarter earnings on Dec 9, five days after this buy."
+      ],
+      "risks": [
+        "Earnings on Dec 9 could confirm slower growth. Guidance near 10% growth with expenses growing faster than revenue would pressure margins.",
+        "The high FCF yield may be a value trap. If AI tools take share in creative software, the 89% gross margin and 62% ROE could shrink.",
+        "The stock is $217.81, below its 200-day average of $244.90 and close to its 52-week low of $190.12. The rule has no trend filter, so it can keep buying while the stock falls."
+      ],
+      "sources": [
+        {
+          "title": "Adobe Stock Just Had Its Worst November Since 2008 - 24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/01/adobe-adbe-stock-just-had-its-worst-november-since-2008-buy-the-dip-before-earnings/"
+        },
+        {
+          "title": "Why Is Adobe Stock Falling Wednesday? - Benzinga",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/11/63404385/why-is-adobe-stock-falling-wednesday"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +39,27 @@
     "symbol": "ADSK",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 55%, gross margin 93%, free-cash-flow yield 6.4%, debt/equity 123%: #3 of 81 that pass the quality filters."
+    "reason": "ROE 55%, gross margin 93%, free-cash-flow yield 6.4%, debt/equity 123%: #3 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Autodesk as the #3 quality stock, with 55% ROE, 93% gross margin and a 6.4% free-cash-flow yield.",
+      "reasoning": [
+        "Autodesk sells subscription design software: AutoCAD, Revit for building design, and construction tools like Autodesk Build.",
+        "It passed every filter and ranked #3 on its 93% gross margin, 55% ROE and 6.4% FCF yield ($3.18B of free cash flow). Revenue grew 16.6% and debt/equity is 123%, under the 150% cap.",
+        "The fundamentals are intact. Q3, reported Nov 24, had revenue up 17% to $2.16B and EPS of $3.20 against a $3.07 estimate. Autodesk raised the midpoints of its full-year revenue and billings guidance and lifted its buyback target to $1.5B. The stock still slipped after the report, and it is down 22.5% over one year. That fits the wider software selloff, though I did not find a company-specific reason."
+      ],
+      "risks": [
+        "Debt/equity of 123% is close to the 150% cutoff. ROE of 55% is also inflated by a small equity base, so the quality score is partly leverage.",
+        "The rule bought a third software name, with Adobe, in one rebalance. The sector cap is 3 per sector, so a software derating would hit these positions together.",
+        "Guidance includes about $60M of revenue from the MaintainX acquisition and a currency headwind. Underlying organic growth could be weaker than the 17% headline."
+      ],
+      "sources": [
+        {
+          "title": "Autodesk Posts Q3 Above Estimates — Stock Still Slips - Benzinga",
+          "url": "https://www.benzinga.com/markets/earnings/26/11/63610239/autodesk-posts-q3-above-estimates-stock-still-slips"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +68,31 @@
     "symbol": "APP",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 210%, gross margin 89%, free-cash-flow yield 2.8%, debt/equity 107%: #4 of 81 that pass the quality filters."
+    "reason": "ROE 210%, gross margin 89%, free-cash-flow yield 2.8%, debt/equity 107%: #4 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought AppLovin as the #4 quality stock on a 210% ROE and 89% gross margin, even though the stock is up 63% in a month and its free-cash-flow yield is only 2.8%.",
+      "reasoning": [
+        "AppLovin runs an AI ad-matching platform. Its Axon engine and MAX bidding tool connect advertisers with mobile app and game publishers.",
+        "It passed all filters. ROE of 210%, gross margin of 89%, operating margin of 78% and revenue growth of 55.5% push it up the rank. Its FCF yield of 2.8% is among the lowest of the ten picks, so valuation barely helped it.",
+        "The jump came from Q3 results on Nov 4. Revenue was $2.18B against $2.07B expected, EPS was $4.30, Q4 guidance was above expectations, and the board approved a $3.6B buyback. The stock rose 31% the next day. It had been the worst S&P 500 performer before that, down 64% for the year. The 1-year return is still -41%."
+      ],
+      "risks": [
+        "The stock is up 63% in a month and its beta is 2.5. It sat at $225 to $738 in the past year, so a similar swing could reverse this gain.",
+        "ROE of 210% reflects a very small equity base after buybacks and debt, so it overstates the real quality. Debt/equity is 107%.",
+        "The rule buys after a rebound. A bad ad-market quarter or a platform policy change would hurt a business that depends on a few large app platforms. I did not verify those platform risks in my searches."
+      ],
+      "sources": [
+        {
+          "title": "AppLovin Soars 30% on Record Quarter and Strong Outlook - 24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/05/applovin-soars-30-on-record-quarter-and-strong-outlook-magnite-surges-17-trade-desk-falls-2/"
+        },
+        {
+          "title": "AppLovin Stock Surges on Q3 Double Beat, Strong Outlook - Benzinga",
+          "url": "https://www.benzinga.com/markets/earnings/26/11/62890608/applovin-stock-surges-on-q3-double-beat-strong-outlook"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +101,27 @@
     "symbol": "MU",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 88%, gross margin 81%, free-cash-flow yield 3.4%, debt/equity 4%: #5 of 81 that pass the quality filters."
+    "reason": "ROE 88%, gross margin 81%, free-cash-flow yield 3.4%, debt/equity 4%: #5 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Micron as the #5 quality stock because a memory-chip price spike produced 88% ROE, 81% gross margin and a forward P/E of 3.7.",
+      "reasoning": [
+        "Micron makes DRAM and NAND memory, including high-bandwidth memory for AI servers, and sells to data centers, phones, PCs and cars.",
+        "It passed the filters on 88% ROE, 81% gross margin, $29.1B of free cash flow and 4% debt/equity. Revenue is up 379% year over year. The 3.4% FCF yield is modest against an $864B market cap.",
+        "Memory prices have soared. DRAM average selling prices rose about 140% in the first nine months of fiscal 2026. Fiscal Q4 revenue was $54.2B with an 87% non-GAAP gross margin, and Q1 guidance is $61.5B. Management says most of 2027 HBM supply is already contracted. Goldman upgraded the stock to Buy on Dec 3 with a $1,100 target. The stock is still down about 35% from its October high and about 21% over three months."
+      ],
+      "risks": [
+        "Memory is cyclical. These margins come from a supply shortage, and the ROE and gross margin are peak figures. If prices turn, ROE could drop fast. Goldman itself flags uncertainty about 2028 demand.",
+        "Micron reports on Dec 17, 13 days after the buy. The stock has already fallen about 35% from its peak with a beta of 2.5, so a guidance miss could extend it.",
+        "The 3.7 forward P/E assumes today's earnings last. The market is pricing a downturn, and the screen reads that as cheapness."
+      ],
+      "sources": [
+        {
+          "title": "Micron jumps over 4% as this analyst upgrades stock with 53% upside - Invezz",
+          "url": "https://invezz.com/en-ae/news/2026/12/03/micron-jumps-over-4percent-as-this-analyst-upgrades-stock-with-53percent-upside/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +130,31 @@
     "symbol": "APA",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 33%, gross margin 79%, free-cash-flow yield 13.9%, debt/equity 42%: #6 of 81 that pass the quality filters."
+    "reason": "ROE 33%, gross margin 79%, free-cash-flow yield 13.9%, debt/equity 42%: #6 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought APA as the #6 quality stock on a 13.9% free-cash-flow yield and 33% ROE, but those numbers rest on oil prices.",
+      "reasoning": [
+        "APA is an oil and gas producer with operations in the US (Permian), Egypt and the North Sea, and exploration in Suriname.",
+        "It ranked #6 mainly on its 13.9% FCF yield. ROE is 33%, debt/equity is 42%, and the 79% gross margin is a feature of upstream oil. Trailing P/E is 7.35 and EV/EBITDA is 3.05. Revenue grew 31.5% year over year.",
+        "Q3 results on Nov 4 beat estimates, with EPS of $2.00 and revenue of $2.77B. APA raised its 2026 free cash flow forecast to $2.9B and set a $2B debt target. Higher oil prices cut Egypt's net volumes under its production-sharing contracts. Adjusted Egypt production came in slightly below guidance. The stock is up 69% over one year."
+      ],
+      "risks": [
+        "The ROE, margins and FCF are all driven by the oil price. Quality filters tuned for steady compounders do not capture that. If oil falls, the 13.9% yield will drop sharply.",
+        "Egypt production-sharing contracts cut APA's share when prices rise. APA also does not get the full benefit of high prices there.",
+        "The stock is up 69% in a year and sits above its 200-day average. The 7.80 forward P/E against 7.35 trailing implies analysts expect earnings to slip."
+      ],
+      "sources": [
+        {
+          "title": "APA Raises 2026 Free Cash Flow Forecast to $2.9B After Q3 Results - TradingView",
+          "url": "https://www.tradingview.com/news/zacks:3a6f5f2d5094b:0-apa-raises-2026-free-cash-flow-forecast-to-2-9b-after-q3-results/"
+        },
+        {
+          "title": "APA Q3 Earnings Beat on Strong Oil Prices and U.S. Output - Yahoo Finance",
+          "url": "https://ca.finance.yahoo.com/news/apa-q3-earnings-beat-strong-155200571.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +163,21 @@
     "symbol": "PAYX",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 47%, gross margin 74%, free-cash-flow yield 4.6%, debt/equity 125%: #7 of 81 that pass the quality filters."
+    "reason": "ROE 47%, gross margin 74%, free-cash-flow yield 4.6%, debt/equity 125%: #7 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Paychex as the #7 quality stock, with 47% ROE, 74% gross margin and a 4.6% free-cash-flow yield.",
+      "reasoning": [
+        "Paychex sells payroll, HR, benefits and retirement services to small and mid-sized businesses, and earns interest on client funds it holds.",
+        "It passed on 47% ROE, 74% gross margin, 5.9% revenue growth and $1.89B of free cash flow. Debt/equity is 125%, under the 150% cap. The forward P/E is 18.0 and the dividend yield is 4.1%.",
+        "The stock is the steadiest of the ten picks, with a beta of 0.8 and a 1-year gain of 3.2%. I did not run a search on Paychex, so I cannot say what drove the 7.8% three-month drop."
+      ],
+      "risks": [
+        "Revenue growth of 5.9% is the slowest of the ten buys. The rank comes from ROE and margins, not growth.",
+        "Debt/equity of 125% is near the 150% cap, and ROE of 47% is boosted by that leverage. Paychex also earns interest on client funds, so falling rates could hurt earnings.",
+        "Analysts rate it 2.90, close to Hold, and the $116.12 mean target is only 0.7% above the $115.30 price. That leaves little upside."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +186,21 @@
     "symbol": "RL",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 40%, gross margin 71%, free-cash-flow yield 4.6%, debt/equity 110%: #8 of 81 that pass the quality filters."
+    "reason": "ROE 40%, gross margin 71%, free-cash-flow yield 4.6%, debt/equity 110%: #8 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Ralph Lauren as the #8 quality stock on a 40% ROE and 71% gross margin, with the price near its 52-week high.",
+      "reasoning": [
+        "Ralph Lauren designs and sells apparel, footwear, accessories and home goods under Polo and other brands, through wholesale, its own stores and e-commerce.",
+        "It passed on 40% ROE, 71% gross margin, 9.1% revenue growth and $1.11B of free cash flow. Its 4.6% FCF yield is middling. Debt/equity is 110%. Operating margin of 16% is the lowest of the ten picks.",
+        "The stock is up 17.5% in three months and 13% in a year. Price is $404.56 against a 52-week high of $421.60. It trades at 19.1 times forward earnings. I did not run a search on the company, so I cannot explain the recent rise."
+      ],
+      "risks": [
+        "The stock is near its 52-week high, so a consumer slowdown or a weak holiday quarter could erase the 3-month gain. Peers like Deckers have cut guidance on a weak consumer.",
+        "Premium apparel depends on brand heat and discretionary spending. Gross margin of 71% could fall if the company needs to discount.",
+        "Debt/equity of 110% and a 40% ROE mean leverage is part of the return. Higher interest costs would lower it."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +209,31 @@
     "symbol": "RDDT",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 32%, gross margin 92%, free-cash-flow yield 4.3%, debt/equity 1%: #10 of 81 that pass the quality filters."
+    "reason": "ROE 32%, gross margin 92%, free-cash-flow yield 4.3%, debt/equity 1%: #10 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Reddit as the #10 quality stock on a 92% gross margin and almost no debt, after the stock fell 56% in a year.",
+      "reasoning": [
+        "Reddit runs a network of topic-based communities and earns money from advertising, plus data licensing deals.",
+        "It passed on 32% ROE, 92% gross margin, 0.9% debt/equity and 53% revenue growth. FCF yield is 4.3% on $812M of free cash flow. Forward P/E is 10.7.",
+        "The drop is real. On Oct 30 the stock fell 29%, its worst day, after weak Q4 guidance and slow user growth. Reddit said Google's AI search features are cutting US traffic, especially from logged-out users. Oppenheimer downgraded it to Sell, and KeyBanc and Citizens JMP cut to Hold. Earlier drops in February (-27.6%) and July (-21%) came on similar growth worries. The stock rose 6.6% last week but is far below its $263.50 high."
+      ],
+      "risks": [
+        "Traffic depends on Google search. If Google AI answers keep reducing referrals, user growth and ad revenue could keep slowing, and strong past revenue growth of 53% will not last.",
+        "The stock has a beta of 2.28 and has had many 5% daily moves. It sits below its 200-day average of $149.94, so the downtrend may continue.",
+        "The 32% ROE and 92% margin look strong now, but the business has less than three years of public history as a profitable company, so these numbers are untested through a downturn."
+      ],
+      "sources": [
+        {
+          "title": "Reddit stock plunges 29% after weak outlook - CNBC",
+          "url": "https://www.cnbc.com/2026/10/30/reddit-stock-q3-earnings.html"
+        },
+        {
+          "title": "Why Is Reddit Stock Falling? Google AI Search Traffic, Weaker Guidance and Analyst Price Cuts Explained - IBTimes",
+          "url": "https://www.ibtimes.co.uk/why-reddit-shares-are-falling-after-earnings-1834470"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +242,27 @@
     "symbol": "DECK",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 44%, gross margin 59%, free-cash-flow yield 7.5%, debt/equity 23%: #11 of 81 that pass the quality filters."
+    "reason": "ROE 44%, gross margin 59%, free-cash-flow yield 7.5%, debt/equity 23%: #11 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Deckers as the #11 quality stock on a 44% ROE, 59% gross margin and 7.5% FCF yield, after a guidance cut sent the stock to near its 52-week low.",
+      "reasoning": [
+        "Deckers owns the UGG and HOKA footwear brands, selling through wholesale, its own stores and online.",
+        "It passed on 44% ROE, 59% gross margin and $816M of free cash flow. Debt/equity is only 23%. Trailing P/E is 10.7 and EV/EBITDA is 7.3, so the 7.5% FCF yield mostly reflects a low price.",
+        "In late October Deckers cut its full-year sales forecast to $5.70B to $5.73B from $5.86B to $5.91B. Q2 sales of $1.48B missed, and UGG is now expected to grow at a low-single-digit rate. Raised EPS guidance includes about $0.52 from tariff refunds. The CEO cited a challenging consumer environment. HOKA sales rose 6.8% and UGG rose 3.5%. BMO has an Underperform rating. The price of $80.98 is near the 52-week low of $77.20."
+      ],
+      "risks": [
+        "Both brands are slowing, with revenue growth of 3.5% overall. If UGG or HOKA slows further, the multiple could stay low or fall.",
+        "EPS guidance was raised only because of a one-time tariff refund of about $0.52 per share. Underlying earnings are weaker than the headline.",
+        "The stock is 16% below its 200-day average and has no support level close by. The rule has no trend filter, so it can buy into continued weakness."
+      ],
+      "sources": [
+        {
+          "title": "Hoka and Ugg Parent Deckers Brands Sees Shares Fall After Q2 Sales Miss - Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/hoka-ugg-parent-deckers-brands-204425757.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +271,30 @@
     "symbol": "NFLX",
     "side": "buy",
     "notional": 9950,
-    "reason": "ROE 53%, gross margin 51%, free-cash-flow yield 10.4%, debt/equity 60%: #14 of 81 that pass the quality filters."
+    "reason": "ROE 53%, gross margin 51%, free-cash-flow yield 10.4%, debt/equity 60%: #14 of 81 that pass the quality filters.",
+    "why": {
+      "headline": "The rule bought Netflix as the #14 quality stock on a 53% ROE and 10.4% free-cash-flow yield after the price fell 42% in a year.",
+      "reasoning": [
+        "Netflix sells streaming subscriptions to TV series, films, games and live programming worldwide, and also earns advertising revenue.",
+        "It ranked #14 on 53% ROE, 51% gross margin (the lowest of the ten picks) and a 10.4% FCF yield on $25.5B of free cash flow. Revenue grew 11.8% and debt/equity is 60%. The price of $59.78 is near the 52-week low of $56.56.",
+        "The stock fell after Netflix announced a deal for Warner Bros. Discovery in December 2025. Netflix walked away on Feb 26, 2026 and the stock rose about 10% then. Even so, a Dec 2 Motley Fool article said it was down 36% for 2026, with revenue growth slowing each quarter this year. That article did not give a clear single cause. Prices here look split-adjusted, since the article's $93.76 year-end 2025 price does not match the fact sheet's 52-week range, so I cannot compare the two directly."
+      ],
+      "risks": [
+        "Revenue growth has slowed each quarter this year. If it keeps slowing, the 15.9 forward P/E could fall further as the market stops treating Netflix as a growth stock.",
+        "The FCF yield of 10.4% looks high next to the 12% growth rate. If spending on content rises or free cash flow was boosted by timing, the yield may not hold.",
+        "The stock is 24% below its 200-day average of $79.17 and down 27.7% in three months. The rule gives no weight to that trend, so the price could keep falling."
+      ],
+      "sources": [
+        {
+          "title": "Is Netflix Stock a Buy With Disney Closing In on Its Market Value? - Motley Fool",
+          "url": "https://fool.com/investing/2026/12/02/is-netflix-stock-a-buy-with-disney-closing-in-on-its-market-value"
+        },
+        {
+          "title": "Netflix Stock Up Nearly 10% After Ditching Warner Bros. Discovery Deal - Variety",
+          "url": "https://variety.com/2026/biz/news/netflix-stock-surging-ditching-warner-bros-discovery-deal-1236674167/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

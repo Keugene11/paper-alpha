@@ -6,7 +6,31 @@
     "symbol": "VLO",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 20.0% and return on assets 17.7%: #2 of 355 on the combined rank, 7.2x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 20.0% and return on assets 17.7%: #2 of 355 on the combined rank, 7.2x forward earnings.",
+    "why": {
+      "headline": "Valero ranks #2 of 355 on the Magic Formula, with 20.0% EBITDA/EV and 17.7% return on assets at 7.2x forward earnings, on peak refining margins.",
+      "reasoning": [
+        "Valero is one of the largest US independent refiners. It buys crude, turns it into gasoline, diesel and jet fuel, and also runs renewable diesel and ethanol plants. It earns the spread between product prices and crude cost.",
+        "The rule bought it because its EBITDA is 20.0% of enterprise value (EV/EBITDA 5.0) and its return on assets is 17.7%. That puts it second on the combined rank. Trailing P/E is 8.1 and forward P/E is 7.2.",
+        "The numbers reflect an extraordinary margin period. Valero reported a Q3 2026 refining margin of $39.24 per barrel, about three times the $13.14 a year earlier, and refining operating income of about $8.8 billion versus $1.6 billion. Coverage links the spike to supply disruptions and a war premium in diesel and gasoline prices. Revenue is up 46.5% y/y and the stock is up 104% over a year, though it is 7.9% lower over the past month."
+      ],
+      "risks": [
+        "The screen is reading peak-cycle earnings. If cracks fall back toward the $13 per barrel of a year ago, EBITDA could drop sharply and the 7.2x forward P/E would be much higher on normal earnings.",
+        "The war premium in fuel prices could fade quickly if supply disruptions ease. The stock is 23% below its 52-week high of 461.52 and already moves on that news.",
+        "The portfolio now holds two refiners (VLO and MPC) plus two oil-price-driven names, so one margin reversal hits several positions at once."
+      ],
+      "sources": [
+        {
+          "title": "Crude Is Sliding But Diesel Isn't—What That Means for Valero and Marathon",
+          "url": "https://www.investing.com/analysis/crude-is-sliding-but-diesel-isntwhat-that-means-for-valero-and-marathon-200692475"
+        },
+        {
+          "title": "Marathon Petroleum Refining Margin Jumps 160%",
+          "url": "https://www.fool.com/investing/2026/11/03/marathon-petroleum-refining-margin-jumps-160-rapid/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +39,31 @@
     "symbol": "MU",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 13.2% and return on assets 44.6%: #3 of 355 on the combined rank, 3.7x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 13.2% and return on assets 44.6%: #3 of 355 on the combined rank, 3.7x forward earnings.",
+    "why": {
+      "headline": "Micron ranks #3 of 355 with 13.2% EBITDA/EV, 44.6% return on assets and a 3.7x forward P/E, because memory prices have multiplied its earnings.",
+      "reasoning": [
+        "Micron makes DRAM and NAND memory chips used in data centers, phones, PCs and cars. Its profits swing with memory prices.",
+        "The rule bought it for a 13.2% EBITDA/EV yield and a 44.6% return on assets. Revenue is up 379% y/y, gross margin is 80.7% and operating margin is 74.6%. Forward P/E is 3.7 on a market cap of $864B.",
+        "The real story is a memory shortage. Analysts expect fiscal Q1 EPS of about $38 versus $4.78 a year ago, with results due Dec 17. Management says supply stays tight through 2028, and Apple has said it will keep paying more for memory. The stock is still down 20.6% over three months and 39% below its 52-week high of 1,255, on worries about oversupply and hyperscaler spending."
+      ],
+      "risks": [
+        "A 3.7x forward P/E signals that the market expects earnings to fall. TrendForce expects memory prices to start contracting in Q4 2027, and memory has historically gone from shortage to glut.",
+        "Earnings are on Dec 17, 13 days after the buy. Fiscal Q2 guidance only about 5% above Q1 would suggest prices have stopped rising, and the stock has been volatile (beta 2.46, up 26.6% last week).",
+        "A single position now makes up 10% of the fund in a stock that fell 20.6% in three months and could swing by a similar amount on one report."
+      ],
+      "sources": [
+        {
+          "title": "Micron Earnings Preview: Goldman Sachs Upgrades MU Stock to Buy",
+          "url": "https://www.fxleaders.com/news/2026/12/03/micron-earnings-preview-goldman-sachs-upgrades-mu-stock-to-buy-as-ceo-signals-tight-memory-supply-until-2028/"
+        },
+        {
+          "title": "Micron Reports in December. Here's the 1 Number I'll Be Watching.",
+          "url": "https://www.fool.com/investing/2026/11/25/micron-reports-in-december-here-s-the-1-number-i-ll-be-watching/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +72,27 @@
     "symbol": "DECK",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 13.7% and return on assets 21.3%: #4 of 355 on the combined rank, 9.9x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 13.7% and return on assets 21.3%: #4 of 355 on the combined rank, 9.9x forward earnings.",
+    "why": {
+      "headline": "Deckers ranks #4 of 355 with a 13.7% EBITDA/EV yield and 21.3% return on assets at 9.9x forward earnings, after a 15.9% one-year price drop.",
+      "reasoning": [
+        "Deckers owns the UGG boot brand and the Hoka running shoe brand. It sells through wholesale and its own stores and websites.",
+        "The rule bought it for a 13.7% EBITDA/EV yield (EV/EBITDA 7.3) and a 21.3% return on assets. Operating margin is 23.6%, gross margin 58.9% and free cash flow $816M. At $80.98 the stock trades at 9.9x forward earnings and sits near its 52-week low of 77.20.",
+        "Fundamentals are still growing, but slowly. Revenue is up 3.5% y/y. In fiscal 2026 revenue was $5.47B, up 10%, and Hoka grew 15.9%. Management guided fiscal 2027 sales to $5.86B to $5.91B, with Hoka up low double digits and UGG up mid single digits. I did not find a specific reason for the 3.7% drop over the last month."
+      ],
+      "risks": [
+        "Growth has slowed to 3.5% y/y from 10% for the fiscal year. If Hoka falls short of its low-double-digit guide, the multiple could compress further.",
+        "The stock is 16% below its 200-day average of 96.46 and has been falling for a year. The cheapness may reflect a lasting slowdown in UGG demand or consumer spending that I could not verify.",
+        "Guided gross margin of about 56.5% is below the current 58.9%, so earnings may grow more slowly than sales."
+      ],
+      "sources": [
+        {
+          "title": "Deckers Brands Reports Fourth Quarter and Full Fiscal Year 2026 Financial Results",
+          "url": "https://ir.deckers.com/news-events/press-releases/detail/656/deckers-brands-reports-fourth-quarter-and-full-fiscal-year-2026-financial-results"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +101,31 @@
     "symbol": "APA",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 32.8% and return on assets 14.1%: #5 of 355 on the combined rank, 7.8x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 32.8% and return on assets 14.1%: #5 of 355 on the combined rank, 7.8x forward earnings.",
+    "why": {
+      "headline": "APA ranks #5 of 355 with a 32.8% EBITDA/EV yield, the highest of the top 10, and 14.1% return on assets, because high oil prices are lifting earnings.",
+      "reasoning": [
+        "APA is an independent oil and gas producer with operations in the US (Permian), Egypt and the UK North Sea, plus exploration in Suriname.",
+        "The rule bought it because EBITDA is 32.8% of enterprise value (EV/EBITDA 3.05) and return on assets is 14.1%. Trailing P/E is 7.35 and forward P/E is 7.8. Operating margin is 43.3% and free cash flow is $2.11B.",
+        "Oil prices are the driver. APA's Q2 realized oil price was $98.24 per barrel versus $65.58 a year earlier, and Brent closed at $94.79 on Dec 1 amid tanker mine strikes near Hormuz. Output is falling, though. Q2 production dropped nearly 12% to 410,000 boepd, so profits come from price, not volume."
+      ],
+      "risks": [
+        "Earnings depend on Brent staying near $95. The yield is high partly because the market expects oil to fall, and the stock has a 1-year gain of 69%.",
+        "Egypt's production sharing contract gives the government a larger share when prices rise, which cuts APA's per-barrel margin. The North Sea is a declining, high-tax business with decommissioning obligations, and one analysis says APA plans to exit by end-2029.",
+        "The fund now holds APA, VLO and MPC, all tied to the same energy and geopolitical price shock."
+      ],
+      "sources": [
+        {
+          "title": "Shale producer APA beats second-quarter profit estimates on higher crude prices",
+          "url": "https://pgjonline.com/news/2026/august/shale-producer-apa-beats-second-quarter-profit-estimates-on-higher-crude-prices"
+        },
+        {
+          "title": "APA Corporation Climbs as Oil Producers Rally on Hormuz Tanker Mine Strikes",
+          "url": "https://kalkine.com/news/energy/apa-corporation-nasdaqapa-climbs-as-oil-producers-rally-on-hormuz-tanker-mine-strikes"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +134,21 @@
     "symbol": "NEM",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 15.7% and return on assets 16.4%: #6 of 355 on the combined rank, 11.4x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 15.7% and return on assets 16.4%: #6 of 355 on the combined rank, 11.4x forward earnings.",
+    "why": {
+      "headline": "Newmont ranks #6 of 355 with a 15.7% EBITDA/EV yield and 16.4% return on assets at 11.4x forward earnings, on strong gold margins.",
+      "reasoning": [
+        "Newmont is the world's largest gold producer. It also mines copper, silver, lead and zinc across the Americas, Australia, Ghana and Papua New Guinea.",
+        "The rule bought it for a 15.7% EBITDA/EV yield (EV/EBITDA 6.4) and a 16.4% return on assets. Revenue is up 15.2% y/y, operating margin is 55.6% and free cash flow is $9.15B. Forward P/E is 11.4.",
+        "I did not search for a specific driver. The margin and free cash flow figures are consistent with a high gold price, but I have not checked the price. The stock is down 15.0% over three months, up 9.3% in the past week, and 18% below its 52-week high of 135.29."
+      ],
+      "risks": [
+        "Margins depend on the gold price. A fall in gold would cut a 55.6% operating margin quickly, since mining costs are largely fixed.",
+        "The stock fell 15% in three months while the screen's numbers looked strong. Costs, production problems or an earlier gold decline may be behind that, and I did not check.",
+        "With 12 countries of operations, local tax, royalty or permitting changes could hit earnings regardless of the gold price."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +157,31 @@
     "symbol": "LULU",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 19.6% and return on assets 14.4%: #7 of 355 on the combined rank, 12.2x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 19.6% and return on assets 14.4%: #7 of 355 on the combined rank, 12.2x forward earnings.",
+    "why": {
+      "headline": "Lululemon ranks #7 of 355 with a 19.6% EBITDA/EV yield and 14.4% return on assets at 12.2x forward earnings, after a 43.8% one-year drop.",
+      "reasoning": [
+        "Lululemon designs and sells premium athletic apparel, mainly through its own stores and website. Leggings, tops and outerwear are its core products.",
+        "The rule bought it for a 19.6% EBITDA/EV yield (EV/EBITDA 5.1) and a 14.4% return on assets. Trailing P/E is 8.6 but forward P/E is 12.2, which means analysts expect earnings to fall. Revenue is down 4.3% y/y.",
+        "The cheapness comes from a sharp business slowdown. Americas comparable sales fell 12% in Q2, and the company cut full-year EPS guidance to $9.48 to $9.73 from $10.95 to $11.15. Q3 EPS is guided to about $0.93 to $0.98 versus $2.59 a year ago. Tariffs and weak leggings demand are the main concerns, and a new CEO took over on Sept 8. The stock was the S&P 500's worst performer on Dec 1."
+      ],
+      "risks": [
+        "Q3 results come on Dec 8, four days after the buy. Guidance for FY2027 from a new CEO could reset expectations lower.",
+        "Trailing earnings overstate the profit base. Earnings are falling about 60% in Q3, so the 8.6 trailing P/E is not a good guide to value.",
+        "Further tariff proposals cover countries behind most of Lululemon's production, and 20 of 26 analysts rate it Hold, so there is little near-term support."
+      ],
+      "sources": [
+        {
+          "title": "Lululemon Was the S&P 500's Worst Stock Monday",
+          "url": "https://247wallst.com/investing/2026/12/01/lululemon-was-the-sp-500s-worst-stock-monday-buy-the-dip-before-dec-8-earnings/"
+        },
+        {
+          "title": "Is Lululemon Stock a Buy for 2027?",
+          "url": "https://www.fool.com/investing/2026/12/03/is-lululemon-stock-a-buy-for-2027/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +190,31 @@
     "symbol": "ADBE",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 11.5% and return on assets 20.1%: #8 of 355 on the combined rank, 7.9x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 11.5% and return on assets 20.1%: #8 of 355 on the combined rank, 7.9x forward earnings.",
+    "why": {
+      "headline": "Adobe ranks #8 of 355 with an 11.5% EBITDA/EV yield and 20.1% return on assets at 7.9x forward earnings, as AI fears have cut the stock 33.7% in a year.",
+      "reasoning": [
+        "Adobe sells Creative Cloud (Photoshop, Premiere, Firefly), Acrobat and marketing software, mostly on subscriptions.",
+        "The rule bought it for an 11.5% EBITDA/EV yield (EV/EBITDA 8.7) and a 20.1% return on assets. Gross margin is 89.3%, operating margin 36.3% and free cash flow $9.35B. Forward P/E of 7.9 is low for a software company.",
+        "The business is still growing. Q3 revenue was a record $6.76B, up 13%, and non-GAAP EPS was $6.13, up 15%. The discount comes from fears that generative AI will erode its pricing power. AI-first ARR grew over 150% but is still under 2.5% of total ARR, and RPO growth was 8%. Wells Fargo has an Underweight rating with a $225 target and Citi has a Sell at $207. Anil Chakravarthy became CEO on Dec 1, with an interim CFO."
+      ],
+      "risks": [
+        "Q4 earnings come on Dec 9, five days after the buy. FY2027 guidance, net new ARR or margin pressure from AI spending could extend the sell-off.",
+        "If AI tools really do erode subscriptions, the current high margins are the peak and the low multiple is justified. Reported new subscription bookings are reportedly shrinking beneath the headline numbers.",
+        "A new CEO and interim CFO, plus a $150M DOJ settlement, a UK competition probe and an AI training data lawsuit, add uncertainty."
+      ],
+      "sources": [
+        {
+          "title": "Wall Street Says AI Will Kill Adobe—Yet Shares Trade at 12x Earnings",
+          "url": "https://www.investing.com/news/stock-market-news/wall-street-says-ai-will-kill-adobeyet-shares-trade-at-12x-earnings-5056125"
+        },
+        {
+          "title": "Price Prediction: My Adobe Price Target After Its 150% AI Growth Milestone",
+          "url": "https://247wallst.com/investing/2026/12/01/price-prediction-my-adobe-price-target-after-its-150-ai-growth-milestone/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +223,31 @@
     "symbol": "MPC",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 18.3% and return on assets 13.8%: #9 of 355 on the combined rank, 6.6x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 18.3% and return on assets 13.8%: #9 of 355 on the combined rank, 6.6x forward earnings.",
+    "why": {
+      "headline": "Marathon Petroleum ranks #9 of 355 with an 18.3% EBITDA/EV yield and 13.8% return on assets at 6.6x forward earnings, on a record refining margin.",
+      "reasoning": [
+        "Marathon Petroleum is the largest US refiner. It also runs a midstream pipeline business and a renewable diesel segment.",
+        "The rule bought it for an 18.3% EBITDA/EV yield (EV/EBITDA 5.5) and a 13.8% return on assets. Forward P/E is 6.6 and revenue is up 60.9% y/y. Debt/equity is 115%, the highest among these picks.",
+        "Q3 2026 refining and marketing margin was $45.70 per barrel versus $17.60 a year earlier. Adjusted EPS was $26.93 versus $3.01, and crude utilization was 100%. The quarterly dividend rose from $0.58 to $1.00. The company gave no Q4 margin outlook and expects lower throughput. The stock is up 97.6% over a year, but down 12.1% in the past month."
+      ],
+      "risks": [
+        "Margins this wide rarely last. If the refining margin reverts toward $17.60, the 6.6x forward P/E would not look cheap on normal earnings.",
+        "Debt/equity of 115% is high, so a margin reversal hits equity harder than at Valero.",
+        "MPC is the second refiner in the portfolio with VLO. The sector cap of 3 per sector is met, but the two stocks move together, and the stock has already fallen 12.1% in a month."
+      ],
+      "sources": [
+        {
+          "title": "Marathon Petroleum Refining Margin Jumps 160%",
+          "url": "https://www.fool.com/investing/2026/11/03/marathon-petroleum-refining-margin-jumps-160-rapid/"
+        },
+        {
+          "title": "Marathon Petroleum Corp Q3 2026 earnings release",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001510295/000151029526000069/mpcq32026earningsrelease.htm"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +256,21 @@
     "symbol": "CF",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 18.3% and return on assets 12.6%: #10 of 355 on the combined rank, 10.1x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 18.3% and return on assets 12.6%: #10 of 355 on the combined rank, 10.1x forward earnings.",
+    "why": {
+      "headline": "CF Industries ranks #10 of 355 with an 18.3% EBITDA/EV yield and 12.6% return on assets at 10.1x forward earnings, as a nitrogen fertilizer producer.",
+      "reasoning": [
+        "CF Industries makes ammonia, urea, UAN and ammonium nitrate, mainly from North American natural gas. Farmers and industrial users buy them.",
+        "The rule bought it for an 18.3% EBITDA/EV yield (EV/EBITDA 5.45) and a 12.6% return on assets. Operating margin is 38.5%, free cash flow is $1.59B, and the dividend yield is 2.0%. Revenue is up 12.1% y/y.",
+        "I did not search for CF, so I can't say what is behind its earnings. Forward P/E of 10.1 is higher than the 8.5 trailing P/E, which suggests analysts expect earnings to ease. The stock is up 49.9% over a year but down 12.7% over three months."
+      ],
+      "risks": [
+        "Nitrogen prices and margins swing with gas costs and crop demand. A 38.5% operating margin is likely above the through-cycle average, and I did not verify the price trend.",
+        "The forward P/E above trailing signals expected lower earnings, so the cheapness may be smaller than the 18.3% EBITDA/EV suggests.",
+        "The 12.7% three-month decline occurred while the screen looked strong, and I could not identify the cause."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +279,20 @@
     "symbol": "INCY",
     "side": "buy",
     "notional": 9950,
-    "reason": "Earnings yield (EBITDA/EV) 10.1% and return on assets 17.8%: #12 of 355 on the combined rank, 13.5x forward earnings."
+    "reason": "Earnings yield (EBITDA/EV) 10.1% and return on assets 17.8%: #12 of 355 on the combined rank, 13.5x forward earnings.",
+    "why": {
+      "headline": "Incyte ranks #12 of 355 with a 10.1% EBITDA/EV yield and 17.8% return on assets at 13.5x forward earnings, and has the least cheap profile of the ten.",
+      "reasoning": [
+        "Incyte is a biotech company. Its main product is Jakafi for myelofibrosis, polycythemia vera and graft-versus-host disease, and it also sells Iclusig and other drugs.",
+        "The rule bought it at #12 because the top ten on the combined rank included only nine names after the sector limit of 3 per sector cut something from the list. That is my reading of the ranks, not stated in the record. It has a 10.1% EBITDA/EV yield (EV/EBITDA 9.9) and 17.8% return on assets. Operating margin is 32.2%, revenue is up 14.0% y/y and debt is almost nil (0.66% of equity).",
+        "The trailing P/E of 59.9 versus a forward P/E of 13.5 shows that last year's earnings were depressed, likely by one-off charges. I did not search for the reason. The stock is 11.5% below its 52-week high of 132.60 and up 16.8% in a year."
+      ],
+      "risks": [
+        "Jakafi is the dominant revenue source and its patent protection will end. I did not verify the exact date, but loss of exclusivity would cut a large part of EBITDA.",
+        "The 13.5x forward P/E depends on analyst forecasts recovering from a trailing P/E of 59.9. If the earnings rebound does not arrive, the stock looks much more expensive.",
+        "ROE is only 7.84% against ROA of 17.8%, a gap I can't explain from the data. It suggests the asset-based quality score may flatter the company."
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

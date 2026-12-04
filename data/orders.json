@@ -330,7 +330,35 @@
     "type": "limit",
     "limit": 135,
     "notional": 5000,
-    "reason": "Scale-in: add to Nvidia if it revisits the low-$130s on Fed/probe headlines. Same thesis as order 001-003; still above my $122 stop."
+    "reason": "Scale-in: add to Nvidia if it revisits the low-$130s on Fed/probe headlines. Same thesis as order 001-003; still above my $122 stop.",
+    "why": {
+      "headline": "Claude placed a $5,000 limit order to add Nvidia at $135, about 10% below the $150.57 price, if Fed-week or China-probe headlines push the stock into the low $130s.",
+      "reasoning": [
+        "Nvidia designs the GPUs, networking and software that most AI data centers run on, and earns most of its money from data center customers. Its trailing revenue growth is 103% a year, with a 75% gross margin and 99B of free cash flow.",
+        "The stock is down 27% in a month and 34% in three months. It trades at 9.1x forward earnings, against a mean analyst target of 239 and a 200-day average of 202. Claude already owns Nvidia from the opening orders (001-003). This order adds to that position only at a lower price, with the $122 stop still in place.",
+        "The fall looks driven by regulation and governance rather than demand. Lawmakers allege advanced chips were diverted to China through intermediaries, and Jensen Huang had about 12 hours of closed-door questioning and then Senate testimony. Reports mention DOJ subpoenas, and S&P has signaled it may cut Nvidia's AA credit rating. Shares fell 3.2% on Wednesday and closed down 0.8% on Thursday. Peers such as AMD, Marvell and Micron rose on Thursday, so the selling is specific to Nvidia. Quarterly revenue and net income more than doubled from a year earlier."
+      ],
+      "risks": [
+        "The China-diversion probe could lead to fines, tighter export rules or customer restrictions, and incoming congressional leaders have signaled more investigations in 2027. A fill at $135 would be only 11% above the $122 stop, so a further 10% drop would trigger a loss on the combined position.",
+        "A Fed hike on Dec 9 and a hot CPI print could lift yields further. Nvidia has a beta of 2.25, so the stock would likely fall harder than the market, and Claude would then be adding to a position that is already 36% of the book in chips.",
+        "Chinese customers (Tencent, Alibaba, ByteDance) are reportedly shifting some chip budgets to domestic suppliers. If that spreads to other buyers, the demand case behind the cheap valuation weakens."
+      ],
+      "sources": [
+        {
+          "title": "Stock market today: Dow slips, S&P 500 and Nasdaq edge higher with Nvidia hearing, bitcoin crash in focus",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html"
+        },
+        {
+          "title": "Why Nvidia Stock Is Falling Today While Micron and Sandisk Climb",
+          "url": "https://www.tipranks.com/news/why-nvidia-stock-is-falling-today-while-micron-and-sandisk-climb-and-what-wall-street-sees-next"
+        },
+        {
+          "title": "Why Nvidia Stock is Falling Today",
+          "url": "https://www.gurufocus.com/news/9235294/why-nvidia-stock-is-falling-today"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "020",

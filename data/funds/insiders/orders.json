@@ -6,7 +6,32 @@
     "symbol": "PAM",
     "side": "buy",
     "notional": 9950,
-    "reason": "3 insiders bought $68M of their own stock on the open market around $29.6 (filed 2026-11-23; Pampa Energy Inc., $3.3B market cap). Holding 6 months."
+    "reason": "3 insiders bought $68M of their own stock on the open market around $29.6 (filed 2026-11-23; Pampa Energy Inc., $3.3B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Three insiders at Pampa Energía bought $68M of stock in a cluster filed Nov 23, while the stock sat 27% below where it was three months ago.",
+      "reasoning": [
+        "Pampa Energía is an Argentine integrated power company. It has 5,472 MW of generation capacity (thermal, hydro, wind) plus oil and gas production in Neuquén and Río Negro and a petrochemicals unit.",
+        "The rule bought because 3 insiders made open-market purchases totaling $68M, well above the $250k minimum, and the market cap of $3.3B clears the $300M floor. It ranked first because it was the largest dollar cluster on the screen.",
+        "Searches show the buying was led by the Mindlin family and executives. Marcos Mindlin bought 37,605 shares at $62.11 on Nov 18, and Gustavo Mariani and Damian Mindlin also bought repeatedly through November, as the ADS slid from about $78 in late September to about $62. Net debt rose to $1.73B at September from $1.32B at June because of capex, equity contributions to affiliates and hedging collateral. Free cash flow is negative $526M.",
+        "The stock is at 61.71 against a 200-day average of 80.18, and trades at 4.9x trailing earnings. I did not find a single news event that explains the decline."
+      ],
+      "risks": [
+        "The recorded decision price of about $29.6 does not match the roughly $62 prices in the Form 4 filings I found. The $68M figure may be inflated by a share-count or ADS unit mismatch, so the cluster may be much smaller than the screen says.",
+        "Free cash flow is negative $526M and net debt is rising, so heavy capex could keep pressuring the stock. Argentine currency and policy shifts can hit the shares regardless of insider confidence.",
+        "The buyers are controlling-family insiders who already own millions of shares. Their added buying says little about near-term price direction."
+      ],
+      "sources": [
+        {
+          "title": "MarketBeat: Pampa insider Marcos Mindlin acquires 37,605 shares",
+          "url": "https://www.marketbeat.com/instant-alerts/insider-pampa-energia-nyse-pam-stock-insider-marcos-marcelo-mindlin-acquires-37605-shares-2026-11-23/"
+        },
+        {
+          "title": "Pampa Energy Form 6-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001469395/000129281426005118/ex99-1.htm"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +40,32 @@
     "symbol": "COHR",
     "side": "buy",
     "notional": 9950,
-    "reason": "3 insiders bought $53M of their own stock on the open market around $198 (filed 2026-11-30; Coherent Corp., $53.2B market cap). Holding 6 months."
+    "reason": "3 insiders bought $53M of their own stock on the open market around $198 (filed 2026-11-30; Coherent Corp., $53.2B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Three Coherent insiders bought $53M of stock near $198, but the stock has since jumped to $270, so the trade starts 36% above the insider entry price.",
+      "reasoning": [
+        "Coherent makes lasers, optical transceivers and photonics components, with a large business supplying optical networking for AI data centers.",
+        "The rule bought because 3 insiders put $53M into open-market purchases, filed Nov 30, in a $53.2B company. Form 4 filings show purchases through an LLC on Nov 20 and Nov 25 at roughly $184 to $199, and director Stephen Pagliuca separately reported buying about $2.2M.",
+        "The stock is up 37.6% in a week and 30.1% in a month. Searches tie that to a rebound in AI and optical stocks after a sharp drop that included a 12% fall on Nov 20, along with guidance about 4% above consensus on revenue and a $2.0B buyback authorization. Revenue grew 49.9% year on year.",
+        "The fund is buying at $270 and the insiders paid about $198, so most of the rebound is already in the price."
+      ],
+      "risks": [
+        "The entry is after a 30% one-month run. A return to the Nov 20 lows near $184 to $199 would mean a loss of roughly 25% from here.",
+        "Beta is 2.23 and the stock trades on AI-capex sentiment. A pullback in AI infrastructure names would hit it hard, and the price is still below its 200-day average of $296.90 and the 52-week high of $440.",
+        "Free cash flow is negative $1.68B, and the trailing P/E of 54 relies on earnings growth continuing. Two other executives sold small amounts in the same week."
+      ],
+      "sources": [
+        {
+          "title": "GuruFocus: Coherent jumps 8% as director Pagliuca buys $2.2M",
+          "url": "https://www.gurufocus.com/news/9232943/coherent-cohr-stock-jumps-8-as-director-stephen-pagliuca-buys-22m-in-shares"
+        },
+        {
+          "title": "GuruFocus: Coherent after 3.6% gain, GF Value vs price",
+          "url": "https://www.gurufocus.com/news/9238741/a-look-at-coherent-corp-cohr-after-36-gain-gf-value-12576-vs-price-27004"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +74,31 @@
     "symbol": "FUN",
     "side": "buy",
     "notional": 9950,
-    "reason": "3 insiders bought $39M of their own stock on the open market around $10.97 (filed 2026-12-03; Six Flags Entertainment Corporation/New, $1.2B market cap). Holding 6 months."
+    "reason": "3 insiders bought $39M of their own stock on the open market around $10.97 (filed 2026-12-03; Six Flags Entertainment Corporation/New, $1.2B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Three Six Flags insiders bought $39M near $10.97 in a filing dated Dec 3, after the stock had fallen 22.9% over a year.",
+      "reasoning": [
+        "Six Flags Entertainment (formerly Cedar Fair) runs amusement parks, water parks and resorts in the US, Mexico and Canada, earning mostly from ticket sales, in-park spending and season passes.",
+        "The rule bought because 3 insiders reported $39M of purchases in a $1.2B company. Director Rehan Jaffer alone reported buying 345,000 shares at an average of $11.82 on Dec 1 to Dec 3 (about $4.1M), and his indirect holding is now 8.4M shares. One source counted it as the seventh insider purchase in 90 days.",
+        "The stock has jumped 58.3% in one month but is down 21.4% over three months and sits well under its 200-day average of $16.17. Revenue is down 11% year on year and forward earnings are negative. Free cash flow is $521M. I did not search for the cause of the one-month rally, so I can't say what drove it."
+      ],
+      "risks": [
+        "Revenue is falling 11% a year and ROE is -207%, which signals heavy leverage. A weak winter or a slow start to 2027 attendance could undo the rebound.",
+        "The stock already rose 58% in a month, and the fund is buying at 11.81 versus insider prices near $11. The rebound may already be priced in.",
+        "The $39M recorded total is far larger than the roughly $4M I could verify for Jaffer. I could not confirm the other two buyers or amounts."
+      ],
+      "sources": [
+        {
+          "title": "Investing.com: Six Flags director Rehan Jaffer buys $4.08 million in stock",
+          "url": "https://www.investing.com/news/insider-trading-news/six-flags-director-rehan-jaffer-buys-408-million-in-stock-93CH-5065732"
+        },
+        {
+          "title": "MarketBeat: Six Flags director buys 50,000 shares",
+          "url": "https://www.marketbeat.com/instant-alerts/insider-six-flags-entertainment-nyse-fun-director-buys-50000-shares-of-company-stock-2026-12-03/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +107,31 @@
     "symbol": "STWD",
     "side": "buy",
     "notional": 9950,
-    "reason": "3 insiders bought $19M of their own stock on the open market around $11.8 (filed 2026-11-18; Starwood Property Trust, Inc., $4.1B market cap). Holding 6 months."
+    "reason": "3 insiders bought $19M of their own stock on the open market around $11.8 (filed 2026-11-18; Starwood Property Trust, Inc., $4.1B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Starwood Property Trust's CEO and two directors bought $19M near $11.80 after a Q3 loss pushed the stock to 52-week lows and the dividend yield to 17%.",
+      "reasoning": [
+        "Starwood Property Trust is a mortgage REIT. It lends against commercial real estate, owns some property and services loans, and earns the spread between interest income and its funding cost.",
+        "The rule bought because 3 insiders bought $19M between Nov 11 and Nov 16. CEO Barry Sternlicht bought about $14.7M, director Jonathan Pollack about $2M and director Strauss Zelnick about $2M.",
+        "The cause of the weakness is clear. Q3 results on Nov 6 showed a GAAP net loss of $389.7M, including a $336.6M credit loss provision and $32.2M of property impairments, although Distributable Earnings were $116.8M. The stock then fell to a 52-week low on Nov 18 and is down 39.3% over a year."
+      ],
+      "risks": [
+        "The credit loss provision suggests commercial real estate loans are still deteriorating. If more provisions follow, the 17% dividend could be cut and the stock would fall further.",
+        "Debt to equity is 375% and the operating margin is negative, so the stock is sensitive to funding costs and loan defaults.",
+        "Insiders bought at about $11.80 and the stock is now $11.10, already below their cost. The fund is not buying at a discount to them."
+      ],
+      "sources": [
+        {
+          "title": "Dividend Channel: Starwood three insiders purchase $18.73 million",
+          "url": "https://www.dividendchannel.com/article/202611/starwood-property-trust-stwd-insider-buying-three-insiders-purchase-18-73-STWD11232026cluster.htm/"
+        },
+        {
+          "title": "MarketBeat: Starwood hits new 52-week low",
+          "url": "https://www.marketbeat.com/instant-alerts/price-starwood-property-trust-nyse-stwd-hits-new-52-week-low-heres-why-2026-11-18/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +140,31 @@
     "symbol": "GLXY",
     "side": "buy",
     "notional": 9950,
-    "reason": "3 insiders bought $16M of their own stock on the open market around $12.42 (filed 2026-11-25; Galaxy Digital Inc., $4.5B market cap). Holding 6 months."
+    "reason": "3 insiders bought $16M of their own stock on the open market around $12.42 (filed 2026-11-25; Galaxy Digital Inc., $4.5B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Galaxy Digital's CEO, CFO and a director bought in late November after the stock fell 55.5% in three months, and the screen counts $16M of buying.",
+      "reasoning": [
+        "Galaxy Digital runs crypto trading, lending and advisory businesses, plus a data center business that hosts AI and high-performance computing.",
+        "The rule bought because 3 insiders were recorded buying $16M in a $4.5B company. Searches show CEO Michael Novogratz bought 760,000 shares for about $9.86M on Nov 5 and another $5.83M from Nov 20 to Nov 25, with CFO Anthony Paquette buying 25,000 shares for about $268K.",
+        "The stock is down 30% in a month and 57.3% over a year. Sources attribute the slide to a broad sell-off in AI and data-center stocks, heavy debt, and worries about unleased data center capacity. Short interest was reported at 20.6%. Revenue is down 70% year on year, and the fact sheet's profit and free cash flow figures are not meaningful for this kind of balance sheet."
+      ],
+      "risks": [
+        "The stock is tied to both crypto prices and AI data-center sentiment, and beta is 3.58. Another leg down in either could erase gains quickly.",
+        "The company has debt/equity of 312% and has financed data center build-outs. Failure to lease that capacity would hurt the stock.",
+        "The fact sheet's valuation numbers (forward P/E 285, EV/EBITDA 0.22) are unreliable for a trading firm, so the apparent cheapness cannot be verified."
+      ],
+      "sources": [
+        {
+          "title": "Unusual Whales: Galaxy Digital insiders buy $6.09M of GLXY stock",
+          "url": "https://unusualwhales.com/news/galaxy-digital-ceo-cfo-buy-stock-2026-11-26"
+        },
+        {
+          "title": "Yahoo Finance: Buy the dip, 5 stocks insiders are loading up on",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/buy-dip-5-stocks-insiders-191927761.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +173,32 @@
     "symbol": "CTEV",
     "side": "buy",
     "notional": 9950,
-    "reason": "2 insiders bought $10M of their own stock on the open market around $25.08 (filed 2026-11-16; Claritev Corp, $401M market cap). Holding 6 months."
+    "reason": "2 insiders bought $10M of their own stock on the open market around $25.08 (filed 2026-11-16; Claritev Corp, $401M market cap). Holding 6 months.",
+    "why": {
+      "headline": "Two Claritev insiders bought $10M near $25.08 on the screen, but the filings I found show only about $540k, so the size of this cluster is unconfirmed.",
+      "reasoning": [
+        "Claritev (formerly MultiPlan) sells cost-management, claims pricing and payment integrity services to health insurers, with revenue of $268.3M in the latest quarter.",
+        "The rule bought because 2 insiders were recorded buying $10M in a $401M company, just above the $300M cap floor. The filings I found: Ares Management bought 13,587 shares at $28.73 for $390k, and CEO Travis Dalton bought 5,110 shares at about $29.34 for $150k, both on Nov 11 after Q3 results.",
+        "The stock is down 40% in three months, though up 11.8% in one month. Q3 revenue rose 9.1%, but the company posted a net loss of $61.8M. A 10% owner, Music Investments, sold at $20.50 on Dec 1.",
+        "I could not find what the larger $10M figure covers."
+      ],
+      "risks": [
+        "The verified purchases were about $540k, not $10M. If the cluster is mostly small buys, the signal is weaker than the screen implies.",
+        "The market cap of $401M is close to the $300M floor and the stock is thinly covered (5 analysts), so large price swings are likely.",
+        "A 10% owner was selling at $20.50 days ago, below where the insiders bought, which suggests large holders disagree."
+      ],
+      "sources": [
+        {
+          "title": "Investing.com: Ares Management buys $390,403 of Claritev stock",
+          "url": "https://www.investing.com/news/insider-trading-news/ares-management-claritev-corp-director-buys-390403-in-ctev-stock-93CH-5031373"
+        },
+        {
+          "title": "Investing.com: Claritev CEO Travis Dalton buys $149,927",
+          "url": "https://www.investing.com/news/insider-trading-news/claritev-corp-ceo-travis-dalton-buys-149927-in-company-stock-93CH-5026744"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +207,31 @@
     "symbol": "APLD",
     "side": "buy",
     "notional": 9950,
-    "reason": "2 insiders bought $7M of their own stock on the open market around $17.47 (filed 2026-12-01; Applied Digital Corp., $4.9B market cap). Holding 6 months."
+    "reason": "2 insiders bought $7M of their own stock on the open market around $17.47 (filed 2026-12-01; Applied Digital Corp., $4.9B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Two Applied Digital insiders bought $7M after a 37.6% three-month decline, and the stock has since bounced 31.6% in a week.",
+      "reasoning": [
+        "Applied Digital builds and operates data centers for AI and high-performance computing and for crypto miners. Revenue is up 322% year on year.",
+        "The rule bought because 2 insiders were recorded buying $7M in a $4.9B company. The most recent filings I found: President Jason Zhang bought 75,000 shares at $12.91 on Nov 27 (about $968k), and director Douglas Miller bought 20,000 shares at $13.79 ($276k) on Nov 30. Earlier buys by Zhang and CEO Wesley Cummins in October, at about $18 to $19, appear to make up the rest of the $7M.",
+        "The stock is down 48.1% over a year and below its 200-day average of $28.96. Searches tie the weakness to a broader correction in AI and data-center names, though I didn't find a company-specific cause. Director Richard Nottenburg sold 93,750 shares at $12.51 on Nov 30."
+      ],
+      "risks": [
+        "Free cash flow is negative $4.28B, debt/equity is 171% and the operating margin is negative. The build-out depends on continued financing at reasonable cost.",
+        "Beta is 5.53, so the stock can easily fall back to its $10.78 low if AI infrastructure sentiment weakens. It already rose 31.6% last week, so the entry is after a bounce.",
+        "Part of the $7M was bought in October at $18 to $19, well above today's $16.17, so the cluster is partly stale."
+      ],
+      "sources": [
+        {
+          "title": "MarketBeat: Applied Digital stock jumps 9.9% following insider buying",
+          "url": "https://www.marketbeat.com/instant-alerts/price-applied-digital-nasdaq-apld-stock-jumps-99-following-insider-buying-activity-2026-12-01/"
+        },
+        {
+          "title": "Callisto: Applied Digital director Douglas Miller first open-market buy",
+          "url": "https://insider.callisto.ventures/news/2026/12/01/apld-applied-digital-corp-director-douglas-s-miller-makes-first-open-market-buy-in-12-months-275-800-c37d0a"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +240,21 @@
     "symbol": "OBIO",
     "side": "buy",
     "notional": 9950,
-    "reason": "4 insiders bought $6M of their own stock on the open market around $5 (filed 2026-11-12; Orchestra Biomed Holdings, Inc., $623M market cap). Holding 6 months."
+    "reason": "4 insiders bought $6M of their own stock on the open market around $5 (filed 2026-11-12; Orchestra Biomed Holdings, Inc., $623M market cap). Holding 6 months.",
+    "why": {
+      "headline": "Four Orchestra BioMed insiders bought $6M near $5, and the stock has since risen 58% to $7.91, near its 52-week high.",
+      "reasoning": [
+        "Orchestra BioMed is a pre-commercial medical device company developing a blood-pressure therapy called AVIM and a drug-coated balloon for artery disease, both with partners. It has little revenue (down 89% year on year).",
+        "The rule bought because 4 insiders bought $6M of stock in a $623M company, filed Nov 12. That was the largest count of insiders on the screen.",
+        "The stock is up 42.3% in a month, 66.9% in three months and 69% over a year, and it is above its 200-day average of $4.84. I did not search for the reason for the rally, so I can't say what drove it. The operating margin is -195% and free cash flow is -$37.9M."
+      ],
+      "risks": [
+        "The fund is paying about 58% more than the insiders did. Much of the information in their buying has already moved the price.",
+        "Clinical or regulatory news for a pre-revenue device company can move the stock sharply in either direction, and the company burns about $38M a year with debt/equity of 392%.",
+        "With a market cap of $623M and a 52-week low of $3.46, the stock could retrace quickly if the rally was driven by momentum rather than data."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +263,31 @@
     "symbol": "UPST",
     "side": "buy",
     "notional": 9950,
-    "reason": "2 insiders bought $5M of their own stock on the open market around $19.49 (filed 2026-11-20; Upstart Holdings, Inc., $1.7B market cap). Holding 6 months."
+    "reason": "2 insiders bought $5M of their own stock on the open market around $19.49 (filed 2026-11-20; Upstart Holdings, Inc., $1.7B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Upstart's CEO and executive chairman bought about $5M near $19.49 after a guidance cut left the stock down 64.2% over a year.",
+      "reasoning": [
+        "Upstart runs an AI-based lending platform. It earns fees from banks and credit unions that originate personal, auto and home-equity loans through it.",
+        "The rule bought because 2 insiders were recorded buying $5M in a $1.7B company, filed Nov 20. CEO Paul Gu bought 50,000 shares on each of Nov 11, 16 and 19 at $20.57, $19.00 and $17.20, and Executive Chairman Dave Girouard bought 60,000 shares at $15.85 on Nov 20.",
+        "The decline followed a cut to 2026 revenue and adjusted EBITDA guidance on Nov 3. The company cited rising defaults and interest rates affecting loans it holds, even though Q3 revenue grew 34% and originations rose 44% to $4.1B. The stock is at $16.86, near its 52-week low of $15.54."
+      ],
+      "risks": [
+        "Rising defaults is the core issue. If credit performance worsens or funding partners pull back, volume and profits could fall again.",
+        "Beta is 2.43 and debt/equity is 238%. The stock is sensitive to interest rates and credit spreads.",
+        "Girouard adopted a 10b5-1 plan in September to sell up to 1.49M shares through Nov 2027, so his November buy sits beside planned selling."
+      ],
+      "sources": [
+        {
+          "title": "Yahoo Finance: Upstart is 67% below its high; CEO and executive chairman bought $1.8M",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/upstart-67-below-high-ceo-192858850.html"
+        },
+        {
+          "title": "MarketBeat: Upstart director acquires 60,000 shares",
+          "url": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-upstart-nasdaq-upst-ceo-purchases-102850000-in-stock-2026-11-13/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +296,20 @@
     "symbol": "CGON",
     "side": "buy",
     "notional": 9950,
-    "reason": "2 insiders bought $4M of their own stock on the open market around $81.34 (filed 2026-12-03; Cg Oncology, Inc., $7.7B market cap). Holding 6 months."
+    "reason": "2 insiders bought $4M of their own stock on the open market around $81.34 (filed 2026-12-03; Cg Oncology, Inc., $7.7B market cap). Holding 6 months.",
+    "why": {
+      "headline": "Two CG Oncology insiders bought $4M near $81.34 in a $7.7B bladder-cancer biotech whose stock is up 91.6% over a year.",
+      "reasoning": [
+        "CG Oncology is a late-stage biotech developing cretostimogene, an oncolytic immunotherapy for bladder cancer, with a phase 3 program. It has no meaningful product revenue.",
+        "The rule bought because 2 insiders bought $4M in a company with a $7.7B market cap, filed Dec 3. It was the smallest cluster by dollars on the screen but passes the $250k minimum.",
+        "The stock is up 33.8% in a month and 15.3% in three months, and trades above its 200-day average of $68.82, close to its 52-week high of $94.98. I did not search for the catalyst, so I can't say what drove the recent move. The company burns about $119M of free cash flow a year with almost no debt (0.9%)."
+      ],
+      "risks": [
+        "The valuation of $7.7B rests on a single drug candidate. Negative phase 3 data, an FDA delay or a competing bladder-cancer therapy could cut the price sharply.",
+        "$4M is a small amount for insiders at this market cap and could be routine rather than a signal of conviction.",
+        "The stock has already risen about 34% in a month, so there is less room for a rebound than in beaten-down cluster names. A further equity raise to fund the burn would dilute holders."
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

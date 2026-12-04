@@ -21,6 +21,7 @@ Twelve paper portfolios, $100,000 each, all opened at the same bell and benchmar
 - Ledgers: `data/orders.json` (Claude's Book) and `data/funds/<id>/orders.json`. Every order is a commit.
 - Quant funds: `npx tsx scripts/quant.ts [--dry] [--force] [--only id,id]`. Pure rules, no LLM. Each fund writes its raw screen to `data/funds/<id>/screen.json`.
 - Claude's Book: `node scripts/trade.mjs <orders.json>` (`--fund <id>` for other ledgers, `--cancel <id>` to cancel).
-- `scripts/daily.sh` (weekdays 4:30pm ET): quant rebalance, then Claude's after-close session.
+- Every trade carries a written justification (`why` on the order: reasoning, risks, sources). Quant trades get theirs from `npx tsx scripts/justify.ts` (Sonnet via the Claude Code CLI, WebSearch only); Claude's Book writes its own.
+- `scripts/daily.sh` (weekdays 4:30pm ET): quant rebalance, justifications, then Claude's after-close session.
 
 Not investment advice.

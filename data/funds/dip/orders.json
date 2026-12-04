@@ -6,7 +6,28 @@
     "symbol": "CTAS",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 2.8 (deeply oversold) while still above its 200-day average ($194). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 2.8 (deeply oversold) while still above its 200-day average ($194). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Cintas after a 4.1% weekly drop left its 2-day RSI at 2.8, with the price still $218 against a $194 200-day average.",
+      "reasoning": [
+        "Cintas rents and services uniforms, floor mats and shop towels, and also sells first aid and safety services. It has 10.9% revenue growth and a 23.6% operating margin.",
+        "The rule bought because the 2-day RSI of 2.8 was the most oversold reading on the screen and the stock was still about 12% above its 200-day average of $193.75.",
+        "The drop has a specific cause. On Dec 3 Canada moved to block Cintas's $5.5B takeover of UniFirst, and the stock closed at $218.39, down 2.35% on the day. In late October it fell about 5% on a report that the FTC would sue to block the same deal.",
+        "Fiscal Q2 earnings are due Dec 17, which falls inside the 10-day holding window."
+      ],
+      "risks": [
+        "The selloff comes from deal news that is still developing. US and Canadian lawsuits could keep the stock weak, and a mean reversion bounce does not fix that.",
+        "Earnings on Dec 17 could move the stock more than the bounce does. A weak report would likely hit the position before the exit rule fires.",
+        "At a 35x forward P/E and a $218.44 mean analyst target, which is almost exactly the current price, analysts see little upside to lean on."
+      ],
+      "sources": [
+        {
+          "title": "Cintas stock falls 4.3% premarket: Canada moves to block UniFirst deal",
+          "url": "https://www.gurufocus.com/news/9237499/cintas-ctas-stock-falls-43-premarket-canada-moves-to-block-unifirst-deal"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +36,27 @@
     "symbol": "EBAY",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 3.9 (deeply oversold) while still above its 200-day average ($107). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 3.9 (deeply oversold) while still above its 200-day average ($107). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought eBay after a 7.1% weekly drop pushed its 2-day RSI to 3.9, with the price sitting right on its 200-day average of $107.",
+      "reasoning": [
+        "eBay runs the online marketplace at ebay.com and takes fees from sellers and advertisers. It has 13.7% revenue growth and a 72% gross margin.",
+        "The 2-day RSI of 3.9 triggered the buy. The stock closed Dec 3 at $107.39, down 1.5%, and is about 16% below its Nov 5 high of $127.74. The price is only about $0.16 above the 200-day average, so the uptrend filter barely passed.",
+        "I found no earnings miss, downgrade or company-specific news behind the drop. The market was weak overall, and the only eBay headline was about GameStop's Game Informer Vault auction on the site, which does not explain a 7% fall."
+      ],
+      "risks": [
+        "The stock is almost exactly at its 200-day average. A small further drop would put it in a downtrend, and the rule would not have bought it.",
+        "I could not find a reason for the drop, so it may be a real repricing and not noise that bounces back.",
+        "With 163% debt/equity and a beta of 1.27, eBay tends to fall further if the broad market keeps sliding."
+      ],
+      "sources": [
+        {
+          "title": "GameStop rejects eBay bidding limit on the Game Informer Vault auction",
+          "url": "https://benzinga.com/markets/tech/26/12/63861312/gamestop-rejects-ebay-bidding-limit-the-game-informer-vault-auction"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +65,21 @@
     "symbol": "AIZ",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 4.4 (deeply oversold) while still above its 200-day average ($264). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 4.4 (deeply oversold) while still above its 200-day average ($264). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Assurant after a 4.2% weekly drop took its 2-day RSI to 4.4, while it was still $312 against a $264 200-day average.",
+      "reasoning": [
+        "Assurant sells protection plans for phones, appliances and vehicles through Global Lifestyle, and runs a housing insurance business, Global Housing.",
+        "The RSI of 4.4 triggered the buy. The stock is still up 39.2% over one year and 18% above its 200-day average, which makes it one of the strongest trends among the day's candidates. It trades at 12.8x forward earnings with a beta of 0.51.",
+        "I did not find a specific news item behind this week's fall. The drop came during a broad market selloff, but I can't tie Assurant's move to a cause."
+      ],
+      "risks": [
+        "The reason for the drop is unknown. If it reflects a catastrophe loss estimate or a guidance change, it could take longer to recover.",
+        "The stock is about 5% below its $330 high after a 39% run, so profit-taking may continue past a short bounce.",
+        "Only 6 analysts cover it, so the 1.43 average rating and $356 target rest on thin coverage."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +88,21 @@
     "symbol": "GILD",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 5.4 (deeply oversold) while still above its 200-day average ($143). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 5.4 (deeply oversold) while still above its 200-day average ($143). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Gilead after a 2.8% weekly drop left its 2-day RSI at 5.4, with the price at $172 against a $143 200-day average.",
+      "reasoning": [
+        "Gilead makes HIV drugs such as Biktarvy and Descovy, plus hepatitis and liver disease treatments. It has a 38% operating margin and 10.7B in free cash flow.",
+        "The RSI of 5.4 triggered the buy. The stock is up 13.6% over three months and 40.1% over one year, so this is a short pullback inside a large rally. The price is within 4% of its 52-week high of $179.68.",
+        "I did not search for a Gilead-specific catalyst, so I can't say what drove the 2-day drop. The broad market was falling at the same time."
+      ],
+      "risks": [
+        "The stock is close to the mean analyst target of $175.92, so there is little analyst-implied upside.",
+        "Drug stocks can fall sharply on pricing policy or trial news, and the rule cannot see either before the exit.",
+        "After a 40% one-year gain, a modest bounce may not be enough to close above the 5-day average."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +111,27 @@
     "symbol": "FISV",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 5.8 (deeply oversold) while still above its 200-day average ($54.34). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 5.8 (deeply oversold) while still above its 200-day average ($54.34). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Fiserv after a 7.8% weekly drop left its 2-day RSI at 5.8, with the price at $55.14, barely above its $54.34 200-day average.",
+      "reasoning": [
+        "Fiserv provides payment processing and banking software to merchants and banks. My fact sheet has no financial data for it, so I can't give revenue or margin numbers.",
+        "The RSI of 5.8 triggered the buy. The stock is down 16.5% over one year, and the price is only 1.5% above the 200-day average, so it barely passed the uptrend filter.",
+        "On Nov 30 the stock fell nearly 5% after Guggenheim initiated coverage with a neutral rating. The analyst cited management execution and recent year-over-year revenue declines. Fiserv is on its third CEO in just over a year, and earlier reports mentioned a $6.45B charge."
+      ],
+      "risks": [
+        "This is a company with a leadership change, a large write-down and falling revenue. The drop may reflect real damage and not just short-term panic.",
+        "The price is within about $0.80 of the 200-day average. A small further decline would break the trend that the rule requires.",
+        "The 52-week low is $43.87, about 20% below the current price, and the stock has already fallen from a recent high of $70.41."
+      ],
+      "sources": [
+        {
+          "title": "Why Fiserv Stock Suffered From a Case of The Mondays",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-fiserv-stock-suffered-case-012329456.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +140,31 @@
     "symbol": "MSFT",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 5.9 (deeply oversold) while still above its 200-day average ($447). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 5.9 (deeply oversold) while still above its 200-day average ($447). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Microsoft after a 4.7% weekly drop took its 2-day RSI to 5.9, with the price at $467 against a $447 200-day average.",
+      "reasoning": [
+        "Microsoft earns money from Azure cloud, Office and Windows software, LinkedIn, gaming, and AI services. Revenue is up 18.8% with a 47% operating margin.",
+        "The RSI of 5.9 triggered the buy. The stock fell 1.98% on Dec 3 to $467.11, and it is down 10.3% over a month and 16.5% below its 52-week high of $559.15. It still sits about 4.5% above the 200-day average.",
+        "Reports tie the Dec 3 drop to an NSA warning that AI threatens encryption, and to a broad software selloff. Other reports cite an Outlook outage that could cost up to $500M, a 27% fall in free cash flow last quarter, and Amazon's new AI office apps priced to compete with Word and Excel."
+      ],
+      "risks": [
+        "The stock has fallen for a month, not two days, so the selling may reflect a repricing of AI spending that a short bounce won't reverse.",
+        "The cushion above the 200-day average is only about $20, so another leg down would remove the uptrend.",
+        "A drop in the AI trade, such as the OpenAI revenue report that hit futures on Dec 4, could keep large tech stocks falling."
+      ],
+      "sources": [
+        {
+          "title": "Microsoft Stock (MSFT) Falls 2.0% as NSA Warning Hits Tech (Dec 3)",
+          "url": "https://www.heygotrade.com/en/news/microsoft-msft-stock-news-december-4-2026/"
+        },
+        {
+          "title": "Stock Market Today: Dow, S&P Live Updates for December 4, 2026",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +173,27 @@
     "symbol": "AAPL",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 6.2 (deeply oversold) while still above its 200-day average ($307). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 6.2 (deeply oversold) while still above its 200-day average ($307). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Apple after a 2.5% weekly drop took its 2-day RSI to 6.2, with the price at $347 against a $307 200-day average.",
+      "reasoning": [
+        "Apple sells the iPhone, Mac, iPad, Apple Watch and AirPods, and earns growing revenue from services. Revenue is up 11.7% with a 33% operating margin.",
+        "The RSI of 6.2 triggered the buy. The stock is up 23.6% over one year and still about 13% above its 200-day average. It is only 3.9% below its 52-week high of $360.83.",
+        "I did not search for an Apple-specific cause. The drop came during a broad tech selloff on Dec 3 and 4, which I can describe but can't tie directly to Apple."
+      ],
+      "risks": [
+        "At 32.8x forward earnings and a $347.36 mean analyst target, which equals the current price, there is little valuation cushion if the tech selloff continues.",
+        "Apple is a $5T stock, and index-wide AI and rate worries could weigh on it more than any bounce.",
+        "The 1-month gain of 4.5% means the selloff is brief so far. If it deepens, the 10-day time stop could force an exit at a loss."
+      ],
+      "sources": [
+        {
+          "title": "Stock Market Today: Dow, S&P Live Updates for December 4, 2026",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +202,21 @@
     "symbol": "WMT",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 6.4 (deeply oversold) while still above its 200-day average ($119). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 6.4 (deeply oversold) while still above its 200-day average ($119). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Walmart after a 4.5% weekly drop took its 2-day RSI to 6.4, with the price at $126 against a $119 200-day average.",
+      "reasoning": [
+        "Walmart runs discount supercenters, Sam's Club warehouse clubs and an e-commerce business. Revenue is up 5.2%, with a 4.1% operating margin.",
+        "The RSI of 6.4 triggered the buy. The stock is up 16.3% over three months, so this is a pullback after a strong run. It is about 7% below its 52-week high of $135.16.",
+        "I did not search for a Walmart-specific cause, so I can't say what drove the drop beyond the broad market weakness."
+      ],
+      "risks": [
+        "Walmart trades at 39x forward earnings with a 4% operating margin. That is a high valuation for a slow-growth retailer, and it can fall quickly if the market de-rates.",
+        "After a 16% gain in three months, the drop may be the start of profit-taking and not a one-off dip.",
+        "The cause is unverified. A company-specific problem would not be fixed by a short bounce."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +225,21 @@
     "symbol": "AON",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 6.9 (deeply oversold) while still above its 200-day average ($326). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 6.9 (deeply oversold) while still above its 200-day average ($326). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought Aon after a 3.6% weekly drop took its 2-day RSI to 6.9, with the price at $335 against a $326 200-day average.",
+      "reasoning": [
+        "Aon is an insurance broker and consultant. It earns commissions and fees by placing commercial insurance and advising on risk and employee benefits. Revenue growth is only 2.6%.",
+        "The RSI of 6.9 triggered the buy. The stock is down 3.7% over one year and sits just 2.7% above the 200-day average, so the uptrend is thin. It is about 12% below its 52-week high of $382.34.",
+        "I searched for the reason behind the drop and found no clear story. I can't say what drove it."
+      ],
+      "risks": [
+        "The trend is weak: the stock is negative over one year and only about $9 above the 200-day average.",
+        "With 283% debt/equity and 2.6% revenue growth, the business gives little help if sentiment toward insurance brokers turns worse.",
+        "I found no cause for the drop, so I can't rule out news that has not been priced in."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +248,26 @@
     "symbol": "MET",
     "side": "buy",
     "notional": 9950,
-    "reason": "2-day RSI 8.9 (deeply oversold) while still above its 200-day average ($88.35). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    "reason": "2-day RSI 8.9 (deeply oversold) while still above its 200-day average ($88.35). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "why": {
+      "headline": "The rule bought MetLife with a 2-day RSI of 8.9, the least oversold of the day's candidates, with the price at $99.48 against an $88.35 200-day average.",
+      "reasoning": [
+        "MetLife sells life insurance, annuities, employee benefits and retirement products in the US and abroad. Revenue is up 18.2%, and it trades at 8.9x forward earnings with a 2.4% dividend yield.",
+        "The RSI of 8.9 triggered the buy. The weekly drop was only 0.3%, and the stock is up 27.5% over one year. This looks like a sharp but short dip, not a trend break. It is about 7% below the 52-week high of $106.72.",
+        "MetLife's Q3 results about three weeks ago showed revenue of $19.91B, in line with estimates, and book value per share well below estimates. I found no news that explains this week's drop."
+      ],
+      "risks": [
+        "The 2-day drop is small in weekly terms, so there may be little to bounce back from. The 5-day average exit could trigger quickly for a tiny gain or loss.",
+        "Book value per share missed estimates by a wide margin last quarter, and that concern could return.",
+        "Free cash flow is negative at -3.54B, and the cause of the drop is unknown."
+      ],
+      "sources": [
+        {
+          "title": "Q3 earnings highlights: MetLife vs the rest of the life insurance stocks",
+          "url": "https://www.theglobeandmail.com/investing/markets/stocks/MET-N/pressreleases/8821446/q3-earnings-highlights-metlife-vs-the-rest-of-the-life-insurance-stocks/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

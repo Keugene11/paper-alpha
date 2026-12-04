@@ -6,7 +6,22 @@
     "symbol": "BRK-B",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 15.1% (#1 calmest of 498; the S&P 500 itself runs ~15-20%). Financials."
+    "reason": "1-year volatility 15.1% (#1 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
+    "why": {
+      "headline": "Berkshire Hathaway had the lowest 1-year volatility in the S&P 500 at 15.1%, so the rule ranked it #1 and bought $9,950.",
+      "reasoning": [
+        "Berkshire Hathaway owns insurers (GEICO and reinsurance), the BNSF railroad, utilities and manufacturers, and holds a large stock portfolio. It earns money from underwriting, investment income and the operating businesses.",
+        "The rule looks only at 1-year volatility of daily returns. Berkshire's 15.1% is the lowest of 498 names, and the beta is 0.57. Its financials played no part in the pick.",
+        "In Q3, reported Nov 7, operating earnings fell 5.8% to $12.7B as insurance underwriting and investment income declined. Rail, energy and manufacturing grew. Total earnings, which include the stock portfolio, fell 28% to $22.1B. Cash hit a record $377B, and Berkshire bought back $9.6B of its own stock, more than double Q2's $4.5B.",
+        "The stock is up 14.2% over the past year and sits about 14% above its 200-day average of 505.58."
+      ],
+      "risks": [
+        "The $377B cash pile earns little if it stays idle. If Abel can't find deals, returns could trail the index even with low volatility.",
+        "Berkshire is trading near the analyst mean target of 564.67, and only 3 analysts cover it. Buybacks at about 1.4x book probably paused after the rise, which removes one source of support.",
+        "Falling operating earnings in insurance could keep the stock flat while the broader market rises."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +30,22 @@
     "symbol": "FE",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 16.0% (#2 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities."
+    "reason": "1-year volatility 16.0% (#2 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities.",
+    "why": {
+      "headline": "FirstEnergy ranked #2 calmest of 498 with 16.0% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "FirstEnergy is a regulated electric utility. It distributes and transmits power in Ohio, Pennsylvania, New Jersey and neighboring states, and earns an allowed return on its rate base.",
+        "The rule bought it for low volatility alone: 16.0%, with a beta of 0.37. The stock has barely moved, up 0.3% in 3 months and 4.5% in a year.",
+        "The company has a $36B 2026-2030 capital plan. In mid-November it said data center demand lifted its contracted and pipelined power load by nearly 60%, and it plans at least 25% more transmission spending. Ohio and New Jersey rate cases are pending, with new New Jersey rates expected in Q2 2027.",
+        "The stock trades at 47.19, below its 52-week high of 52.34. Analysts' mean target is 51.54."
+      ],
+      "risks": [
+        "Debt/equity is 207% and free cash flow is -$2.55B. Heavy capex needs regulators to approve rate increases and needs cheap financing.",
+        "Ohio and New Jersey rate decisions are still open. A weak outcome would hit earnings growth. A FERC order on Oct 9 also rejected parts of PJM's large-load proposal, which leaves the data center rules unsettled.",
+        "Utilities hold up when rates fall and fade when yields rise. A 3.94% yield may look weak if Treasury yields climb."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +54,21 @@
     "symbol": "EVRG",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 16.0% (#3 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities."
+    "reason": "1-year volatility 16.0% (#3 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities.",
+    "why": {
+      "headline": "Evergy ranked #3 calmest of 498 at 16.0% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Evergy is a regulated electric utility serving Kansas and Missouri. It earns money from rates approved by state regulators.",
+        "The rule picked it on volatility alone: 16.0%, beta 0.47. It is up 19.6% in a year and trades near its 52-week high of 89.70, at 88.26.",
+        "On the Nov 5 Q3 call, Evergy raised its dividend 4% to $0.7225 a quarter. Weather-normalized demand grew 4.5%, and commercial demand grew 8.7%, mainly from data centers. It filed a Missouri West rate case on Nov 3, and data centers of 75 MW or more must sign long-term minimum-payment contracts."
+      ],
+      "risks": [
+        "The price is 88.26 against a mean target of 92.68, and it sits near the 52-week high. Little upside to targets is left, and the stock is 6% above its 200-day average of 83.18.",
+        "Free cash flow is -$1.47B and debt/equity is 147%. Growth depends on regulators approving large capex and on data center load showing up as planned.",
+        "The Missouri rate case could be cut. If data center contracts slip, the revenue assumed in the filing falls short."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +77,21 @@
     "symbol": "ATO",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 16.0% (#4 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities."
+    "reason": "1-year volatility 16.0% (#4 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities.",
+    "why": {
+      "headline": "Atmos Energy ranked #4 calmest of 498 at 16.0% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Atmos Energy is a regulated natural gas distributor and pipeline operator serving customers in eight states, mainly in the South and Midwest. It earns a regulated return on its infrastructure spending.",
+        "The rule bought it for 16.0% volatility and a 0.55 beta. The stock has gone nowhere: 1.3% over a year and 2.4% over 3 months, and it is below its 200-day average of 174.55 at 173.21.",
+        "I did not find a specific news item behind the flat price in my searches, so I can't say why it has lagged other utilities."
+      ],
+      "risks": [
+        "Free cash flow is -$2.25B because of heavy pipeline replacement spending. That relies on regulators allowing recovery and on debt and equity markets staying open.",
+        "Price is 10% below its 52-week high of 192.51. A weak trend could continue without a catalyst.",
+        "A forward P/E of 17.64 offers no valuation cushion if allowed returns get trimmed."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +100,21 @@
     "symbol": "L",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 16.2% (#5 calmest of 498; the S&P 500 itself runs ~15-20%). Financials."
+    "reason": "1-year volatility 16.2% (#5 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
+    "why": {
+      "headline": "Loews ranked #5 calmest of 498 at 16.2% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Loews is a holding company. It owns about 90% of the insurer CNA, plus Boardwalk Pipelines and Loews Hotels.",
+        "The rule bought it for 16.2% volatility, beta 0.49. Recent price action is weak: down 2.7% this week and 1.7% over 3 months, below its 200-day average of 109.86 at 108.13.",
+        "Q3 net income, reported Nov 2, fell to $306M from $504M. CNA's contribution dropped to $180M from $371M, mostly on a $125M long-term-care reserve charge, and its underlying loss ratio rose 2.2 points to 64.1%. Hotels improved, with adjusted EBITDA up 25% to $86M, and Boardwalk net income slipped to $85M from $94M."
+      ],
+      "risks": [
+        "CNA's loss ratio is rising on higher loss costs and weaker pricing in some lines. If that continues, earnings keep falling.",
+        "Long-term-care reserves can need more charges. Another one would hit book value.",
+        "The stock is falling into the purchase, and nothing in the rule checks that. It is 11% below its 52-week high of 121.01."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +123,21 @@
     "symbol": "REG",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 16.3% (#6 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate."
+    "reason": "1-year volatility 16.3% (#6 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate.",
+    "why": {
+      "headline": "Regency Centers ranked #6 calmest of 498 at 16.3% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Regency Centers is a REIT that owns grocery-anchored suburban shopping centers and collects rent.",
+        "The rule bought it for 16.3% volatility, though its beta is 0.82, much higher than the utilities. It is up 8.7% over a year but down 1.1% over 3 months, and trades below its 200-day average of 76.90 at 75.05.",
+        "I did not search for Regency-specific news, so I can't say what is behind the recent softness. Fundamentals from the fact sheet are solid: revenue growth 7.5%, operating margin 40%, and a 4.26% dividend yield."
+      ],
+      "risks": [
+        "The forward P/E of 29.36 is higher than the trailing 26.90, which suggests analysts expect earnings per share to fall.",
+        "Retail REITs are rate-sensitive. A rise in Treasury yields would hurt the price even if rents hold.",
+        "Three of the ten picks are real estate. The rule caps sectors at three, so this fund is partly a bet on rates falling."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +146,21 @@
     "symbol": "FRT",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 16.5% (#7 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate."
+    "reason": "1-year volatility 16.5% (#7 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate.",
+    "why": {
+      "headline": "Federal Realty ranked #7 calmest of 498 at 16.5% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Federal Realty is a REIT that owns shopping centers and mixed-use properties, mostly in major coastal markets.",
+        "The rule bought it for 16.5% volatility, though beta is 0.95, close to the market. The stock is up 15.7% in a year but down 4.1% in 3 months, and sits below its 200-day average of 114.12 at 112.38.",
+        "I did not search for company-specific news, so I can't say what drove the recent pullback."
+      ],
+      "risks": [
+        "Debt/equity is 141.6%, and the forward P/E of 35.46 is far above trailing 22.48. That points to expected earnings declines or one-time gains in trailing numbers.",
+        "The stock is 12% below its 52-week high of 128.21 and trending down. A calm past year says little about a decline from here.",
+        "Like the other REITs, it is sensitive to long-term interest rates."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +169,21 @@
     "symbol": "O",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 17.0% (#10 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate."
+    "reason": "1-year volatility 17.0% (#10 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate.",
+    "why": {
+      "headline": "Realty Income ranked #10 calmest of 498 at 17.0% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Realty Income is a REIT that owns over 15,500 mostly net-leased properties across the US and Europe and pays rent-based dividends monthly.",
+        "The rule bought it for 17.0% volatility, beta 0.65. The stock is down 3.5% over 3 months and trades at 59.60, below its 200-day average of 61.24.",
+        "Q3 AFFO per share was $1.12, up 3.7%. Realty Income raised 2026 AFFO guidance to $4.45-$4.46, occupancy was 98.8%, and re-leasing rents rose 3.5%. It lowered net income per share guidance to $1.55-$1.56 from $1.59-$1.60."
+      ],
+      "risks": [
+        "The trailing P/E is 40.8 and ROE is 3.5%, so GAAP earnings are thin. The 5.52% yield depends on AFFO and cheap capital to fund $10B of acquisitions.",
+        "When yields rise, the REIT's cost of capital rises and acquisitions earn less spread. The stock is 12% below its 52-week high of 67.94.",
+        "Net income guidance was cut even as AFFO guidance rose, which could signal higher depreciation or impairments."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +192,21 @@
     "symbol": "AFL",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 17.0% (#11 calmest of 498; the S&P 500 itself runs ~15-20%). Financials."
+    "reason": "1-year volatility 17.0% (#11 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
+    "why": {
+      "headline": "Aflac ranked #11 calmest of 498 at 17.0% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Aflac sells supplemental health and life insurance, mainly cancer and medical policies in Japan, and accident and disability policies in the US.",
+        "The rule bought it for 17.0% volatility, beta 0.54. The stock is up 13.1% in a year but down 3.1% this week, at 123.51 against a 200-day average of 117.45.",
+        "The -31% revenue growth on the fact sheet is real but mostly an accounting effect. In Q3, reported Nov 4, revenue fell to $3.3B from $4.7B on $1.1B of net investment losses from repositioning the portfolio. Net earnings fell to $303M from $1.6B. Adjusted EPS fell 2.4% to $2.43, and Japan pretax adjusted earnings fell 15.2% in yen. Aflac returned $1.1B to shareholders and raised its dividend for the 44th year."
+      ],
+      "risks": [
+        "The portfolio repositioning realized losses, and adjusted earnings were helped by $453M of reserve remeasurement gains that were smaller than a year before. Underlying earnings may be weaker than the adjusted figures show.",
+        "Japan sales fell 4% in the quarter, and it faced $40M of cybersecurity costs. Yen weakness reduces dollar earnings.",
+        "Analysts' mean rating is 3.20 (hold) and the mean target of 120.47 is below the price of 123.51."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +215,26 @@
     "symbol": "KO",
     "side": "buy",
     "notional": 9950,
-    "reason": "1-year volatility 18.9% (#25 calmest of 498; the S&P 500 itself runs ~15-20%). Consumer Staples."
+    "reason": "1-year volatility 18.9% (#25 calmest of 498; the S&P 500 itself runs ~15-20%). Consumer Staples.",
+    "why": {
+      "headline": "Coca-Cola ranked #25 calmest of 498 at 18.9% volatility, so the rule bought $9,950.",
+      "reasoning": [
+        "Coca-Cola sells beverage concentrates and syrups to bottlers worldwide and earns money from those sales and its own brands.",
+        "The rule bought it for 18.9% volatility, beta 0.26. That is the highest volatility of the ten, and it was added to fill the last slot after sector caps removed higher-ranked names. The stock is up 34.6% in a year, so the calm figure includes a large rise.",
+        "On Oct 27, Coca-Cola reported Q3 organic revenue up 7%, volume up 5%, and comparable EPS up 11% to $0.91. It raised full-year comparable EPS growth guidance to at least 11% from 9-10%. It also flagged that the CCBA refranchising will cut 2027 revenue by about 8 points. Reaction was muted because the raise was expected."
+      ],
+      "risks": [
+        "The P/E is 28 after a 34.6% run. Price is 94.85 against a mean target of 99.76, so there is little upside to targets.",
+        "North America volume was flat in Q3, and the CCBA refranchising cuts reported revenue by 8 points in 2027.",
+        "The stock is 12% above its 200-day average of 84.58. A quiet past year does not protect against a drop after a big rally."
+      ],
+      "sources": [
+        {
+          "title": "Coca-Cola Q3 2026 Results Meet Estimates as Guidance Rises (Chartmill)",
+          "url": "https://www.chartmill.com/news/KO/Chartmill-56895-Coca-Cola-NYSEKO-Q3-2026-Results-Meet-Estimates-as-Guidance-Rises"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

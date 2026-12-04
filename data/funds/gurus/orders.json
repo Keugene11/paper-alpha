@@ -6,7 +6,31 @@
     "symbol": "META",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 16 tracked superinvestors in the latest 13F quarter (#1 most bought on Dataroma)."
+    "reason": "Bought by 16 tracked superinvestors in the latest 13F quarter (#1 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 16 tracked superinvestors added Meta last quarter, the most of any stock on Dataroma's list.",
+      "reasoning": [
+        "Meta owns Facebook, Instagram, WhatsApp and Messenger, and earns nearly all its money from advertising in those apps. Reality Labs, the VR and AI glasses unit, is a cost center.",
+        "The rule picks the 10 most-bought stocks, and Meta ranked #1 with 16 buyers. They put only 0.32% of their portfolios into it on average, so these were mostly modest adds. The list reflects Q3 positions and filings can be up to 45 days stale.",
+        "The numbers are strong: revenue up 26.1% y/y, 37.8% operating margin, and 17.65x forward earnings. The price of 627.51 is 19.5% below the 52-week high of 779.82 and 1.0% over the 200-day average. It is down 5.1% over a year."
+      ],
+      "risks": [
+        "Another tracker (Eulerpool) also lists Meta among the most-sold stocks with 16 sellers, so the crowd was split, and the count here only measures buyers.",
+        "Free cash flow of 16.85B is thin next to a 1.6T market cap if AI capital spending keeps rising.",
+        "The stock is already 19.5% below its high and still sits on its 200-day average, so the market may be doubting the growth rather than missing it."
+      ],
+      "sources": [
+        {
+          "title": "Dataroma",
+          "url": "https://www.dataroma.com/"
+        },
+        {
+          "title": "Superinvestors Q3 2026 most bought (Fundocap)",
+          "url": "https://www.fundocap.co/en/rankings/most-bought"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +39,31 @@
     "symbol": "AMZN",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 15 tracked superinvestors in the latest 13F quarter (#2 most bought on Dataroma)."
+    "reason": "Bought by 15 tracked superinvestors in the latest 13F quarter (#2 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 15 tracked superinvestors added Amazon last quarter, the second most on Dataroma's list.",
+      "reasoning": [
+        "Amazon runs online and physical retail, third-party seller services, advertising, subscriptions like Prime, and AWS cloud computing. AWS and advertising supply most of the profit.",
+        "The rule bought the second most-bought name, 15 buyers at 0.27% of their portfolios on average. Lone Pine Capital was one of the buyers.",
+        "Revenue grew 12.1% y/y with a 13.1% operating margin. Free cash flow is negative 34.73B, which fits heavy spending on data centers. Price 258.78 is 9.9% below its 52-week high and above the 200-day average of 247.22."
+      ],
+      "risks": [
+        "Free cash flow is negative 34.73B, so the stock needs spending to turn into AWS revenue, and the fact sheet doesn't show that yet.",
+        "Amazon also appears on a most-sold list at another tracker (17 sellers), so the superinvestors were divided.",
+        "Beta is 1.50, so it would fall harder than the index if the AI trade keeps unwinding."
+      ],
+      "sources": [
+        {
+          "title": "Dataroma",
+          "url": "https://www.dataroma.com/"
+        },
+        {
+          "title": "Superinvestors Q3 2026 most bought (Fundocap)",
+          "url": "https://www.fundocap.co/en/rankings/most-bought"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +72,36 @@
     "symbol": "NVDA",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 13 tracked superinvestors in the latest 13F quarter (#3 most bought on Dataroma)."
+    "reason": "Bought by 13 tracked superinvestors in the latest 13F quarter (#3 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 13 superinvestors added Nvidia in Q3, but the 13Fs predate a 27% one-month crash to 150.57.",
+      "reasoning": [
+        "Nvidia sells the GPUs and networking gear that power AI data centers, plus gaming graphics chips. Revenue grew 103% y/y at a 66% operating margin.",
+        "The rule ranked it #3 with 13 buyers at 0.24% of their portfolios. Those buys were made by September 30, before the November decline, so the rule is buying at a price the funds never paid.",
+        "The stock fell 27.2% in a month and 34.1% in three months. Search results say it hit a record close of 239.24 on Oct 6, then slid for seven straight weeks amid AI-bubble fears and a post-midterm tech selloff. Jensen Huang resigned as CEO on Nov 12 after a board probe, and the board reinstated him on Nov 23. A Reuters report on Nov 20 said the SEC was exploring accounting issues, and the stock fell about 14% that day despite record sales. Sources disagree on some figures. It closed at 125.53 on Nov 20, then jumped 31.5% on Nov 23.",
+        "Forward P/E is 9.07 and the mean analyst target is 239.11, but price is 25.5% below the 200-day average of 202.02."
+      ],
+      "risks": [
+        "The SEC accounting inquiry and the CEO resignation and return are unresolved governance risks. The outcome of the SEC review is not known.",
+        "The trend is still down, and beta of 2.25 means large swings in both directions, including a 31.5% one-day jump.",
+        "Anthropic is spreading chip spending across Nvidia, Google, Amazon and AMD, and one estimate puts Nvidia's AI accelerator share at 75% versus 80 to 90% last year."
+      ],
+      "sources": [
+        {
+          "title": "Nvidia stock plunges 14%, longest weekly losing streak since 2008 (CNBC)",
+          "url": "https://www.cnbc.com/2026/11/20/nvidias-7-week-losing-streak-is-longest-since-2008-financial-crisis.html"
+        },
+        {
+          "title": "Why Nvidia Stock Is Falling Again (Motley Fool)",
+          "url": "https://www.fool.com/investing/2026/11/25/why-nvidia-stock-is-falling-again/"
+        },
+        {
+          "title": "Nvidia's stock swung sharply in 2026 (Quartz)",
+          "url": "https://qz.com/timeline-nvidia-stock-spy-report-to-jensen-huang-reinstatement"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +110,31 @@
     "symbol": "MSFT",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 13 tracked superinvestors in the latest 13F quarter (#4 most bought on Dataroma)."
+    "reason": "Bought by 13 tracked superinvestors in the latest 13F quarter (#4 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 13 superinvestors added Microsoft in Q3, and the stock is now 10.3% lower than a month ago at 467.11.",
+      "reasoning": [
+        "Microsoft sells Windows, Office and Microsoft 365, the Azure cloud, LinkedIn, Xbox and Copilot AI tools. Most profit comes from business software and Azure.",
+        "The rule bought the #4 name, 13 buyers at 0.15% of their portfolios on average, a small average position.",
+        "Revenue grew 18.8% y/y with a 47.1% operating margin. The stock closed at a record 555.80 on Nov 4, then fell. Search results link the drop to Anthropic's new Claude workplace tools aimed at Microsoft 365, hot inflation data, a Nov 12 to 13 outage of Outlook, Teams and Copilot, and a broader AI and software selloff. Quarterly free cash flow fell 27% and Microsoft sold 25B of bonds. Reported Azure growth was 48% and revenue rose 19%, so earnings did not miss. The stock has given back all its 2026 gain."
+      ],
+      "risks": [
+        "If AI agents replace per-seat Office licenses, the software franchise could shrink, and that threat is not captured in current growth.",
+        "Free cash flow on the fact sheet is only 2.99B against 47% operating margin, because AI capex is absorbing the cash.",
+        "The price is still only 4.5% above its 200-day average of 446.86, so a further drop would break the long-term trend."
+      ],
+      "sources": [
+        {
+          "title": "Microsoft Stock Is Now Down for 2026 (Motley Fool)",
+          "url": "https://www.fool.com/investing/2026/12/01/microsoft-stock-is-now-down-for-2026-here-s-where-i-stand-on-it/"
+        },
+        {
+          "title": "Microsoft Just Dropped 10% in a Month (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-just-dropped-10-month-225750231.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +143,27 @@
     "symbol": "GOOG",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 11 tracked superinvestors in the latest 13F quarter (#5 most bought on Dataroma)."
+    "reason": "Bought by 11 tracked superinvestors in the latest 13F quarter (#5 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 11 superinvestors added Alphabet's Class C shares in Q3, though the average position was only 0.03% of their portfolios.",
+      "reasoning": [
+        "Alphabet makes most of its money from Google Search and YouTube ads, plus Google Cloud and Other Bets such as Waymo. Revenue grew 24.7% y/y with a 33.3% operating margin.",
+        "The rule picked the #5 name, 11 buyers. The 0.03% average weight is tiny, which suggests many of these were token or index-like additions rather than conviction bets. The fund holds one share class per company, and the list uses GOOG.",
+        "The stock is 15.1% lower over three months at 287.74 and 28.9% below its 52-week high of 404.47. It is 13.8% under its 200-day average of 333.66. I did not find a specific cause for the three-month drop."
+      ],
+      "risks": [
+        "Free cash flow is negative 1.16B, so heavy AI spending is consuming all the cash the business makes.",
+        "Price is below the 200-day average, so the trend is down and the buy comes with no sign of a bottom.",
+        "The average buyer weight of 0.03% means the superinvestor signal here is weak."
+      ],
+      "sources": [
+        {
+          "title": "Dataroma",
+          "url": "https://www.dataroma.com/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +172,27 @@
     "symbol": "DIS",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 11 tracked superinvestors in the latest 13F quarter (#6 most bought on Dataroma)."
+    "reason": "Bought by 11 tracked superinvestors in the latest 13F quarter (#6 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 11 superinvestors added Disney in Q3, but it is already up 21.3% in three months to 129.95, near its 52-week high.",
+      "reasoning": [
+        "Disney earns money from streaming, ABC and cable networks, ESPN and sports, movies, and theme parks, cruises and consumer products in its Experiences segment.",
+        "The rule bought the #6 name, with 11 buyers at 0.02% of their portfolios on average, the smallest average weight in the group.",
+        "Revenue grew 15.5% y/y, forward P/E is 15.18, and the stock sits 1.3% below its 52-week high of 131.64. The mean analyst target of 131.34 is only 1.1% above the price. I did not run a search on the reason for the rally, so I can't say what drove it."
+      ],
+      "risks": [
+        "With the price within about 1% of the average analyst target, there is little upside left on analyst numbers.",
+        "Return on equity is just 9.13%, low next to the other holdings, and the 13.8% one-month gain could reverse.",
+        "The 13F buyers acted by September 30, probably at much lower prices, so the entry here is worse than theirs."
+      ],
+      "sources": [
+        {
+          "title": "Dataroma",
+          "url": "https://www.dataroma.com/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +201,27 @@
     "symbol": "TSM",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#7 most bought on Dataroma)."
+    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#7 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 9 superinvestors added TSMC in Q3, and it is 22.9% below its 52-week high at 376.05 despite 50.9% revenue growth.",
+      "reasoning": [
+        "TSMC is the world's largest contract chip maker, producing processors for Nvidia, Apple and others. The US-listed shares are ADRs of the Taiwan company.",
+        "The rule picked the #7 name, 9 buyers at 0.16% of their portfolios. Revenue grew 50.9% y/y at a 58% operating margin, and forward P/E is 16.06.",
+        "The stock fell 7.1% in a month and 9.8% in three months but rose 9.8% last week. It is below its 200-day average of 403.55. I didn't search for the cause, but the fall coincides with the AI-chip selloff seen in Nvidia."
+      ],
+      "risks": [
+        "TSMC depends on AI chip demand, so a continued AI selloff hits it as it did Nvidia.",
+        "Its manufacturing is concentrated in Taiwan, so geopolitical tension is a risk to the whole business.",
+        "The EV/EBITDA of 3.53 and free cash flow of 1.04T look like currency or data quirks, so the cheapness there should not be trusted."
+      ],
+      "sources": [
+        {
+          "title": "Dataroma",
+          "url": "https://www.dataroma.com/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +230,31 @@
     "symbol": "ZTS",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#8 most bought on Dataroma)."
+    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#8 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 9 superinvestors added Zoetis in Q3, and the stock is down 34.7% over a year to 78.59 after repeated guidance cuts.",
+      "reasoning": [
+        "Zoetis is the largest animal health company. It sells medicines, vaccines and diagnostics for dogs, cats, horses and livestock. Librela, a dog arthritis drug, and Simparica Trio, a parasite product, are major brands.",
+        "The rule picked the #8 name with 9 buyers at 0.06% of their portfolios, so these look like contrarian bets on a beaten-down stock.",
+        "Search results show a run of bad news. Full-year 2026 guidance was cut in May, with one commentator saying the stock fell about 21% on that report. Q2 EPS guidance of 6.15 to 6.25 came in below the 6.87 consensus. Q3 revenue guidance of 9.22 to 9.32B implies an organic decline of 1% to 2%. Management blames Librela safety perceptions, fewer osteoarthritis visits, dermatology competition, and generics for Convenia and Cerenia. Revenue is down 1.3% y/y on the fact sheet."
+      ],
+      "risks": [
+        "Revenue is shrinking in its core US companion animal business, and management only says Librela is stabilizing, so the guidance could be cut again.",
+        "Debt/equity is 280%, which leaves less room if earnings fall further.",
+        "The stock is 11.2% below its 200-day average of 88.55, and analyst rating is only 2.50, the weakest of the group."
+      ],
+      "sources": [
+        {
+          "title": "Zoetis Q3 2026 results and updated guidance (Kalkine)",
+          "url": "https://kalkine.com/news/healthcare/zoetis-nysezts-stock-in-a-busy-session-a-look-at-third-quarter-2026-results-vetscan-omnimax-launch-and-updated-guidance"
+        },
+        {
+          "title": "Zoetis 10-Q for Q3 2026 (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000050/zts-20260930.htm"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +263,27 @@
     "symbol": "BRK-B",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#9 most bought on Dataroma)."
+    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#9 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 9 superinvestors added Berkshire Hathaway B shares in Q3, with the stock up 13.1% in three months to 574.46.",
+      "reasoning": [
+        "Berkshire owns insurers such as GEICO, the BNSF railroad, utilities, many operating businesses, and a large stock portfolio. Insurance float and operating earnings are its main sources of profit.",
+        "The rule picked the #9 name, 9 buyers at 0.01% of their portfolios on average. That is the smallest weight in the group, so this may be small or hedge-like buying.",
+        "Trailing P/E is 16.12 and the stock is 3.8% below its 52-week high of 596.92 and above its 200-day average of 505.58. Beta is 0.57, the lowest in this basket. I did not search for a specific driver of the recent rise."
+      ],
+      "risks": [
+        "The 0.01% average weight means the superinvestor signal is very weak.",
+        "Price of 574.46 is above the mean analyst target of 564.67, though only 3 analysts cover it.",
+        "Several fact sheet numbers (forward P/E of 25.18 and EV/EBITDA of -2.04) look distorted by investment gains, so valuation is hard to judge from them."
+      ],
+      "sources": [
+        {
+          "title": "Dataroma",
+          "url": "https://www.dataroma.com/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +292,30 @@
     "symbol": "COF",
     "side": "buy",
     "notional": 9950,
-    "reason": "Bought by 7 tracked superinvestors in the latest 13F quarter (#10 most bought on Dataroma)."
+    "reason": "Bought by 7 tracked superinvestors in the latest 13F quarter (#10 most bought on Dataroma).",
+    "why": {
+      "headline": "Bought because 7 superinvestors added Capital One in Q3, and the stock has since fallen 14.0% in a month to 179.46 at 7.5x forward earnings.",
+      "reasoning": [
+        "Capital One is a US bank best known for credit cards, with consumer and commercial banking segments. It earns mostly interest and fees on card balances.",
+        "The rule picked the #10 name with 7 buyers at 0.04% of their portfolios. It made the list with fewer buyers than any other holding.",
+        "The November drop has a few reported causes. Shares fell nearly 3% on Nov 4 to 5 on worries that Democrats' midterm wins could revive a credit card interest rate cap, though one commentator thought a cap unlikely. On Nov 17 the stock fell 3.3% on credit quality worries. Trefis argues that bad-loan set-asides and charge-offs have actually been shrinking, so reported losses don't explain the drop. Rothschild Redburn cut its target to 255 from 260 on Nov 30 and kept a Buy rating."
+      ],
+      "risks": [
+        "A credit card rate cap would hit the core profit source directly, and the stock may keep trading on that headline.",
+        "If consumer credit worsens, loan-loss provisions would rise and the 7.5x forward P/E could prove to be a value trap.",
+        "The price is 9.1% below its 200-day average of 197.77 and near the 52-week low of 174.24, so the downtrend has not broken."
+      ],
+      "sources": [
+        {
+          "title": "Own Capital One? Its Bad-Loan Set-Asides Are Shrinking (Trefis)",
+          "url": "https://www.trefis.com/stock/cof/articles/630895/own-capital-one-its-bad-loan-set-asides-are-shrinking/2026-12-03"
+        },
+        {
+          "title": "COF down 3.15% on Nov 17 (TradingKey)",
+          "url": "https://www.tradingkey.com/news/market-movers/262309590-market-movers-cof-20261117"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

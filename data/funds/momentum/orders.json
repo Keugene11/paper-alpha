@@ -6,7 +6,36 @@
     "symbol": "MRNA",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +849.5%, #1 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +849.5%, #1 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Moderna because it ranks #1 of 498 with a +849.5% 12-1 month return and trades above its 200-day average of $108.07.",
+      "reasoning": [
+        "Moderna makes messenger RNA medicines. Most revenue still comes from respiratory vaccines such as its COVID shot Spikevax, and it has a pipeline in cancer, flu and rare disease.",
+        "The rule bought it because the 12-1 month return of +849.5% is the highest in the index. The price of $245.96 is more than twice the 200-day average of $108.07.",
+        "Most of the move traces to August 19. Moderna reported that its melanoma cancer vaccine, given with Merck's Keytruda, cut the risk of recurrence or death by 42% in a Phase 3 trial, and the stock rose more than 120% that day. Later gains came from joining the Nasdaq-100 and a Q3 report on Nov 5-6 with revenue of $1.31B against about $885M expected, a $162M net profit and raised 2026 revenue growth guidance of 15-25%.",
+        "The fundamentals in the fact sheet are still weak. Operating margin is -80.8%, free cash flow is -$584.5M, and the mean analyst target of $166.37 is 32% below the price."
+      ],
+      "risks": [
+        "The price is about 48% above the mean analyst target of $166.37, so the stock needs more good news just to hold its level. After the 177% one-day jump in August, it fell 24% the next day.",
+        "A lot of the value rests on one cancer vaccine trial. A safety signal, a regulatory delay or weak follow-up data could erase gains fast, and the underlying business still loses money with an operating margin of -80.8%.",
+        "The rule skips the last month and is buying after a further 65.2% gain in 3 months. Short-covering and ETF buying, which the sources cite, can reverse quickly."
+      ],
+      "sources": [
+        {
+          "title": "Moderna stock surges more than 600% in 2026 - Quartz",
+          "url": "https://qz.com/moderna-stock-surge-cancer-vaccine-nasdaq-100-101226"
+        },
+        {
+          "title": "What Is Behind The Rise In Moderna Stock?",
+          "url": "https://www.trefis.com/stock/mrna/articles/623751/what-is-behind-the-rise-in-moderna-stock/2026-11-07"
+        },
+        {
+          "title": "Why Is Everyone Talking About Moderna Stock?",
+          "url": "https://www.fool.com/investing/2026/12/04/why-is-everyone-talking-about-moderna-stock/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +44,36 @@
     "symbol": "DELL",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +203.6%, #4 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +203.6%, #4 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Dell because its +203.6% 12-1 month return ranks #4 of 498 and the price of $376.18 is above its 200-day average of $356.71.",
+      "reasoning": [
+        "Dell sells servers, storage and PCs. Its Infrastructure Solutions Group, which includes AI servers, is now the main growth driver.",
+        "The rule bought it on the 12-1 month return of +203.6%. The margin above the trend filter is thin: $376.18 against a 200-day average of $356.71, only about 5% higher.",
+        "The business is growing fast. In the quarter reported Nov 24, revenue was a record $54.9B, up 103%. AI server revenue rose 291% to $22B, the AI backlog reached $132.3B, and full-year revenue guidance was raised to $202B from $192B.",
+        "The stock has not followed the results. It is down 7.9% over a month and 27.2% over three months, and about 46% below its September high by one report. That report cites rising memory costs and lower margins as AI servers take a bigger share of sales."
+      ],
+      "risks": [
+        "The stock is already in a downtrend, down 27.2% in 3 months, and sits only about 5% above its 200-day average. A small further drop would put it below the filter the rule uses.",
+        "Gross margin is 20.1% and free cash flow is -$462.5M. If memory costs keep rising, the AI server boom could produce revenue without much profit. Q4 EPS guidance of $8.40 is 11% below Q3.",
+        "Morningstar cut its fair value to $400 from $490 and raised its uncertainty rating to Very High over AI-cycle risk. A slowdown in AI spending would hit the $132.3B backlog."
+      ],
+      "sources": [
+        {
+          "title": "Dell Gets a Second Wind as AI Orders Hit Record $132B - Benzinga",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/11/63680424/dell-gets-a-second-wind-as-ai-orders-hit-record-132b"
+        },
+        {
+          "title": "Dell Earnings: Record Quarter Lifts Estimates, but We Cut Fair Value on AI Cycle Risk - Morningstar",
+          "url": "https://www.morningstar.com/stocks/dell-earnings-record-quarter-lifts-estimates-we-cut-fair-value-ai-cycle-risk"
+        },
+        {
+          "title": "Dell Stock Is Down 46%. Here's Why It's a Buy Before 2027",
+          "url": "https://www.fool.com/investing/2026/12/01/dell-stock-down-46-why-it-s-a-buy-before-2027/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +82,32 @@
     "symbol": "HPE",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +146.6%, #5 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +146.6%, #5 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Hewlett Packard Enterprise because its +146.6% 12-1 month return ranks #5 of 498 and the price of $48.01 is above its 200-day average of $43.58.",
+      "reasoning": [
+        "HPE sells servers, networking gear and hybrid cloud services to businesses, and it has a financing arm.",
+        "The rule picked it on a 12-1 month return of +146.6%. The price is about 10% above the 200-day average of $43.58, so it passes the filter but not by a wide margin.",
+        "The latest report was on Nov 23. Quarterly revenue rose 50.3% to $14.55B and EPS was $1.43 against $1.28 expected. HPE raised its quarterly dividend nearly 20% to $0.17 and authorized $5B in buybacks.",
+        "The stock is down 9.6% over a month and 11.8% over three months, and one report says the 50-day average is $55.31, well above the price. The 52-week high of $73.56 is far from the current price. I did not find a specific reason for the pullback."
+      ],
+      "risks": [
+        "The stock is down about 35% from its 52-week high of $73.56, and it sits below its 50-day average. The momentum is fading, and the rule is buying after the peak.",
+        "Part of the revenue growth may come from a large acquisition and from low-margin AI server sales. Gross margin is 38.0% and operating margin is 10.6%, and I did not verify the cause of the growth.",
+        "Debt/equity is 67.5% and forward P/E is 8.0. A cheap multiple can mean the market expects earnings to fall, for example if AI server demand cools."
+      ],
+      "sources": [
+        {
+          "title": "Hewlett Packard Enterprise Shares Climb 4.2% - MarketBeat",
+          "url": "https://www.marketbeat.com/instant-alerts/price-hewlett-packard-enterprise-nyse-hpe-shares-climb-42-time-to-buy-2026-12-03/"
+        },
+        {
+          "title": "HPE Form 8-K earnings release, Nov 23, 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001645590/000164559026000097/ex-991x11232026x8k.htm"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +116,32 @@
     "symbol": "OKTA",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +131.7%, #6 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +131.7%, #6 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Okta because its +131.7% 12-1 month return ranks #6 of 498, even though revenue is growing only 12.4%.",
+      "reasoning": [
+        "Okta sells identity and access software, such as single sign-on and multi-factor login, to businesses on subscriptions.",
+        "The rule bought it on the 12-1 month return of +131.7%, with the price of $232.17 well above its 200-day average of $136.63.",
+        "Revenue growth has stayed near 12%, so the gain comes mostly from investors paying a higher multiple. The stock rose 11% on Mar 5, 30% on May 29 and 28.6% on Aug 27, all after earnings. After the Dec 1 report, with EPS of $1.04 against $0.93 expected and backlog up 17% to about $5B, it closed up 10.4% on Dec 3 at $232.17 as cybersecurity stocks rallied.",
+        "The price is near the 52-week high of $244.99, and forward P/E is 52.1."
+      ],
+      "risks": [
+        "Valuation is demanding for 12.4% revenue growth: forward P/E of 52.1, trailing P/E of 139.9, and a price slightly above the mean analyst target of $224.83.",
+        "Q4 EPS guidance of $0.97-$0.99 was slightly below the $1.03 analyst estimate. If growth fails to speed up, the multiple that drove the rally could shrink.",
+        "The latest 10% jump came partly from a sector-wide cybersecurity rally on Dec 3, which can reverse as fast as it arrived."
+      ],
+      "sources": [
+        {
+          "title": "Okta Stock Is Up 140% This Year. Time to Take Profits Before Earnings? - 24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/30/okta-stock-is-up-140-this-year-time-to-take-profits-before-earnings/"
+        },
+        {
+          "title": "Okta (NASDAQ:OKTA) Shares Climb 2% on Strong Earnings - MarketBeat",
+          "url": "https://www.marketbeat.com/instant-alerts/price-okta-nasdaq-okta-shares-climb-2-on-strong-earnings-2026-12-02/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +150,32 @@
     "symbol": "AMD",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +124.8%, #8 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +124.8%, #8 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought AMD because its +124.8% 12-1 month return ranks #8 of 498, backed by data center revenue that grew 97% last quarter.",
+      "reasoning": [
+        "AMD designs processors and AI accelerator chips for data centers, PCs, gaming and embedded devices.",
+        "The rule bought it on the 12-1 month return of +124.8%, with the price of $490.43 above its 200-day average of $439.13.",
+        "The numbers behind it are real. Q3 revenue was a record $13.4B, up 45%, and Data Center revenue rose 97% to $8.5B. AMD has AI GPU commitments from OpenAI and Meta, and its Instinct MI450 chip is the next product. Management guided about $17B for Q4.",
+        "The stock has paused. It is below its October high of $658.52, and the 1-month gain is only 1.3%, though it rose 20.8% in the last week."
+      ],
+      "risks": [
+        "The stock is about 26% below its 52-week high of $658.52 and beta is 2.54, so it tends to fall harder than the market when AI spending sentiment turns.",
+        "Trailing P/E is 104.8 and EV/EBITDA is 71.6. The forward P/E of 27.9 assumes earnings grow quickly, which depends on the OpenAI and Meta commitments being delivered on schedule.",
+        "Much of the recent 20.8% weekly gain may be a rebound that could fade, and the stock is only about 12% above its 200-day average."
+      ],
+      "sources": [
+        {
+          "title": "AMD Q3 2026 results: Record $13.4B revenue, data center up 97%",
+          "url": "https://vestedfinance.com/blog/us-stocks/amd-q3-earnings-2026/"
+        },
+        {
+          "title": "AMD's stock soars 16% as data center growth pushes revenue and guidance past estimates - CNBC",
+          "url": "https://www.cnbc.com/2026/05/05/amd-q1-2026-earnings-report.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +184,32 @@
     "symbol": "MPC",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +124.3%, #10 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +124.3%, #10 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Marathon Petroleum because its +124.3% 12-1 month return ranks #10 of 498, driven by record refining margins.",
+      "reasoning": [
+        "Marathon Petroleum refines crude oil into gasoline and diesel at US refineries, sells it, and owns pipelines and other midstream assets.",
+        "The rule bought it on the 12-1 month return of +124.3%, with the price of $375.78 above its 200-day average of $313.18.",
+        "The cause is a fuel supply squeeze. One report says more than 7 million barrels per day of refined product flows are offline in the Middle East and Russia, and the US crack spread hit a record $70 in mid-July, up from $20 at the start of the year. Marathon's Q2 refining margin was $24.08 per barrel. At a trailing P/E of 7.5 and free cash flow of $16.2B, the market is pricing the margins as temporary.",
+        "The stock is down 12.1% in the last month and about 24% below its 52-week high of $493.98."
+      ],
+      "risks": [
+        "Earnings depend on crack spreads staying far above normal. If the supply outage ends or demand weakens, margins could fall back toward the $20 level seen at the start of the year.",
+        "The stock is already falling, down 12.1% in a month, which suggests the market is looking ahead to normalising margins. The 1-year gain of 97.6% sits against a mean analyst target only 17% above the price.",
+        "Debt/equity is 115.4%, so a margin drop would weigh on earnings and the balance sheet together. This order is also one of three near-identical refiner positions."
+      ],
+      "sources": [
+        {
+          "title": "Refiners Are Quiet Winners in 2026 - Yahoo Finance",
+          "url": "https://finance.yahoo.com/news/refiners-quiet-winners-2026-wall-152554757.html"
+        },
+        {
+          "title": "U.S. Refiners Benefit From Strong Margins: What's Ahead in 2027? - TradingView",
+          "url": "https://www.tradingview.com/news/zacks:b2dac7df7094b:0-u-s-refiners-benefit-from-strong-margins-what-s-ahead-in-2027/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +218,32 @@
     "symbol": "VLO",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +120.3%, #11 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +120.3%, #11 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Valero because its +120.3% 12-1 month return ranks #11 of 498, tied to the same record refining margins as Marathon and Phillips 66.",
+      "reasoning": [
+        "Valero refines crude oil into gasoline, diesel and other fuels, and also makes renewable diesel and ethanol.",
+        "The rule bought it on the 12-1 month return of +120.3%, with the price of $356.86 above its 200-day average of $304.33.",
+        "The reason is the fuel supply shortage. Reports say more than 7 million barrels per day of refined product flows are offline in the Middle East and Russia, and the US crack spread reached a record $70 in July from $20 in January. Valero's refining earnings improved sharply in Q3. The three big refiners together earned $12.6B in Q2, their highest since 2022.",
+        "The stock is down 7.9% over the last month and about 23% below its 52-week high of $461.52. Trailing P/E is 8.1, a low multiple that suggests the market expects the margins to fade."
+      ],
+      "risks": [
+        "Earnings depend on margins that are far above the norm. If product flows from the Middle East or Russia come back, crack spreads could fall quickly and earnings with them.",
+        "The stock has been falling for a month and is down 3.7% over 3 months, so the rally may have peaked. The mean target of $407.58 is 14% above the price.",
+        "This is the second of three refiners the rule bought (MPC, VLO, PSX), so the fund is exposed to a single margin trade, with about 30% of the portfolio in it."
+      ],
+      "sources": [
+        {
+          "title": "Global Fuel Squeeze Triggers U.S. Refiners Stocks Rally - Yahoo Finance",
+          "url": "https://finance.yahoo.com/energy/articles/global-fuel-squeeze-triggers-u-220000201.html"
+        },
+        {
+          "title": "U.S. Refiners Benefit From Strong Margins: Will Momentum Last? - Yahoo Finance",
+          "url": "https://finance.yahoo.com/energy/articles/u-refiners-benefit-strong-margins-123000132.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +252,36 @@
     "symbol": "BE",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +103.8%, #13 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +103.8%, #13 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Bloom Energy because its +103.8% 12-1 month return ranks #13 of 498, but the price is barely above its 200-day average of $225.54.",
+      "reasoning": [
+        "Bloom Energy makes solid oxide fuel cells that generate electricity on site from natural gas or hydrogen, and it sells them mainly to data centers and large businesses.",
+        "The rule bought it on the 12-1 month return of +103.8%. The price of $227.18 is only about 0.7% above the 200-day average of $225.54, so it just passes the trend filter.",
+        "Bloom has won large data center orders, including 900 MW from NTT DATA on Nov 5 and a roughly $2.65B Google/AEP Wyoming plant. Revenue is up 138.1% y/y. This week, Bloomberg reported that SpaceX plans to use 4.3 GW of Bloom fuel cells at a Texas site, and the stock rose about 38% in two sessions, from $163.02 on Nov 27 to about $225. No signed deal has been announced.",
+        "The stock fell 16% on Nov 5, the day the NTT DATA and Google deals were named, so news has moved it both ways."
+      ],
+      "risks": [
+        "The latest jump rests on a permit filing and a report, not a signed contract. If the SpaceX deal is smaller or slower than 4.3 GW, much of the 48.6% weekly gain could reverse.",
+        "Beta is 3.62 and the stock sits right at its 200-day average, so a small drop would put it below the rule's trend filter. Free cash flow is about -$1.7M despite the revenue growth.",
+        "Valuation depends on data center power demand. Forward P/E is 42.2 and trailing P/E is 137.7, and Citi lists project delays, cancellations and higher input costs among the downside risks."
+      ],
+      "sources": [
+        {
+          "title": "Bloom Energy Stock Has Soared More Than 30% in 2 Days - Motley Fool",
+          "url": "https://www.fool.com/investing/2026/12/02/bloom-energy-stock-has-soared-more-than-30-in-2-days-here-s-what-i-think-of-it-now/"
+        },
+        {
+          "title": "Bloom Energy stock falls 16% despite two major data center deals",
+          "url": "https://cryptobriefing.com/bloom-energy-stock-falls-data-center-deals/"
+        },
+        {
+          "title": "SpaceX Order For Bloom Energy Systems Could Represent $14B In Revenues, Says Citi",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-order-bloom-energy-systems-175850135.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +290,32 @@
     "symbol": "PSX",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +101.8%, #14 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +101.8%, #14 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Phillips 66 because its +101.8% 12-1 month return ranks #14 of 498, helped by record refining margins.",
+      "reasoning": [
+        "Phillips 66 refines crude oil into fuels, and also runs pipelines and storage, a chemicals joint venture, marketing and renewable fuels businesses.",
+        "The rule bought it on the 12-1 month return of +101.8%, with the price of $251.23 above its 200-day average of $210.76.",
+        "The driver is the same fuel supply shortage that lifted Marathon and Valero. Phillips 66 reported Q2 adjusted EPS of $9.41 against $7.02 expected, and approved a $10B expansion of its buyback in July. Its CEO has said normalisation will take a lot longer than in 2022.",
+        "The stock is down 7.6% in a month. It is the least profitable of the three refiners, with an operating margin of 8.2%, because it has more midstream and chemicals exposure."
+      ],
+      "risks": [
+        "If crack spreads return to normal, earnings could fall sharply. Trailing and forward P/E are both about 8.1, which means the market is not paying for the margins to last.",
+        "One dividend-safety ranking puts Phillips 66 third of the three refiners because its 48% debt-to-capital ratio leaves the least room if margins fall.",
+        "This is the third refiner position with MPC and VLO, so roughly 30% of the fund now rests on one fuel-margin theme."
+      ],
+      "sources": [
+        {
+          "title": "Refiners Are Quiet Winners in 2026 - Yahoo Finance",
+          "url": "https://finance.yahoo.com/news/refiners-quiet-winners-2026-wall-152554757.html"
+        },
+        {
+          "title": "4 Refining Stocks Riding a Historic Windfall - Investing.com",
+          "url": "https://m.investing.com/analysis/4-refining-stocks-riding-a-historic-windfall-how-long-can-margins-be-sustained-200685503?ampMode=1"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +324,31 @@
     "symbol": "CRL",
     "side": "buy",
     "notional": 9950,
-    "reason": "12-1 month return +101.3%, #15 of 498 in the S&P 500, and above its 200-day average."
+    "reason": "12-1 month return +101.3%, #15 of 498 in the S&P 500, and above its 200-day average.",
+    "why": {
+      "headline": "The rule bought Charles River Laboratories because its +101.3% 12-1 month return ranks #15 of 498, as drug-testing demand recovered.",
+      "reasoning": [
+        "Charles River sells research animals and runs lab and safety testing services for drug developers, and its customers are pharma and biotech companies.",
+        "The rule bought it on the 12-1 month return of +101.3%, with the price of $359.54 well above its 200-day average of $237.87.",
+        "The reported drivers are a recovery in early-stage drug research demand, a Q2 report on Aug 5 with revenue above $1B and raised guidance, and an Oct 21 jump of about 8.5% on animal-testing regulatory relief and price target increases from several banks. Management also said 2026 revenue and EPS should land at the upper end of guidance.",
+        "Revenue is still down 2.2% y/y and trailing P/E is 395, so the stock has re-rated faster than reported growth. The stock is 3 months up 22.6% and near its 52-week high of $379.63."
+      ],
+      "risks": [
+        "Revenue is still shrinking at -2.2% and ROE is 1.3%. The price assumes a recovery in biotech spending that has not yet shown up in the trailing numbers.",
+        "The stock is above the mean analyst target of $350.64, and CLSA downgraded it to Hold in August on the view that the recovery was already priced in.",
+        "Part of the Oct 21 jump came from regulatory relief on animal testing. If that policy reverses or alternatives to animal testing speed up, demand for its core business could weaken."
+      ],
+      "sources": [
+        {
+          "title": "Charles River (CRL) Stock Climbs As Wall Street Turns Bullish",
+          "url": "https://www.timothysykes.com/news/charles-river-laboratories-international-inc-crl-news-2026_10_21/"
+        },
+        {
+          "title": "Charles River Laboratories Stock Rallies As Analysts Hike Targets",
+          "url": "https://www.timothysykes.com/news/charles-river-laboratories-international-inc-crl-news-2026_08_05/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

@@ -289,3 +289,31 @@ export async function superinvestorConsensus(): Promise<{ symbol: string; name: 
     .filter((c) => c.length >= 4 && c[0])
     .map((c) => ({ symbol: c[0].replace(".", "-"), name: c[1], pct: num(c[2]), owners: num(c[3]) }));
 }
+
+/** A compact fact sheet for one symbol, fed to the model that writes trade justifications. */
+export async function brief(symbol: string): Promise<string> {
+  const { cookie, crumb } = await yahooSession();
+  const facts: string[] = [];
+  try {
+    const u = `https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(symbol)}?modules=assetProfile,price,financialData,defaultKeyStatistics,summaryDetail,fundProfile&crumb=${encodeURIComponent(crumb)}`;
+    const r = (await (await fetch(u, { headers: { ...UA, cookie } })).json()).quoteSummary?.result?.[0] ?? {};
+    const p = r.price ?? {}, a = r.assetProfile ?? {}, f = r.financialData ?? {}, k = r.defaultKeyStatistics ?? {}, s = r.summaryDetail ?? {};
+    const v = (x: any) => x?.fmt ?? undefined;
+    facts.push(`${p.longName ?? symbol} (${symbol}), ${p.quoteType ?? ""}${a.sector ? `, ${a.sector} / ${a.industry}` : ""}${v(p.marketCap) ? `, market cap ${v(p.marketCap)}` : ""}.`);
+    if (a.longBusinessSummary) facts.push("Business: " + String(a.longBusinessSummary).slice(0, 420));
+    const kv: [string, any][] = [
+      ["price", p.regularMarketPrice], ["trailing P/E", s.trailingPE], ["forward P/E", k.forwardPE], ["EV/EBITDA", k.enterpriseToEbitda],
+      ["revenue growth y/y", f.revenueGrowth], ["gross margin", f.grossMargins], ["operating margin", f.operatingMargins], ["ROE", f.returnOnEquity],
+      ["debt/equity", f.debtToEquity], ["free cash flow", f.freeCashflow], ["dividend yield", s.dividendYield], ["beta", s.beta],
+      ["analyst rating (1=strong buy)", f.recommendationMean], ["analysts", f.numberOfAnalystOpinions], ["mean target", f.targetMeanPrice],
+      ["52w high", s.fiftyTwoWeekHigh], ["52w low", s.fiftyTwoWeekLow],
+    ];
+    facts.push(kv.filter(([, x]) => v(x) !== undefined).map(([n, x]) => `${n} ${v(x)}`).join("; ") + ".");
+  } catch {}
+  const d = await daily(symbol, "1y");
+  if (d && d.c.length > 30) {
+    const c = d.c, n = c.length, ch = (k: number) => (n > k ? ((c[n - 1] / c[n - 1 - k] - 1) * 100).toFixed(1) + "%" : "n/a");
+    facts.push(`Price moves: 1 week ${ch(5)}, 1 month ${ch(21)}, 3 months ${ch(63)}, 1 year ${ch(n - 1)}. 200-day average ${sma(c, 200).toFixed(2)}.`);
+  }
+  return facts.join("\n");
+}

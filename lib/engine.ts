@@ -30,6 +30,9 @@ export type Thesis = {
   conviction: number; // 1-5
 };
 
+// The written justification for a trade: what the company is, why it was bought/sold, what could go wrong.
+export type Why = { headline: string; reasoning: string[]; risks: string[]; sources?: { title: string; url: string }[]; by?: string };
+
 export type Order = {
   id: string;
   placedAt: string;
@@ -45,6 +48,7 @@ export type Order = {
   filledAt?: string;
   cancelledAt?: string;
   reason?: string; // the decision, in plain words
+  why?: Why; // longer justification (scripts/justify.ts or Claude's session)
   thesis?: Thesis;
 };
 

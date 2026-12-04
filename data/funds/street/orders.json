@@ -6,7 +6,35 @@
     "symbol": "ORCL",
     "side": "buy",
     "notional": 9950,
-    "reason": "40 analysts, average rating 1.50 (1 = Strong Buy), mean target $236 vs $108: +119.3% upside, #2 of 205."
+    "reason": "40 analysts, average rating 1.50 (1 = Strong Buy), mean target $236 vs $108: +119.3% upside, #2 of 205.",
+    "why": {
+      "headline": "The rule bought Oracle because 40 analysts' average target of $236 is 119% above the $108 price, the second-widest gap among 205 Buy-rated large caps.",
+      "reasoning": [
+        "Oracle sells enterprise database software, cloud applications and, increasingly, cloud infrastructure rented to AI customers. Revenue grew 29.6% y/y with a 34.3% operating margin.",
+        "The gap exists because the stock is down 49.8% over a year and 30.1% over three months, while analysts' targets have not come down as far. The average rating is 1.50 and the forward P/E is 9.74.",
+        "The sell-off is about debt. Oracle had about $125 billion of senior unsecured borrowings as of Aug 31 and says it has $288 billion of data-center lease commitments that haven't started. Free cash flow is -$45.85B and debt/equity is 252%. It announced a $20 billion raise on Nov 2, and the stock fell about 9% the next session. A New York judge let a bondholder class action over an $18 billion note sale go forward. Reports on Dec 4 said OpenAI revenue has stagnated, and the stock was down about 4% premarket from the $107.69 used here. Earnings are due Dec 14."
+      ],
+      "risks": [
+        "Much of the $664 billion contract backlog reportedly depends on OpenAI. If OpenAI cannot keep paying, the backlog behind the high analyst targets is worth much less.",
+        "Oracle's leases run 15 to 19 years while OpenAI's purchase reportedly runs about five. Free cash flow is already -$45.85B, so more borrowing could keep pressuring the stock.",
+        "The Dec 14 earnings report is ten days away. A weak result or a bigger capex number could push the price further below the 52-week low of $99.34."
+      ],
+      "sources": [
+        {
+          "title": "Oracle stock falls on more debt to fund AI chip buying, OpenAI revenue disclosure",
+          "url": "https://finance.yahoo.com/technology/article/oracle-stock-falls-on-more-debt-to-fund-ai-chip-buying-openai-revenue-disclosure-180233070.html"
+        },
+        {
+          "title": "Oracle to Face Bondholders Who Say It Hid Its OpenAI Risk - 24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/03/oracle-to-face-bondholders-who-say-it-hid-its-openai-risk/"
+        },
+        {
+          "title": "Oracle (ORCL) Falls near $102 as OpenAI Revenue Stall Deepens Infrastructure and Debt Fears",
+          "url": "https://www.fxleaders.com/news/2026/12/04/oracle-orcl-falls-near-102-as-openai-revenue-stall-deepens-infrastructure-and-debt-fears/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "002",
@@ -15,7 +43,31 @@
     "symbol": "MU",
     "side": "buy",
     "notional": 9950,
-    "reason": "45 analysts, average rating 1.33 (1 = Strong Buy), mean target $1,500 vs $761: +97.0% upside, #3 of 205."
+    "reason": "45 analysts, average rating 1.33 (1 = Strong Buy), mean target $1,500 vs $761: +97.0% upside, #3 of 205.",
+    "why": {
+      "headline": "The rule bought Micron because 45 analysts rate it 1.33 and their $1,500 average target is 97% above the $761 price.",
+      "reasoning": [
+        "Micron makes DRAM and NAND memory chips, sold into data centers, phones, PCs and cars. Memory is cyclical: profits follow chip prices.",
+        "Revenue grew 379% y/y, the operating margin is 74.6%, and the forward P/E is 3.73. That reflects very high earnings that the market may not expect to last. The stock is up 235.8% over a year but down 20.6% over three months and 11% over one month, so the target gap has widened.",
+        "Fiscal Q4 revenue was $54.23B and Micron guided fiscal Q1 to $61.5B. The CEO says supply will stay tighter through 2028, and Goldman upgraded to Buy on Dec 3 while cutting its target to $1,100. Against that, NAND prices fell for the first time in 23 months this week. TrendForce expects memory prices to start contracting in Q4 2027. Earnings are on Dec 17."
+      ],
+      "risks": [
+        "A forward P/E of 3.73 means the market is pricing a peak. If DRAM prices turn sooner than Micron expects, earnings could fall sharply and the $1,500 target would be stale.",
+        "NAND prices have already dropped, and the stock had a 26.6% weekly jump, so the entry price is volatile. Beta is 2.46.",
+        "The mean target of $1,500 is well above Goldman's $1,100, which suggests some targets have not been updated after the 35% fall from the October high."
+      ],
+      "sources": [
+        {
+          "title": "Micron Earnings Preview: Goldman Sachs Upgrades MU Stock to Buy as CEO Signals Tight Memory Supply Until 2028",
+          "url": "https://www.fxleaders.com/news/2026/12/03/micron-earnings-preview-goldman-sachs-upgrades-mu-stock-to-buy-as-ceo-signals-tight-memory-supply-until-2028/"
+        },
+        {
+          "title": "Is the Memory Chip Boom Over? NAND Prices Just Cracked",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/memory-chip-boom-over-nand-131318190.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "003",
@@ -24,7 +76,31 @@
     "symbol": "COIN",
     "side": "buy",
     "notional": 9950,
-    "reason": "36 analysts, average rating 1.87 (1 = Strong Buy), mean target $188 vs $97.38: +92.8% upside, #4 of 205."
+    "reason": "36 analysts, average rating 1.87 (1 = Strong Buy), mean target $188 vs $97.38: +92.8% upside, #4 of 205.",
+    "why": {
+      "headline": "The rule bought Coinbase because 36 analysts' $188 average target is 93% above the $97.38 price after a 64.5% one-year fall.",
+      "reasoning": [
+        "Coinbase runs a crypto exchange for retail and institutional customers and earns mostly from trading fees. Its revenue moves with crypto prices and trading volume.",
+        "Revenue is down 34.2% y/y, the operating margin is 0.12%, and the average rating of 1.87 is the weakest of this group, only just inside the 2.0 cutoff. The 93% upside is mostly the result of the share price falling, not of analysts becoming more positive.",
+        "On Dec 3 bitcoin fell about 11% in a day to roughly $51,000, its lowest since August 2024 and about 40% down for the year. Reports tied it to AI-related encryption fears and an NSA warning. Coinbase fell below its 52-week low of $94.88. Morgan Stanley downgraded it to Underweight with a $120 target on the same day."
+      ],
+      "risks": [
+        "Morgan Stanley's $120 target is well below the $188 consensus, so the average may be stale and could fall as analysts update after the downgrade.",
+        "Earnings depend on bitcoin. With bitcoin at about its realized price and a security scare behind the drop, trading volume and revenue could keep falling.",
+        "Beta is 3.35 and the stock is down 33% in a month, so more forced selling could push it lower right after the purchase."
+      ],
+      "sources": [
+        {
+          "title": "Strategy, Coinbase shares plunge as bitcoin hits realized price for first time since 2023",
+          "url": "https://www.theblock.co/news/markets/2026-12-03-strategy-coinbase-shares-plunge-bitcoin-hits-realized-price-first-time-since-2023-449656"
+        },
+        {
+          "title": "Bitcoin crash drags Strategy, Coinbase, Circle stocks down",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-crash-drags-strategy-coinbase-175749308.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "004",
@@ -33,7 +109,31 @@
     "symbol": "NOW",
     "side": "buy",
     "notional": 9950,
-    "reason": "46 analysts, average rating 1.45 (1 = Strong Buy), mean target $155 vs $87.75: +76.5% upside, #5 of 205."
+    "reason": "46 analysts, average rating 1.45 (1 = Strong Buy), mean target $155 vs $87.75: +76.5% upside, #5 of 205.",
+    "why": {
+      "headline": "The rule bought ServiceNow because 46 analysts rate it 1.45 and their $154 average target is 76.5% above the $87.75 price after a 47.7% one-year fall.",
+      "reasoning": [
+        "ServiceNow sells subscription cloud software that automates IT, customer service and employee workflows for large companies. Revenue grew 20.5% y/y with $5.75B of free cash flow.",
+        "The stock is down 39.7% over three months, with a 52-week high of $175, while analyst targets have come down less. The forward P/E is 18.29.",
+        "The fall follows Q3 results in late October. The Q4 cRPO guide of 18.5% growth was below the 19.8% expected, and the stock dropped sharply. A broader software sell-off then followed on fears that AI agents will replace paid seats. Subscription revenue still grew 21% to $3.99B. I found no company-specific news behind the latest weakness."
+      ],
+      "risks": [
+        "If AI agents reduce the number of human users paying for seats, growth could slow below the 18.5% cRPO guide and the multiple would shrink further.",
+        "The next test is Q4 results in January. Another cRPO miss would likely drive more analyst target cuts.",
+        "Operating margin is only 12.75% and trailing P/E is 63, so the stock is not obviously cheap on current profits, only on forward ones."
+      ],
+      "sources": [
+        {
+          "title": "ServiceNow Stock Drops 7% As Software Sell-Off Deepens - Benzinga",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/11/63358717/servicenow-stock-drops-7-as-software-sell-off-deepens"
+        },
+        {
+          "title": "ServiceNow Stocks Fall 6.51% Despite 21% Subscription Growth as Software Selloff Deepens",
+          "url": "https://www.gurufocus.com/news/9207634/servicenow-stocks-fall-651-despite-21-subscription-growth-as-software-selloff-deepens"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "005",
@@ -42,7 +142,31 @@
     "symbol": "HOOD",
     "side": "buy",
     "notional": 9950,
-    "reason": "31 analysts, average rating 1.67 (1 = Strong Buy), mean target $124 vs $73.2: +68.8% upside, #8 of 205."
+    "reason": "31 analysts, average rating 1.67 (1 = Strong Buy), mean target $124 vs $73.2: +68.8% upside, #8 of 205.",
+    "why": {
+      "headline": "The rule bought Robinhood because 31 analysts' $124 average target is 68.8% above the $73.20 price after a 46.6% one-year decline.",
+      "reasoning": [
+        "Robinhood runs a retail brokerage app and earns from trading activity, including options and crypto, plus interest on customer cash and margin lending. Revenue grew 11.8% y/y with a 45.7% operating margin.",
+        "The stock is down 41.3% over three months, so the average target of $123 looks far away. The average rating is 1.67 and forward P/E is 21.43.",
+        "Q3 crypto revenue fell 55% y/y and adjusted EPS missed estimates. On Dec 3 the stock fell nearly 10% premarket as bitcoin dropped about 11%. Kalshi has also announced plans to enter stock and ETF trading. The stock had risen 11.3% in the prior week, so part of the drop is a reversal."
+      ],
+      "risks": [
+        "Crypto trading is a large part of earnings, so another bitcoin leg down could cut revenue again, as it did in Q3.",
+        "Competition, including Kalshi's plan to enter stock and ETF trading, could take customers and narrow Robinhood's margin.",
+        "Debt/equity is 224% and beta is 2.53, so the stock can fall further. It was reported around $67 to $70 on Dec 3, below the $73.20 used here."
+      ],
+      "sources": [
+        {
+          "title": "Robinhood Shares Slide 10% on Crypto Selloff",
+          "url": "https://wisevoter.com/world/us/2026/12/03/robinhood-stock-falls-bitcoin-selloff"
+        },
+        {
+          "title": "Why Is Robinhood Stock Down 40% From Its Record High?",
+          "url": "https://www.fool.com/investing/2026/10/31/why-robinhood-stock-down-40-from-its-record-high/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "006",
@@ -51,7 +175,31 @@
     "symbol": "ALB",
     "side": "buy",
     "notional": 9950,
-    "reason": "21 analysts, average rating 1.82 (1 = Strong Buy), mean target $140 vs $85.76: +63.0% upside, #13 of 205."
+    "reason": "21 analysts, average rating 1.82 (1 = Strong Buy), mean target $140 vs $85.76: +63.0% upside, #13 of 205.",
+    "why": {
+      "headline": "The rule bought Albemarle because 21 analysts' $140 average target is 63% above the $85.76 price, which is a 61% drop from the 52-week high of $221.",
+      "reasoning": [
+        "Albemarle makes lithium compounds for EV and grid batteries, plus specialty chemicals and refining catalysts. Lithium prices are the main driver of its profit.",
+        "Revenue grew 18.8% y/y and the forward P/E is 11.38, but gross margin is only 26.2% and ROE 7.05%. It has the thinnest analyst coverage here at 21 analysts and the weakest rating other than Coinbase at 1.82. Market cap of $10.12B is barely above the $10B cutoff.",
+        "Lithium fell from about $20,000 per tonne earlier this year to about $13,000. Morningstar cut its fair value on lower near-term lithium forecasts and gave a downside case of $90 per share at $10,000 lithium. The stock rose three days in a row, which one source reads as short covering, not a change in lithium fundamentals."
+      ],
+      "risks": [
+        "Morningstar's downside case of $90 per share, assuming $10,000 lithium, is above the current price, but it shows how sensitive the stock is to lithium. Lower lithium prices would mean lower earnings.",
+        "Analyst targets of $140 may lag the lithium price drop and be revised down, which would shrink the upside this rule bought on.",
+        "With a market cap near the $10B cutoff and 21 analysts, the stock is at the edge of the rule's eligibility, and further falls could make it drop out of the screen."
+      ],
+      "sources": [
+        {
+          "title": "Albemarle Earnings: Trimming Valuation on Lower Near-Term Lithium Prices",
+          "url": "https://www.morningstar.com/stocks/albemarle-earnings-trimming-valuation-lower-near-term-lithium-prices"
+        },
+        {
+          "title": "Lithium Fund Rises as Albemarle Gains Third Day",
+          "url": "https://wisevoter.com/world/2026/12/04/lithium-fund-rises-albemarle-gains-sqm-falls"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "007",
@@ -60,7 +208,31 @@
     "symbol": "VRT",
     "side": "buy",
     "notional": 9950,
-    "reason": "30 analysts, average rating 1.44 (1 = Strong Buy), mean target $325 vs $206: +58.0% upside, #17 of 205."
+    "reason": "30 analysts, average rating 1.44 (1 = Strong Buy), mean target $325 vs $206: +58.0% upside, #17 of 205.",
+    "why": {
+      "headline": "The rule bought Vertiv because 30 analysts rate it 1.44 and their $325 average target is 58% above the $206 price.",
+      "reasoning": [
+        "Vertiv makes power and cooling equipment and provides services for data centers, communication networks and industrial sites. Revenue grew 61.2% y/y with a 21.1% operating margin.",
+        "The stock is up 12.6% over a year but down 23.5% over three months and below its 200-day average of $270, so analyst targets sit well above the price. The forward P/E is 20.75.",
+        "Business news has been good. Q3 adjusted EPS was $2.21 against a $1.82 estimate, orders grew more than 100% organically, and Vertiv raised 2026 sales guidance to $14.45B to $14.85B. I did not find a single company event that explains the three-month drop, which fits a broad pullback in AI infrastructure stocks. The stock rose 18.6% last week."
+      ],
+      "risks": [
+        "About 88% of revenue is from North America and depends on hyperscale data center spending. A cut in capex plans would hit orders quickly.",
+        "The stock rose 18.6% in a week, so part of the bounce may fade, and beta is 2.11.",
+        "Trailing P/E is 38 and EV/EBITDA is 24.7, so the price still assumes the growth continues."
+      ],
+      "sources": [
+        {
+          "title": "Vertiv (VRT) Is Up 12.8% After Raised 2026 Guidance And New AI Data Center Partnership",
+          "url": "https://simplywall.st/stocks/us/capital-goods/nyse-vrt/vertiv-holdings-co/news/vertiv-vrt-is-up-128-after-raised-2026-guidance-and-new-ai-d"
+        },
+        {
+          "title": "Buy Vertiv on Solid Q3 Earnings Guidance to Tap Huge Price Upside",
+          "url": "https://ca.finance.yahoo.com/news/buy-vertiv-solid-q3-earnings-115100780.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "008",
@@ -69,7 +241,21 @@
     "symbol": "UBER",
     "side": "buy",
     "notional": 9950,
-    "reason": "46 analysts, average rating 1.58 (1 = Strong Buy), mean target $98.16 vs $65.34: +50.2% upside, #20 of 205."
+    "reason": "46 analysts, average rating 1.58 (1 = Strong Buy), mean target $98.16 vs $65.34: +50.2% upside, #20 of 205.",
+    "why": {
+      "headline": "The rule bought Uber because 46 analysts rate it 1.58 and their $98.16 average target is 50.2% above the $65.34 price.",
+      "reasoning": [
+        "Uber runs a ridesharing, food delivery and freight app and takes a share of each transaction. Revenue grew 9.6% y/y with $7.41B of free cash flow.",
+        "The price is near its 52-week low of $63.29 and 28.2% below a year ago, with a forward P/E of 14.83. The $98 target is above the 52-week high of $92.78, so it needs a full recovery and more.",
+        "I did not search for the cause of Uber's decline, so I cannot say what is behind it. The fact sheet shows it is down 14% over three months while revenue still grows."
+      ],
+      "risks": [
+        "The target of $98.16 is above the stock's 52-week high, so the 50% upside depends on a full re-rating that may not happen.",
+        "Revenue growth of 9.6% is the slowest in this group of purchases, and a further slowdown would not support a higher multiple.",
+        "I did not check why the stock has fallen, so there may be a reason, such as competition or regulation, that analysts have not yet priced in."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "009",
@@ -78,7 +264,31 @@
     "symbol": "AXON",
     "side": "buy",
     "notional": 9950,
-    "reason": "19 analysts, average rating 1.71 (1 = Strong Buy), mean target $541 vs $361: +50.1% upside, #21 of 205."
+    "reason": "19 analysts, average rating 1.71 (1 = Strong Buy), mean target $541 vs $361: +50.1% upside, #21 of 205.",
+    "why": {
+      "headline": "The rule bought Axon because 19 analysts' $541 average target is 50.1% above the $361 price after a weak Q3 and a lower 2026 forecast.",
+      "reasoning": [
+        "Axon makes Taser devices and body cameras for police, and sells cloud software for video evidence and case management. Revenue grew 27.9% y/y.",
+        "The stock is down 33% over three months and 34.5% over a year. Forward P/E is 38.18 and trailing P/E is 114, with an operating margin of only 1.54% and free cash flow of $66M. Only 19 analysts cover it, the fewest in this group apart from NRG.",
+        "In Q3 adjusted EPS was $1.72 against $1.88 expected, and revenue of $908.55M missed. Axon cut 2026 revenue guidance to $3.61B to $3.63B from $3.67B to $3.725B because of delayed drone deployments. The stock fell 18.2% on Nov 6. About $130M of counter-drone deployments slipped into 2027. Management calls this a timing issue."
+      ],
+      "risks": [
+        "If the drone delays are not just timing, 2027 revenue could also fall short, and the stock would stay at a high multiple on lower earnings.",
+        "Operating margin of 1.54% and free cash flow of $66M leave little profit to support a trailing P/E of 114.",
+        "The stock fell again on Dec 3 on federal drone delay headwinds, so negative news may not be over."
+      ],
+      "sources": [
+        {
+          "title": "Why Axon Enterprise (NASDAQ:AXON) Fell on the S&P 500: Counter-Drone Deployments Slipped Into 2027",
+          "url": "https://kalkine.com/news/industrials/why-axon-enterprise-nasdaqaxon-fell-on-the-sp-500-counter-drone-deployments-slipped-into-2027"
+        },
+        {
+          "title": "Axon Enterprise Stock Slides Again Friday: What's Going On? - Benzinga",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/11/62972234/axon-enterprise-stock-slides-again-friday-whats-going-on"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "id": "010",
@@ -87,6 +297,20 @@
     "symbol": "NRG",
     "side": "buy",
     "notional": 9950,
-    "reason": "17 analysts, average rating 1.41 (1 = Strong Buy), mean target $154 vs $103: +50.0% upside, #22 of 205."
+    "reason": "17 analysts, average rating 1.41 (1 = Strong Buy), mean target $154 vs $103: +50.0% upside, #22 of 205.",
+    "why": {
+      "headline": "The rule bought NRG because 17 analysts rate it 1.41, the best rating of the ten, and their $154 average target is 50% above the $103 price.",
+      "reasoning": [
+        "NRG is a power producer and retail electricity seller in Texas and the East, and it also owns the Vivint smart home security business. Revenue grew 24% y/y.",
+        "The stock is down 39.2% over a year and 8% over three months, but up 6.9% over one month and 11.9% over one week. Forward P/E is 10.64 and the 200-day average is $128.29.",
+        "I did not search for the cause of NRG's decline, so I cannot say what is behind the fall or the recent bounce. Only 17 analysts cover it, close to the 15 minimum, so the average target rests on few estimates."
+      ],
+      "risks": [
+        "Debt/equity is 439%, so higher interest costs or lower power prices could hit earnings hard.",
+        "Only 17 analysts feed the $154 target, so one or two stale or outlying targets can distort the 50% upside.",
+        "I did not check what drove the 39% one-year fall, so a problem such as power prices or regulation may not be in the targets yet."
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

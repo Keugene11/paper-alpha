@@ -9,6 +9,7 @@ import { usd, pct, tone } from "@/lib/format";
 import Header from "@/components/Header";
 import PriceChart, { type Level } from "@/components/PriceChart";
 import Decisions from "@/components/Decisions";
+import WhyBox from "@/components/WhyBox";
 
 export const revalidate = 60;
 
@@ -25,6 +26,7 @@ export default async function StockPage({ params, searchParams }: { params: Prom
   const pos = book.positions.find((p) => p.symbol === symbol);
   const entry = [...book.orders].reverse().find((o) => o.symbol === symbol && o.thesis);
   const t = entry?.thesis;
+  const whyOrder = [...book.orders].reverse().find((o) => o.symbol === symbol && o.why && (o.side === "buy" || o.side === "short")) ?? [...book.orders].reverse().find((o) => o.symbol === symbol && o.why);
   const stop = book.orders.find((o) => o.symbol === symbol && o.type === "stop" && o.status === "pending")?.stop;
   const levels: Level[] = [];
   if (pos) levels.push({ value: pos.avgCost, label: "Avg cost", tone: "muted" });
@@ -71,6 +73,14 @@ export default async function StockPage({ params, searchParams }: { params: Prom
               <p className="muted small">
                 Target {usd(t.target)} · {t.horizon} · conviction {t.conviction}/5
               </p>
+            </section>
+          )}
+
+          {!t && whyOrder && (
+            <section>
+              <h2>Why {fund.name} {whyOrder.side === "buy" ? "bought" : whyOrder.side === "sell" ? "sold" : whyOrder.side === "short" ? "shorted" : "covered"} {labelOf(symbol)}</h2>
+              <p className="why-head">{whyOrder.why!.headline}</p>
+              <WhyBox o={whyOrder} open label="Full reasoning" />
             </section>
           )}
 
