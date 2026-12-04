@@ -13,7 +13,7 @@ import * as M from "./lib/market";
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry");
 const FORCE = args.includes("--force");
-const ONLY = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
+const ONLY = args.includes("--only") ? (args[args.indexOf("--only") + 1] ?? "").split(",") : null;
 const ROOT = process.cwd();
 const nyDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const TODAY = nyDate(Date.now());
@@ -36,7 +36,11 @@ function placeOrders(fund: FundMeta, orders: Partial<Order>[], journal: { title:
   const ledger = readJson<Order[]>(p, []);
   let next = Math.max(0, ...ledger.map((o) => Number(o.id))) + 1;
   const placedAt = new Date().toISOString();
-  for (const o of orders) ledger.push({ id: String(next++).padStart(3, "0"), placedAt, type: "market", ...o } as Order);
+  for (const o of orders) {
+    if (!/^[A-Z0-9.\-]{1,10}$/.test(o.symbol ?? "")) throw new Error(`refusing order with bad symbol ${JSON.stringify(o.symbol)}`);
+    const reason = (o.reason ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, 600);
+    ledger.push({ type: "market", ...o, reason, id: String(next++).padStart(3, "0"), placedAt } as Order);
+  }
   writeJson(p, ledger);
   const jp = join(dir(fund.id), "journal.json");
   writeJson(jp, [...readJson<unknown[]>(jp, []), { date: TODAY, ...journal }]);
@@ -57,8 +61,15 @@ function due(fund: FundMeta, st: State) {
 const clean = new Map<string, boolean>();
 async function tradeable(sym: string) {
   if (!clean.has(sym)) {
-    const ok = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1d&range=1mo`, { headers: { "User-Agent": "Mozilla/5.0" } })
-      .then((r) => r.json())
+    let j: any;
+    for (let k = 0; k < 3 && !j; k++) {
+      const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1d&range=1mo`, { headers: { "User-Agent": "Mozilla/5.0" } }).catch(() => null);
+      if (r?.status === 404) j = { chart: { result: null } };
+      else if (r?.ok) j = await r.json().catch(() => null);
+      if (!j) await new Promise((res) => setTimeout(res, 1000 * (k + 1)));
+    }
+    if (!j) throw new Error(`price check for ${sym} failed 3 times; aborting this fund rather than guessing`);
+    const ok = await Promise.resolve(j)
       .then((j) => {
         const r = j.chart.result[0], q = r.indicators.quote[0], n = r.timestamp?.length ?? 0;
         const good = (r.timestamp ?? []).filter((_: number, i: number) => q.open[i] != null && q.close[i] != null).length;
@@ -83,12 +94,30 @@ async function takeClean<T extends { symbol: string; sector?: string }>(sorted: 
   return out;
 }
 
+/** Pending market orders older than ~4 days will never fill (delisted, blank feed): cancel them so the fund isn't frozen. */
+function waitingOrStale(fund: FundMeta, book: Awaited<ReturnType<typeof computeBook>>) {
+  const pending = book.orders.filter((o) => o.status === "pending" && o.type === "market");
+  const stale = pending.filter((o) => Date.now() - Date.parse(o.placedAt) > 4 * 86400e3);
+  if (stale.length) {
+    const p = join(dir(fund.id), "orders.json");
+    const ledger = readJson<Order[]>(p, []);
+    const now = new Date().toISOString();
+    for (const o of ledger) if (stale.some((s) => s.id === o.id)) o.cancelledAt = now;
+    writeJson(p, ledger);
+    console.log(`  cancelled ${stale.length} stale unfilled order(s): ${stale.map((o) => o.symbol).join(", ")}`);
+  }
+  return pending.length > stale.length;
+}
+
 // ---------- target-portfolio funds: sell what dropped out, buy what came in, resize big drifts ----------
 async function rebalance(fund: FundMeta, picks: Pick[], dropWhy: (s: string) => string) {
   const ledger = readJson<Order[]>(join(dir(fund.id), "orders.json"), []);
   const book = await computeBook(ledger);
-  if (book.orders.some((o) => o.status === "pending" && o.type === "market")) return void console.log("  orders still waiting to fill; skipping");
+  if (waitingOrStale(fund, book)) return void console.log("  orders still waiting to fill; skipping");
   const eq = book.equity;
+  const wsum = picks.reduce((a, p) => a + p.weight, 0);
+  if (picks.length < 3 || picks.some((p) => !(p.weight > 0) || !Number.isFinite(p.weight)) || wsum > 1.01)
+    throw new Error(`screen looks broken (${picks.length} picks, weights sum ${wsum.toFixed(3)}); not trading`);
   const held = new Map(book.positions.map((p) => [p.symbol, p]));
   const want = new Set(picks.map((p) => p.symbol));
   const sells: Partial<Order>[] = [], buys: Partial<Order>[] = [];
@@ -97,12 +126,17 @@ async function rebalance(fund: FundMeta, picks: Pick[], dropWhy: (s: string) => 
     const target = eq * pk.weight * 0.995;
     const h = held.get(pk.symbol);
     if (!h) buys.push({ symbol: pk.symbol, side: "buy", notional: Math.round(target), reason: pk.signal });
-    else if (Math.abs(target - h.value) > target * 0.25) {
+    else if (Math.abs(target - h.value) > Math.max(eq * 0.02, target * 0.2)) {
       if (target > h.value) buys.push({ symbol: pk.symbol, side: "buy", notional: Math.round(target - h.value), reason: `Top up to ${(pk.weight * 100).toFixed(0)}% (drifted to ${((h.value / eq) * 100).toFixed(1)}%). ${pk.signal}` });
       else sells.push({ symbol: pk.symbol, side: "sell", qty: Math.floor(((h.value - target) / h.last) * 1e4) / 1e4, reason: `Trim back to ${(pk.weight * 100).toFixed(0)}% (grew to ${((h.value / eq) * 100).toFixed(1)}%).` });
     }
   }
-  const all = [...sells, ...buys];
+  // size buys to what the sells free up plus cash on hand, pro rata, so the last buys in the ledger aren't the ones squeezed
+  const proceeds = sells.reduce((a, o) => { const h = held.get(o.symbol!)!; return a + (o.qty === "all" ? h.value : (o.qty as number) * h.last); }, 0);
+  const avail = (book.cash + proceeds) * 0.995;
+  const want$ = buys.reduce((a, o) => a + (o.notional ?? 0), 0);
+  if (want$ > avail && want$ > 0) for (const o of buys) o.notional = Math.floor((o.notional! * avail) / want$);
+  const all = [...sells, ...buys.filter((o) => (o.notional ?? 0) >= 50)];
   if (!all.length) { console.log("  no changes"); return true; }
   const first = !ledger.length;
   placeOrders(fund, all, {
@@ -121,7 +155,7 @@ async function rebalance(fund: FundMeta, picks: Pick[], dropWhy: (s: string) => 
 async function slots(fund: FundMeta, cands: Pick[], exit: (p: Position) => string | null, max = 10) {
   const ledger = readJson<Order[]>(join(dir(fund.id), "orders.json"), []);
   const book = await computeBook(ledger);
-  if (book.orders.some((o) => o.status === "pending" && o.type === "market")) return void console.log("  orders still waiting to fill; skipping");
+  if (waitingOrStale(fund, book)) return void console.log("  orders still waiting to fill; skipping");
   const sells: Partial<Order>[] = [];
   for (const p of book.positions) {
     const why = exit(p);
@@ -158,13 +192,19 @@ async function getUniverse(withFundamentals: boolean): Promise<Row[]> {
     console.log(`fetching ${members.length} S&P 500 price histories...`);
     const ds = await M.pool(members, 8, (m) => M.daily(m.symbol));
     universe = members.map((m, i) => ({ ...m, d: ds[i]! })).filter((r) => r.d && r.d.c.length > 260);
+    if (universe.length < 400) throw new Error(`only ${universe.length} S&P 500 price histories loaded; refusing to trade on a partial universe`);
   }
   if (withFundamentals && universe.some((r) => r.f === undefined)) {
     console.log(`fetching fundamentals for ${universe.length} stocks...`);
     const fs = await M.pool(universe, 6, (r) => (r.f !== undefined ? Promise.resolve(r.f) : M.fundamentals(r.symbol)));
     universe.forEach((r, i) => (r.f = fs[i]));
+    const missing = universe.filter((r) => !r.f).length;
+    if (missing > universe.length * 0.3) {
+      universe.forEach((r) => (r.f = undefined)); // retry next run instead of caching the gaps
+      throw new Error(`fundamentals missing for ${missing}/${universe.length} stocks (Yahoo crumb/rate limit?); not trading`);
+    }
   }
-  writeFileSync(cp, JSON.stringify(universe));
+  if (!DRY) writeFileSync(cp, JSON.stringify(universe));
   return universe;
 }
 const last = (x: number[]) => x[x.length - 1];

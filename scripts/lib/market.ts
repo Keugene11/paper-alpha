@@ -29,13 +29,30 @@ async function retry<T>(fn: () => Promise<T>, tries = 3): Promise<T> {
   throw err;
 }
 
+/** GET text with retries; throws on non-2xx or an empty/garbled body so a bad scrape can't look like "no data". */
+async function getText(url: string, headers: Record<string, string>, mustContain?: string): Promise<string> {
+  return retry(async () => {
+    const r = await fetch(url, { headers });
+    if (!r.ok) throw new Error(`${url} -> HTTP ${r.status}`);
+    const t = await r.text();
+    if (mustContain && !t.includes(mustContain)) throw new Error(`${url}: unexpected page (no ${mustContain})`);
+    return t;
+  });
+}
+/** Scraped issuer names end up in the ledger and in LLM prompts: keep them to plain text. */
+export const cleanName = (n: string) => n.replace(/[^\w .,&'()\/-]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+const atLeast = <T>(rows: T[], n: number, what: string) => {
+  if (rows.length < n) throw new Error(`${what}: only ${rows.length} rows (expected >= ${n}); refusing to trade on a broken feed`);
+  return rows;
+};
+
 export type Member = { symbol: string; name: string; sector: string };
 
 /** S&P 500 constituents from the github.com/datasets/s-and-p-500-companies dataset. */
 export async function sp500(): Promise<Member[]> {
-  const csv = await (await fetch("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv", { headers: UA })).text();
+  const csv = await getText("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv", UA, "Symbol");
   const rows = csv.trim().split(/\r?\n/).slice(1);
-  return rows.map((line) => {
+  return atLeast(rows, 450, "S&P 500 list").map((line) => {
     const cells: string[] = [];
     let cur = "", q = false;
     for (const ch of line) {
@@ -44,7 +61,7 @@ export async function sp500(): Promise<Member[]> {
       else cur += ch;
     }
     cells.push(cur);
-    return { symbol: cells[0].replace(".", "-"), name: cells[1], sector: cells[2] };
+    return { symbol: cells[0].replace(".", "-"), name: cleanName(cells[1]), sector: cells[2] };
   });
 }
 
@@ -161,20 +178,22 @@ const num = (s: string) => Number(s.replace(/[$,+%]/g, ""));
 
 /** Dataroma: stocks most bought by ~80 tracked superinvestors in the latest 13F quarter. */
 export async function superinvestorBuys(): Promise<{ symbol: string; name: string; buys: number; pct: number }[]> {
-  const html = await (await fetch("https://www.dataroma.com/m/g/portfolio_b.php?q=q&o=c", { headers: UA })).text();
+  const html = await getText("https://www.dataroma.com/m/g/portfolio_b.php?q=q&o=c", UA, "<tbody>");
   const body = html.slice(html.indexOf("<tbody>"), html.indexOf("</tbody>"));
-  return body
+  const rows = body
     .split("</tr>")
     .map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => strip(m[1])))
     .filter((c) => c.length >= 4 && c[0])
-    .map((c) => ({ symbol: c[0].replace(".", "-"), name: c[1], pct: num(c[2]), buys: num(c[3]) }));
+    .map((c) => ({ symbol: c[0].replace(".", "-"), name: cleanName(c[1]), pct: num(c[2]), buys: num(c[3]) }))
+    .filter((r) => /^[A-Z0-9.\-]{1,10}$/.test(r.symbol));
+  return atLeast(rows, 10, "Dataroma buys");
 }
 
 export type ClusterBuy = { filed: string; traded: string; symbol: string; name: string; insiders: number; price: number; value: number; ownChange: string };
 
 /** OpenInsider: latest cluster buys (2+ insiders buying the same stock on the open market), ~1 month of filings. */
 export async function clusterBuys(): Promise<ClusterBuy[]> {
-  const html = await (await fetch("http://openinsider.com/latest-cluster-buys", { headers: UA })).text();
+  const html = await getText("http://openinsider.com/latest-cluster-buys", UA, "tinytable");
   const t = html.indexOf('class="tinytable"');
   const body = html.slice(html.indexOf("<tbody>", t), html.indexOf("</tbody>", t));
   return body
@@ -182,7 +201,8 @@ export async function clusterBuys(): Promise<ClusterBuy[]> {
     .map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]))
     .filter((c) => c.length >= 13)
     .map((raw) => [raw, raw.map(strip)] as const)
-    .map(([raw, c]) => ({ filed: c[1].slice(0, 10), traded: c[2], symbol: (/href="\/([A-Z.\-]+)"/.exec(raw[3])?.[1] ?? "").replace(".", "-"), name: c[4], insiders: num(c[6]), price: num(c[8]), value: num(c[12]), ownChange: c[11] }));
+    .map(([raw, c]) => ({ filed: c[1].slice(0, 10), traded: c[2], symbol: (/href="\/([A-Z.\-]+)"/.exec(raw[3])?.[1] ?? "").replace(".", "-"), name: cleanName(c[4]), insiders: num(c[6]), price: num(c[8]), value: num(c[12]), ownChange: c[11] }))
+    .filter((r) => /^[A-Z0-9.\-]{1,10}$/.test(r.symbol));
 }
 
 // ---- indicators ----
@@ -226,18 +246,19 @@ export async function latest13F(cik: number): Promise<Filing13F> {
   const pad = String(cik).padStart(10, "0");
   const sub = await retry(async () => (await fetch(`https://data.sec.gov/submissions/CIK${pad}.json`, { headers: SEC_UA })).json());
   const r = sub.filings.recent;
-  const i = (r.form as string[]).findIndex((f) => f === "13F-HR" || f === "13F-HR/A");
+  const i = (r.form as string[]).findIndex((f) => f === "13F-HR");
   if (i < 0) throw new Error(`no 13F for CIK ${cik}`);
   const acc = (r.accessionNumber[i] as string).replace(/-/g, "");
   const base = `https://www.sec.gov/Archives/edgar/data/${cik}/${acc}`;
   const ix = await retry(async () => (await fetch(`${base}/index.json`, { headers: SEC_UA })).json());
   const xml = (ix.directory.item as { name: string }[]).find((x) => /\.xml$/i.test(x.name) && !/primary_doc/i.test(x.name));
   if (!xml) throw new Error("no info table");
-  const t = await (await fetch(`${base}/${xml.name}`, { headers: SEC_UA })).text();
+  const t = await getText(`${base}/${xml.name}`, SEC_UA, "infoTable");
   const holdings = [...t.matchAll(/<(?:\w+:)?infoTable>([\s\S]*?)<\/(?:\w+:)?infoTable>/g)].map((m) => {
     const g = (k: string) => new RegExp(`<(?:\w+:)?${k}>([^<]*)<`).exec(m[1])?.[1]?.trim() ?? "";
-    return { name: g("nameOfIssuer"), cusip: g("cusip"), value: Number(g("value")), shares: Number(g("sshPrnamt")), putCall: g("putCall") as Holding13F["putCall"] };
+    return { name: cleanName(g("nameOfIssuer")), cusip: g("cusip"), value: Number(g("value")), shares: Number(g("sshPrnamt")), putCall: g("putCall") as Holding13F["putCall"] };
   });
+  atLeast(holdings, 5, `13F ${cik}`);
   return { fund: sub.name, filed: r.filingDate[i], period: r.reportDate[i], accession: r.accessionNumber[i], holdings };
 }
 
@@ -281,13 +302,15 @@ export async function tickerByName(issuer: string): Promise<string | undefined> 
 
 /** Dataroma: the combined superinvestor portfolio, by how many hold each stock. */
 export async function superinvestorConsensus(): Promise<{ symbol: string; name: string; pct: number; owners: number }[]> {
-  const html = await (await fetch("https://www.dataroma.com/m/g/portfolio.php?pct=0&o=c", { headers: UA })).text();
+  const html = await getText("https://www.dataroma.com/m/g/portfolio.php?pct=0&o=c", UA, "<tbody>");
   const body = html.slice(html.indexOf("<tbody>"), html.indexOf("</tbody>"));
-  return body
+  const rows = body
     .split("</tr>")
     .map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => strip(m[1])))
     .filter((c) => c.length >= 4 && c[0])
-    .map((c) => ({ symbol: c[0].replace(".", "-"), name: c[1], pct: num(c[2]), owners: num(c[3]) }));
+    .map((c) => ({ symbol: c[0].replace(".", "-"), name: cleanName(c[1]), pct: num(c[2]), owners: num(c[3]) }))
+    .filter((r) => /^[A-Z0-9.\-]{1,10}$/.test(r.symbol));
+  return atLeast(rows, 20, "Dataroma consensus");
 }
 
 /** A compact fact sheet for one symbol, fed to the model that writes trade justifications. */

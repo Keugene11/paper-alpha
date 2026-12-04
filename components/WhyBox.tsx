@@ -25,7 +25,7 @@ export default function WhyBox({ o, open = false, label = "Why" }: { o: Order; o
           )}
           {w.sources?.length ? (
             <p className="why-src">
-              {w.sources.map((s) => (
+              {w.sources.filter((s) => /^https?:\/\//i.test(s.url)).map((s) => (
                 <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.title} <ExternalLink size={11} /></a>
               ))}
             </p>

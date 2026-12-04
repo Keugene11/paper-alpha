@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { labelOf, parseOption } from "@/lib/engine";
-import { FUNDS, fundBook } from "@/lib/funds";
+import { FUNDS, fundBook, KNOWN_SYMBOLS } from "@/lib/funds";
 import { symbolSeries } from "@/lib/series";
 import { getSeries } from "@/lib/yahoo";
 import { usd, pct, tone } from "@/lib/format";
@@ -15,7 +15,7 @@ export const revalidate = 60;
 
 export default async function StockPage({ params, searchParams }: { params: Promise<{ symbol: string }>; searchParams: Promise<{ fund?: string }> }) {
   const symbol = decodeURIComponent((await params).symbol).toUpperCase();
-  if (!/^[A-Z0-9.\-^]{1,24}$/.test(symbol)) notFound();
+  if (!KNOWN_SYMBOLS.has(symbol)) notFound();
   const fid = (await searchParams).fund;
   const fund = FUNDS.find((f) => f.id === fid) ?? FUNDS[0];
   const book = await fundBook(fund.id);

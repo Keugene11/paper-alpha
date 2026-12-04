@@ -24,6 +24,9 @@ export async function getBars(symbol: string, fromSec: number): Promise<Bars> {
         headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" },
         next: { revalidate: 60 },
       });
+      // 404 = unknown/delisted symbol: empty bars. Any other failure throws, so a Yahoo hiccup never
+      // renders (or trades on) a book with positions silently missing; ISR keeps the last good page.
+      if (res.status === 404) return { t: [], o: [], h: [], l: [], c: [], last: 0, prevClose: 0, lastTime: 0, name: symbol, marketState: "closed" };
       if (!res.ok) throw new Error(`${symbol} ${res.status}`);
       const r = (await res.json()).chart.result[0];
       const q = r.indicators.quote[0];

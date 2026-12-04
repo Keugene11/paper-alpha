@@ -1,5 +1,5 @@
 // Every fund's ledger, journal and latest screen, imported statically so Vercel bundles them.
-import { computeBook, prepare, type Order, type Book } from "./engine";
+import { computeBook, prepare, parseOption, BENCHMARK, type Order, type Book } from "./engine";
 import { FUNDS, type FundMeta } from "./fund-meta";
 import alphaOrders from "@/data/orders.json";
 import alphaJournal from "@/data/journal.json";
@@ -57,5 +57,15 @@ const DATA: Record<string, Data> = {
 };
 
 export { FUNDS, type FundMeta };
-export const fundData = (id: string): Data | undefined => DATA[id];
-export const fundBook = (id: string): Promise<Book> => computeBook(prepare(DATA[id]?.orders ?? []));
+export const fundData = (id: string): Data | undefined => (Object.hasOwn(DATA, id) ? DATA[id] : undefined);
+export const fundBook = (id: string): Promise<Book> => computeBook(prepare(fundData(id)?.orders ?? []));
+
+/** Every symbol the site has a reason to show: ledgers (plus option underlyings), screens and the benchmark.
+ *  Stock pages and the chart API only serve these, so the site can't be used as an open Yahoo proxy. */
+export const KNOWN_SYMBOLS: ReadonlySet<string> = new Set([
+  BENCHMARK,
+  ...Object.values(DATA).flatMap((d) => [
+    ...d.orders.flatMap((o) => [o.symbol, parseOption(o.symbol)?.underlying ?? o.symbol]),
+    ...(d.screen?.rows ?? []).map((r) => r.symbol),
+  ]),
+]);

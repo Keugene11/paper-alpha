@@ -120,19 +120,45 @@ const SHIFT = process.env.NODE_ENV !== "production" ? Number(process.env.PA_SHIF
 export const prepare = (orders: Order[]) => orders.map((o) => (SHIFT ? { ...o, placedAt: new Date(Date.parse(o.placedAt) - SHIFT * 86400e3).toISOString() } : o));
 const LEDGER = prepare(ordersJson as Order[]);
 
+const SYM = /^[A-Z0-9.\-^]{1,24}$/;
+const pos0 = (x: unknown) => typeof x === "number" && Number.isFinite(x) && x > 0;
+/** Throws on a malformed ledger so a bad order fails the build instead of silently mis-pricing the book. */
+export function validateOrders(orders: Order[]) {
+  const seen = new Set<string>();
+  for (const o of orders) {
+    const bad = (why: string) => { throw new Error(`order ${o?.id ?? "?"} (${o?.symbol ?? "?"}): ${why}`); };
+    if (typeof o.id !== "string" || seen.has(o.id)) bad("missing or duplicate id");
+    if (!Number.isFinite(Date.parse(o.placedAt))) bad("bad placedAt");
+    if (typeof o.symbol !== "string" || !SYM.test(o.symbol)) bad("bad symbol");
+    if (!["buy", "sell", "short", "cover"].includes(o.side)) bad("bad side");
+    if (!["market", "limit", "stop"].includes(o.type)) bad("bad type");
+    if (o.type === "limit" && !pos0(o.limit)) bad("limit order needs limit > 0");
+    if (o.type === "stop" && !pos0(o.stop)) bad("stop order needs stop > 0");
+    if (o.qty !== undefined && o.qty !== "all" && !pos0(o.qty)) bad("qty must be > 0 or \"all\"");
+    if (o.notional !== undefined && !pos0(o.notional)) bad("notional must be > 0");
+    if ((o.side === "buy" || o.side === "short") && o.notional === undefined && typeof o.qty !== "number") bad("entry needs notional or qty");
+    if (o.parent !== undefined && !seen.has(o.parent)) bad("parent must be an earlier order");
+    if ((o.fillPrice === undefined) !== (o.filledAt === undefined)) bad("fillPrice and filledAt go together");
+    if (o.fillPrice !== undefined && (!pos0(o.fillPrice) || !Number.isFinite(Date.parse(o.filledAt!)))) bad("bad live fill");
+    if (o.cancelledAt !== undefined && !Number.isFinite(Date.parse(o.cancelledAt))) bad("bad cancelledAt");
+    seen.add(o.id);
+  }
+}
+
 export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
+  validateOrders(orders);
   const placed = orders.map((o) => Date.parse(o.placedAt));
   const from = Math.floor((Math.min(...placed, Date.now()) - 10 * 86400e3) / 1000);
   const symbols = Array.from(
     new Set([BENCHMARK, ...orders.flatMap((o) => [o.symbol, parseOption(o.symbol)?.underlying].filter(Boolean) as string[])])
   );
   const bars: Record<string, Bars> = Object.fromEntries(
-    await Promise.all(symbols.map(async (s) => [s, await getBars(s, from).catch(() => emptyBars(s))] as const))
+    await Promise.all(symbols.map(async (s) => [s, await getBars(s, from)] as const))
   );
 
   // A recorded live fill timestamped before the order was placed would be backdating; ignore it (fills at next open instead).
   const states: OrderState[] = orders.map((o) => {
-    const s: OrderState = { ...o, status: o.cancelledAt ? "cancelled" : "pending" };
+    const s: OrderState = { ...o, status: "pending" };
     if (s.filledAt && Date.parse(s.filledAt) < Date.parse(s.placedAt) - 60e3) {
       delete s.fillPrice;
       delete s.filledAt;
@@ -158,8 +184,13 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
     } else {
       const closing = Math.min(Math.abs(dq), Math.abs(p.qty));
       r = (price - p.avg) * closing * Math.sign(p.qty) * m;
+      const before = p.qty;
       p.qty += dq;
       if (Math.abs(p.qty) < 1e-6) p.qty = 0;
+      else if (Math.sign(p.qty) !== Math.sign(before)) {
+        p.avg = price;
+        p.openedAt = at;
+      }
     }
     cash -= dq * price * m;
     realized += r;
@@ -213,6 +244,11 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
     };
     const active = (s: OrderState) => {
       if (s.status !== "pending") return false;
+      // a cancel only takes effect from when it was made: cancelling a filled order can't un-fill it
+      if (s.cancelledAt && Date.parse(s.cancelledAt) <= t) {
+        s.status = "cancelled";
+        return false;
+      }
       if (s.parent) {
         const par = byId.get(s.parent);
         if (par?.status !== "filled" || par.fill!.at >= t) return false; // exits start the session after entry
@@ -237,7 +273,16 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
     for (const s of states)
       if (active(s) && s.fillPrice && s.filledAt) {
         const at = Date.parse(s.filledAt);
-        if (at >= t && at < nextT) execute(s, s.fillPrice, at);
+        if (at < t || at >= nextT) continue;
+        if (s.cancelledAt && Date.parse(s.cancelledAt) <= at) continue;
+        const b = bar(s.symbol);
+        // a recorded price outside the day's real high/low is not a real fill: fall back to the next open
+        if (b && (s.fillPrice < b.l * 0.995 || s.fillPrice > b.h * 1.005)) {
+          delete s.fillPrice;
+          delete s.filledAt;
+          continue;
+        }
+        execute(s, s.fillPrice, at);
       }
     for (const s of states)
       if (active(s) && s.type === "market" && !s.fillPrice && Date.parse(s.placedAt) < t) {
@@ -264,7 +309,7 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
       const b = bar(sym);
       if (b) lastPx.set(sym, b.c);
     }
-    if (t + 7 * 3600e3 < firstPlaced) continue;
+    if (t + 6.5 * 3600e3 <= firstPlaced) continue;
     const bb = bar(BENCHMARK)!;
     if (started === null) {
       started = t;
@@ -275,6 +320,8 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
     for (const [sym, p] of pos) eq += p.qty * (lastPx.get(sym) ?? p.avg) * multiplier(sym);
     curve.push({ t, equity: eq, bench: benchQty * bb.c });
   }
+
+  for (const s of states) if (s.status === "pending" && s.cancelledAt) s.status = "cancelled";
 
   // Live marks
   const positions: Position[] = [];
@@ -318,7 +365,7 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
       openedAt: p.openedAt,
     });
   }
-  positions.forEach((p) => (p.weight = Math.abs(p.value) / equity));
+  positions.forEach((p) => (p.weight = equity > 0 ? Math.abs(p.value) / equity : 0));
   positions.sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
 
   const bench = bars[BENCHMARK];
@@ -350,6 +397,3 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
   };
 }
 
-function emptyBars(name: string): Bars {
-  return { t: [], o: [], h: [], l: [], c: [], last: 0, prevClose: 0, lastTime: 0, name, marketState: "closed" };
-}

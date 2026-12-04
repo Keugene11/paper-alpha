@@ -67,9 +67,12 @@ export default function PriceChart({
     if (cache[r]) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/series?range=${r}${symbol ? `&symbol=${encodeURIComponent(symbol)}` : ""}${fund ? `&fund=${fund}` : ""}`);
-      const d = (await res.json()) as ChartData;
-      setCache((c) => ({ ...c, [r]: d }));
+      const res = await fetch(`/api/series?range=${r}${symbol ? `&symbol=${encodeURIComponent(symbol)}` : ""}${fund ? `&fund=${encodeURIComponent(fund)}` : ""}`);
+      const d = (await res.json().catch(() => null)) as ChartData | null;
+      // A failed fetch (rate limit, Yahoo down) must not crash the chart: keep the current view; clicking again retries.
+      if (res.ok && d && Array.isArray(d.points)) setCache((c) => ({ ...c, [r]: d }));
+    } catch {
+      // network error: same as above
     } finally {
       setLoading(false);
     }

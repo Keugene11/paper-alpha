@@ -1,17 +1,54 @@
 #!/usr/bin/env bash
-# Paper Alpha daily session (weekdays 4:30pm ET): Opus Claude Code run on the subscription (not the API)
-# that reviews the book, trades, journals, pushes and deploys. Prompt: scripts/daily.md.
-# First the eleven quant funds rebalance by pure rules (scripts/quant.ts, no LLM tokens), then
-# scripts/justify.ts writes the public "why" for each new quant trade.
-# Scheduled by Windows Task Scheduler (task "PaperAlphaDaily"). Run by hand: bash scripts/daily.sh
-set -e
+# Paper Alpha daily session (weekdays 4:30pm ET), scheduled by Windows Task Scheduler (task "PaperAlphaDaily").
+#   1. quant funds rebalance by pure rules (scripts/quant.ts, no LLM)
+#   2. scripts/justify.ts writes the public "why" for new quant trades (Sonnet, WebSearch only)
+#   3. Opus runs Claude's Book (prompt: scripts/daily.md) with a tight tool allowlist: it reads the web,
+#      so it can only touch data/ and scripts/.cache/ and run the trading scripts. No git, no deploy.
+#   4. this script builds, commits data/, pushes, and deploys the pushed commit from a clean checkout.
+# Run by hand: bash scripts/daily.sh
+#
+# Auth: unattended runs need a long-lived token. Create one with `claude setup-token` and save it (one line)
+# to ~/.config/paper-alpha/claude-token. Without it the run falls back to the interactive login, which expires.
+set -uo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p scripts/logs
-LOG="scripts/logs/$(date +%F).log"
-git pull --rebase --autostash -q || true
-npx tsx scripts/quant.ts >"scripts/logs/$(date +%F)-quant.log" 2>&1 || true
-# Written justification for each new quant trade (Sonnet, subscription, WebSearch only).
-npx tsx scripts/justify.ts >>"scripts/logs/$(date +%F)-quant.log" 2>&1 || true
-"$HOME/.local/bin/claude.exe" -p "Today is $(date +%F). $(cat scripts/daily.md)" \
-  --model opus --dangerously-skip-permissions >"$LOG" 2>&1
-tail -6 "$LOG"
+mkdir -p scripts/logs scripts/.cache
+D=$(date +%F)
+LOG="scripts/logs/$D.log"
+QLOG="scripts/logs/$D-quant.log"
+log() { echo "[$(date +%T)] $*" >>"$LOG"; }
+
+TOKEN_FILE="$HOME/.config/paper-alpha/claude-token"
+if [ -f "$TOKEN_FILE" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(tr -d '\r\n' <"$TOKEN_FILE")"; else log "WARN no $TOKEN_FILE; using interactive login (expires)"; fi
+
+git pull --rebase --autostash -q || log "WARN git pull failed"
+npx tsx scripts/quant.ts >"$QLOG" 2>&1 || log "WARN quant.ts exited non-zero (see $QLOG)"
+npx tsx scripts/justify.ts >>"$QLOG" 2>&1 || log "WARN justify.ts exited non-zero"
+
+ALLOW=(
+  "Read(./**)" "Glob" "Grep" "WebSearch" "WebFetch"
+  "Edit(./data/**)" "Edit(./scripts/.cache/**)"
+  "Bash(npx tsx scripts/replay.ts:*)" "Bash(node scripts/trade.mjs:*)" "Bash(node scripts/chain.mjs:*)"
+  "Bash(pnpm build)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)"
+)
+"$HOME/.local/bin/claude.exe" -p "Today is $D. $(cat scripts/daily.md)" --model opus \
+  --permission-mode dontAsk --allowedTools "${ALLOW[@]}" >>"$LOG" 2>&1 || log "WARN claude exited non-zero"
+
+# Ship: only data/ is committed, and only if the site still builds.
+if ! pnpm build >"scripts/logs/$D-build.log" 2>&1; then
+  log "BUILD FAILED; nothing committed or deployed (see $D-build.log)"
+  exit 1
+fi
+git add data
+if git diff --cached --quiet; then log "no data changes"; exit 0; fi
+TITLE=$(node -e 'const j=require("./data/journal.json");const e=j[j.length-1];process.stdout.write(e&&e.date===process.argv[1]?e.title:"quant funds")' "$D")
+git commit -q -m "$D: $TITLE" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- data || { log "commit failed"; exit 1; }
+for i in 1 2 3; do git push -q && break; log "push rejected, rebasing"; git pull --rebase --autostash -q; done
+
+# Deploy exactly what was pushed (never the shared working tree, which may hold other sessions' edits).
+git fetch -q origin
+WT="${TEMP:-/tmp}/pa-dep-$RANDOM"
+if git worktree add --detach -q "$WT" origin/main && cp -r .vercel "$WT/"; then
+  (cd "$WT" && vercel deploy --prod --yes) >>"$LOG" 2>&1 && log "deployed" || log "DEPLOY FAILED"
+fi
+rm -rf "$WT"; git worktree prune
+tail -8 "$LOG"
