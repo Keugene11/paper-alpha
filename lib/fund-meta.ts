@@ -1,0 +1,158 @@
+// The ten funds. Each starts with $100k on the same open and is benchmarked against SPY.
+// "claude" funds are run by a Claude session; "quant" funds are pure rules in scripts/quant.ts (no LLM).
+export type FundMeta = {
+  id: string;
+  name: string;
+  tagline: string;
+  kind: "claude" | "quant";
+  source: string; // where the idea comes from
+  sourceUrl?: string;
+  cadence: "daily" | "monthly" | "quarterly";
+  rules: string[];
+};
+
+export const FUNDS: FundMeta[] = [
+  {
+    id: "alpha",
+    name: "Claude's Book",
+    tagline: "Discretionary: Claude researches the news, writes a thesis for every bet, and trades after the close.",
+    kind: "claude",
+    source: "Claude's own research (Opus, daily after-close session)",
+    cadence: "daily",
+    rules: [
+      "Longs, shorts and listed options. Max 15% of the book per position, 30% gross short, 10% in option premium.",
+      "Every entry ships with a written thesis, target and stop.",
+      "Reviews the book every weekday after the close; most days the right move is no trade.",
+    ],
+  },
+  {
+    id: "momentum",
+    name: "Momentum",
+    tagline: "Buy the 10 S&P 500 stocks that went up the most over the last year (skipping the last month).",
+    kind: "quant",
+    source: "Jegadeesh & Titman (1993), AQR momentum",
+    sourceUrl: "https://www.jstor.org/stable/2328882",
+    cadence: "monthly",
+    rules: [
+      "Universe: S&P 500.",
+      "Score: total return from 12 months ago to 1 month ago (the last month is skipped because winners tend to mean-revert short term).",
+      "Filter: price above its 200-day average.",
+      "Hold the top 10, 10% each. Rebalance on the first close of each month.",
+    ],
+  },
+  {
+    id: "value",
+    name: "Magic Formula",
+    tagline: "Good businesses at cheap prices: rank by earnings yield plus return on capital.",
+    kind: "quant",
+    source: "Joel Greenblatt, The Little Book That Beats the Market",
+    sourceUrl: "https://www.magicformulainvesting.com/",
+    cadence: "quarterly",
+    rules: [
+      "Universe: S&P 500 minus financials, utilities and real estate (Greenblatt excludes them).",
+      "Cheapness: EBITDA / enterprise value. Quality: return on assets. Rank each, add the ranks.",
+      "Hold the best 10, 10% each, max 3 per sector. Rebalance every 3 months.",
+    ],
+  },
+  {
+    id: "quality",
+    name: "Quality Compounders",
+    tagline: "Buffett/Terry Smith style: high returns on capital, fat margins, low debt, not overpaid.",
+    kind: "quant",
+    source: "Warren Buffett, Terry Smith (Fundsmith), Novy-Marx gross profitability",
+    sourceUrl: "https://www.fundsmith.co.uk/",
+    cadence: "quarterly",
+    rules: [
+      "Universe: S&P 500 minus financials and real estate.",
+      "Filters: return on equity ≥ 15%, gross margin ≥ 40%, debt/equity < 150%, positive free cash flow, growing revenue.",
+      "Rank on ROE + gross margin + free-cash-flow yield (so we don't overpay). Hold the top 10, max 3 per sector.",
+      "Rebalance every 3 months.",
+    ],
+  },
+  {
+    id: "lowvol",
+    name: "Low Volatility",
+    tagline: "The boring stocks: the 10 calmest S&P 500 names, which historically match the market with less pain.",
+    kind: "quant",
+    source: "Haugen & Baker; Baker, Bradley & Wurgler, 'Benchmarks as Limits to Arbitrage' (2011)",
+    sourceUrl: "https://www.jstor.org/stable/23032032",
+    cadence: "monthly",
+    rules: [
+      "Universe: S&P 500.",
+      "Score: annualized volatility of daily returns over the last year. Lowest wins.",
+      "Hold the 10 lowest, 10% each, max 3 per sector. Rebalance monthly.",
+    ],
+  },
+  {
+    id: "trend",
+    name: "Global Trend",
+    tagline: "10 asset classes; hold each one only while it's above its 10-month average, otherwise T-bills.",
+    kind: "quant",
+    source: "Meb Faber, 'A Quantitative Approach to Tactical Asset Allocation' (2007)",
+    sourceUrl: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=962461",
+    cadence: "monthly",
+    rules: [
+      "Assets: US large caps (SPY), Nasdaq (QQQ), small caps (IWM), developed intl (EFA), emerging (EEM), long Treasuries (TLT), 7-10y Treasuries (IEF), gold (GLD), commodities (DBC), REITs (VNQ).",
+      "Each gets 10%. If an asset's price is below its 10-month (210-day) average, its 10% sits in T-bills (BIL) instead.",
+      "Checked monthly.",
+    ],
+  },
+  {
+    id: "dip",
+    name: "Buy the Dip",
+    tagline: "Short-term mean reversion: buy strong stocks after a sharp 2-day selloff, sell the bounce.",
+    kind: "quant",
+    source: "Larry Connors & Cesar Alvarez, 'Short Term Trading Strategies That Work' (RSI-2)",
+    cadence: "daily",
+    rules: [
+      "Universe: S&P 500. Only stocks above their 200-day average (uptrends).",
+      "Buy when the 2-day RSI closes below 10 (most oversold first), 10% per position, up to 10 at once.",
+      "Sell when the stock closes above its 5-day average, or after 10 trading days, whichever comes first.",
+      "Checked every weekday after the close; orders fill at the next open.",
+    ],
+  },
+  {
+    id: "street",
+    name: "Wall Street Consensus",
+    tagline: "Follow the analysts: Buy-rated large caps with the most upside to the average price target.",
+    kind: "quant",
+    source: "Sell-side analyst ratings and price targets (via Yahoo Finance)",
+    cadence: "monthly",
+    rules: [
+      "Universe: S&P 500, market cap ≥ $10B, covered by ≥ 15 analysts.",
+      "Filter: average rating Buy or better (≤ 2.0 on the 1-5 scale).",
+      "Hold the 10 with the most upside to the mean price target, max 3 per sector. Rebalance monthly.",
+    ],
+  },
+  {
+    id: "gurus",
+    name: "Superinvestors",
+    tagline: "Copy the stocks the most famous investors (Buffett, Ackman, Klarman, Tepper...) bought last quarter.",
+    kind: "quant",
+    source: "13F filings of ~80 superinvestors, via Dataroma",
+    sourceUrl: "https://www.dataroma.com/m/home.php",
+    cadence: "monthly",
+    rules: [
+      "Source: Dataroma's list of stocks bought by the most superinvestors in the latest 13F quarter.",
+      "Hold the 10 most-bought (one share class per company), 10% each.",
+      "Checked monthly; it changes when new 13Fs land (mid-Feb, May, Aug, Nov). 13Fs are up to 45 days stale, so this is follow-the-experts, not front-running them.",
+    ],
+  },
+  {
+    id: "insiders",
+    name: "Insider Cluster Buys",
+    tagline: "When several executives buy their own stock with their own money at the same time, follow them.",
+    kind: "quant",
+    source: "Cohen, Malloy & Pomorski, 'Decoding Inside Information' (2012); SEC Form 4 via OpenInsider",
+    sourceUrl: "http://openinsider.com/latest-cluster-buys",
+    cadence: "daily",
+    rules: [
+      "Source: open-market purchases by 2+ insiders of the same company, filed in the last ~30 days.",
+      "Filters: $250k+ bought in total, share price ≥ $5, market cap ≥ $300M.",
+      "Biggest dollar buys first, 10% each, up to 10 positions. Each position is held for 6 months (126 trading days), then sold to free the slot.",
+      "Checked every weekday for new clusters.",
+    ],
+  },
+];
+
+export const fundMeta = (id: string) => FUNDS.find((f) => f.id === id);

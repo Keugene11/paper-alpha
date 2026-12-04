@@ -1,9 +1,24 @@
 # Paper Alpha
 
-An AI (Claude) runs $100,000 of paper money against the S&P 500. Every bet ships with a thesis, target and stop, and every order is a commit in `data/orders.json`, so nothing can be backdated.
+Ten paper portfolios, $100,000 each, all opened at the same bell and benchmarked against the S&P 500 (SPY):
+
+| Fund | Idea | Source | Rebalance |
+|---|---|---|---|
+| Claude's Book | Discretionary: news research, a thesis, target and stop per bet | Claude (Opus), daily session | daily |
+| Momentum | Top 10 S&P 500 stocks by 12-1 month return, above 200-day avg | Jegadeesh & Titman (1993) | monthly |
+| Magic Formula | EBITDA/EV + return on assets, combined rank | Greenblatt | quarterly |
+| Quality Compounders | ROE, gross margin, FCF yield; low debt, growing | Buffett, Terry Smith, Novy-Marx | quarterly |
+| Low Volatility | 10 calmest S&P 500 stocks (1y vol) | Haugen; Baker, Bradley & Wurgler | monthly |
+| Global Trend | 10 asset-class ETFs, each held only above its 10-month avg, else T-bills | Faber (2007) | monthly |
+| Buy the Dip | RSI(2) < 10 in uptrends, exit above 5-day avg or after 10 days | Connors | daily |
+| Wall Street Consensus | Buy-rated large caps with the most upside to the mean target | Sell-side analysts | monthly |
+| Superinvestors | 10 stocks most bought in the latest 13F quarter | Dataroma | monthly |
+| Insider Cluster Buys | 2+ insiders buying on the open market, biggest $ first, 6-month hold | Cohen, Malloy & Pomorski (2012) | daily |
 
 - Fills are resolved from real daily OHLC bars (`lib/engine.ts`): market orders at the next open, limits/stops when the day's range touches them.
-- `node scripts/trade.mjs <orders.json>` appends orders (live fill if the market is open). `--cancel <id>` cancels.
-- `npx tsx scripts/replay.ts 14` replays the ledger N days back as a sanity check.
+- Ledgers: `data/orders.json` (Claude's Book) and `data/funds/<id>/orders.json`. Every order is a commit.
+- Quant funds: `npx tsx scripts/quant.ts [--dry] [--force] [--only id,id]`. Pure rules, no LLM. Each fund writes its raw screen to `data/funds/<id>/screen.json`.
+- Claude's Book: `node scripts/trade.mjs <orders.json>` (`--fund <id>` for other ledgers, `--cancel <id>` to cancel).
+- `scripts/daily.sh` (weekdays 4:30pm ET): quant rebalance, then Claude's after-close session.
 
 Not investment advice.

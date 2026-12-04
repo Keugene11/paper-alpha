@@ -1,0 +1,235 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Top of the momentum screen",
+  "columns": [
+    "12-1m return",
+    "Above 200d avg"
+  ],
+  "rows": [
+    {
+      "symbol": "MRNA",
+      "name": "Moderna",
+      "cells": [
+        "+849.5%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk",
+      "cells": [
+        "+462.7%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "cells": [
+        "+257.5%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DELL",
+      "name": "Dell Technologies",
+      "cells": [
+        "+203.6%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "HPE",
+      "name": "Hewlett Packard Enterprise",
+      "cells": [
+        "+146.6%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "OKTA",
+      "name": "Okta, Inc.",
+      "cells": [
+        "+131.7%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology",
+      "cells": [
+        "+128.6%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices",
+      "cells": [
+        "+124.8%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum",
+      "cells": [
+        "+124.6%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MPC",
+      "name": "Marathon Petroleum",
+      "cells": [
+        "+124.3%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "VLO",
+      "name": "Valero Energy",
+      "cells": [
+        "+120.3%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "WDC",
+      "name": "Western Digital",
+      "cells": [
+        "+117.5%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BE",
+      "name": "Bloom Energy",
+      "cells": [
+        "+103.8%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "PSX",
+      "name": "Phillips 66",
+      "cells": [
+        "+101.8%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "CRL",
+      "name": "Charles River Laboratories",
+      "cells": [
+        "+101.3%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation",
+      "cells": [
+        "+93.1%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike",
+      "cells": [
+        "+89.5%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ILMN",
+      "name": "Illumina, Inc.",
+      "cells": [
+        "+86.8%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology",
+      "cells": [
+        "+85.4%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks",
+      "cells": [
+        "+84.4%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TXN",
+      "name": "Texas Instruments",
+      "cells": [
+        "+82.2%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "VTRS",
+      "name": "Viatris",
+      "cells": [
+        "+80.8%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TRGP",
+      "name": "Targa Resources",
+      "cells": [
+        "+77.1%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TGT",
+      "name": "Target Corporation",
+      "cells": [
+        "+75.4%",
+        "yes"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HUM",
+      "name": "Humana",
+      "cells": [
+        "+75.0%",
+        "yes"
+      ],
+      "picked": false
+    }
+  ]
+}

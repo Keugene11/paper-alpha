@@ -1,0 +1,19 @@
+[
+  {
+    "date": "2026-12-04",
+    "title": "Opening the book",
+    "body": [
+      "Equity $100,000. The screen picked 10 positions; market orders fill at the next open.",
+      "Buy BRK-B: 1-year volatility 15.1% (#1 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
+      "Buy FE: 1-year volatility 16.0% (#2 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities.",
+      "Buy EVRG: 1-year volatility 16.0% (#3 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities.",
+      "Buy ATO: 1-year volatility 16.0% (#4 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities.",
+      "Buy L: 1-year volatility 16.2% (#5 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
+      "Buy REG: 1-year volatility 16.3% (#6 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate.",
+      "Buy FRT: 1-year volatility 16.5% (#7 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate.",
+      "Buy O: 1-year volatility 17.0% (#10 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate.",
+      "Buy AFL: 1-year volatility 17.0% (#11 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
+      "Buy KO: 1-year volatility 18.9% (#25 calmest of 498; the S&P 500 itself runs ~15-20%). Consumer Staples."
+    ]
+  }
+]

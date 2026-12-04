@@ -2,9 +2,12 @@
 // Order ids and placedAt are stamped here. Market orders placed during regular hours
 // fill immediately at the live price; otherwise they fill at the next open.
 // Cancel: node scripts/trade.mjs --cancel <id>
+// Other funds: add --fund <id> (default: alpha = Claude's Book, data/orders.json).
 import { readFileSync, writeFileSync } from "node:fs";
 
-const LEDGER = new URL("../data/orders.json", import.meta.url);
+const fi = process.argv.indexOf("--fund");
+const FUND = fi > 0 ? process.argv.splice(fi, 2)[1] : "alpha";
+const LEDGER = new URL(FUND === "alpha" ? "../data/orders.json" : `../data/funds/${FUND}/orders.json`, import.meta.url);
 const ledger = JSON.parse(readFileSync(LEDGER, "utf8"));
 const now = new Date();
 

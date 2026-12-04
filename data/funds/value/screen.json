@@ -1,0 +1,261 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Magic Formula ranking",
+  "columns": [
+    "EBITDA/EV",
+    "ROA",
+    "Fwd P/E"
+  ],
+  "rows": [
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk",
+      "cells": [
+        "19.3%",
+        "68.3%",
+        "2.9"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "VLO",
+      "name": "Valero Energy",
+      "cells": [
+        "20.0%",
+        "17.7%",
+        "7.2"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "cells": [
+        "13.2%",
+        "44.6%",
+        "3.7"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "DECK",
+      "name": "Deckers Brands",
+      "cells": [
+        "13.7%",
+        "21.3%",
+        "9.9"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation",
+      "cells": [
+        "32.8%",
+        "14.1%",
+        "7.8"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NEM",
+      "name": "Newmont",
+      "cells": [
+        "15.7%",
+        "16.4%",
+        "11.4"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "LULU",
+      "name": "Lululemon Athletica",
+      "cells": [
+        "19.6%",
+        "14.4%",
+        "12.2"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "cells": [
+        "11.5%",
+        "20.1%",
+        "7.9"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MPC",
+      "name": "Marathon Petroleum",
+      "cells": [
+        "18.3%",
+        "13.8%",
+        "6.6"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "CF",
+      "name": "CF Industries",
+      "cells": [
+        "18.3%",
+        "12.6%",
+        "10.1"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "EOG",
+      "name": "EOG Resources",
+      "cells": [
+        "20.0%",
+        "11.9%",
+        "8.8"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "INCY",
+      "name": "Incyte",
+      "cells": [
+        "10.1%",
+        "17.8%",
+        "13.5"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Supermicro",
+      "cells": [
+        "19.3%",
+        "11.2%",
+        "3.7"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MO",
+      "name": "Altria",
+      "cells": [
+        "8.6%",
+        "22.7%",
+        "13.0"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FOX",
+      "name": "Fox Corporation (Class B)",
+      "cells": [
+        "15.5%",
+        "10.9%",
+        "12.6"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ZTS",
+      "name": "Zoetis",
+      "cells": [
+        "10.2%",
+        "14.9%",
+        "12.4"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FOXA",
+      "name": "Fox Corporation (Class A)",
+      "cells": [
+        "14.1%",
+        "10.9%",
+        "12.6"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings",
+      "cells": [
+        "8.5%",
+        "20.3%",
+        "12.1"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NVR",
+      "name": "NVR, Inc.",
+      "cells": [
+        "9.5%",
+        "15.1%",
+        "16.3"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CTSH",
+      "name": "Cognizant",
+      "cells": [
+        "13.9%",
+        "10.8%",
+        "10.3"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PSX",
+      "name": "Phillips 66",
+      "cells": [
+        "13.8%",
+        "10.6%",
+        "8.1"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HCA",
+      "name": "HCA Healthcare",
+      "cells": [
+        "10.4%",
+        "12.2%",
+        "14.8"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "IT",
+      "name": "Gartner",
+      "cells": [
+        "10.6%",
+        "11.3%",
+        "11.1"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "COP",
+      "name": "ConocoPhillips",
+      "cells": [
+        "17.0%",
+        "9.0%",
+        "12.1"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HAS",
+      "name": "Hasbro",
+      "cells": [
+        "8.6%",
+        "14.9%",
+        "16.0"
+      ],
+      "picked": false
+    }
+  ]
+}

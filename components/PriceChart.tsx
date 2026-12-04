@@ -36,6 +36,7 @@ export default function PriceChart({
   levels = [],
   compare = false,
   height = 300,
+  fund,
 }: {
   initial: ChartData;
   initialRange?: Range;
@@ -44,6 +45,7 @@ export default function PriceChart({
   levels?: Level[];
   compare?: boolean;
   height?: number;
+  fund?: string;
 }) {
   const [range, setRange] = useState<Range>(initialRange);
   const [cache, setCache] = useState<Partial<Record<Range, ChartData>>>({ [initialRange]: initial });
@@ -65,7 +67,7 @@ export default function PriceChart({
     if (cache[r]) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/series?range=${r}${symbol ? `&symbol=${encodeURIComponent(symbol)}` : ""}`);
+      const res = await fetch(`/api/series?range=${r}${symbol ? `&symbol=${encodeURIComponent(symbol)}` : ""}${fund ? `&fund=${fund}` : ""}`);
       const d = (await res.json()) as ChartData;
       setCache((c) => ({ ...c, [r]: d }));
     } finally {

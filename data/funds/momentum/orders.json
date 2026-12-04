@@ -1,0 +1,92 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "MRNA",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +849.5%, #1 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "DELL",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +203.6%, #4 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "HPE",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +146.6%, #5 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "OKTA",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +131.7%, #6 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "AMD",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +124.8%, #8 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "MPC",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +124.3%, #10 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "VLO",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +120.3%, #11 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "BE",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +103.8%, #13 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "009",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "PSX",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +101.8%, #14 of 498 in the S&P 500, and above its 200-day average."
+  },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T08:45:27.722Z",
+    "type": "market",
+    "symbol": "CRL",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "12-1 month return +101.3%, #15 of 498 in the S&P 500, and above its 200-day average."
+  }
+]

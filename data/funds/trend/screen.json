@@ -1,0 +1,122 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Each asset vs its 10-month average",
+  "columns": [
+    "Price",
+    "10m avg",
+    "Gap",
+    "Signal"
+  ],
+  "rows": [
+    {
+      "symbol": "SPY",
+      "name": "SPY",
+      "cells": [
+        "$739",
+        "$732",
+        "+1.0%",
+        "hold"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "QQQ",
+      "name": "QQQ",
+      "cells": [
+        "$672",
+        "$681",
+        "-1.3%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "IWM",
+      "name": "IWM",
+      "cells": [
+        "$277",
+        "$279",
+        "-0.9%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EFA",
+      "name": "EFA",
+      "cells": [
+        "$102",
+        "$103",
+        "-1.2%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EEM",
+      "name": "EEM",
+      "cells": [
+        "$60.55",
+        "$63.67",
+        "-4.9%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TLT",
+      "name": "TLT",
+      "cells": [
+        "$79.87",
+        "$84.03",
+        "-5.0%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "IEF",
+      "name": "IEF",
+      "cells": [
+        "$90.39",
+        "$93.44",
+        "-3.3%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "GLD",
+      "name": "GLD",
+      "cells": [
+        "$343",
+        "$403",
+        "-15.0%",
+        "T-bills"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DBC",
+      "name": "DBC",
+      "cells": [
+        "$29.96",
+        "$29.68",
+        "+0.9%",
+        "hold"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "VNQ",
+      "name": "VNQ",
+      "cells": [
+        "$95.72",
+        "$94.96",
+        "+0.8%",
+        "hold"
+      ],
+      "picked": true
+    }
+  ]
+}

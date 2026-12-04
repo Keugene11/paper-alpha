@@ -1,4 +1,4 @@
-You are the portfolio manager of Paper Alpha (this repo): $100k of paper money that you, Claude, run against SPY. Today's after-close session. Work in this repo only, and keep token use lean (no subagents).
+You are the portfolio manager of Claude's Book in Paper Alpha (this repo): $100k of paper money that you, Claude, run against SPY. The site is a leaderboard of 10 funds; the other nine are rule-based quant funds already rebalanced by `scripts/quant.ts` before this session (log: `scripts/logs/<date>-quant.log`). Don't trade them; you may glance at the leaderboard to see how your book compares. Today's after-close session. Work in this repo only, and keep token use lean (no subagents).
 
 1. **State.** Run `npx tsx scripts/replay.ts 0` to see equity, fills, positions, stops and the curve. Read `data/orders.json` (theses) and the last 2 entries of `data/journal.json`.
 2. **Research (≤15 web searches).** Today's market moves and why. News on each holding and each pending limit. Upcoming catalysts (earnings, Fed, CPI) in the next 5 trading days. Check whether any thesis is broken or any target is hit.

@@ -11,6 +11,7 @@ export default function Header({ book }: { book: Book }) {
           <span className="logo">α</span>
           <h1>Paper Alpha</h1>
         </Link>
+        <nav className="head-nav"><Link href="/">Leaderboard</Link><Link href="/f/alpha">Claude&apos;s Book</Link></nav>
         <div className="head-right">
           <span className={`badge ${book.marketState}`}>
             <span className="live" /> Market {book.marketState} · {when(book.asOf)}

@@ -1,0 +1,53 @@
+// Every fund's ledger, journal and latest screen, imported statically so Vercel bundles them.
+import { computeBook, prepare, type Order, type Book } from "./engine";
+import { FUNDS, type FundMeta } from "./fund-meta";
+import alphaOrders from "@/data/orders.json";
+import alphaJournal from "@/data/journal.json";
+import momentumO from "@/data/funds/momentum/orders.json";
+import momentumJ from "@/data/funds/momentum/journal.json";
+import momentumS from "@/data/funds/momentum/screen.json";
+import valueO from "@/data/funds/value/orders.json";
+import valueJ from "@/data/funds/value/journal.json";
+import valueS from "@/data/funds/value/screen.json";
+import qualityO from "@/data/funds/quality/orders.json";
+import qualityJ from "@/data/funds/quality/journal.json";
+import qualityS from "@/data/funds/quality/screen.json";
+import lowvolO from "@/data/funds/lowvol/orders.json";
+import lowvolJ from "@/data/funds/lowvol/journal.json";
+import lowvolS from "@/data/funds/lowvol/screen.json";
+import trendO from "@/data/funds/trend/orders.json";
+import trendJ from "@/data/funds/trend/journal.json";
+import trendS from "@/data/funds/trend/screen.json";
+import dipO from "@/data/funds/dip/orders.json";
+import dipJ from "@/data/funds/dip/journal.json";
+import dipS from "@/data/funds/dip/screen.json";
+import streetO from "@/data/funds/street/orders.json";
+import streetJ from "@/data/funds/street/journal.json";
+import streetS from "@/data/funds/street/screen.json";
+import gurusO from "@/data/funds/gurus/orders.json";
+import gurusJ from "@/data/funds/gurus/journal.json";
+import gurusS from "@/data/funds/gurus/screen.json";
+import insidersO from "@/data/funds/insiders/orders.json";
+import insidersJ from "@/data/funds/insiders/journal.json";
+import insidersS from "@/data/funds/insiders/screen.json";
+
+export type Journal = { date: string; title: string; body: string[] }[];
+export type Screen = { asOf: string; title: string; columns: string[]; rows: { symbol: string; name: string; cells: string[]; picked: boolean }[] };
+type Data = { orders: Order[]; journal: Journal; screen?: Screen };
+
+const DATA: Record<string, Data> = {
+  alpha: { orders: alphaOrders as Order[], journal: alphaJournal as Journal },
+  momentum: { orders: momentumO as Order[], journal: momentumJ as Journal, screen: momentumS as Screen },
+  value: { orders: valueO as Order[], journal: valueJ as Journal, screen: valueS as Screen },
+  quality: { orders: qualityO as Order[], journal: qualityJ as Journal, screen: qualityS as Screen },
+  lowvol: { orders: lowvolO as Order[], journal: lowvolJ as Journal, screen: lowvolS as Screen },
+  trend: { orders: trendO as Order[], journal: trendJ as Journal, screen: trendS as Screen },
+  dip: { orders: dipO as Order[], journal: dipJ as Journal, screen: dipS as Screen },
+  street: { orders: streetO as Order[], journal: streetJ as Journal, screen: streetS as Screen },
+  gurus: { orders: gurusO as Order[], journal: gurusJ as Journal, screen: gurusS as Screen },
+  insiders: { orders: insidersO as Order[], journal: insidersJ as Journal, screen: insidersS as Screen },
+};
+
+export { FUNDS, type FundMeta };
+export const fundData = (id: string): Data | undefined => DATA[id];
+export const fundBook = (id: string): Promise<Book> => computeBook(prepare(DATA[id]?.orders ?? []));

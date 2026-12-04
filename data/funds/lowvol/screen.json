@@ -1,0 +1,235 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Calmest S&P 500 stocks",
+  "columns": [
+    "1y volatility",
+    "Sector"
+  ],
+  "rows": [
+    {
+      "symbol": "BRK-B",
+      "name": "Berkshire Hathaway",
+      "cells": [
+        "15.1%",
+        "Financials"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "FE",
+      "name": "FirstEnergy",
+      "cells": [
+        "16.0%",
+        "Utilities"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "EVRG",
+      "name": "Evergy",
+      "cells": [
+        "16.0%",
+        "Utilities"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "ATO",
+      "name": "Atmos Energy",
+      "cells": [
+        "16.0%",
+        "Utilities"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "L",
+      "name": "Loews Corporation",
+      "cells": [
+        "16.2%",
+        "Financials"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "REG",
+      "name": "Regency Centers",
+      "cells": [
+        "16.3%",
+        "Real Estate"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "FRT",
+      "name": "Federal Realty Investment Trust",
+      "cells": [
+        "16.5%",
+        "Real Estate"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "DUK",
+      "name": "Duke Energy",
+      "cells": [
+        "16.6%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "WEC",
+      "name": "WEC Energy Group",
+      "cells": [
+        "17.0%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "O",
+      "name": "Realty Income",
+      "cells": [
+        "17.0%",
+        "Real Estate"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AFL",
+      "name": "Aflac",
+      "cells": [
+        "17.0%",
+        "Financials"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "CMS",
+      "name": "CMS Energy",
+      "cells": [
+        "17.4%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "LNT",
+      "name": "Alliant Energy",
+      "cells": [
+        "17.4%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AEE",
+      "name": "Ameren",
+      "cells": [
+        "17.4%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ED",
+      "name": "Consolidated Edison",
+      "cells": [
+        "17.6%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PNW",
+      "name": "Pinnacle West Capital",
+      "cells": [
+        "17.6%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DTE",
+      "name": "DTE Energy",
+      "cells": [
+        "17.7%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PPL",
+      "name": "PPL Corporation",
+      "cells": [
+        "17.9%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SO",
+      "name": "Southern Company",
+      "cells": [
+        "17.9%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NI",
+      "name": "NiSource",
+      "cells": [
+        "18.0%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "KIM",
+      "name": "Kimco Realty",
+      "cells": [
+        "18.2%",
+        "Real Estate"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CNP",
+      "name": "CenterPoint Energy",
+      "cells": [
+        "18.3%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AEP",
+      "name": "American Electric Power",
+      "cells": [
+        "18.4%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PEG",
+      "name": "Public Service Enterprise Group",
+      "cells": [
+        "18.6%",
+        "Utilities"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "KO",
+      "name": "Coca-Cola Company (The)",
+      "cells": [
+        "18.9%",
+        "Consumer Staples"
+      ],
+      "picked": true
+    }
+  ]
+}

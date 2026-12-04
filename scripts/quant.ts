@@ -1,0 +1,400 @@
+// Runs the nine quant funds (everything except Claude's Book). Pure rules, no LLM.
+// Run after the close (daily.sh does it); market orders fill at the next open.
+//   npx tsx scripts/quant.ts            run every fund that's due
+//   npx tsx scripts/quant.ts --dry      print what it would trade, write nothing
+//   npx tsx scripts/quant.ts --force    ignore the rebalance calendar
+//   npx tsx scripts/quant.ts --only momentum,dip
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { computeBook, type Order, type Position } from "../lib/engine";
+import { FUNDS, type FundMeta } from "../lib/fund-meta";
+import * as M from "./lib/market";
+
+const args = process.argv.slice(2);
+const DRY = args.includes("--dry");
+const FORCE = args.includes("--force");
+const ONLY = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
+const ROOT = process.cwd();
+const nyDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+const TODAY = nyDate(Date.now());
+const pctf = (x: number, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
+const usd = (x: number) => "$" + x.toLocaleString("en-US", { maximumFractionDigits: x < 100 ? 2 : 0 });
+const bn = (x: number) => (x >= 1e9 ? `$${(x / 1e9).toFixed(1)}B` : `$${(x / 1e6).toFixed(0)}M`);
+
+// ---------- ledger files ----------
+const dir = (id: string) => join(ROOT, "data", "funds", id);
+const readJson = <T>(p: string, d: T): T => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : d);
+const writeJson = (p: string, v: unknown) => !DRY && writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
+type State = { lastRebalance?: string; lastRun?: string };
+type Pick = { symbol: string; weight: number; signal: string };
+type Screen = { asOf: string; title: string; columns: string[]; rows: { symbol: string; name: string; cells: string[]; picked: boolean }[] };
+
+function placeOrders(fund: FundMeta, orders: Partial<Order>[], journal: { title: string; body: string[] }) {
+  const p = join(dir(fund.id), "orders.json");
+  const ledger = readJson<Order[]>(p, []);
+  let next = Math.max(0, ...ledger.map((o) => Number(o.id))) + 1;
+  const placedAt = new Date().toISOString();
+  for (const o of orders) ledger.push({ id: String(next++).padStart(3, "0"), placedAt, type: "market", ...o } as Order);
+  writeJson(p, ledger);
+  const jp = join(dir(fund.id), "journal.json");
+  writeJson(jp, [...readJson<unknown[]>(jp, []), { date: TODAY, ...journal }]);
+  for (const o of orders) console.log(`  ${o.side} ${o.symbol} ${o.notional ? usd(o.notional) : o.qty === "all" ? "all" : o.qty}  ${o.reason}`);
+}
+
+function due(fund: FundMeta, st: State) {
+  if (FORCE || !st.lastRebalance) return true;
+  if (fund.cadence === "daily") return true;
+  const [y0, m0] = st.lastRebalance.split("-").map(Number);
+  const [y1, m1] = TODAY.split("-").map(Number);
+  const months = (y1 - y0) * 12 + (m1 - m0);
+  return fund.cadence === "monthly" ? months >= 1 : months >= 3;
+}
+
+// Data-quality gate: only buy symbols whose last month of daily bars is complete (Yahoo's feed for a
+// few tickers, e.g. SNDK in Dec 2026, has blank opens/closes, and the engine can't fill against those).
+const clean = new Map<string, boolean>();
+async function tradeable(sym: string) {
+  if (!clean.has(sym)) {
+    const ok = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1d&range=1mo`, { headers: { "User-Agent": "Mozilla/5.0" } })
+      .then((r) => r.json())
+      .then((j) => {
+        const r = j.chart.result[0], q = r.indicators.quote[0], n = r.timestamp?.length ?? 0;
+        const good = (r.timestamp ?? []).filter((_: number, i: number) => q.open[i] != null && q.close[i] != null).length;
+        return n >= 15 && good >= n - 1;
+      })
+      .catch(() => false);
+    if (!ok) console.log(`  skipping ${sym}: incomplete price data`);
+    clean.set(sym, ok);
+  }
+  return clean.get(sym)!;
+}
+async function takeClean<T extends { symbol: string; sector?: string }>(sorted: T[], n: number, perSector = 3) {
+  const out: T[] = [];
+  const cnt: Record<string, number> = {};
+  for (const x of sorted) {
+    const s = x.sector ?? "?";
+    if ((cnt[s] ?? 0) >= perSector || !(await tradeable(x.symbol))) continue;
+    cnt[s] = (cnt[s] ?? 0) + 1;
+    out.push(x);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+// ---------- target-portfolio funds: sell what dropped out, buy what came in, resize big drifts ----------
+async function rebalance(fund: FundMeta, picks: Pick[], dropWhy: (s: string) => string) {
+  const ledger = readJson<Order[]>(join(dir(fund.id), "orders.json"), []);
+  const book = await computeBook(ledger);
+  if (book.orders.some((o) => o.status === "pending" && o.type === "market")) return void console.log("  orders still waiting to fill; skipping");
+  const eq = book.equity;
+  const held = new Map(book.positions.map((p) => [p.symbol, p]));
+  const want = new Set(picks.map((p) => p.symbol));
+  const sells: Partial<Order>[] = [], buys: Partial<Order>[] = [];
+  for (const [s] of held) if (!want.has(s)) sells.push({ symbol: s, side: "sell", qty: "all", reason: dropWhy(s) });
+  for (const pk of picks) {
+    const target = eq * pk.weight * 0.995;
+    const h = held.get(pk.symbol);
+    if (!h) buys.push({ symbol: pk.symbol, side: "buy", notional: Math.round(target), reason: pk.signal });
+    else if (Math.abs(target - h.value) > target * 0.25) {
+      if (target > h.value) buys.push({ symbol: pk.symbol, side: "buy", notional: Math.round(target - h.value), reason: `Top up to ${(pk.weight * 100).toFixed(0)}% (drifted to ${((h.value / eq) * 100).toFixed(1)}%). ${pk.signal}` });
+      else sells.push({ symbol: pk.symbol, side: "sell", qty: Math.floor(((h.value - target) / h.last) * 1e4) / 1e4, reason: `Trim back to ${(pk.weight * 100).toFixed(0)}% (grew to ${((h.value / eq) * 100).toFixed(1)}%).` });
+    }
+  }
+  const all = [...sells, ...buys];
+  if (!all.length) { console.log("  no changes"); return true; }
+  const first = !ledger.length;
+  placeOrders(fund, all, {
+    title: first ? "Opening the book" : `Rebalance: ${buys.length} buys, ${sells.length} sells`,
+    body: [
+      first
+        ? `Equity ${usd(eq)}. The screen picked ${picks.length} positions; market orders fill at the next open.`
+        : `Equity ${usd(eq)} (${pctf(book.ret)} since inception vs SPY ${pctf(book.benchRet)}). Scheduled ${fund.cadence} rebalance.`,
+      ...all.map((o) => `${o.side === "buy" ? "Buy" : "Sell"} ${o.symbol}: ${o.reason}`),
+    ],
+  });
+  return true;
+}
+
+// ---------- slot funds: per-position exit rules, then fill free slots from a ranked candidate list ----------
+async function slots(fund: FundMeta, cands: Pick[], exit: (p: Position) => string | null, max = 10) {
+  const ledger = readJson<Order[]>(join(dir(fund.id), "orders.json"), []);
+  const book = await computeBook(ledger);
+  if (book.orders.some((o) => o.status === "pending" && o.type === "market")) return void console.log("  orders still waiting to fill; skipping");
+  const sells: Partial<Order>[] = [];
+  for (const p of book.positions) {
+    const why = exit(p);
+    if (why) sells.push({ symbol: p.symbol, side: "sell", qty: "all", reason: why });
+  }
+  const free = max - (book.positions.length - sells.length);
+  const held = new Set(book.positions.map((p) => p.symbol));
+  const buys: Partial<Order>[] = cands
+    .filter((c) => !held.has(c.symbol))
+    .slice(0, Math.max(0, free))
+    .map((c) => ({ symbol: c.symbol, side: "buy", notional: Math.round(book.equity * 0.1 * 0.995), reason: c.signal }));
+  if (!sells.length && !buys.length) { console.log("  no signals"); return true; }
+  placeOrders(fund, [...sells, ...buys], {
+    title: `${buys.length ? `${buys.length} new` : "No new"} position${buys.length === 1 ? "" : "s"}${sells.length ? `, ${sells.length} closed` : ""}`,
+    body: [
+      `Equity ${usd(book.equity)} (${pctf(book.ret)} since inception vs SPY ${pctf(book.benchRet)}). ${book.positions.length - sells.length + buys.length} of ${max} slots in use after these orders.`,
+      ...[...sells, ...buys].map((o) => `${o.side === "buy" ? "Buy" : "Sell"} ${o.symbol}: ${o.reason}`),
+    ],
+  });
+  return true;
+}
+
+// ---------- data ----------
+type Row = M.Member & { d: M.Daily; f?: M.Fundamentals | null };
+let spySessions: number[] = [];
+let universe: Row[] | null = null;
+async function getUniverse(withFundamentals: boolean): Promise<Row[]> {
+  const cache = join(ROOT, "scripts", ".cache");
+  mkdirSync(cache, { recursive: true });
+  const cp = join(cache, `universe-${TODAY}.json`);
+  if (!universe && existsSync(cp)) universe = JSON.parse(readFileSync(cp, "utf8"));
+  if (!universe) {
+    const members = await M.sp500();
+    console.log(`fetching ${members.length} S&P 500 price histories...`);
+    const ds = await M.pool(members, 8, (m) => M.daily(m.symbol));
+    universe = members.map((m, i) => ({ ...m, d: ds[i]! })).filter((r) => r.d && r.d.c.length > 260);
+  }
+  if (withFundamentals && universe.some((r) => r.f === undefined)) {
+    console.log(`fetching fundamentals for ${universe.length} stocks...`);
+    const fs = await M.pool(universe, 6, (r) => (r.f !== undefined ? Promise.resolve(r.f) : M.fundamentals(r.symbol)));
+    universe.forEach((r, i) => (r.f = fs[i]));
+  }
+  writeFileSync(cp, JSON.stringify(universe));
+  return universe;
+}
+const last = (x: number[]) => x[x.length - 1];
+
+function saveScreen(id: string, s: Screen) {
+  writeJson(join(dir(id), "screen.json"), s);
+}
+
+// ---------- strategies ----------
+const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
+  async momentum(f) {
+    const u = await getUniverse(false);
+    const scored = u
+      .map((r) => {
+        const a = r.d.adj, n = a.length;
+        return { ...r, mom: a[n - 22] / a[n - 253] - 1, above: last(r.d.c) > M.sma(r.d.c, 200), px: last(r.d.c) };
+      })
+      .filter((r) => Number.isFinite(r.mom))
+      .sort((a, b) => b.mom - a.mom);
+    const ok = scored.filter((r) => r.above);
+    const picks = await takeClean(ok, 10, 99);
+    const rank = new Map(scored.map((r, i) => [r.symbol, i + 1]));
+    saveScreen(f.id, {
+      asOf: TODAY, title: "Top of the momentum screen", columns: ["12-1m return", "Above 200d avg"],
+      rows: scored.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [pctf(r.mom), r.above ? "yes" : "no"], picked: picks.includes(r) })),
+    });
+    return rebalance(
+      f,
+      picks.map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `12-1 month return ${pctf(r.mom)}, #${rank.get(r.symbol)} of ${scored.length} in the S&P 500, and above its 200-day average.` })),
+      (s) => `Fell out of the top 10 (now #${rank.get(s) ?? "n/a"} on 12-1 month momentum${scored.find((r) => r.symbol === s)?.above === false ? ", and below its 200-day average" : ""}).`
+    );
+  },
+
+  async lowvol(f) {
+    const u = await getUniverse(false);
+    const scored = u.map((r) => ({ ...r, v: M.vol(r.d.adj) })).filter((r) => Number.isFinite(r.v)).sort((a, b) => a.v - b.v);
+    const picks = await takeClean(scored, 10);
+    const rank = new Map(scored.map((r, i) => [r.symbol, i + 1]));
+    saveScreen(f.id, {
+      asOf: TODAY, title: "Calmest S&P 500 stocks", columns: ["1y volatility", "Sector"],
+      rows: scored.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [(r.v * 100).toFixed(1) + "%", r.sector], picked: picks.includes(r) })),
+    });
+    return rebalance(
+      f,
+      picks.map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `1-year volatility ${(r.v * 100).toFixed(1)}% (#${rank.get(r.symbol)} calmest of ${scored.length}; the S&P 500 itself runs ~15-20%). ${r.sector}.` })),
+      (s) => `No longer among the 10 calmest (now #${rank.get(s) ?? "n/a"} by 1-year volatility).`
+    );
+  },
+
+  async value(f) {
+    const u = await getUniverse(true);
+    const ok = u
+      .filter((r) => !["Financials", "Utilities", "Real Estate"].includes(r.sector))
+      .map((r) => ({ ...r, ey: r.f?.ebitda && r.f?.ev && r.f.ev > 0 ? r.f.ebitda / r.f.ev : NaN, roa: r.f?.roa ?? NaN }))
+      .filter((r) => r.ey > 0 && r.roa > 0 && (r.f?.marketCap ?? 0) > 5e9);
+    const rEy = new Map([...ok].sort((a, b) => b.ey - a.ey).map((r, i) => [r.symbol, i + 1]));
+    const rRoa = new Map([...ok].sort((a, b) => b.roa - a.roa).map((r, i) => [r.symbol, i + 1]));
+    const scored = ok.map((r) => ({ ...r, score: rEy.get(r.symbol)! + rRoa.get(r.symbol)! })).sort((a, b) => a.score - b.score);
+    const picks = await takeClean(scored, 10);
+    const rank = new Map(scored.map((r, i) => [r.symbol, i + 1]));
+    saveScreen(f.id, {
+      asOf: TODAY, title: "Magic Formula ranking", columns: ["EBITDA/EV", "ROA", "Fwd P/E"],
+      rows: scored.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [(r.ey * 100).toFixed(1) + "%", (r.roa * 100).toFixed(1) + "%", r.f?.forwardPE ? r.f.forwardPE.toFixed(1) : "—"], picked: picks.includes(r) })),
+    });
+    return rebalance(
+      f,
+      picks.map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `Earnings yield (EBITDA/EV) ${(r.ey * 100).toFixed(1)}% and return on assets ${(r.roa * 100).toFixed(1)}%: #${rank.get(r.symbol)} of ${scored.length} on the combined rank${r.f?.forwardPE ? `, ${r.f.forwardPE.toFixed(1)}x forward earnings` : ""}.` })),
+      (s) => `Dropped out of the top 10 on the combined cheapness + quality rank (now #${rank.get(s) ?? "n/a"}).`
+    );
+  },
+
+  async quality(f) {
+    const u = await getUniverse(true);
+    const ok = u
+      .filter((r) => !["Financials", "Real Estate"].includes(r.sector) && r.f)
+      .map((r) => ({ ...r, fy: r.f!.fcf && r.f!.marketCap ? r.f!.fcf / r.f!.marketCap : NaN }))
+      .filter((r) => (r.f!.roe ?? 0) >= 0.15 && (r.f!.grossMargin ?? 0) >= 0.4 && r.f!.debtToEquity !== undefined && r.f!.debtToEquity < 150 && r.fy > 0 && (r.f!.revenueGrowth ?? -1) > 0);
+    const rk = (key: (r: (typeof ok)[number]) => number) => new Map([...ok].sort((a, b) => key(b) - key(a)).map((r, i) => [r.symbol, i + 1]));
+    const a = rk((r) => r.f!.roe!), b = rk((r) => r.f!.grossMargin!), c = rk((r) => r.fy);
+    const scored = ok.map((r) => ({ ...r, score: a.get(r.symbol)! + b.get(r.symbol)! + c.get(r.symbol)! })).sort((x, y) => x.score - y.score);
+    const picks = await takeClean(scored, 10);
+    const rank = new Map(scored.map((r, i) => [r.symbol, i + 1]));
+    saveScreen(f.id, {
+      asOf: TODAY, title: `Quality ranking (${scored.length} stocks pass the filters)`, columns: ["ROE", "Gross margin", "FCF yield"],
+      rows: scored.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [(r.f!.roe! * 100).toFixed(0) + "%", (r.f!.grossMargin! * 100).toFixed(0) + "%", (r.fy * 100).toFixed(1) + "%"], picked: picks.includes(r) })),
+    });
+    return rebalance(
+      f,
+      picks.map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `ROE ${(r.f!.roe! * 100).toFixed(0)}%, gross margin ${(r.f!.grossMargin! * 100).toFixed(0)}%, free-cash-flow yield ${(r.fy * 100).toFixed(1)}%, debt/equity ${r.f!.debtToEquity!.toFixed(0)}%: #${rank.get(r.symbol)} of ${scored.length} that pass the quality filters.` })),
+      (s) => rank.has(s) ? `Still passes the quality filters but dropped to #${rank.get(s)}.` : "No longer passes the quality filters (ROE, margin, debt, cash flow or growth)."
+    );
+  },
+
+  async street(f) {
+    const u = await getUniverse(true);
+    const scored = u
+      .filter((r) => r.f && (r.f.marketCap ?? 0) >= 1e10 && (r.f.analysts ?? 0) >= 15 && (r.f.recMean ?? 9) <= 2 && r.f.targetMean && r.f.price)
+      .map((r) => ({ ...r, up: r.f!.targetMean! / r.f!.price! - 1 }))
+      .sort((a, b) => b.up - a.up);
+    const picks = await takeClean(scored, 10);
+    const rank = new Map(scored.map((r, i) => [r.symbol, i + 1]));
+    saveScreen(f.id, {
+      asOf: TODAY, title: `Most upside among ${scored.length} Buy-rated large caps`, columns: ["Upside", "Avg rating", "Analysts"],
+      rows: scored.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [pctf(r.up), r.f!.recMean!.toFixed(2), String(r.f!.analysts)], picked: picks.includes(r) })),
+    });
+    return rebalance(
+      f,
+      picks.map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `${r.f!.analysts} analysts, average rating ${r.f!.recMean!.toFixed(2)} (1 = Strong Buy), mean target ${usd(r.f!.targetMean!)} vs ${usd(r.f!.price!)}: ${pctf(r.up)} upside, #${rank.get(r.symbol)} of ${scored.length}.` })),
+      (s) => (rank.has(s) ? `Upside to the analyst target shrank; now #${rank.get(s)}.` : "No longer Buy-rated by enough analysts, or the stock reached its target.")
+    );
+  },
+
+  async trend(f) {
+    const ETFS = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "DBC", "VNQ"];
+    const ds = await M.pool(ETFS, 5, (s) => M.daily(s));
+    const rows = ETFS.map((s, i) => {
+      const c = ds[i]!.c;
+      const ma = M.sma(c, 210);
+      return { symbol: s, px: last(c), ma, gap: last(c) / ma - 1 };
+    });
+    const up = rows.filter((r) => r.gap > 0);
+    const down = rows.filter((r) => r.gap <= 0);
+    saveScreen(f.id, {
+      asOf: TODAY, title: "Each asset vs its 10-month average", columns: ["Price", "10m avg", "Gap", "Signal"],
+      rows: rows.map((r) => ({ symbol: r.symbol, name: r.symbol, cells: [usd(r.px), usd(r.ma), pctf(r.gap), r.gap > 0 ? "hold" : "T-bills"], picked: r.gap > 0 })),
+    });
+    const picks: Pick[] = up.map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `${r.symbol} at ${usd(r.px)} is ${pctf(r.gap)} above its 10-month average (${usd(r.ma)}): uptrend, hold its 10%.` }));
+    if (down.length) picks.push({ symbol: "BIL", weight: 0.1 * down.length, signal: `${down.length} of 10 assets are below their 10-month average (${down.map((r) => r.symbol).join(", ")}), so their ${down.length * 10}% sits in 1-3 month T-bills.` });
+    return rebalance(f, picks, (s) => (s === "BIL" ? "Every asset is back above trend; T-bills no longer needed." : `${s} closed below its 10-month average: out of the uptrend, moving its 10% to T-bills.`));
+  },
+
+  async dip(f) {
+    const u = await getUniverse(false);
+    spySessions = (await M.daily("SPY", "3mo"))!.t;
+    const by = new Map(u.map((r) => [r.symbol, r]));
+    const cands = u
+      .map((r) => ({ ...r, rsi: M.rsi(r.d.c, 2), above: last(r.d.c) > M.sma(r.d.c, 200), px: last(r.d.c) }))
+      .filter((r) => r.above && r.rsi < 10)
+      .sort((a, b) => a.rsi - b.rsi);
+    saveScreen(f.id, {
+      asOf: TODAY, title: `${cands.length} uptrending S&P 500 stocks with 2-day RSI under 10`, columns: ["RSI(2)", "Price", "200d avg"],
+      rows: cands.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [r.rsi.toFixed(1), usd(r.px), usd(M.sma(r.d.c, 200))], picked: false })),
+    });
+    return slots(
+      f,
+      (await takeClean(cands, 10, 99)).map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `2-day RSI ${r.rsi.toFixed(1)} (deeply oversold) while still above its 200-day average (${usd(M.sma(r.d.c, 200))}). Buying the pullback; out on the first close above the 5-day average or after 10 days.` })),
+      (p) => {
+        const r = by.get(p.symbol);
+        const held = spySessions.filter((t) => t >= p.openedAt - 6 * 3600e3).length;
+        if (r) {
+          const ma5 = M.sma(r.d.c, 5);
+          if (last(r.d.c) > ma5) return `Closed at ${usd(last(r.d.c))}, above its 5-day average (${usd(ma5)}): bounce done, take it (${pctf(p.pnlPct)}).`;
+        }
+        if (held >= 10) return `Time stop: held ${held} trading days without a bounce (${pctf(p.pnlPct)}).`;
+        return null;
+      }
+    );
+  },
+
+  async gurus(f) {
+    const buys = await M.superinvestorBuys();
+    const seen = new Set<string>();
+    const uniq = buys
+      .sort((a, b) => b.buys - a.buys || b.pct - a.pct)
+      .filter((b) => {
+        const k = b.name.replace(/\s+(CL|Class)\s+\w+\.?$/i, "").toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    const q = await M.quotes(uniq.slice(0, 20).map((b) => b.symbol));
+    const ok = uniq.filter((b) => q[b.symbol]?.type === "EQUITY" || q[b.symbol]?.type === "ETF");
+    const picks = await takeClean(ok, 10, 99);
+    saveScreen(f.id, {
+      asOf: TODAY, title: "Most bought by superinvestors last quarter", columns: ["# buying", "Avg % of their portfolio"],
+      rows: uniq.slice(0, 25).map((b) => ({ symbol: b.symbol, name: b.name, cells: [String(b.buys), b.pct.toFixed(2) + "%"], picked: picks.includes(b) })),
+    });
+    return rebalance(
+      f,
+      picks.map((b, i) => ({ symbol: b.symbol, weight: 0.1, signal: `Bought by ${b.buys} tracked superinvestors in the latest 13F quarter (#${i + 1} most bought on Dataroma).` })),
+      () => "No longer among the 10 stocks superinvestors bought most in the latest 13F quarter."
+    );
+  },
+
+  async insiders(f) {
+    spySessions = (await M.daily("SPY", "1y"))!.t;
+    const rows = await M.clusterBuys();
+    const agg = new Map<string, M.ClusterBuy>();
+    for (const r of rows) {
+      const a = agg.get(r.symbol);
+      if (!a) agg.set(r.symbol, { ...r });
+      else {
+        a.value += r.value;
+        a.insiders = Math.max(a.insiders, r.insiders);
+        if (r.filed > a.filed) a.filed = r.filed;
+      }
+    }
+    const list = [...agg.values()].filter((r) => r.value >= 250_000 && r.price >= 5).sort((a, b) => b.value - a.value);
+    const q = await M.quotes(list.map((r) => r.symbol));
+    const ok = list.filter((r) => !/\bfund\b/i.test(r.name) && q[r.symbol]?.type === "EQUITY" && q[r.symbol].marketCap >= 3e8 && q[r.symbol].price >= 5);
+    saveScreen(f.id, {
+      asOf: TODAY, title: `${ok.length} cluster buys pass the filters (last ~30 days of filings)`, columns: ["Insiders", "Bought", "Mkt cap", "Filed"],
+      rows: ok.slice(0, 25).map((r) => ({ symbol: r.symbol, name: r.name, cells: [String(r.insiders), bn(r.value), bn(q[r.symbol].marketCap), r.filed], picked: false })),
+    });
+    return slots(
+      f,
+      (await takeClean(ok, 10, 99)).map((r) => ({ symbol: r.symbol, weight: 0.1, signal: `${r.insiders} insiders bought ${bn(r.value)} of their own stock on the open market around ${usd(r.price)} (filed ${r.filed}; ${r.name}, ${bn(q[r.symbol].marketCap)} market cap). Holding 6 months.` })),
+      (p) => {
+        const held = spySessions.filter((t) => t >= p.openedAt - 6 * 3600e3).length;
+        return held >= 126 ? `Six-month holding period is up (${held} trading days, ${pctf(p.pnlPct)}); freeing the slot for a newer cluster buy.` : null;
+      }
+    );
+  },
+};
+
+// ---------- main ----------
+(async () => {
+  for (const fund of FUNDS) {
+    if (fund.kind !== "quant" || (ONLY && !ONLY.includes(fund.id))) continue;
+    mkdirSync(dir(fund.id), { recursive: true });
+    const sp = join(dir(fund.id), "state.json");
+    const st = readJson<State>(sp, {});
+    if (!due(fund, st)) {
+      console.log(`${fund.name}: not due (last rebalance ${st.lastRebalance})`);
+      continue;
+    }
+    console.log(`${fund.name}:`);
+    try {
+      const traded = await STRATS[fund.id](fund);
+      writeJson(sp, { ...st, lastRun: TODAY, ...(traded ? { lastRebalance: TODAY } : {}) });
+    } catch (e) {
+      console.error(`  FAILED: ${(e as Error).stack}`);
+    }
+  }
+})();

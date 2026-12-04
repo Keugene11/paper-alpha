@@ -1,0 +1,92 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "VLO",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 20.0% and return on assets 17.7%: #2 of 355 on the combined rank, 7.2x forward earnings."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "MU",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 13.2% and return on assets 44.6%: #3 of 355 on the combined rank, 3.7x forward earnings."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "DECK",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 13.7% and return on assets 21.3%: #4 of 355 on the combined rank, 9.9x forward earnings."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "APA",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 32.8% and return on assets 14.1%: #5 of 355 on the combined rank, 7.8x forward earnings."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "NEM",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 15.7% and return on assets 16.4%: #6 of 355 on the combined rank, 11.4x forward earnings."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "LULU",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 19.6% and return on assets 14.4%: #7 of 355 on the combined rank, 12.2x forward earnings."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "ADBE",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 11.5% and return on assets 20.1%: #8 of 355 on the combined rank, 7.9x forward earnings."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "MPC",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 18.3% and return on assets 13.8%: #9 of 355 on the combined rank, 6.6x forward earnings."
+  },
+  {
+    "id": "009",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "CF",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 18.3% and return on assets 12.6%: #10 of 355 on the combined rank, 10.1x forward earnings."
+  },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T08:45:28.499Z",
+    "type": "market",
+    "symbol": "INCY",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Earnings yield (EBITDA/EV) 10.1% and return on assets 17.8%: #12 of 355 on the combined rank, 13.5x forward earnings."
+  }
+]

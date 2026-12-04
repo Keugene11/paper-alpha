@@ -10,7 +10,7 @@ function action(o: OrderState) {
   return `${verb[o.side]} at market`;
 }
 
-export default function Decisions({ book, symbol, limit }: { book: Book; symbol?: string; limit?: number }) {
+export default function Decisions({ book, symbol, limit, fund = "alpha" }: { book: Book; symbol?: string; limit?: number; fund?: string }) {
   // Child exit orders fold into their parent unless they actually fired.
   let list = book.orders.filter((o) => (!o.parent || o.status === "filled") && (!symbol || o.symbol === symbol));
   list = [...list].sort((a, b) => (b.fill?.at ?? Date.parse(b.placedAt)) - (a.fill?.at ?? Date.parse(a.placedAt)) || Number(b.id) - Number(a.id));
@@ -29,7 +29,7 @@ export default function Decisions({ book, symbol, limit }: { book: Book; symbol?
             <div>
               <div className="dec-top">
                 <span className={`pill ${o.side}`}>{o.side}</span>
-                <Link href={`/stock/${encodeURIComponent(o.symbol)}`}><b>{labelOf(o.symbol)}</b></Link>
+                <Link href={`/stock/${encodeURIComponent(o.symbol)}?fund=${fund}`}><b>{labelOf(o.symbol)}</b></Link>
                 <span className="muted">
                   {action(o)}
                   {o.notional ? ` · ${usd(o.notional)}` : o.qty === "all" ? " · full position" : o.qty ? ` · ${o.qty}` : ""}

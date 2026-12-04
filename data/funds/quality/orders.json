@@ -1,0 +1,92 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "ADBE",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 62%, gross margin 89%, free-cash-flow yield 11.0%, debt/equity 58%: #1 of 81 that pass the quality filters."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "ADSK",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 55%, gross margin 93%, free-cash-flow yield 6.4%, debt/equity 123%: #3 of 81 that pass the quality filters."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "APP",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 210%, gross margin 89%, free-cash-flow yield 2.8%, debt/equity 107%: #4 of 81 that pass the quality filters."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "MU",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 88%, gross margin 81%, free-cash-flow yield 3.4%, debt/equity 4%: #5 of 81 that pass the quality filters."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "APA",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 33%, gross margin 79%, free-cash-flow yield 13.9%, debt/equity 42%: #6 of 81 that pass the quality filters."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "PAYX",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 47%, gross margin 74%, free-cash-flow yield 4.6%, debt/equity 125%: #7 of 81 that pass the quality filters."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "RL",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 40%, gross margin 71%, free-cash-flow yield 4.6%, debt/equity 110%: #8 of 81 that pass the quality filters."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "RDDT",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 32%, gross margin 92%, free-cash-flow yield 4.3%, debt/equity 1%: #10 of 81 that pass the quality filters."
+  },
+  {
+    "id": "009",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "DECK",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 44%, gross margin 59%, free-cash-flow yield 7.5%, debt/equity 23%: #11 of 81 that pass the quality filters."
+  },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T08:45:28.953Z",
+    "type": "market",
+    "symbol": "NFLX",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "ROE 53%, gross margin 51%, free-cash-flow yield 10.4%, debt/equity 60%: #14 of 81 that pass the quality filters."
+  }
+]

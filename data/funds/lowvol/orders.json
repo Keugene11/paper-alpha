@@ -1,0 +1,92 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "BRK-B",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 15.1% (#1 calmest of 498; the S&P 500 itself runs ~15-20%). Financials."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "FE",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 16.0% (#2 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "EVRG",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 16.0% (#3 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "ATO",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 16.0% (#4 calmest of 498; the S&P 500 itself runs ~15-20%). Utilities."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "L",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 16.2% (#5 calmest of 498; the S&P 500 itself runs ~15-20%). Financials."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "REG",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 16.3% (#6 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "FRT",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 16.5% (#7 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "O",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 17.0% (#10 calmest of 498; the S&P 500 itself runs ~15-20%). Real Estate."
+  },
+  {
+    "id": "009",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "AFL",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 17.0% (#11 calmest of 498; the S&P 500 itself runs ~15-20%). Financials."
+  },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T08:45:29.882Z",
+    "type": "market",
+    "symbol": "KO",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "1-year volatility 18.9% (#25 calmest of 498; the S&P 500 itself runs ~15-20%). Consumer Staples."
+  }
+]

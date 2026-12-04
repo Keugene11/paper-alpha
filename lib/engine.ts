@@ -113,7 +113,8 @@ const nyDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone
 
 // Local preview only: PA_SHIFT_DAYS=14 pnpm dev replays the ledger as if placed N days earlier.
 const SHIFT = process.env.NODE_ENV !== "production" ? Number(process.env.PA_SHIFT_DAYS ?? 0) : 0;
-const LEDGER = (ordersJson as Order[]).map((o) => (SHIFT ? { ...o, placedAt: new Date(Date.parse(o.placedAt) - SHIFT * 86400e3).toISOString() } : o));
+export const prepare = (orders: Order[]) => orders.map((o) => (SHIFT ? { ...o, placedAt: new Date(Date.parse(o.placedAt) - SHIFT * 86400e3).toISOString() } : o));
+const LEDGER = prepare(ordersJson as Order[]);
 
 export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
   const placed = orders.map((o) => Date.parse(o.placedAt));

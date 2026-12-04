@@ -1,0 +1,287 @@
+{
+  "asOf": "2026-12-04",
+  "title": "61 cluster buys pass the filters (last ~30 days of filings)",
+  "columns": [
+    "Insiders",
+    "Bought",
+    "Mkt cap",
+    "Filed"
+  ],
+  "rows": [
+    {
+      "symbol": "PAM",
+      "name": "Pampa Energy Inc.",
+      "cells": [
+        "3",
+        "$68M",
+        "$3.3B",
+        "2026-11-23"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent Corp.",
+      "cells": [
+        "3",
+        "$53M",
+        "$53.2B",
+        "2026-11-30"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FUN",
+      "name": "Six Flags Entertainment Corporation/New",
+      "cells": [
+        "3",
+        "$39M",
+        "$1.2B",
+        "2026-12-03"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "STWD",
+      "name": "Starwood Property Trust, Inc.",
+      "cells": [
+        "3",
+        "$19M",
+        "$4.1B",
+        "2026-11-18"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "GLXY",
+      "name": "Galaxy Digital Inc.",
+      "cells": [
+        "3",
+        "$16M",
+        "$4.5B",
+        "2026-11-25"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CTEV",
+      "name": "Claritev Corp",
+      "cells": [
+        "2",
+        "$10M",
+        "$401M",
+        "2026-11-16"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "APLD",
+      "name": "Applied Digital Corp.",
+      "cells": [
+        "2",
+        "$7M",
+        "$4.9B",
+        "2026-12-01"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "OBIO",
+      "name": "Orchestra Biomed Holdings, Inc.",
+      "cells": [
+        "4",
+        "$6M",
+        "$623M",
+        "2026-11-12"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UPST",
+      "name": "Upstart Holdings, Inc.",
+      "cells": [
+        "2",
+        "$5M",
+        "$1.7B",
+        "2026-11-20"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CGON",
+      "name": "Cg Oncology, Inc.",
+      "cells": [
+        "2",
+        "$4M",
+        "$7.7B",
+        "2026-12-03"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MP",
+      "name": "Mp Materials Corp. / De",
+      "cells": [
+        "3",
+        "$4M",
+        "$7.5B",
+        "2026-11-17"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HOS",
+      "name": "Hornbeck Offshore Services, Inc.",
+      "cells": [
+        "2",
+        "$3M",
+        "$1.3B",
+        "2026-11-23"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TTMI",
+      "name": "Ttm Technologies Inc",
+      "cells": [
+        "3",
+        "$3M",
+        "$7.7B",
+        "2026-11-20"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UPBD",
+      "name": "Upbound Group, Inc.",
+      "cells": [
+        "10",
+        "$2M",
+        "$1.7B",
+        "2026-11-20"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EFC",
+      "name": "Ellington Financial Inc.",
+      "cells": [
+        "2",
+        "$2M",
+        "$1.5B",
+        "2026-11-19"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "RMIX",
+      "name": "Suncrete, Inc.",
+      "cells": [
+        "5",
+        "$2M",
+        "$543M",
+        "2026-12-03"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FIVN",
+      "name": "Five9, Inc.",
+      "cells": [
+        "2",
+        "$2M",
+        "$1.9B",
+        "2026-12-03"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ATEC",
+      "name": "Alphatec Holdings, Inc.",
+      "cells": [
+        "4",
+        "$2M",
+        "$1.1B",
+        "2026-11-17"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AN",
+      "name": "Autonation, Inc.",
+      "cells": [
+        "4",
+        "$2M",
+        "$5.8B",
+        "2026-11-09"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DKNG",
+      "name": "Draftkings Inc.",
+      "cells": [
+        "3",
+        "$1M",
+        "$8.9B",
+        "2026-11-17"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+      "cells": [
+        "4",
+        "$1M",
+        "$1950.4B",
+        "2026-11-20"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ITG",
+      "name": "Itg, Inc./De/",
+      "cells": [
+        "4",
+        "$1M",
+        "$1.4B",
+        "2026-11-17"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BXMT",
+      "name": "Blackstone Mortgage Trust, Inc.",
+      "cells": [
+        "2",
+        "$1M",
+        "$1.8B",
+        "2026-11-05"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FBRT",
+      "name": "Franklin Bsp Realty Trust, Inc.",
+      "cells": [
+        "2",
+        "$1M",
+        "$444M",
+        "2026-11-18"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EQPT",
+      "name": "Equipmentshare.Com Inc",
+      "cells": [
+        "3",
+        "$1M",
+        "$4.6B",
+        "2026-11-20"
+      ],
+      "picked": false
+    }
+  ]
+}

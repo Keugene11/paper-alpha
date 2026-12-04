@@ -1,0 +1,261 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Quality ranking (81 stocks pass the filters)",
+  "columns": [
+    "ROE",
+    "Gross margin",
+    "FCF yield"
+  ],
+  "rows": [
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "cells": [
+        "62%",
+        "89%",
+        "11.0%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk",
+      "cells": [
+        "141%",
+        "80%",
+        "9.8%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ADSK",
+      "name": "Autodesk",
+      "cells": [
+        "55%",
+        "93%",
+        "6.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "APP",
+      "name": "AppLovin",
+      "cells": [
+        "210%",
+        "89%",
+        "2.8%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "cells": [
+        "88%",
+        "81%",
+        "3.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation",
+      "cells": [
+        "33%",
+        "79%",
+        "13.9%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "PAYX",
+      "name": "Paychex",
+      "cells": [
+        "47%",
+        "74%",
+        "4.6%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "RL",
+      "name": "Ralph Lauren Corporation",
+      "cells": [
+        "40%",
+        "71%",
+        "4.6%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "cells": [
+        "117%",
+        "75%",
+        "2.7%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "RDDT",
+      "name": "Reddit",
+      "cells": [
+        "32%",
+        "92%",
+        "4.3%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "DECK",
+      "name": "Deckers Brands",
+      "cells": [
+        "44%",
+        "59%",
+        "7.5%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit",
+      "cells": [
+        "26%",
+        "81%",
+        "9.6%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FTNT",
+      "name": "Fortinet",
+      "cells": [
+        "153%",
+        "80%",
+        "2.1%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NFLX",
+      "name": "Netflix",
+      "cells": [
+        "53%",
+        "51%",
+        "10.4%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb",
+      "cells": [
+        "36%",
+        "83%",
+        "3.0%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NEM",
+      "name": "Newmont",
+      "cells": [
+        "27%",
+        "68%",
+        "7.9%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CRM",
+      "name": "Salesforce",
+      "cells": [
+        "19%",
+        "77%",
+        "11.8%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ADP",
+      "name": "Automatic Data Processing",
+      "cells": [
+        "79%",
+        "49%",
+        "5.2%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "LLY",
+      "name": "Lilly (Eli)",
+      "cells": [
+        "86%",
+        "84%",
+        "0.8%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EOG",
+      "name": "EOG Resources",
+      "cells": [
+        "26%",
+        "63%",
+        "7.2%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "cells": [
+        "44%",
+        "76%",
+        "1.9%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DXCM",
+      "name": "Dexcom",
+      "cells": [
+        "38%",
+        "63%",
+        "3.0%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday, Inc.",
+      "cells": [
+        "16%",
+        "76%",
+        "7.9%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "IDXX",
+      "name": "Idexx Laboratories",
+      "cells": [
+        "69%",
+        "63%",
+        "1.9%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NXPI",
+      "name": "NXP Semiconductors",
+      "cells": [
+        "29%",
+        "56%",
+        "5.7%"
+      ],
+      "picked": false
+    }
+  ]
+}

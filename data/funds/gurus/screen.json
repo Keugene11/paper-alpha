@@ -1,0 +1,235 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Most bought by superinvestors last quarter",
+  "columns": [
+    "# buying",
+    "Avg % of their portfolio"
+  ],
+  "rows": [
+    {
+      "symbol": "META",
+      "name": "Meta Platforms Inc.",
+      "cells": [
+        "16",
+        "0.32%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc.",
+      "cells": [
+        "15",
+        "0.27%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp.",
+      "cells": [
+        "13",
+        "0.24%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "cells": [
+        "13",
+        "0.15%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "GOOG",
+      "name": "Alphabet Inc. CL C",
+      "cells": [
+        "11",
+        "0.03%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "DIS",
+      "name": "Walt Disney Co.",
+      "cells": [
+        "11",
+        "0.02%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor S.A.",
+      "cells": [
+        "9",
+        "0.16%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "ZTS",
+      "name": "Zoetis Inc.",
+      "cells": [
+        "9",
+        "0.06%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "BRK-B",
+      "name": "Berkshire Hathaway CL B",
+      "cells": [
+        "9",
+        "0.01%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "COF",
+      "name": "Capital One Financial",
+      "cells": [
+        "7",
+        "0.04%"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "DHR",
+      "name": "Danaher Corp.",
+      "cells": [
+        "6",
+        "0.17%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies Corp.",
+      "cells": [
+        "6",
+        "0.12%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corp.",
+      "cells": [
+        "6",
+        "0.04%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SUNB",
+      "name": "Sunbelt Rentals Holdings Inc",
+      "cells": [
+        "6",
+        "0.03%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NFLX",
+      "name": "Netflix Inc.",
+      "cells": [
+        "6",
+        "0.02%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ELV",
+      "name": "Elevance Health Inc.",
+      "cells": [
+        "6",
+        "0.00%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UNH",
+      "name": "United Health Group Inc.",
+      "cells": [
+        "6",
+        "0.00%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "VEEV",
+      "name": "Veeva Systems Inc.",
+      "cells": [
+        "5",
+        "0.23%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit Inc.",
+      "cells": [
+        "5",
+        "0.09%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TMO",
+      "name": "Thermo Fisher Scientific",
+      "cells": [
+        "5",
+        "0.09%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UBER",
+      "name": "Uber Technologies Inc.",
+      "cells": [
+        "5",
+        "0.05%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ASML",
+      "name": "ASML Holding NV",
+      "cells": [
+        "5",
+        "0.05%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MA",
+      "name": "Mastercard Inc.",
+      "cells": [
+        "5",
+        "0.04%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EFX",
+      "name": "Equifax Inc.",
+      "cells": [
+        "5",
+        "0.04%"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PDD",
+      "name": "Pinduoduo Inc.",
+      "cells": [
+        "5",
+        "0.04%"
+      ],
+      "picked": false
+    }
+  ]
+}

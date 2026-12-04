@@ -1,0 +1,92 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "ORCL",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "40 analysts, average rating 1.50 (1 = Strong Buy), mean target $236 vs $108: +119.3% upside, #2 of 205."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "MU",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "45 analysts, average rating 1.33 (1 = Strong Buy), mean target $1,500 vs $761: +97.0% upside, #3 of 205."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "COIN",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "36 analysts, average rating 1.87 (1 = Strong Buy), mean target $188 vs $97.38: +92.8% upside, #4 of 205."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "NOW",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "46 analysts, average rating 1.45 (1 = Strong Buy), mean target $155 vs $87.75: +76.5% upside, #5 of 205."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "HOOD",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "31 analysts, average rating 1.67 (1 = Strong Buy), mean target $124 vs $73.2: +68.8% upside, #8 of 205."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "ALB",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "21 analysts, average rating 1.82 (1 = Strong Buy), mean target $140 vs $85.76: +63.0% upside, #13 of 205."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "VRT",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "30 analysts, average rating 1.44 (1 = Strong Buy), mean target $325 vs $206: +58.0% upside, #17 of 205."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "UBER",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "46 analysts, average rating 1.58 (1 = Strong Buy), mean target $98.16 vs $65.34: +50.2% upside, #20 of 205."
+  },
+  {
+    "id": "009",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "AXON",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "19 analysts, average rating 1.71 (1 = Strong Buy), mean target $541 vs $361: +50.1% upside, #21 of 205."
+  },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T08:45:31.726Z",
+    "type": "market",
+    "symbol": "NRG",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "17 analysts, average rating 1.41 (1 = Strong Buy), mean target $154 vs $103: +50.0% upside, #22 of 205."
+  }
+]

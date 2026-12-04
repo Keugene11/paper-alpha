@@ -1,0 +1,261 @@
+{
+  "asOf": "2026-12-04",
+  "title": "Most upside among 205 Buy-rated large caps",
+  "columns": [
+    "Upside",
+    "Avg rating",
+    "Analysts"
+  ],
+  "rows": [
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk",
+      "cells": [
+        "+133.4%",
+        "1.48",
+        "24"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
+      "cells": [
+        "+119.3%",
+        "1.50",
+        "40"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "cells": [
+        "+97.0%",
+        "1.33",
+        "45"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "COIN",
+      "name": "Coinbase",
+      "cells": [
+        "+92.8%",
+        "1.87",
+        "36"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow",
+      "cells": [
+        "+76.5%",
+        "1.45",
+        "46"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "WDC",
+      "name": "Western Digital",
+      "cells": [
+        "+73.3%",
+        "1.50",
+        "24"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "LRCX",
+      "name": "Lam Research",
+      "cells": [
+        "+69.4%",
+        "1.38",
+        "30"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HOOD",
+      "name": "Robinhood Markets",
+      "cells": [
+        "+68.8%",
+        "1.67",
+        "31"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology",
+      "cells": [
+        "+68.3%",
+        "1.42",
+        "24"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum",
+      "cells": [
+        "+67.5%",
+        "1.58",
+        "26"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CIEN",
+      "name": "Ciena",
+      "cells": [
+        "+66.9%",
+        "1.67",
+        "20"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FSLR",
+      "name": "First Solar",
+      "cells": [
+        "+63.6%",
+        "1.72",
+        "30"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ALB",
+      "name": "Albemarle Corporation",
+      "cells": [
+        "+63.0%",
+        "1.82",
+        "21"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AMAT",
+      "name": "Applied Materials",
+      "cells": [
+        "+60.9%",
+        "1.45",
+        "35"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology",
+      "cells": [
+        "+59.5%",
+        "1.45",
+        "38"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "cells": [
+        "+58.8%",
+        "1.67",
+        "58"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv",
+      "cells": [
+        "+58.0%",
+        "1.44",
+        "30"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne",
+      "cells": [
+        "+54.6%",
+        "1.56",
+        "16"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "cells": [
+        "+50.9%",
+        "1.28",
+        "47"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UBER",
+      "name": "Uber",
+      "cells": [
+        "+50.2%",
+        "1.58",
+        "46"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "AXON",
+      "name": "Axon Enterprise",
+      "cells": [
+        "+50.1%",
+        "1.71",
+        "19"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG Energy",
+      "cells": [
+        "+50.0%",
+        "1.41",
+        "17"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "VST",
+      "name": "Vistra Corp.",
+      "cells": [
+        "+47.6%",
+        "1.36",
+        "23"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings",
+      "cells": [
+        "+45.4%",
+        "1.56",
+        "34"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan",
+      "cells": [
+        "+45.3%",
+        "1.78",
+        "22"
+      ],
+      "picked": false
+    }
+  ]
+}

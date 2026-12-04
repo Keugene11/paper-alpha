@@ -1,0 +1,131 @@
+{
+  "asOf": "2026-12-04",
+  "title": "12 uptrending S&P 500 stocks with 2-day RSI under 10",
+  "columns": [
+    "RSI(2)",
+    "Price",
+    "200d avg"
+  ],
+  "rows": [
+    {
+      "symbol": "CTAS",
+      "name": "Cintas",
+      "cells": [
+        "2.8",
+        "$218",
+        "$194"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EBAY",
+      "name": "eBay Inc.",
+      "cells": [
+        "3.9",
+        "$107",
+        "$107"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AIZ",
+      "name": "Assurant",
+      "cells": [
+        "4.4",
+        "$312",
+        "$264"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences",
+      "cells": [
+        "5.4",
+        "$172",
+        "$143"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FISV",
+      "name": "Fiserv",
+      "cells": [
+        "5.8",
+        "$55.14",
+        "$54.34"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "cells": [
+        "5.9",
+        "$467",
+        "$447"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "cells": [
+        "6.2",
+        "$347",
+        "$307"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "WMT",
+      "name": "Walmart",
+      "cells": [
+        "6.4",
+        "$126",
+        "$119"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AON",
+      "name": "Aon plc",
+      "cells": [
+        "6.9",
+        "$335",
+        "$326"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MET",
+      "name": "MetLife",
+      "cells": [
+        "8.9",
+        "$99.48",
+        "$88.35"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ORLY",
+      "name": "O'Reilly Automotive",
+      "cells": [
+        "9.0",
+        "$90.85",
+        "$90.08"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DHI",
+      "name": "D. R. Horton",
+      "cells": [
+        "9.6",
+        "$147",
+        "$147"
+      ],
+      "picked": false
+    }
+  ]
+}

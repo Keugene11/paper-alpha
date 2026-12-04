@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { computeBook, labelOf, parseOption } from "@/lib/engine";
+import { labelOf, parseOption } from "@/lib/engine";
+import { FUNDS, fundBook } from "@/lib/funds";
 import { symbolSeries } from "@/lib/series";
 import { getSeries } from "@/lib/yahoo";
 import { usd, pct, tone } from "@/lib/format";
@@ -11,10 +12,12 @@ import Decisions from "@/components/Decisions";
 
 export const revalidate = 60;
 
-export default async function StockPage({ params }: { params: Promise<{ symbol: string }> }) {
+export default async function StockPage({ params, searchParams }: { params: Promise<{ symbol: string }>; searchParams: Promise<{ fund?: string }> }) {
   const symbol = decodeURIComponent((await params).symbol).toUpperCase();
   if (!/^[A-Z0-9.\-^]{1,24}$/.test(symbol)) notFound();
-  const book = await computeBook();
+  const fid = (await searchParams).fund;
+  const fund = FUNDS.find((f) => f.id === fid) ?? FUNDS[0];
+  const book = await fundBook(fund.id);
   const series = await symbolSeries(symbol, "1D", book).catch(() => null);
   if (!series) notFound();
   const year = await getSeries(symbol, "1d", "1y").catch(() => null);
@@ -36,19 +39,20 @@ export default async function StockPage({ params }: { params: Promise<{ symbol: 
       <Header book={book} />
       <div className="grid-main">
         <div>
-          <Link href="/" className="back"><ArrowLeft size={15} /> Portfolio</Link>
+          <Link href={`/f/${fund.id}`} className="back"><ArrowLeft size={15} /> {fund.name}</Link>
           <PriceChart
             initial={series}
             symbol={symbol}
             title={`${labelOf(symbol)} · ${series.name}`}
             levels={levels}
             height={340}
+            fund={fund.id}
           />
           <p className="muted small">Dashed lines: your average cost, stop-loss and price target. B/S dots mark fills; hover them for details.</p>
 
           {t && (
             <section>
-              <h2>Why I {entry!.side === "short" ? "shorted" : "own"} {labelOf(symbol)}</h2>
+              <h2>Why {fund.kind === "claude" ? "I" : "the fund"} {entry!.side === "short" ? "shorted" : "own"} {labelOf(symbol)}</h2>
               <div className="prose">
                 <p>{t.summary}</p>
                 <h4>Why now</h4>
@@ -72,12 +76,12 @@ export default async function StockPage({ params }: { params: Promise<{ symbol: 
 
           <section>
             <h2>Decisions on {labelOf(symbol)}</h2>
-            <Decisions book={book} symbol={symbol} />
+            <Decisions book={book} symbol={symbol} fund={fund.id} />
           </section>
         </div>
 
         <aside className="side">
-          <h3>{pos ? "Your position" : "Not held"}</h3>
+          <h3>{pos ? `Held by ${fund.name}` : `Not held by ${fund.name}`}</h3>
           {pos ? (
             <div className="alloc" style={{ gap: 6 }}>
               <Row k={pos.kind === "option" ? "Contracts" : "Shares"} v={`${pos.qty < 0 ? "short " : ""}${Math.abs(pos.qty).toFixed(pos.kind === "option" ? 0 : 4)}`} />

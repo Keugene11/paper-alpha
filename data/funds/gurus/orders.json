@@ -1,0 +1,92 @@
+[
+  {
+    "id": "001",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "META",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 16 tracked superinvestors in the latest 13F quarter (#1 most bought on Dataroma)."
+  },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "AMZN",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 15 tracked superinvestors in the latest 13F quarter (#2 most bought on Dataroma)."
+  },
+  {
+    "id": "003",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "NVDA",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 13 tracked superinvestors in the latest 13F quarter (#3 most bought on Dataroma)."
+  },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "MSFT",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 13 tracked superinvestors in the latest 13F quarter (#4 most bought on Dataroma)."
+  },
+  {
+    "id": "005",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "GOOG",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 11 tracked superinvestors in the latest 13F quarter (#5 most bought on Dataroma)."
+  },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "DIS",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 11 tracked superinvestors in the latest 13F quarter (#6 most bought on Dataroma)."
+  },
+  {
+    "id": "007",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "TSM",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#7 most bought on Dataroma)."
+  },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "ZTS",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#8 most bought on Dataroma)."
+  },
+  {
+    "id": "009",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "BRK-B",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 9 tracked superinvestors in the latest 13F quarter (#9 most bought on Dataroma)."
+  },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T08:45:32.813Z",
+    "type": "market",
+    "symbol": "COF",
+    "side": "buy",
+    "notional": 9950,
+    "reason": "Bought by 7 tracked superinvestors in the latest 13F quarter (#10 most bought on Dataroma)."
+  }
+]
