@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper Alpha: pick a design</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4f4f5; --card: #fff; --text: #111; --muted: #666; --line: #e4e4e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #09090b; --card: #18181b; --text: #fafafa; --muted: #a1a1aa; --line: #27272a; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { margin: 0; font-size: 26px; }
+  p.sub { color: var(--muted); margin: 6px 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 20px; }
+  a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .thumb { position: relative; height: 300px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .thumb iframe { position: absolute; top: 0; left: 0; width: 1400px; height: 1000px; border: 0; transform: scale(.31); transform-origin: 0 0; pointer-events: none; }
+  .meta { padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .meta b { font-size: 16px; }
+  .meta span { color: var(--muted); font-size: 13px; }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } .thumb iframe { transform: scale(.25); } .thumb { height: 250px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pick a design</h1>
+  <p class="sub">Ten directions for Paper Alpha, all running on the same real (replayed) portfolio data. Click one to open it full size. Each has light and dark mode, a scrubbable chart, stock detail on click and the decisions log.</p>
+  <div class="grid" id="g"></div>
+</main>
+<script>
+  const D = [
+    ["Robinhood", "Huge number, one neon line, sparkline list"],
+    ["Google Finance", "Material cards, gradient area chart, compare chip"],
+    ["Bloomberg terminal", "Amber-on-black, dense panels, keyboard commands"],
+    ["Editorial (FT)", "Salmon paper, serif, trades as news stories"],
+    ["Modern SaaS (Linear)", "Sidebar, crisp neutrals, keyboard hints"],
+    ["Pro trading desk", "TradingView-style candles, multi-pane"],
+    ["Apple Stocks glass", "Frosted cards, iOS controls, soft gradients"],
+    ["Brutalist", "Giant type, thick borders, one loud accent"],
+    ["Inside the AI's head", "Claude Code transcript of the AI trading"],
+    ["Social feed", "@paperalpha posts every trade, Stocktwits-style"],
+  ];
+  document.getElementById("g").innerHTML = D.map(([n, d], i) => `
+    <a class="card" href="./${i + 1}.html" target="_top">
+      <div class="thumb"><iframe src="./${i + 1}.html" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="meta"><b>${i + 1}. ${n}</b><span>${d}</span></div>
+    </a>`).join("");
+</script>
+</body>
+</html>
