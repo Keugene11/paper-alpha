@@ -53,3 +53,31 @@ export async function getBars(symbol: string, fromSec: number): Promise<Bars> {
   }
   throw lastErr;
 }
+
+export type Series = { t: number[]; c: number[]; prevClose: number; last: number; lastTime: number; name: string };
+
+/** Close series at any interval/range (e.g. 5m/1d, 30m/5d, 1h/1mo, 1d/1y). */
+export async function getSeries(symbol: string, interval: string, range: string): Promise<Series> {
+  let lastErr: unknown;
+  for (const host of HOSTS) {
+    try {
+      const url = `https://${host}/v8/finance/chart/${encodeURIComponent(symbol)}?interval=${interval}&range=${range}&includePrePost=false`;
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" },
+        next: { revalidate: 60 },
+      });
+      if (!res.ok) throw new Error(`${symbol} ${res.status}`);
+      const r = (await res.json()).chart.result[0];
+      const q = r.indicators.quote[0];
+      const t: number[] = [], c: number[] = [];
+      (r.timestamp ?? []).forEach((ts: number, i: number) => {
+        if (q.close[i] != null) { t.push(ts * 1000); c.push(q.close[i]); }
+      });
+      const m = r.meta;
+      return { t, c, prevClose: m.chartPreviousClose ?? m.previousClose ?? c[0], last: m.regularMarketPrice ?? c.at(-1), lastTime: (m.regularMarketTime ?? 0) * 1000, name: m.longName ?? m.shortName ?? symbol };
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}

@@ -33,7 +33,8 @@ for (const o of incoming) {
     const m = r.chart.result[0].meta;
     const tp = m.currentTradingPeriod.regular;
     const t = now.getTime() / 1000;
-    if (t >= tp.start && t < tp.end) {
+    // Live fill only if the market is open AND the last print is fresh (< 5 min old); never a stale price.
+    if (t >= tp.start && t < tp.end && t - m.regularMarketTime < 300) {
       order.fillPrice = m.regularMarketPrice;
       order.filledAt = new Date(m.regularMarketTime * 1000).toISOString();
     }

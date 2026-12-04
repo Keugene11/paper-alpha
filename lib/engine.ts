@@ -1,16 +1,24 @@
 // Paper-trading engine. No database: orders live in data/orders.json (committed to git,
 // so every order carries a public timestamp). Fills are resolved deterministically from
-// real daily OHLC bars every time the page renders:
-//   market  -> fills at the open of the first session that starts after the order was placed
-//              (or at fillPrice/filledAt if the order was recorded with a live intraday fill)
-//   limit   -> buy: fills when a session's low touches the limit (at the open if it gapped through)
-//              sell: fills when a session's high touches the limit
-//   stop    -> sell: fills when a session's low touches the stop (at the open if it gapped through)
+// real daily OHLC bars every time the page renders.
+//
+// Sides: buy / sell (longs), short / cover (shorts). Options are OCC symbols
+// (e.g. QQQ261218P00640000), priced from their own real bars, 100x multiplier,
+// settled at intrinsic value from the underlying's close on expiry.
+//
+//   market -> fills at the open of the first session after placement
+//             (or at fillPrice/filledAt when recorded live during market hours)
+//   limit  -> buy/cover when the day's low touches it, sell/short when the high does
+//             (at the open if it gapped through)
+//   stop   -> sell when the low touches it, buy/cover when the high does
 import ordersJson from "@/data/orders.json";
 import { getBars, type Bars } from "./yahoo";
 
 export const START_CASH = 100_000;
 export const BENCHMARK = "SPY";
+
+export type Side = "buy" | "sell" | "short" | "cover";
+export type Kind = "stock" | "option";
 
 export type Thesis = {
   summary: string;
@@ -26,37 +34,43 @@ export type Order = {
   id: string;
   placedAt: string;
   symbol: string;
-  side: "buy" | "sell";
+  side: Side;
   type: "market" | "limit" | "stop";
-  notional?: number; // buys: dollars
-  qty?: number | "all"; // sells
+  notional?: number; // buy/short: dollars to deploy
+  qty?: number | "all"; // shares/contracts; "all" closes the position
   limit?: number;
   stop?: number;
   parent?: string; // only active once this order has filled
-  fillPrice?: number; // set when recorded during market hours at a live price
+  fillPrice?: number;
   filledAt?: string;
   cancelledAt?: string;
-  reason?: string;
+  reason?: string; // the decision, in plain words
   thesis?: Thesis;
 };
 
-export type Fill = { orderId: string; symbol: string; side: "buy" | "sell"; qty: number; price: number; at: number; realized?: number };
+export type Fill = { orderId: string; symbol: string; side: Side | "expire"; qty: number; price: number; at: number; realized?: number };
 export type OrderState = Order & { status: "pending" | "filled" | "cancelled" | "skipped"; fill?: Fill };
+
+export type OptionInfo = { underlying: string; expiry: string; right: "C" | "P"; strike: number };
 
 export type Position = {
   symbol: string;
+  label: string;
   name: string;
-  qty: number;
+  kind: Kind;
+  option?: OptionInfo;
+  qty: number; // negative = short
   avgCost: number;
   last: number;
   prevClose: number;
-  value: number;
+  value: number; // signed market value
   pnl: number;
   pnlPct: number;
   dayPct: number;
-  weight: number;
+  weight: number; // |value| / equity
   thesis?: Thesis;
   stop?: number;
+  target?: number;
   openedAt: number;
 };
 
@@ -69,8 +83,11 @@ export type Book = {
   equity: number;
   ret: number;
   benchRet: number;
+  benchQty: number;
   dayPnl: number;
   realized: number;
+  longExposure: number;
+  shortExposure: number;
   positions: Position[];
   orders: OrderState[];
   fills: Fill[];
@@ -79,57 +96,101 @@ export type Book = {
   quotes: Record<string, { last: number; prevClose: number; name: string }>;
 };
 
+const OCC = /^([A-Z.]{1,6})(\d{2})(\d{2})(\d{2})([CP])(\d{8})$/;
+export function parseOption(sym: string): OptionInfo | undefined {
+  const m = OCC.exec(sym);
+  if (!m) return;
+  return { underlying: m[1], expiry: `20${m[2]}-${m[3]}-${m[4]}`, right: m[5] as "C" | "P", strike: Number(m[6]) / 1000 };
+}
+export const multiplier = (sym: string) => (parseOption(sym) ? 100 : 1);
+export function labelOf(sym: string) {
+  const o = parseOption(sym);
+  if (!o) return sym;
+  const [, mm, dd] = o.expiry.split("-");
+  return `${o.underlying} ${Number(mm)}/${Number(dd)} $${o.strike}${o.right === "C" ? " Call" : " Put"}`;
+}
+const nyDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
+// Local preview only: PA_SHIFT_DAYS=14 pnpm dev replays the ledger as if placed N days earlier.
+const SHIFT = process.env.NODE_ENV !== "production" ? Number(process.env.PA_SHIFT_DAYS ?? 0) : 0;
+const LEDGER = (ordersJson as Order[]).map((o) => (SHIFT ? { ...o, placedAt: new Date(Date.parse(o.placedAt) - SHIFT * 86400e3).toISOString() } : o));
 
-export async function computeBook(orders: Order[] = ordersJson as Order[]): Promise<Book> {
+export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
   const placed = orders.map((o) => Date.parse(o.placedAt));
   const from = Math.floor((Math.min(...placed, Date.now()) - 10 * 86400e3) / 1000);
-  const symbols = Array.from(new Set([BENCHMARK, ...orders.map((o) => o.symbol)]));
+  const symbols = Array.from(
+    new Set([BENCHMARK, ...orders.flatMap((o) => [o.symbol, parseOption(o.symbol)?.underlying].filter(Boolean) as string[])])
+  );
   const bars: Record<string, Bars> = Object.fromEntries(
-    await Promise.all(symbols.map(async (s) => [s, await getBars(s, from)] as const))
+    await Promise.all(symbols.map(async (s) => [s, await getBars(s, from).catch(() => emptyBars(s))] as const))
   );
 
-  const states: OrderState[] = orders.map((o) => ({ ...o, status: o.cancelledAt ? "cancelled" : "pending" }));
+  // A recorded live fill timestamped before the order was placed would be backdating; ignore it (fills at next open instead).
+  const states: OrderState[] = orders.map((o) => {
+    const s: OrderState = { ...o, status: o.cancelledAt ? "cancelled" : "pending" };
+    if (s.filledAt && Date.parse(s.filledAt) < Date.parse(s.placedAt) - 60e3) {
+      delete s.fillPrice;
+      delete s.filledAt;
+    }
+    return s;
+  });
   const byId = new Map(states.map((s) => [s.id, s]));
-  const pos = new Map<string, { qty: number; cost: number; openedAt: number }>();
+  const pos = new Map<string, { qty: number; avg: number; openedAt: number }>();
+  const lastPx = new Map<string, number>();
   const fills: Fill[] = [];
   let cash = START_CASH;
   let realized = 0;
 
-  const execute = (s: OrderState, price: number, at: number) => {
-    const p = pos.get(s.symbol) ?? { qty: 0, cost: 0, openedAt: at };
-    if (s.side === "buy") {
-      const dollars = Math.min(s.notional ?? 0, cash);
-      if (dollars < 1) return void (s.status = "skipped");
-      const qty = Math.floor((dollars / price) * 1e4) / 1e4;
-      cash -= qty * price;
+  // Apply a signed quantity change at a price. Returns realized P&L.
+  const trade = (sym: string, dq: number, price: number, at: number) => {
+    const m = multiplier(sym);
+    const p = pos.get(sym) ?? { qty: 0, avg: 0, openedAt: at };
+    let r = 0;
+    if (p.qty === 0 || Math.sign(dq) === Math.sign(p.qty)) {
       if (p.qty === 0) p.openedAt = at;
-      p.qty += qty;
-      p.cost += qty * price;
-      pos.set(s.symbol, p);
-      s.fill = { orderId: s.id, symbol: s.symbol, side: "buy", qty, price, at };
+      p.avg = (p.avg * Math.abs(p.qty) + price * Math.abs(dq)) / (Math.abs(p.qty) + Math.abs(dq));
+      p.qty += dq;
     } else {
-      const qty = s.qty === "all" || s.qty === undefined ? p.qty : Math.min(s.qty, p.qty);
-      if (qty <= 0) return void (s.status = "skipped");
-      const avg = p.cost / p.qty;
-      const r = (price - avg) * qty;
-      realized += r;
-      cash += qty * price;
-      p.cost -= avg * qty;
-      p.qty -= qty;
-      if (p.qty < 1e-6) pos.delete(s.symbol);
-      else pos.set(s.symbol, p);
-      s.fill = { orderId: s.id, symbol: s.symbol, side: "sell", qty, price, at, realized: r };
-      // a closed position cancels its other protective orders
-      if (!pos.has(s.symbol))
-        for (const o of states)
-          if (o.status === "pending" && o.symbol === s.symbol && o.side === "sell" && o !== s) o.status = "cancelled";
+      const closing = Math.min(Math.abs(dq), Math.abs(p.qty));
+      r = (price - p.avg) * closing * Math.sign(p.qty) * m;
+      p.qty += dq;
+      if (Math.abs(p.qty) < 1e-6) p.qty = 0;
     }
-    s.status = "filled";
-    fills.push(s.fill);
+    cash -= dq * price * m;
+    realized += r;
+    if (p.qty === 0) pos.delete(sym);
+    else pos.set(sym, p);
+    return r;
   };
 
-  // Session timeline = benchmark's daily bars (timestamp = 9:30 ET open).
+  const execute = (s: OrderState, price: number, at: number) => {
+    const m = multiplier(s.symbol);
+    const p = pos.get(s.symbol);
+    const held = p?.qty ?? 0;
+    let qty: number;
+    if (s.side === "buy" || s.side === "short") {
+      if (typeof s.qty === "number") qty = s.qty;
+      else {
+        const dollars = Math.min(s.notional ?? 0, s.side === "buy" ? cash : Infinity);
+        qty = m > 1 ? Math.floor(dollars / (price * m)) : Math.floor((dollars / price) * 1e4) / 1e4;
+      }
+      if (s.side === "buy" && qty * price * m > cash + 1e-6) qty = m > 1 ? Math.floor(cash / (price * m)) : Math.floor((cash / price) * 1e4) / 1e4;
+    } else {
+      const open = s.side === "sell" ? Math.max(held, 0) : Math.max(-held, 0);
+      qty = s.qty === "all" || s.qty === undefined ? open : Math.min(s.qty, open);
+    }
+    if (!(qty > 0)) return void (s.status = "skipped");
+    const dq = s.side === "buy" || s.side === "cover" ? qty : -qty;
+    const r = trade(s.symbol, dq, price, at);
+    s.status = "filled";
+    s.fill = { orderId: s.id, symbol: s.symbol, side: s.side, qty, price, at, ...(s.side === "sell" || s.side === "cover" ? { realized: r } : {}) };
+    fills.push(s.fill);
+    // a flat position cancels its leftover exit orders
+    if (!pos.has(s.symbol))
+      for (const o of states)
+        if (o.status === "pending" && o.symbol === s.symbol && (o.side === "sell" || o.side === "cover") && o !== s) o.status = "cancelled";
+  };
+
   const sessions = bars[BENCHMARK].t;
   const curve: Point[] = [];
   let benchQty = 0;
@@ -139,6 +200,7 @@ export async function computeBook(orders: Order[] = ordersJson as Order[]): Prom
   for (let i = 0; i < sessions.length; i++) {
     const t = sessions[i];
     const nextT = sessions[i + 1] ?? Infinity;
+    const today = nyDate(t);
     const bar = (sym: string) => {
       const b = bars[sym];
       const j = b.t.findIndex((x) => Math.abs(x - t) < 6 * 3600e3);
@@ -146,35 +208,58 @@ export async function computeBook(orders: Order[] = ordersJson as Order[]): Prom
     };
     const active = (s: OrderState) => {
       if (s.status !== "pending") return false;
-      if (s.parent && byId.get(s.parent)?.status !== "filled") return false;
-      if (s.parent && (byId.get(s.parent)!.fill!.at >= t)) return false; // protective orders start the session after entry
+      if (s.parent) {
+        const par = byId.get(s.parent);
+        if (par?.status !== "filled" || par.fill!.at >= t) return false; // exits start the session after entry
+      }
       return true;
     };
 
-    // 1) recorded live fills that happened during this session
+    // Options that expired before this session settle at intrinsic value.
+    for (const [sym, p] of [...pos]) {
+      const o = parseOption(sym);
+      if (!o || o.expiry >= today) continue;
+      const u = bars[o.underlying];
+      let j = -1;
+      for (let k = 0; k < u.t.length; k++) if (nyDate(u.t[k]) <= o.expiry) j = k;
+      const S = j >= 0 ? u.c[j] : 0;
+      const intrinsic = Math.max(0, o.right === "C" ? S - o.strike : o.strike - S);
+      const r = trade(sym, -p.qty, intrinsic, t - 1);
+      fills.push({ orderId: "expiry", symbol: sym, side: "expire", qty: Math.abs(p.qty), price: intrinsic, at: t - 1, realized: r });
+      for (const s of states) if (s.status === "pending" && s.symbol === sym) s.status = "cancelled";
+    }
+
     for (const s of states)
       if (active(s) && s.fillPrice && s.filledAt) {
         const at = Date.parse(s.filledAt);
         if (at >= t && at < nextT) execute(s, s.fillPrice, at);
       }
-    // 2) market orders placed before this open
     for (const s of states)
       if (active(s) && s.type === "market" && !s.fillPrice && Date.parse(s.placedAt) < t) {
         const b = bar(s.symbol);
         if (b) execute(s, b.o, t);
       }
-    // 3) stops, then 4) limits
     for (const kind of ["stop", "limit"] as const)
       for (const s of states) {
         if (!active(s) || s.type !== kind || s.fillPrice || Date.parse(s.placedAt) >= t) continue;
         const b = bar(s.symbol);
         if (!b) continue;
-        if (kind === "stop" && s.side === "sell" && s.stop && b.l <= s.stop) execute(s, Math.min(b.o, s.stop), t);
-        if (kind === "limit" && s.side === "buy" && s.limit && b.l <= s.limit) execute(s, Math.min(b.o, s.limit), t);
-        if (kind === "limit" && s.side === "sell" && s.limit && b.h >= s.limit) execute(s, Math.max(b.o, s.limit), t);
+        const reducesShort = s.side === "buy" || s.side === "cover";
+        if (kind === "stop" && s.stop) {
+          if (!reducesShort && b.l <= s.stop) execute(s, Math.min(b.o, s.stop), t);
+          if (reducesShort && b.h >= s.stop) execute(s, Math.max(b.o, s.stop), t);
+        }
+        if (kind === "limit" && s.limit) {
+          if (reducesShort && b.l <= s.limit) execute(s, Math.min(b.o, s.limit), t);
+          if (!reducesShort && b.h >= s.limit) execute(s, Math.max(b.o, s.limit), t);
+        }
       }
 
-    if (t + 7 * 3600e3 < firstPlaced) continue; // curve starts at the first session after the first order
+    for (const sym of symbols) {
+      const b = bar(sym);
+      if (b) lastPx.set(sym, b.c);
+    }
+    if (t + 7 * 3600e3 < firstPlaced) continue;
     const bb = bar(BENCHMARK)!;
     if (started === null) {
       started = t;
@@ -182,7 +267,7 @@ export async function computeBook(orders: Order[] = ordersJson as Order[]): Prom
       curve.push({ t: t - 1, equity: START_CASH, bench: START_CASH });
     }
     let eq = cash;
-    for (const [sym, p] of pos) eq += p.qty * (bar(sym)?.c ?? p.cost / p.qty);
+    for (const [sym, p] of pos) eq += p.qty * (lastPx.get(sym) ?? p.avg) * multiplier(sym);
     curve.push({ t, equity: eq, bench: benchQty * bb.c });
   }
 
@@ -190,39 +275,51 @@ export async function computeBook(orders: Order[] = ordersJson as Order[]): Prom
   const positions: Position[] = [];
   let equity = cash;
   let dayPnl = 0;
+  let longExposure = 0;
+  let shortExposure = 0;
+  const lastSession = sessions.at(-1) ?? 0;
   for (const [sym, p] of pos) {
     const b = bars[sym];
-    const value = p.qty * b.last;
+    const m = multiplier(sym);
+    const last = b.last || lastPx.get(sym) || p.avg;
+    const value = p.qty * last * m;
     equity += value;
-    const ref = p.openedAt >= (sessions.at(-1) ?? 0) ? p.cost / p.qty : b.prevClose;
-    dayPnl += p.qty * (b.last - ref);
-    const buyWithThesis = [...states].reverse().find((s) => s.symbol === sym && s.side === "buy" && s.status === "filled" && s.thesis);
+    if (value > 0) longExposure += value;
+    else shortExposure -= value;
+    const ref = p.openedAt >= lastSession ? p.avg : b.prevClose || p.avg;
+    dayPnl += p.qty * (last - ref) * m;
+    const entry = [...states].reverse().find((s) => s.symbol === sym && (s.side === "buy" || s.side === "short") && s.status === "filled" && s.thesis);
     const stop = states.find((s) => s.symbol === sym && s.type === "stop" && s.status === "pending")?.stop;
+    const cost = p.avg * Math.abs(p.qty) * m;
+    const pnl = (last - p.avg) * p.qty * m;
     positions.push({
       symbol: sym,
+      label: labelOf(sym),
       name: b.name,
+      kind: parseOption(sym) ? "option" : "stock",
+      option: parseOption(sym),
       qty: p.qty,
-      avgCost: p.cost / p.qty,
-      last: b.last,
+      avgCost: p.avg,
+      last,
       prevClose: b.prevClose,
       value,
-      pnl: value - p.cost,
-      pnlPct: value / p.cost - 1,
-      dayPct: b.last / b.prevClose - 1,
+      pnl,
+      pnlPct: cost ? pnl / cost : 0,
+      dayPct: b.prevClose ? last / b.prevClose - 1 : 0,
       weight: 0,
-      thesis: buyWithThesis?.thesis ?? states.find((s) => s.symbol === sym && s.thesis)?.thesis,
+      thesis: entry?.thesis ?? states.find((s) => s.symbol === sym && s.thesis)?.thesis,
       stop,
+      target: entry?.thesis?.target,
       openedAt: p.openedAt,
     });
   }
-  positions.forEach((p) => (p.weight = p.value / equity));
-  positions.sort((a, b) => b.value - a.value);
+  positions.forEach((p) => (p.weight = Math.abs(p.value) / equity));
+  positions.sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
 
   const bench = bars[BENCHMARK];
   const benchNow = started ? benchQty * bench.last : START_CASH;
   if (curve.length) {
     const last = curve[curve.length - 1];
-    // the last bar is the latest session; mark it to the live price instead of adding a point
     if (last.t > 0 && bench.lastTime - last.t < 12 * 3600e3) Object.assign(last, { equity, bench: benchNow });
     else if (bench.lastTime > last.t) curve.push({ t: bench.lastTime, equity, bench: benchNow });
   }
@@ -234,8 +331,11 @@ export async function computeBook(orders: Order[] = ordersJson as Order[]): Prom
     equity,
     ret: equity / START_CASH - 1,
     benchRet: benchNow / START_CASH - 1,
+    benchQty,
     dayPnl,
     realized,
+    longExposure,
+    shortExposure,
     positions,
     orders: states,
     fills: fills.sort((a, b) => b.at - a.at),
@@ -243,4 +343,8 @@ export async function computeBook(orders: Order[] = ordersJson as Order[]): Prom
     started,
     quotes: Object.fromEntries(symbols.map((s) => [s, { last: bars[s].last, prevClose: bars[s].prevClose, name: bars[s].name }])),
   };
+}
+
+function emptyBars(name: string): Bars {
+  return { t: [], o: [], h: [], l: [], c: [], last: 0, prevClose: 0, lastTime: 0, name, marketState: "closed" };
 }

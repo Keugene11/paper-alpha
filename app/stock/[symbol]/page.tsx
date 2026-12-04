@@ -1,0 +1,116 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { computeBook, labelOf, parseOption } from "@/lib/engine";
+import { symbolSeries } from "@/lib/series";
+import { getSeries } from "@/lib/yahoo";
+import { usd, pct, tone } from "@/lib/format";
+import Header from "@/components/Header";
+import PriceChart, { type Level } from "@/components/PriceChart";
+import Decisions from "@/components/Decisions";
+
+export const revalidate = 60;
+
+export default async function StockPage({ params }: { params: Promise<{ symbol: string }> }) {
+  const symbol = decodeURIComponent((await params).symbol).toUpperCase();
+  if (!/^[A-Z0-9.\-^]{1,24}$/.test(symbol)) notFound();
+  const book = await computeBook();
+  const series = await symbolSeries(symbol, "1D", book).catch(() => null);
+  if (!series) notFound();
+  const year = await getSeries(symbol, "1d", "1y").catch(() => null);
+
+  const pos = book.positions.find((p) => p.symbol === symbol);
+  const entry = [...book.orders].reverse().find((o) => o.symbol === symbol && o.thesis);
+  const t = entry?.thesis;
+  const stop = book.orders.find((o) => o.symbol === symbol && o.type === "stop" && o.status === "pending")?.stop;
+  const levels: Level[] = [];
+  if (pos) levels.push({ value: pos.avgCost, label: "Avg cost", tone: "muted" });
+  if (stop) levels.push({ value: stop, label: "Stop", tone: "down" });
+  if (t?.target) levels.push({ value: t.target, label: "Target", tone: "up" });
+  const opt = parseOption(symbol);
+  const hi52 = year?.c.length ? Math.max(...year.c) : null;
+  const lo52 = year?.c.length ? Math.min(...year.c) : null;
+
+  return (
+    <main>
+      <Header book={book} />
+      <div className="grid-main">
+        <div>
+          <Link href="/" className="back"><ArrowLeft size={15} /> Portfolio</Link>
+          <PriceChart
+            initial={series}
+            symbol={symbol}
+            title={`${labelOf(symbol)} · ${series.name}`}
+            levels={levels}
+            height={340}
+          />
+          <p className="muted small">Dashed lines: your average cost, stop-loss and price target. B/S dots mark fills; hover them for details.</p>
+
+          {t && (
+            <section>
+              <h2>Why I {entry!.side === "short" ? "shorted" : "own"} {labelOf(symbol)}</h2>
+              <div className="prose">
+                <p>{t.summary}</p>
+                <h4>Why now</h4>
+                <p>{t.whyNow}</p>
+              </div>
+              <div className="thesis-grid">
+                <div>
+                  <h4>Catalysts</h4>
+                  <ul>{t.catalysts.map((c) => <li key={c}>{c}</li>)}</ul>
+                </div>
+                <div>
+                  <h4>What would make me wrong</h4>
+                  <ul>{t.risks.map((c) => <li key={c}>{c}</li>)}</ul>
+                </div>
+              </div>
+              <p className="muted small">
+                Target {usd(t.target)} · {t.horizon} · conviction {t.conviction}/5
+              </p>
+            </section>
+          )}
+
+          <section>
+            <h2>Decisions on {labelOf(symbol)}</h2>
+            <Decisions book={book} symbol={symbol} />
+          </section>
+        </div>
+
+        <aside className="side">
+          <h3>{pos ? "Your position" : "Not held"}</h3>
+          {pos ? (
+            <div className="alloc" style={{ gap: 6 }}>
+              <Row k={pos.kind === "option" ? "Contracts" : "Shares"} v={`${pos.qty < 0 ? "short " : ""}${Math.abs(pos.qty).toFixed(pos.kind === "option" ? 0 : 4)}`} />
+              <Row k="Average cost" v={usd(pos.avgCost, 2)} />
+              <Row k="Market value" v={usd(Math.abs(pos.value), 2)} />
+              <Row k="Total return" v={<span className={tone(pos.pnl)}>{usd(pos.pnl, 2)} ({pct(pos.pnlPct)})</span>} />
+              <Row k="Today" v={<span className={tone(pos.dayPct)}>{pct(pos.dayPct)}</span>} />
+              <Row k="Portfolio weight" v={pct(pos.weight, false)} />
+              {stop && <Row k="Stop-loss" v={usd(stop, 2)} />}
+              {t && <Row k="Target" v={usd(t.target, 2)} />}
+            </div>
+          ) : (
+            <p className="muted small">{entry?.status === "pending" ? "Order working; see decisions." : "No open position."}</p>
+          )}
+          <h3 style={{ marginTop: 18 }}>Stats</h3>
+          <div className="alloc" style={{ gap: 6 }}>
+            <Row k="Last" v={usd(series.last, 2)} />
+            <Row k="Prev close" v={usd(series.prevClose, 2)} />
+            {hi52 && lo52 && <Row k="1Y range" v={`${usd(lo52, 2)} – ${usd(hi52, 2)}`} />}
+            {opt && <Row k="Expiry" v={opt.expiry} />}
+            {opt && <Row k="Strike" v={usd(opt.strike, 2)} />}
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}
+
+function Row({ k, v }: { k: string; v: React.ReactNode }) {
+  return (
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 14, padding: "6px 0", borderBottom: "1px solid var(--line)", fontVariantNumeric: "tabular-nums" }}>
+      <span className="muted">{k}</span>
+      <span>{v}</span>
+    </div>
+  );
+}

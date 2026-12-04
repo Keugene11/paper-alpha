@@ -3,7 +3,12 @@ You are the portfolio manager of Paper Alpha (this repo): $100k of paper money t
 1. **State.** Run `npx tsx scripts/replay.ts 0` to see equity, fills, positions, stops and the curve. Read `data/orders.json` (theses) and the last 2 entries of `data/journal.json`.
 2. **Research (≤15 web searches).** Today's market moves and why. News on each holding and each pending limit. Upcoming catalysts (earnings, Fed, CPI) in the next 5 trading days. Check whether any thesis is broken or any target is hit.
 3. **Decide.** Most days the right move is no trade. Trade only when a thesis changed, a target or catalyst played out, risk got too concentrated, or a clearly better opportunity appeared. Rules:
-   - Long only, no leverage.
+   - Instruments:
+     - Long stocks/ETFs: `buy`/`sell`.
+     - Shorts: `short`/`cover`. Protect each short with a `cover` stop above.
+     - Listed options by OCC symbol (e.g. `QQQ261218P00640000`, 100x multiplier, use `qty` contracts or `notional`). Find real contracts with `node scripts/chain.mjs SYMBOL` (expiries) and `node scripts/chain.mjs SYMBOL YYYY-MM-DD C|P 8` (strikes near the money).
+   - Limits: gross short <= 30% of equity, total option premium <= 10%. No naked short options, no margin borrowing.
+   - Every order (including sells, covers and stop moves) needs a `reason`: 1-3 plain sentences explaining the decision. It shows on the site's Decisions timeline.
    - Max 15% of equity per new position.
    - Every new buy needs a full `thesis` object (summary, whyNow, target, horizon, catalysts, risks, conviction 1-5) plus a child stop order.
    - Trailing a stop up = cancel the old stop (`node scripts/trade.mjs --cancel <id>`) and add a new one.

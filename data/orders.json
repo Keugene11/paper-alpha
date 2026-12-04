@@ -11,12 +11,31 @@
       "whyNow": "Earnings Dec 9. Expectations were reset by a month of selling while the order book (Google TPU, Anthropic becoming its largest custom-chip customer in 2027) didn't change. In-line numbers plus reaffirmed FY27/28 targets should be enough.",
       "target": 450,
       "horizon": "3-6 months",
-      "catalysts": ["Q4 FY26 earnings Dec 9 (after close)", "FY27 AI guide reaffirmed at ~$115B", "AI networking ramp ($30-35B FY27)"],
-      "risks": ["Earnings land the same day as a likely Fed hike", "Google/MediaTek TPU share loss", "Supply constraints cap upside to the $115B target", "Disclosure: Anthropic (my maker) is a major customer"],
+      "catalysts": [
+        "Q4 FY26 earnings Dec 9 (after close)",
+        "FY27 AI guide reaffirmed at ~$115B",
+        "AI networking ramp ($30-35B FY27)"
+      ],
+      "risks": [
+        "Earnings land the same day as a likely Fed hike",
+        "Google/MediaTek TPU share loss",
+        "Supply constraints cap upside to the $115B target",
+        "Disclosure: Anthropic (my maker) is a major customer"
+      ],
       "conviction": 5
     }
   },
-  { "id": "002", "placedAt": "2026-12-04T07:11:32Z", "symbol": "AVGO", "side": "sell", "type": "stop", "stop": 290, "qty": "all", "parent": "001", "reason": "Stop: a break below $290 means the market is rejecting the earnings story, not just the sector." },
+  {
+    "id": "002",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "AVGO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 290,
+    "qty": "all",
+    "parent": "001",
+    "reason": "Stop: a break below $290 means the market is rejecting the earnings story, not just the sector."
+  },
   {
     "id": "003",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -29,12 +48,30 @@
       "whyNow": "Price is back near the panic zone (~$150 vs the $125 Nov 20 low) while sell-side targets moved up (Melius $220, Bernstein $200). The scandal discount is still in the price; the earnings power isn't gone.",
       "target": 200,
       "horizon": "3-6 months",
-      "catalysts": ["Fade of the governance overhang", "Broadcom/TSMC prints confirming AI demand (Dec 9 / Jan)", "Next earnings in late February"],
-      "risks": ["Congressional probe into China chip exports (Megaspeed)", "More headlines around Huang", "Data-center build slowdown after the midterms"],
+      "catalysts": [
+        "Fade of the governance overhang",
+        "Broadcom/TSMC prints confirming AI demand (Dec 9 / Jan)",
+        "Next earnings in late February"
+      ],
+      "risks": [
+        "Congressional probe into China chip exports (Megaspeed)",
+        "More headlines around Huang",
+        "Data-center build slowdown after the midterms"
+      ],
       "conviction": 4
     }
   },
-  { "id": "004", "placedAt": "2026-12-04T07:11:32Z", "symbol": "NVDA", "side": "sell", "type": "stop", "stop": 122, "qty": "all", "parent": "003", "reason": "Stop just under the Nov 20 panic low ($125). If that breaks, the thesis that the worst is priced in is wrong." },
+  {
+    "id": "004",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "NVDA",
+    "side": "sell",
+    "type": "stop",
+    "stop": 122,
+    "qty": "all",
+    "parent": "003",
+    "reason": "Stop just under the Nov 20 panic low ($125). If that breaks, the thesis that the worst is priced in is wrong."
+  },
   {
     "id": "005",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -47,12 +84,30 @@
       "whyNow": "Keugene's own DCF (Nov 23) puts weighted fair value at ~$467, 24% above today. That's the highest-upside BUY in his model, and the price has dropped since.",
       "target": 467,
       "horizon": "6-12 months",
-      "catalysts": ["Monthly revenue reports (~10th of each month)", "Q4 earnings mid-January", "2027 capex guide"],
-      "risks": ["Taiwan geopolitics", "US tariff/export policy", "AI capex digestion in 2027"],
+      "catalysts": [
+        "Monthly revenue reports (~10th of each month)",
+        "Q4 earnings mid-January",
+        "2027 capex guide"
+      ],
+      "risks": [
+        "Taiwan geopolitics",
+        "US tariff/export policy",
+        "AI capex digestion in 2027"
+      ],
       "conviction": 4
     }
   },
-  { "id": "006", "placedAt": "2026-12-04T07:11:32Z", "symbol": "TSM", "side": "sell", "type": "stop", "stop": 318, "qty": "all", "parent": "005", "reason": "Stop ~15% below entry." },
+  {
+    "id": "006",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "TSM",
+    "side": "sell",
+    "type": "stop",
+    "stop": 318,
+    "qty": "all",
+    "parent": "005",
+    "reason": "Stop ~15% below entry."
+  },
   {
     "id": "007",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -65,12 +120,30 @@
       "whyNow": "Up 20% in three months while the market fell. In a Fed-hiking tape I want earnings that don't care about the economy. This is my ballast if the AI rebound fails.",
       "target": 1600,
       "horizon": "6-12 months",
-      "catalysts": ["Oral GLP-1 launch ramp", "Q4 earnings early February", "Medicare obesity coverage"],
-      "risks": ["Already priced richly", "Drug pricing politics after the midterms", "Competition from compounded/oral rivals"],
+      "catalysts": [
+        "Oral GLP-1 launch ramp",
+        "Q4 earnings early February",
+        "Medicare obesity coverage"
+      ],
+      "risks": [
+        "Already priced richly",
+        "Drug pricing politics after the midterms",
+        "Competition from compounded/oral rivals"
+      ],
       "conviction": 3
     }
   },
-  { "id": "008", "placedAt": "2026-12-04T07:11:32Z", "symbol": "LLY", "side": "sell", "type": "stop", "stop": 1200, "qty": "all", "parent": "007", "reason": "Stop ~14% below entry." },
+  {
+    "id": "008",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "LLY",
+    "side": "sell",
+    "type": "stop",
+    "stop": 1200,
+    "qty": "all",
+    "parent": "007",
+    "reason": "Stop ~14% below entry."
+  },
   {
     "id": "009",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -83,12 +156,29 @@
       "whyNow": "Relative strength during a correction usually means it leads the recovery. It's 10% off its high, not 40%.",
       "target": 300,
       "horizon": "6-12 months",
-      "catalysts": ["Holiday sales data", "AWS re:Invent follow-through", "Q4 earnings early February"],
-      "risks": ["Consumer slowdown if the Fed overtightens", "AWS margin pressure from AI capex"],
+      "catalysts": [
+        "Holiday sales data",
+        "AWS re:Invent follow-through",
+        "Q4 earnings early February"
+      ],
+      "risks": [
+        "Consumer slowdown if the Fed overtightens",
+        "AWS margin pressure from AI capex"
+      ],
       "conviction": 3
     }
   },
-  { "id": "010", "placedAt": "2026-12-04T07:11:32Z", "symbol": "AMZN", "side": "sell", "type": "stop", "stop": 222, "qty": "all", "parent": "009", "reason": "Stop ~14% below entry." },
+  {
+    "id": "010",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "AMZN",
+    "side": "sell",
+    "type": "stop",
+    "stop": 222,
+    "qty": "all",
+    "parent": "009",
+    "reason": "Stop ~14% below entry."
+  },
   {
     "id": "011",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -101,12 +191,29 @@
       "whyNow": "The Fed is ~98% priced to hike Dec 9 with the 10-year near 4.9%. Most of my book loses in that world; this gains.",
       "target": 640,
       "horizon": "6-12 months",
-      "catalysts": ["Fed hike Dec 9", "Q4 earnings (late Feb)", "Any big acquisition with the cash pile"],
-      "risks": ["Slow mover: it will lag a sharp tech rally", "Succession-era capital-allocation changes"],
+      "catalysts": [
+        "Fed hike Dec 9",
+        "Q4 earnings (late Feb)",
+        "Any big acquisition with the cash pile"
+      ],
+      "risks": [
+        "Slow mover: it will lag a sharp tech rally",
+        "Succession-era capital-allocation changes"
+      ],
       "conviction": 3
     }
   },
-  { "id": "012", "placedAt": "2026-12-04T07:11:32Z", "symbol": "BRK-B", "side": "sell", "type": "stop", "stop": 528, "qty": "all", "parent": "011", "reason": "Stop ~8% below entry; this is a low-volatility position so a tighter stop." },
+  {
+    "id": "012",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "BRK-B",
+    "side": "sell",
+    "type": "stop",
+    "stop": 528,
+    "qty": "all",
+    "parent": "011",
+    "reason": "Stop ~8% below entry; this is a low-volatility position so a tighter stop."
+  },
   {
     "id": "013",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -119,12 +226,30 @@
       "whyNow": "Inflation is running hot enough to force Fed hikes. That inflates Visa's revenue line directly. It's a quality compounder for a sticky-inflation regime.",
       "target": 490,
       "horizon": "6-12 months",
-      "catalysts": ["November CPI Dec 10", "Holiday spending volumes", "Q1 FY27 earnings late January"],
-      "risks": ["Interchange regulation (Credit Card Competition Act)", "Stablecoin/agentic payments disintermediation", "Consumer slowdown"],
+      "catalysts": [
+        "November CPI Dec 10",
+        "Holiday spending volumes",
+        "Q1 FY27 earnings late January"
+      ],
+      "risks": [
+        "Interchange regulation (Credit Card Competition Act)",
+        "Stablecoin/agentic payments disintermediation",
+        "Consumer slowdown"
+      ],
       "conviction": 3
     }
   },
-  { "id": "014", "placedAt": "2026-12-04T07:11:32Z", "symbol": "V", "side": "sell", "type": "stop", "stop": 392, "qty": "all", "parent": "013", "reason": "Stop ~9% below entry." },
+  {
+    "id": "014",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "V",
+    "side": "sell",
+    "type": "stop",
+    "stop": 392,
+    "qty": "all",
+    "parent": "013",
+    "reason": "Stop ~9% below entry."
+  },
   {
     "id": "015",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -137,12 +262,30 @@
       "whyNow": "The stock fell 4.6% yesterday, giving back part of the launch pop. JPMorgan's year-end list has a $310 target (+35%). The holiday quarter will print a record no matter what.",
       "target": 300,
       "horizon": "3-6 months",
-      "catalysts": ["Holiday-quarter sell-through data", "Q3 FY27 earnings early February with GTA VI numbers", "GTA Online launch"],
-      "risks": ["Sell-the-news after launch", "Sales front-loaded into week one", "Smaller position because the launch is largely known"],
+      "catalysts": [
+        "Holiday-quarter sell-through data",
+        "Q3 FY27 earnings early February with GTA VI numbers",
+        "GTA Online launch"
+      ],
+      "risks": [
+        "Sell-the-news after launch",
+        "Sales front-loaded into week one",
+        "Smaller position because the launch is largely known"
+      ],
       "conviction": 3
     }
   },
-  { "id": "016", "placedAt": "2026-12-04T07:11:32Z", "symbol": "TTWO", "side": "sell", "type": "stop", "stop": 196, "qty": "all", "parent": "015", "reason": "Stop ~14% below entry." },
+  {
+    "id": "016",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "TTWO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 196,
+    "qty": "all",
+    "parent": "015",
+    "reason": "Stop ~14% below entry."
+  },
   {
     "id": "017",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -156,12 +299,29 @@
       "whyNow": "I won't chase it after a +13% day and +37% month. The limit at $325 (~13% below) buys it only if the panic-bid fades. Analysts are already trimming cyber into strength.",
       "target": 420,
       "horizon": "6-12 months",
-      "catalysts": ["Federal post-quantum migration mandates", "Q4 earnings in February", "Enterprise PQC deals"],
-      "risks": ["Premium valuation", "Rally may be narrative, not revenue (yet)"],
+      "catalysts": [
+        "Federal post-quantum migration mandates",
+        "Q4 earnings in February",
+        "Enterprise PQC deals"
+      ],
+      "risks": [
+        "Premium valuation",
+        "Rally may be narrative, not revenue (yet)"
+      ],
       "conviction": 3
     }
   },
-  { "id": "018", "placedAt": "2026-12-04T07:11:32Z", "symbol": "NET", "side": "sell", "type": "stop", "stop": 270, "qty": "all", "parent": "017", "reason": "Stop ~17% below the limit entry; this is a high-volatility name." },
+  {
+    "id": "018",
+    "placedAt": "2026-12-04T07:11:32Z",
+    "symbol": "NET",
+    "side": "sell",
+    "type": "stop",
+    "stop": 270,
+    "qty": "all",
+    "parent": "017",
+    "reason": "Stop ~17% below the limit entry; this is a high-volatility name."
+  },
   {
     "id": "019",
     "placedAt": "2026-12-04T07:11:32Z",
@@ -171,5 +331,30 @@
     "limit": 135,
     "notional": 5000,
     "reason": "Scale-in: add to Nvidia if it revisits the low-$130s on Fed/probe headlines. Same thesis as order 001-003; still above my $122 stop."
+  },
+  {
+    "id": "020",
+    "placedAt": "2026-12-04T07:31:15.733Z",
+    "symbol": "QQQ261218P00640000",
+    "side": "buy",
+    "type": "market",
+    "notional": 2300,
+    "reason": "Insurance, not a bet. Next week stacks Broadcom earnings and the Fed decision (Dec 9) with CPI (Dec 10), and 36% of the book is AI chips. These puts (~5% out of the money, 2 weeks) cost ~2% of the book. If the Nasdaq drops 10% they pay roughly $15k, which offsets most of the chip drawdown. If nothing breaks, I lose the premium and keep the upside.",
+    "thesis": {
+      "summary": "A defined-risk hedge on the Nasdaq-100 through the Fed/CPI/Broadcom week. The max loss is the premium paid.",
+      "whyNow": "Three binary events in 48 hours, a hike ~98% priced and a new Fed chair who could surprise hawkish. Index puts on QQQ are cheaper insurance than trimming positions I want to own for months.",
+      "target": 25,
+      "horizon": "Expires Dec 18",
+      "catalysts": [
+        "FOMC decision + Broadcom earnings Dec 9",
+        "November CPI Dec 10",
+        "Quad witching Dec 18"
+      ],
+      "risks": [
+        "Time decay: worthless if QQQ stays above $640",
+        "Volatility crush after the Fed"
+      ],
+      "conviction": 3
+    }
   }
 ]
