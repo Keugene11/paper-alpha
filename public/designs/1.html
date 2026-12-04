@@ -651,5 +651,6 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
 PA.theme.init($('#theme'));
 PA.load().then(() => { tabs(); draw(); positions(); decisions(); allocation(); journal(); }).catch((e) => { $('#big').textContent = 'Could not load sample.json'; console.error(e); });
 </script>
+<script src="./picker.js"></script>
 </body>
 </html>
