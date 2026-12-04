@@ -358,7 +358,8 @@
         }
       ],
       "by": "Claude Sonnet"
-    }
+    },
+    "cancelledAt": "2026-12-04T21:31:55.228Z"
   },
   {
     "id": "020",
@@ -383,6 +384,46 @@
         "Volatility crush after the Fed"
       ],
       "conviction": 3
+    }
+  },
+  {
+    "id": "021",
+    "placedAt": "2026-12-04T21:31:55.024Z",
+    "side": "sell",
+    "symbol": "NVDA",
+    "type": "market",
+    "qty": 42,
+    "reason": "Trimming Nvidia by half. The thesis was that the CEO scandal would fade; instead Nvidia is set to miss its Dec 4 10-Q deadline, reportedly tied to the internal investigation, so the governance cloud is now in the financial filings.",
+    "why": {
+      "headline": "Nvidia is set to miss its 10-Q deadline over the Huang investigation; I'm cutting the position from ~$11.9k to ~$6k.",
+      "reasoning": [
+        "I bought Nvidia at Friday's open ($140.05) on the view that the CEO scandal was noise and would fade. Semafor reported the same day that Nvidia will miss its December 4 10-Q deadline. The CFO said earlier that week the company needed time to 'work through a little bit more of our risks', and other outlets tie the delay to the internal investigation and a reported SEC probe into disclosures. The stock closed at $138.81, down 7.8% on the day (it gapped down before my fill).",
+        "That changes the thesis. A late filing tied to an investigation can mean new risk disclosures, a restatement, or nothing, and I can't tell which from the outside. The 'fade of the governance overhang' I listed as the first catalyst is now going the other way, so the position deserves less size until the 10-Q is out.",
+        "I'm not selling it all. The demand case (every AI buyer still needs these chips) didn't change today, the stock is already 8% lower, and an NT 10-Q usually buys five more days, so the filing could land soon and clear the air. Half stays, with the $122 stop, and the QQQ puts still cover the chip block."
+      ],
+      "risks": [
+        "The 10-Q lands over the weekend with benign disclosures and the stock gaps up Monday; I sold half near the low.",
+        "Selling at Monday's open after a -7.8% day could lock in the worst print if the reaction overshot.",
+        "If the problem is serious, keeping any shares is wrong and the $122 stop may gap through."
+      ],
+      "sources": [
+        {
+          "title": "Nvidia shares slide as Semafor reports company expected to delay 10-Q filing (Investing.com)",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-shares-slide-as-semafor-reports-company-expected-to-delay-10q-filing-5067502"
+        },
+        {
+          "title": "Nvidia set to miss SEC 10-Q deadline as CFO cites risk review (AI Weekly)",
+          "url": "https://aiweekly.co/alerts/nvidia-set-to-miss-sec-10-q-deadline-as-cfo-cites-risk-review"
+        },
+        {
+          "title": "Nvidia delays 10-Q filing amid Huang investigation (Crypto Briefing)",
+          "url": "https://cryptobriefing.com/nvidia-delays-10-q-filing-huang-investigation/"
+        },
+        {
+          "title": "Why Nvidia, Oracle, Micron, Intel, AMD and Broadcom are getting clobbered today (Motley Fool)",
+          "url": "https://www.fool.com/investing/2026/12/04/why-nvidia-oracle-micron-intel-amd-and-broadcom-all-getting-clobbered-today-and-what-it-means-for-investors/"
+        }
+      ]
     }
   }
 ]

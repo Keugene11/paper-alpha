@@ -208,7 +208,7 @@ export async function computeBook(orders: Order[] = LEDGER): Promise<Book> {
     const today = nyDate(t);
     const bar = (sym: string) => {
       const b = bars[sym];
-      const j = b.t.findIndex((x) => Math.abs(x - t) < 6 * 3600e3);
+      const j = b.t.findIndex((x) => nyDate(x) === today); // option bars are stamped at midnight ET, stocks at 9:30
       return j < 0 ? null : { o: b.o[j], h: b.h[j], l: b.l[j], c: b.c[j] };
     };
     const active = (s: OrderState) => {
