@@ -30,6 +30,7 @@ const idMap = {};
 
 const SIDES = ["buy", "sell", "short", "cover"], TYPES = ["market", "limit", "stop"];
 const pos = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
+const refs = new Set();
 for (const o of incoming) {
   // The ledger's integrity rests on these being stamped here, never supplied by the caller.
   for (const k of ["id", "placedAt", "fillPrice", "filledAt", "cancelledAt"]) if (k in o) throw new Error(`don't set "${k}" yourself (order ${o.symbol})`);
@@ -38,7 +39,12 @@ for (const o of incoming) {
   if (o.type === "limit" && !pos(o.limit)) throw new Error(`${o.symbol}: limit order needs limit`);
   if (o.type === "stop" && !pos(o.stop)) throw new Error(`${o.symbol}: stop order needs stop`);
   if ((o.side === "buy" || o.side === "short") && !pos(o.notional) && !pos(o.qty)) throw new Error(`${o.symbol}: entry needs notional or qty`);
-  if (o.parent && !idMap[o.parent] && !ledger.some((x) => x.id === o.parent)) throw new Error(`${o.symbol}: unknown parent ${o.parent}`);
+  // a parent is an earlier order in this batch (by ref) or an order already in the ledger (by id)
+  if (o.parent && !refs.has(o.parent) && !ledger.some((x) => x.id === o.parent)) throw new Error(`${o.symbol}: unknown parent ${o.parent}`);
+  if (o.ref !== undefined) {
+    if (typeof o.ref !== "string" || refs.has(o.ref)) throw new Error(`${o.symbol}: ref must be a unique string`);
+    refs.add(o.ref);
+  }
 }
 for (const o of incoming) {
   const id = String(next++).padStart(3, "0");

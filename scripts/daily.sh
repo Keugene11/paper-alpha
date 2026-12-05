@@ -30,12 +30,24 @@ ALLOW=(
   "Bash(npx tsx scripts/replay.ts:*)" "Bash(node scripts/trade.mjs:*)" "Bash(node scripts/chain.mjs:*)"
   "Bash(pnpm build)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)"
 )
-"$HOME/.local/bin/claude.exe" -p "Today is $D. $(cat scripts/daily.md)" --model opus \
-  --permission-mode dontAsk --allowedTools "${ALLOW[@]}" >>"$LOG" 2>&1 || log "WARN claude exited non-zero"
+CLAUDE="$HOME/.local/bin/claude.exe"
+# Preflight (free): a dead login used to fail silently inside the session; now it's logged loudly and the quant funds still ship.
+if "$CLAUDE" auth status 2>/dev/null | grep -q '"loggedIn": true'; then
+  "$CLAUDE" -p "Today is $D. $(cat scripts/daily.md)" --model opus \
+    --permission-mode dontAsk --allowedTools "${ALLOW[@]}" >>"$LOG" 2>&1 || log "WARN claude exited non-zero"
+  grep -qiE "invalid api key|please run /login|oauth token (has )?expired|authentication_error" "$LOG" && log "ERROR Claude auth failed: run 'claude setup-token' and save it to $TOKEN_FILE"
+else
+  log "ERROR Claude is not logged in; Claude's Book skipped today. Run 'claude setup-token' and save it to $TOKEN_FILE"
+fi
 
 # Ship: only data/ is committed, and only if the site still builds.
 if ! pnpm build >"scripts/logs/$D-build.log" 2>&1; then
   log "BUILD FAILED; nothing committed or deployed (see $D-build.log)"
+  exit 1
+fi
+# Never commit a ledger that fails the engine/ledger-integrity tests (append-only history, no backdating, valid orders).
+if ! pnpm test >"scripts/logs/$D-test.log" 2>&1; then
+  log "TESTS FAILED; nothing committed or deployed (see $D-test.log)"
   exit 1
 fi
 git add data

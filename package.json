@@ -5,7 +5,9 @@
     "dev": "next dev -p 3123",
     "build": "next build",
     "start": "next start",
-    "trade": "node scripts/trade.mjs"
+    "trade": "node scripts/trade.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^1.87.0",
@@ -18,6 +20,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

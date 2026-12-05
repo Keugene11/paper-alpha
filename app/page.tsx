@@ -5,6 +5,7 @@ import { FUNDS, fundBook } from "@/lib/funds";
 import { portfolioSeries, type Range } from "@/lib/series";
 import { usd, pct, tone, when } from "@/lib/format";
 import Header from "@/components/Header";
+import { health } from "@/lib/health";
 import RaceChart from "@/components/RaceChart";
 
 export const revalidate = 60;
@@ -23,6 +24,7 @@ export default async function Leaderboard() {
 
   const rows = FUNDS.map((f, i) => ({ f, b: books[i] })).sort((a, b) => b.b.equity - a.b.equity);
   const pending = books.reduce((n, b) => n + b.orders.filter((o) => o.status === "pending" && o.type === "market").length, 0);
+  const h = health();
   const firstPlaced = Math.min(...books.flatMap((b) => b.orders.map((o) => Date.parse(o.placedAt))));
 
   return (
@@ -37,6 +39,12 @@ export default async function Leaderboard() {
       </div>
 
       <RaceChart lines={lines} bench={bench} />
+
+      {!h.ok && (
+        <div className="notice">
+          <Clock size={16} /> The daily after-close session hasn&apos;t run since {h.lastJournal ?? "launch"}. Prices are live, but no new trades are being placed.
+        </div>
+      )}
 
       {pending > 0 && (
         <div className="notice">
