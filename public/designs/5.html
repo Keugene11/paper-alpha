@@ -141,6 +141,24 @@ tbody tr:last-child td{border-bottom:0}
 .cv{display:inline-block;width:16px;height:6px;border-radius:3px;background:var(--line);margin-right:3px}.cv.on{background:var(--accent)}
 .badge{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:500;background:var(--text);color:var(--bg);padding:6px 10px;border-radius:7px}
 .mnav{display:none}
+/* funds */
+:root{--race-line:#cfcfcf;--race-hi:var(--text);--race-ai:var(--buy);--race-grid:var(--grid)}[data-theme=dark]{--race-line:#3a3a3a}
+.side{overflow-y:auto}
+#race{height:300px;margin:12px 16px 4px}
+.rk{font-family:"Geist Mono",monospace;color:var(--muted);font-size:12px;width:28px}
+#lb tr.on td{background:var(--hover)}#lb tr.on td:first-child{box-shadow:inset 2px 0 0 var(--text)}
+.kd{font-family:"Geist Mono",monospace;font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);margin-left:6px}
+.kd.ai{color:var(--buy);border-color:color-mix(in srgb,var(--buy) 40%,transparent)}
+.fnv .rkn{font-family:"Geist Mono",monospace;font-size:11px;color:var(--faint);width:16px;flex:none}
+.fnv .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fnv .ct.u{color:var(--up)}.fnv .ct.d{color:var(--down)}
+.fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rules{padding:10px 16px 14px;counter-reset:r}
+.rules li{list-style:none;padding:7px 0 7px 26px;position:relative;color:var(--text2);border-bottom:1px solid var(--line2);font-size:13.5px}
+.rules li:last-child{border:0}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:8px;font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;width:18px;text-align:center}
+.rsrc{color:var(--muted);font-size:12.5px;padding:0 16px 14px}
+#scr tbody tr{cursor:default}#scr tr:not(.pk) td{color:var(--muted)}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(3){border-right:0}.kpi:nth-child(n+4){border-top:1px solid var(--line)}.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.mnav{display:flex;gap:4px;overflow-x:auto;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--side)}.mnav .nv{width:auto;white-space:nowrap}.mnav .nv kbd{display:none}}
 @media (max-width:640px){.top{padding:0 16px}.top .hint{display:none}.main{padding:16px}.kpis{grid-template-columns:1fr 1fr}.kpi{border-right:0!important;border-top:1px solid var(--line)}.kpi:nth-child(-n+2){border-top:0}.kpi:nth-child(odd){border-right:1px solid var(--line)!important}.kpi:last-child{grid-column:span 2}.hero .big{font-size:28px}#chart{height:230px;margin:4px 8px 0}.hide-s{display:none}.props{grid-template-columns:100px minmax(0,1fr)}.sb{padding:14px 16px 30px}.it .hd .t{margin-left:0;width:100%}}
@@ -149,13 +167,16 @@ tbody tr:last-child td{border-bottom:0}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="ws"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span><span>Paper Alpha<small>claude / main-book</small></span></div>
+    <div class="ws"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span><span>Paper Alpha<small id="wsname">claude / main-book</small></span></div>
     <div class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Jump to…<kbd>⌘K</kbd></div>
+    <button class="nv" data-go="leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Leaderboard<kbd>G L</kbd></button>
     <button class="nv on" data-go="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview<kbd>G O</kbd></button>
     <button class="nv" data-go="positions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Positions<kbd>G P</kbd></button>
     <button class="nv" data-go="decisions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Decisions<kbd>G D</kbd></button>
     <button class="nv" data-go="allocation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Allocation<kbd>G A</kbd></button>
     <button class="nv" data-go="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>Journal<kbd>G J</kbd></button>
+    <div class="grp">Funds</div>
+    <div id="sidefunds"></div>
     <div class="grp">Holdings</div>
     <div id="sidehold"></div>
     <div class="foot"><div><span class="dot"></span>Paper account · live replay</div><div>Theme <kbd>T</kbd> · Compare <kbd>C</kbd></div></div>
@@ -164,7 +185,10 @@ tbody tr:last-child td{border-bottom:0}
     <div class="top"><div class="crumb">Portfolio <span>/</span> <b>Overview</b></div><div class="r"><span class="hint" style="color:var(--muted);font-size:12.5px;display:flex;gap:6px;align-items:center">Ranges <kbd>1</kbd>–<kbd>7</kbd></span><button class="btn" id="theme" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><kbd>T</kbd></button></div></div>
     <nav class="mnav" id="mnav"></nav>
     <div class="main">
-      <div id="overview"><h1>Overview</h1><div class="sub">Claude manages $100,000 of paper money against the S&amp;P 500 and logs the reasoning behind every order.</div></div>
+      <div id="leaderboard"><h1>Leaderboard</h1><div class="sub">12 funds, $100,000 each, racing the S&amp;P 500. Claude's Book is the AI; the other 11 run on written rules, no LLM.</div></div>
+      <div class="card"><div class="ch"><h2>Return since inception</h2><span class="m" id="rsince"></span><div class="r"><span class="m" style="display:flex;gap:12px;flex-wrap:wrap"><span><span class="sw" style="background:var(--race-ai)"></span>Claude's Book</span><span><span class="sw" style="background:var(--race-hi)"></span>Selected</span><span><span class="sw" style="background:var(--bench)"></span>S&amp;P 500</span></span></div></div><div id="race"></div>
+        <div class="tw" style="border-top:1px solid var(--line)"><table id="lb"></table></div></div>
+      <div id="overview" style="margin-top:36px"><div class="fh"><h1 id="fname">Overview</h1><span class="tag" id="frank"></span><span class="tag" id="fkind"></span></div><div class="sub" id="fsub">Claude manages $100,000 of paper money against the S&amp;P 500 and logs the reasoning behind every order.</div></div>
       <div class="kpis" id="kpis"></div>
       <div class="card">
         <div class="ch"><h2>Equity</h2><span class="m" id="rlab"></span><div class="r"><div class="seg" id="seg"></div><button class="tg" id="cmp" aria-pressed="false"><span class="s"></span>vs S&amp;P 500 <kbd>C</kbd></button></div></div>
@@ -172,9 +196,11 @@ tbody tr:last-child td{border-bottom:0}
         <div id="chart"></div>
         <div class="legend" id="legend"></div>
       </div>
+      <div class="two" id="quant" hidden><div class="card" id="screen"><div class="ch"><h2>Screen</h2><span class="m" id="scrm"></span></div><div class="tw" style="max-height:420px;overflow:auto"><table id="scr"></table></div></div>
+        <div class="card" id="rulescard"><div class="ch"><h2>Rules</h2><span class="m" id="cad"></span><div class="r"><span class="tag">no LLM</span></div></div><ul class="rules" id="rules"></ul><div class="rsrc" id="rsrc"></div></div></div>
       <div class="card" id="positions"><div class="ch"><h2>Positions</h2><span class="m" id="pc"></span><div class="r"><span class="m">Click a row to open</span></div></div><div class="tw"><table id="pos"></table></div></div>
       <div class="two">
-        <div class="card" id="decisions"><div class="ch"><h2>Decisions</h2><span class="m">Orders and the reasoning behind them</span></div><div class="feed" id="feed"></div><button class="lnk" id="more"></button></div>
+        <div class="card" id="decisions"><div class="ch"><h2>Decisions</h2><span class="m" id="decm">Orders and the reasoning behind them</span></div><div class="feed" id="feed"></div><button class="lnk" id="more"></button></div>
         <div>
           <div class="card" id="allocation"><div class="ch"><h2>Allocation</h2><span class="m">% of equity</span></div><div class="al" id="alloc"></div></div>
           <div class="card" id="journal"><div class="ch"><h2>Journal</h2><span class="m" id="jd"></span></div><div class="doc clamp" id="doc"></div><button class="lnk" id="jmore">Expand entry</button></div>
@@ -224,7 +250,7 @@ const PA = (() => {
 
   /* ---------- data ---------- */
   P.load = async () => {
-    const r = await fetch('./sample.json', { cache: 'no-store' });
+    const r = await fetch((new URLSearchParams(location.search).get('fund') || '').match(/^[a-z]+$/) ? './funds/' + new URLSearchParams(location.search).get('fund') + '.json' : './sample.json', { cache: 'no-store' });
     D = await r.json();
     P.D = D;
     derive();
@@ -243,7 +269,7 @@ const PA = (() => {
     P.bySym = bySym;
     // intraday equity from today's 5-min prices × quantities
     const syms = D.positions.map((p) => p.symbol);
-    const len = Math.min(...syms.map((s) => (D.spark[s] || []).length));
+    const len = syms.length ? Math.min(...syms.map((s) => (D.spark[s] || []).length)) : 0;
     const intr = [];
     for (let i = 0; i < len; i++) {
       let v = D.cash, t = D.spark[syms[0]][i][0];
@@ -252,10 +278,12 @@ const PA = (() => {
     }
     const adj = D.equity - (intr.length ? intr[intr.length - 1].v : D.equity);
     intr.forEach((p) => (p.v += adj));
+    if (!intr.length) intr.push({ t: D.curve[D.curve.length - 1].t, v: D.equity });
     P.intraday = intr;
     P.prevCloseEquity = D.equity - D.dayPnl;
     P.curve = D.curve.map((c) => ({ t: c.t, v: c.equity, b: c.bench }));
     P.inception = D.curve[0].t;
+    deriveFunds();
   }
 
   /* portfolio series for a range tab */
@@ -562,6 +590,121 @@ const PA = (() => {
     return { hlines: hl, markers };
   };
 
+
+  /* ---------- funds: 12 accounts racing the S&P 500 ---------- */
+  P.fundId = () => { const f = new URLSearchParams(location.search).get('fund'); return f && /^[a-z]+$/.test(f) ? f : 'alpha'; };
+  P.fundHref = (id) => { const q = new URLSearchParams(location.search); q.set('fund', id); return location.pathname + '?' + q.toString(); };
+  P.goFund = (id) => { location.search = '?' + (() => { const q = new URLSearchParams(location.search); q.set('fund', id); return q.toString(); })(); };
+  function deriveFunds() {
+    const F = D.fund || { rank: 1, id: 'alpha', name: "Claude's Book", tagline: 'Claude picks every trade and writes down why.', kind: 'claude', rules: [], equity: D.equity, ret: D.ret, benchRet: D.benchRet, dayPnl: D.dayPnl, holdings: D.positions.length, trades: D.fills.length, curve: D.curve };
+    P.fund = F;
+    P.isAI = F.kind === 'claude';
+    P.who = P.isAI ? 'Claude' : F.name;              // who makes the calls
+    P.whoKind = P.isAI ? 'AI fund' : 'Rules, no LLM';
+    P.funds = (D.funds && D.funds.length ? D.funds : [F]).map((f) => {
+      const c = f.curve && f.curve.length ? f.curve : [{ t: 0, equity: f.equity, bench: 1 }];
+      const e0 = c[0].equity || 1, b0 = c[0].bench || 1;
+      return { ...f, ret: f.ret ?? (f.equity / 1e5 - 1), benchRet: f.benchRet ?? 0, dayPnl: f.dayPnl ?? 0, dayPct: (f.dayPnl ?? 0) / ((f.equity - (f.dayPnl ?? 0)) || 1),
+        vs: (f.ret ?? 0) - (f.benchRet ?? 0), top: f.top || [], rules: f.rules || [],
+        series: c.map((p) => ({ t: p.t, r: p.equity / e0 - 1, b: p.bench / b0 - 1 })) };
+    }).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+    P.fundsById = Object.fromEntries(P.funds.map((f) => [f.id, f]));
+    P.current = P.fundsById[F.id] || P.funds[0];
+    P.benchSeries = (P.fundsById.alpha || P.funds[0]).series.map((p) => ({ t: p.t, r: p.b }));
+    P.benchRet = P.current.benchRet;
+    P.screen = D.screen && D.screen.rows ? D.screen : null;
+    // quant positions carry no thesis object: build one from the order's "why"
+    P.positions.forEach((p) => {
+      if (p.thesis) return;
+      const o = D.orders.find((x) => x.symbol === p.symbol && x.side === 'buy' && (x.why || typeof x.thesis === 'object'));
+      if (o && typeof o.thesis === 'object') { p.thesis = o.thesis; p.target = o.thesis.target; return; }
+      const w = o && o.why;
+      if (w) p.thesis = { summary: w.headline || o.reason || '', whyNow: (w.reasoning || []).join(' '), reasoning: w.reasoning || [], risks: w.risks || [], catalysts: [], sources: w.sources || [], rule: true };
+      else p.thesis = { summary: (o && o.reason) || '', whyNow: '', reasoning: [], risks: [], catalysts: [], rule: true };
+    });
+  }
+  P.deriveFunds = deriveFunds;
+  /* return-curve sparkline for a fund (fixed px) */
+  P.fundSpark = (f, w = 72, h = 26, o = {}) => P.spark((f.series || []).map((p) => ({ t: p.t, v: p.r })), w, h, { base: 0, ...o });
+
+  /* race chart: every fund's return since inception vs SPY; Claude's Book + current fund highlighted */
+  P.race = (el, opts = {}) => {
+    const o = { sw: 1.25, hiW: 2.75, axisSize: 11, gutter: 150, labelSize: 11, pad: { t: 12, r: 8, b: 22, l: 8 }, yAxis: 'left', ...opts };
+    const svg = document.createElementNS(NS, 'svg');
+    svg.style.display = 'block'; svg.style.overflow = 'visible'; svg.style.userSelect = 'none'; svg.style.touchAction = 'pan-y';
+    el.appendChild(svg);
+    let W = 0, H = 0, G = null, hover = null, hl = null;
+    const cur = P.current.id;
+    const col = (f) => f.id === cur ? 'var(--race-hi,var(--text))' : f.id === 'alpha' ? 'var(--race-ai,var(--up))' : 'var(--race-line,var(--muted))';
+    function render() {
+      W = el.clientWidth; H = el.clientHeight; if (!W || !H) return;
+      const fs = P.funds, n = P.benchSeries.length;
+      const narrow = W < 560;
+      const gut = narrow ? Math.min(o.gutter, o.labelSize * 0.68 * 15 + 10) : o.gutter;
+      let lo = 0, hi = 0;
+      fs.forEach((f) => f.series.forEach((p) => { lo = Math.min(lo, p.r); hi = Math.max(hi, p.r); }));
+      P.benchSeries.forEach((p) => { lo = Math.min(lo, p.r); hi = Math.max(hi, p.r); });
+      const sp = hi - lo || 0.01; lo -= sp * 0.06; hi += sp * 0.06;
+      const ticks = niceTicks(lo, hi, o.yTicks || 6);
+      const yf = (v) => P.pct(v, { dp: hi - lo < 0.06 ? 1 : 0 });
+      const pad = { ...o.pad };
+      if (o.yAxis) pad.l += Math.max(...ticks.map((t) => yf(t).length)) * (o.axisSize * 0.6) + 8;
+      pad.r += gut;
+      const iw = Math.max(20, W - pad.l - pad.r), ih = Math.max(20, H - pad.t - pad.b);
+      const X = (i) => pad.l + (n < 2 ? iw / 2 : (i / (n - 1)) * iw);
+      const Y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * ih;
+      G = { X, Y, pad, iw, ih, n };
+      const idx = hover == null ? n - 1 : hover;
+      let s = '';
+      ticks.forEach((t) => {
+        s += `<line x1="${pad.l}" x2="${pad.l + iw}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" style="stroke:var(--race-grid,var(--line));stroke-width:1;${t === 0 ? '' : 'stroke-dasharray:1 3'}"/>`;
+        if (o.yAxis) s += `<text x="${pad.l - 6}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end" style="fill:var(--axis,var(--muted));font-size:${o.axisSize}px;font-variant-numeric:tabular-nums">${yf(t)}</text>`;
+      });
+      if (n > 1) [0, Math.floor((n - 1) / 2), n - 1].forEach((i, j) => {
+        s += `<text x="${X(i).toFixed(1)}" y="${H - 5}" text-anchor="${j === 0 ? 'start' : j === 2 ? 'end' : 'middle'}" style="fill:var(--axis,var(--muted));font-size:${o.axisSize}px">${P.esc(P.date(P.benchSeries[i].t))}</text>`;
+      });
+      const line = (pts) => linear(pts.map((p, i) => [X(i), Y(p.r)]));
+      const order = [...fs].sort((a, b) => (a.id === cur) - (b.id === cur) || (a.id === 'alpha') - (b.id === 'alpha'));
+      s += `<path d="${line(P.benchSeries)}" fill="none" style="stroke:var(--bench);stroke-width:2;stroke-dasharray:${o.benchDash || '5 4'};stroke-linejoin:round"/>`;
+      order.forEach((f) => {
+        const big = f.id === cur || f.id === 'alpha';
+        const dim = hl && hl !== f.id && !big;
+        s += `<path data-f="${f.id}" d="${line(f.series)}" fill="none" style="stroke:${col(f)};stroke-width:${big || hl === f.id ? o.hiW : o.sw};stroke-linejoin:round;stroke-linecap:round;opacity:${dim ? 0.25 : big || hl === f.id ? 1 : 0.55};cursor:pointer"/>`;
+        s += `<path data-f="${f.id}" d="${line(f.series)}" fill="none" style="stroke:transparent;stroke-width:10;cursor:pointer"/>`;
+      });
+      // end labels (value at hovered index), collision-avoided
+      const labs = fs.map((f) => ({ id: f.id, name: f.name, r: (f.series[Math.min(idx, f.series.length - 1)] || {}).r ?? 0, c: col(f), big: f.id === cur || f.id === 'alpha' }));
+      labs.push({ id: '_spy', name: 'S&P 500', r: (P.benchSeries[idx] || {}).r ?? 0, c: 'var(--bench)', big: true });
+      labs.forEach((l) => (l.y = Y(l.r)));
+      labs.sort((a, b) => a.y - b.y);
+      const lh = o.labelSize + 2.5;
+      for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < lh) labs[i].y = labs[i - 1].y + lh;
+      const over = labs.length ? labs[labs.length - 1].y - (pad.t + ih + 4) : 0;
+      if (over > 0) { labs.forEach((l) => (l.y -= over)); for (let i = labs.length - 2; i >= 0; i--) if (labs[i + 1].y - labs[i].y < lh) labs[i].y = labs[i + 1].y - lh; }
+      const lx = pad.l + iw + 8;
+      labs.forEach((l) => {
+        const nm = narrow ? l.name.replace(/^(The |Wall Street |Situational )/, '').slice(0, 8) : l.name;
+        s += `<g data-f="${l.id}" style="cursor:${l.id === '_spy' ? 'default' : 'pointer'};opacity:${hl && hl !== l.id && !l.big ? 0.35 : 1}"><text x="${lx}" y="${(l.y + 4).toFixed(1)}" style="fill:${l.c};font-size:${o.labelSize}px;font-weight:${l.big || hl === l.id ? 700 : 500};font-variant-numeric:tabular-nums">${P.esc(P.pct(l.r, { dp: 1 }))} <tspan style="fill:${l.big || hl === l.id ? l.c : 'var(--race-label,var(--muted))'}">${P.esc(nm)}</tspan></text></g>`;
+      });
+      if (hover != null) s += `<line x1="${X(hover)}" x2="${X(hover)}" y1="${pad.t}" y2="${pad.t + ih}" style="stroke:var(--cross,var(--axis,var(--muted)));stroke-width:1"/><text x="${Math.min(Math.max(X(hover), 30), pad.l + iw - 30)}" y="${pad.t - 2}" text-anchor="middle" style="fill:var(--axis,var(--muted));font-size:${o.axisSize}px">${P.esc(P.date(P.benchSeries[hover].t))}</text>`;
+      svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = s;
+    }
+    svg.addEventListener('pointermove', (e) => {
+      if (!G) return;
+      const r = svg.getBoundingClientRect(); const x = e.clientX - r.left;
+      const t = e.target.closest && e.target.closest('[data-f]');
+      const nh = t && t.dataset.f !== '_spy' ? t.dataset.f : null;
+      const i = x >= G.pad.l && x <= G.pad.l + G.iw ? Math.max(0, Math.min(G.n - 1, Math.round(((x - G.pad.l) / G.iw) * (G.n - 1)))) : null;
+      if (i !== hover || nh !== hl) { hover = i; hl = nh; render(); o.onHover && o.onHover(hl); }
+    });
+    svg.addEventListener('pointerleave', () => { hover = null; hl = null; render(); o.onHover && o.onHover(null); });
+    svg.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-f]'); if (t && t.dataset.f !== '_spy') P.goFund(t.dataset.f); });
+    new ResizeObserver(render).observe(el);
+    render();
+    return { redraw: render, highlight: (id) => { hl = id; render(); } };
+  };
+
   /* lock page scroll for modals */
   P.lock = (on) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
   return P;
@@ -583,7 +726,7 @@ function head(i) {
   $('#big').textContent = PA.money(h.value);
   $('#chg').innerHTML = delta(h.change, PA.money(h.change, { sign: true }) + ' · ' + PA.pct(h.changePct));
   $('#when').textContent = h.scrubbing ? (R.intraday ? PA.time(h.t) + ' ET' : PA.date(h.t, { wd: true, year: true })) : R.label;
-  if (cmp && R.hasBench) $('#legend').innerHTML = `<span><span class="sw" style="background:var(${chart.up ? '--up' : '--down'})"></span>Paper Alpha <b>${PA.pct(h.port)}</b></span><span><span class="sw" style="background:var(--bench)"></span>S&amp;P 500 <b>${PA.pct(h.bench)}</b></span><span>Spread <b>${PA.pct(h.port - h.bench)}</b></span>`;
+  if (cmp && R.hasBench) $('#legend').innerHTML = `<span><span class="sw" style="background:var(${chart.up ? '--up' : '--down'})"></span>${PA.esc(PA.fund.name)} <b>${PA.pct(h.port)}</b></span><span><span class="sw" style="background:var(--bench)"></span>S&amp;P 500 <b>${PA.pct(h.bench)}</b></span><span>Spread <b>${PA.pct(h.port - h.bench)}</b></span>`;
 }
 function draw() {
   R = PA.range(range);
@@ -592,7 +735,7 @@ function draw() {
   if (!chart) chart = PA.chart($('#chart'), o); else chart.set(o);
   $('#rlab').textContent = R.intraday ? '5-min · today' : 'Daily close' + (R.clipped ? ' · since inception ' + PA.date(PA.inception) : '');
   head(null);
-  if (!(cmp && R.hasBench)) $('#legend').innerHTML = cmp ? '<span>Benchmark uses daily closes. Pick 1W or longer.</span>' : (R.intraday ? `<span><span class="sw" style="background:var(--baseline)"></span>Previous close <b>${PA.money(PA.prevCloseEquity)}</b></span>` : `<span><span class="sw" style="background:var(${chart.up ? '--up' : '--down'})"></span>Paper Alpha</span>`);
+  if (!(cmp && R.hasBench)) $('#legend').innerHTML = cmp ? '<span>Benchmark uses daily closes. Pick 1W or longer.</span>' : (R.intraday ? `<span><span class="sw" style="background:var(--baseline)"></span>Previous close <b>${PA.money(PA.prevCloseEquity)}</b></span>` : `<span><span class="sw" style="background:var(${chart.up ? '--up' : '--down'})"></span>${PA.esc(PA.fund.name)}</span>`);
 }
 function seg() {
   $('#seg').innerHTML = PA.RANGES.map((k) => `<button class="${k === range ? 'on' : ''}" data-k="${k}">${k}</button>`).join('');
@@ -603,10 +746,10 @@ function setRange(k) { range = k; seg(); draw(); }
 function toggleCmp() { cmp = !cmp; seg(); draw(); }
 $('#cmp').onclick = toggleCmp;
 function positions() {
-  $('#pc').textContent = PA.positions.length + ' equities · 1 option · 1 short';
+  $('#pc').textContent = PA.positions.length + ' equities' + PA.extras.map((x) => ' · 1 ' + (x.kind === 'option' ? 'option' : 'short')).join('');
   const maxW = Math.max(...PA.positions.map((p) => p.weight));
-  $('#pos').innerHTML = `<thead><tr><th>Symbol</th><th>Today</th><th>Price</th><th>Day</th><th class="hide-s">Qty</th><th>Value</th><th>P&amp;L</th><th>Weight</th><th class="hide-s">Stop</th><th class="hide-s">Target</th></tr></thead><tbody>` +
-    PA.positions.map((p) => `<tr data-s="${p.symbol}"><td><div class="sy"><span class="av">${p.symbol.slice(0, 4)}</span><span><b>${p.symbol}</b><small>${PA.esc(p.name)}</small></span></div></td><td>${PA.spark(p.sparkPts, 80, 24, { base: p.prevClose })}</td><td class="n">${PA.money(p.last)}</td><td>${delta(p.dayPct, PA.pct(p.dayPct))}</td><td class="n hide-s">${PA.num(p.qty, 3)}</td><td class="n">${PA.money(p.value, { dp: 0 })}</td><td class="n">${PA.money(p.pnl, { sign: true, dp: 0 })} <span style="color:var(--muted)">${PA.pct(p.pnlPct, { dp: 1 })}</span></td><td><span class="wb"><i style="width:${(p.weight / maxW) * 44}px"></i><span class="n">${PA.pct(p.weight, { sign: false, dp: 1 })}</span></span></td><td class="n hide-s">${PA.money(p.stop, { dp: 0 })}</td><td class="n hide-s">${PA.money(p.target, { dp: 0 })}</td></tr>`).join('') +
+  $('#pos').innerHTML = `<thead><tr><th>Symbol</th><th>Today</th><th>Price</th><th>Day</th><th class="hide-s">Qty</th><th>Value</th><th>P&amp;L</th><th>Weight</th>${stopsCol() ? '<th class="hide-s">Stop</th><th class="hide-s">Target</th>' : ''}</tr></thead><tbody>` +
+    PA.positions.map((p) => `<tr data-s="${p.symbol}"><td><div class="sy"><span class="av">${p.symbol.slice(0, 4)}</span><span><b>${p.symbol}</b><small>${PA.esc(p.name)}</small></span></div></td><td>${PA.spark(p.sparkPts, 80, 24, { base: p.prevClose })}</td><td class="n">${PA.money(p.last)}</td><td>${delta(p.dayPct, PA.pct(p.dayPct))}</td><td class="n hide-s">${PA.num(p.qty, 3)}</td><td class="n">${PA.money(p.value, { dp: 0 })}</td><td class="n">${PA.money(p.pnl, { sign: true, dp: 0 })} <span style="color:var(--muted)">${PA.pct(p.pnlPct, { dp: 1 })}</span></td><td><span class="wb"><i style="width:${(p.weight / maxW) * 44}px"></i><span class="n">${PA.pct(p.weight, { sign: false, dp: 1 })}</span></span></td>${stopsCol() ? `<td class="n hide-s">${PA.money(p.stop, { dp: 0 })}</td><td class="n hide-s">${PA.money(p.target, { dp: 0 })}</td>` : ''}</tr>`).join('') +
     PA.extras.map((x) => `<tr data-x="${x.symbol}"><td><div class="sy"><span class="av">${x.kind === 'short' ? 'SHT' : 'OPT'}</span><span><b>${PA.esc(x.symbol)}</b><small>${PA.esc(x.name)}</small></span></div></td><td>${PA.spark(null, 80, 24)}</td><td class="n">${PA.money(x.last)}</td><td><span class="tag">illustrative</span></td><td class="n hide-s">${x.qty}</td><td class="n">${PA.money(x.value, { dp: 0 })}</td><td class="n">${PA.money(x.pnl, { sign: true, dp: 0 })} <span style="color:var(--muted)">${PA.pct(x.pnlPct, { dp: 1 })}</span></td><td class="n">${PA.pct(x.weight, { sign: x.weight < 0, dp: 1 })}</td><td class="hide-s">—</td><td class="hide-s">—</td></tr>`).join('') + '</tbody>';
   $('#pos').querySelectorAll('[data-s]').forEach((r) => r.onclick = () => detail(r.dataset.s));
   $('#pos').querySelectorAll('[data-x]').forEach((r) => r.onclick = () => extra(r.dataset.x));
@@ -627,8 +770,11 @@ function alloc() {
   const rows = PA.allocation(); const max = Math.max(...rows.map((r) => Math.abs(r.weight)));
   $('#alloc').innerHTML = rows.map((r) => `<div class="r"><span>${r.symbol.split(' ')[0]}</span><div class="tr"><i class="${r.kind}" style="width:${(Math.abs(r.weight) / max) * 100}%"></i></div><span class="n">${PA.pct(r.weight, { sign: r.weight < 0, dp: 1 })}</span></div>`).join('');
 }
+function stopsCol() { return PA.positions.some((p) => p.stop != null || p.target != null); }
 function journal() {
   const j = PA.D.journal[0];
+  if (!j) { $('#doc').innerHTML = '<p>No entries yet.</p>'; $('#jmore').hidden = true; return; }
+  $('#jmore').hidden = j.body.length <= 2;
   $('#jd').textContent = PA.date(Date.parse(j.date + 'T12:00:00Z'), { year: true });
   $('#doc').innerHTML = `<h3>${PA.esc(j.title)}</h3>${j.body.map((p) => `<p>${PA.esc(p)}</p>`).join('')}`;
   $('#jmore').onclick = () => { $('#doc').classList.toggle('clamp'); $('#jmore').textContent = $('#doc').classList.contains('clamp') ? 'Expand entry' : 'Collapse'; };
@@ -643,11 +789,12 @@ function detail(sym) {
   openS(`<span class="crumb">Positions <span>/</span> <b>${sym}</b></span>`, `<div class="sy"><span class="av" style="width:34px;height:34px;font-size:11px">${sym.slice(0, 4)}</span><div><h2>${PA.esc(p.name)}</h2><div class="sub">${sym} · opened ${PA.date(p.openedAt, { year: true })}</div></div></div>
     <div class="hero" style="padding:14px 0 0"><div class="big" id="dbig"></div><div class="w"><span id="dchg"></span> <span id="dwhen"></span></div><div style="margin-left:auto" class="seg" id="dseg"></div></div>
     <div id="dchart"></div>
-    <div class="legend" style="padding:6px 0 0"><span><span class="sw" style="background:var(--target)"></span>Target <b>${PA.money(th.target)}</b></span><span><span class="sw" style="background:var(--entry)"></span>Entry <b>${PA.money(p.avgCost)}</b></span><span><span class="sw" style="background:var(--stop)"></span>Stop <b>${PA.money(p.stop)}</b></span><span><span class="sw" style="background:var(--buy);border-radius:50%"></span>Fill</span></div>
-    <dl class="props"><dt>Position</dt><dd class="n">${PA.num(p.qty, 3)} sh · ${PA.money(p.value)}</dd><dt>P&amp;L</dt><dd>${delta(p.pnl, PA.money(p.pnl, { sign: true }) + ' · ' + PA.pct(p.pnlPct))}</dd><dt>Weight</dt><dd class="n">${PA.pct(p.weight, { sign: false, dp: 1 })}</dd><dt>Risk to stop</dt><dd class="n">${PA.money((p.stop - p.last) * p.qty, { sign: true, dp: 0 })} (${PA.pct(p.stop / p.last - 1, { dp: 1 })})</dd><dt>Upside to target</dt><dd class="n">${PA.money((th.target - p.last) * p.qty, { sign: true, dp: 0 })} (${PA.pct(th.target / p.last - 1, { dp: 1 })})</dd><dt>Horizon</dt><dd>${PA.esc(th.horizon)}</dd><dt>Conviction</dt><dd>${PA.convictionDots(th.conviction || 0)} <span class="n" style="color:var(--muted)">${th.conviction}/5</span></dd></dl>
-    <div class="sec"><h4>Thesis</h4><p>${PA.esc(th.summary)}</p></div><div class="sec"><h4>Why now</h4><p>${PA.esc(th.whyNow)}</p></div>
-    <div class="sec" style="--c:var(--up)"><h4>Catalysts</h4><ul>${(th.catalysts || []).map((c) => `<li>${PA.esc(c)}</li>`).join('')}</ul></div>
-    <div class="sec" style="--c:var(--down)"><h4>Risks</h4><ul>${(th.risks || []).map((c) => `<li>${PA.esc(c)}</li>`).join('')}</ul></div>`);
+    <div class="legend" style="padding:6px 0 0">${th.target != null ? `<span><span class="sw" style="background:var(--target)"></span>Target <b>${PA.money(th.target)}</b></span>` : ''}<span><span class="sw" style="background:var(--entry)"></span>Entry <b>${PA.money(p.avgCost)}</b></span>${p.stop != null ? `<span><span class="sw" style="background:var(--stop)"></span>Stop <b>${PA.money(p.stop)}</b></span>` : ''}<span><span class="sw" style="background:var(--buy);border-radius:50%"></span>Fill</span></div>
+    <dl class="props"><dt>Position</dt><dd class="n">${PA.num(p.qty, 3)} sh · ${PA.money(p.value)}</dd><dt>P&amp;L</dt><dd>${delta(p.pnl, PA.money(p.pnl, { sign: true }) + ' · ' + PA.pct(p.pnlPct))}</dd><dt>Weight</dt><dd class="n">${PA.pct(p.weight, { sign: false, dp: 1 })}</dd>${p.stop != null ? `<dt>Risk to stop</dt><dd class="n">${PA.money((p.stop - p.last) * p.qty, { sign: true, dp: 0 })} (${PA.pct(p.stop / p.last - 1, { dp: 1 })})</dd>` : ''}${th.target != null ? `<dt>Upside to target</dt><dd class="n">${PA.money((th.target - p.last) * p.qty, { sign: true, dp: 0 })} (${PA.pct(th.target / p.last - 1, { dp: 1 })})</dd>` : ''}${th.horizon ? `<dt>Horizon</dt><dd>${PA.esc(th.horizon)}</dd>` : ''}${th.conviction ? `<dt>Conviction</dt><dd>${PA.convictionDots(th.conviction)} <span class="n" style="color:var(--muted)">${th.conviction}/5</span></dd>` : `<dt>Decided by</dt><dd>${PA.esc(PA.fund.name)} rules <span class="tag">no LLM</span></dd>`}</dl>
+    <div class="sec"><h4>${th.rule ? 'Why the rule bought it' : 'Thesis'}</h4><p>${PA.esc(th.summary)}</p></div>${th.rule ? ((th.reasoning || []).length ? `<div class="sec"><h4>Reasoning</h4>${th.reasoning.map((r) => `<p style="margin-bottom:8px">${PA.esc(r)}</p>`).join('')}</div>` : '') : (th.whyNow ? `<div class="sec"><h4>Why now</h4><p>${PA.esc(th.whyNow)}</p></div>` : '')}
+    ${(th.catalysts || []).length ? `<div class="sec" style="--c:var(--up)"><h4>Catalysts</h4><ul>${th.catalysts.map((c) => `<li>${PA.esc(c)}</li>`).join('')}</ul></div>` : ''}
+    ${(th.risks || []).length ? `<div class="sec" style="--c:var(--down)"><h4>Risks</h4><ul>${th.risks.map((c) => `<li>${PA.esc(c)}</li>`).join('')}</ul></div>` : ''}
+    ${(th.sources || []).length ? `<div class="sec" style="--c:var(--muted)"><h4>Sources</h4><ul>${th.sources.map((c) => `<li><a href="${PA.esc(c.url)}" target="_blank" rel="noopener" style="color:var(--buy)">${PA.esc(c.title || c.url)}</a></li>`).join('')}</ul></div>` : ''}`);
   const dh = (i) => { const d = dchart.o.data, pt = d[i ?? d.length - 1], ch = pt.v - d[0].v; $('#dbig').textContent = PA.money(pt.v); $('#dchg').innerHTML = delta(ch, PA.money(ch, { sign: true }) + ' · ' + PA.pct(ch / d[0].v)); $('#dwhen').textContent = k === '1D' ? PA.time(pt.t) + ' ET' : PA.date(pt.t, { year: k === '1Y' }); };
   const go = () => { $('#dseg').innerHTML = ranges.map((r) => `<button class="${r === k ? 'on' : ''}" data-k="${r}">${r}</button>`).join(''); $('#dseg').querySelectorAll('button').forEach((b) => b.onclick = () => { k = b.dataset.k; go(); });
     const o = { data: PA.stockSeries(sym, k), ...PA.detailOverlays(sym), hlineLabels: false, grid: true, yAxis: 'left', yTicks: 5, xAxis: true, axisSize: 11, axisCharW: 6.6, xFmt: k === '1D' ? PA.time : (t) => PA.date(t), yFmt: (v) => '$' + PA.num(v, 0), smooth: k !== '1D', padY: 0.05, pad: { t: 10, r: 4, b: 2, l: 0 }, markerR: 6, onScrub: dh };
@@ -670,14 +817,45 @@ addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === 'escape') return closeS();
-  if (gPressed && Date.now() - gPressed < 1200) { const m = { o: 'overview', p: 'positions', d: 'decisions', a: 'allocation', j: 'journal' }; gPressed = 0; if (m[k]) go(m[k]); return; }
+  if (gPressed && Date.now() - gPressed < 1200) { const m = { l: 'leaderboard', o: 'overview', p: 'positions', d: 'decisions', a: 'allocation', j: 'journal' }; gPressed = 0; if (m[k]) go(m[k]); return; }
   if (k === 'g') { gPressed = Date.now(); return; }
   if (k === 'c') toggleCmp();
   if (k === 't') $('#theme').click();
   if (/^[1-7]$/.test(k)) setRange(PA.RANGES[+k - 1]);
 });
+function fundChrome() {
+  const F = PA.fund, C = PA.current;
+  document.title = F.name + ' · Paper Alpha';
+  $('#wsname').textContent = (PA.isAI ? 'claude' : 'rules') + ' / ' + F.id;
+  $('#fname').textContent = F.name;
+  $('#frank').textContent = '#' + C.rank + ' of ' + PA.funds.length;
+  $('#fkind').textContent = PA.isAI ? 'AI fund' : 'rules · no LLM';
+  $('#fsub').textContent = F.tagline || '';
+  $('#decm').textContent = PA.isAI ? 'Orders and the reasoning behind them' : 'Orders and the rule that triggered them';
+  $('#rsince').textContent = 'Daily close · since ' + PA.date(PA.inception, { year: true });
+  $('#sidefunds').innerHTML = PA.funds.map((f) => `<a class="nv fnv${f.id === F.id ? ' on' : ''}" href="${PA.fundHref(f.id)}" style="text-decoration:none"><span class="rkn">${f.rank}</span><span class="nm">${PA.esc(f.name)}</span><span class="ct n ${f.ret >= 0 ? 'u' : 'd'}">${PA.pct(f.ret, { dp: 1 })}</span></a>`).join('');
+  if (!PA.isAI) {
+    $('#quant').hidden = false;
+    $('#cad').textContent = F.cadence ? 'rebalances ' + F.cadence : '';
+    $('#rules').innerHTML = (F.rules || []).map((r) => `<li>${PA.esc(r)}</li>`).join('');
+    $('#rsrc').textContent = F.source ? 'Source: ' + F.source : '';
+    const S = PA.screen;
+    if (S) {
+      $('#scrm').textContent = S.title + (S.asOf ? ' · ' + S.asOf : '');
+      $('#scr').innerHTML = `<thead><tr><th>Symbol</th>${S.columns.map((c) => `<th>${PA.esc(c)}</th>`).join('')}<th></th></tr></thead><tbody>${S.rows.map((r) => `<tr class="${r.picked ? 'pk' : ''}"><td><b style="font-weight:500">${PA.esc(r.symbol)}</b></td>${r.cells.map((c) => `<td class="n">${PA.esc(c)}</td>`).join('')}<td>${r.picked ? '<span class="pill p-buy">held</span>' : ''}</td></tr>`).join('')}</tbody>`;
+    } else $('#screen').hidden = true;
+  }
+}
+function leaderboard() {
+  const cur = PA.current.id;
+  $('#lb').innerHTML = `<thead><tr><th>#</th><th style="text-align:left">Fund</th><th class="hide-s">Trend</th><th>Value</th><th>Return</th><th>vs S&amp;P</th><th class="hide-s">Today</th><th class="hide-s">Holdings</th></tr></thead><tbody>` +
+    PA.funds.map((f) => `<tr data-f="${f.id}" class="${f.id === cur ? 'on' : ''}"><td class="rk">${f.rank}</td><td style="text-align:left"><div class="sy"><span><b>${PA.esc(f.name)}</b><span class="kd${f.kind === 'claude' ? ' ai' : ''}">${f.kind === 'claude' ? 'ai' : 'rules'}</span><small style="max-width:340px">${PA.esc(f.tagline || '')}</small></span></div></td>
+      <td class="hide-s">${PA.fundSpark(f, 80, 24)}</td><td class="n">${PA.money(f.equity, { dp: 0 })}</td><td>${delta(f.ret, PA.pct(f.ret))}</td><td class="n" style="color:var(${f.vs >= 0 ? '--up' : '--down'})">${PA.pct(f.vs, { dp: 1 })}</td><td class="n hide-s">${PA.money(f.dayPnl, { sign: true, dp: 0 })}</td><td class="n hide-s">${f.holdings ?? '—'}</td></tr>`).join('') + '</tbody>';
+  $('#lb').querySelectorAll('tr[data-f]').forEach((r) => r.onclick = () => PA.goFund(r.dataset.f));
+  PA.race($('#race'), { gutter: 170, onHover: (id) => $('#lb').querySelectorAll('tr[data-f]').forEach((r) => r.querySelectorAll('td').forEach((td) => td.style.background = r.dataset.f === id ? 'var(--hover)' : '')) });
+}
 PA.theme.init($('#theme'));
-PA.load().then(() => { kpis(); seg(); draw(); positions(); feed(); alloc(); journal(); });
+PA.load().then(() => { fundChrome(); leaderboard(); kpis(); seg(); draw(); positions(); feed(); alloc(); journal(); });
 </script>
 <script src="./picker.js"></script>
 </body>

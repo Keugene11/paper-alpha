@@ -167,7 +167,38 @@ header nav a:hover{background:var(--ink);color:var(--bg)}
 .conv i{flex:1;height:34px;border:3px solid var(--ink)}
 .conv i.on{background:var(--acc)}
 .badge{position:fixed;left:0;bottom:0;z-index:60;background:var(--ink);color:var(--bg);font:700 12px 'Space Mono';padding:8px 12px;text-transform:uppercase}
+/* race */
+:root{--race-o:#9a9a9a;--race-hi:#ff00b8;--race-ai:#ff2a1f}
+[data-theme=dark]{--race-o:#5a5a5a;--race-hi:#ff3df0;--race-ai:#ff3b30}
+.fsel{border:0;border-left:var(--b);background:var(--bg);color:var(--ink);font:700 12px 'Space Mono';text-transform:uppercase;padding:0 14px;cursor:pointer;max-width:260px;border-radius:0}
+.fsel:hover{background:var(--acc);color:var(--acc-ink)}
+.lhead,.lrow{display:grid;grid-template-columns:90px minmax(0,1fr) 150px 140px 130px 130px 90px;align-items:stretch}
+.lhead{background:var(--ink);color:var(--bg);font:700 11px 'Space Mono';text-transform:uppercase;border-bottom:var(--b)}
+.lhead span{padding:8px 18px;border-right:3px solid var(--bg)}.lhead span:last-child{border-right:0}
+.lrow{border-bottom:var(--b);width:100%;text-align:left;cursor:pointer}
+.lrow:last-child{border-bottom:0}
+.lrow > *{padding:8px 18px;border-right:var(--b);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.lrow > *:last-child{border-right:0}
+.lrow .rk{font:900 44px/.9 Archivo;font-stretch:62%}
+.lrow .fn{font-weight:900;font-stretch:70%;font-size:28px;line-height:.95;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .tg{font:400 10.5px 'Space Mono';text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.lrow .bigr{font:900 30px/1 Archivo;font-stretch:62%}
+.lrow:hover{background:var(--acc);color:var(--acc-ink)}
+.lrow.cur{background:var(--ink);color:var(--bg)}
+.lrow.cur .lab{opacity:.9}
+.ai{display:inline-block;font:700 10px 'Space Mono';background:var(--race-ai);color:#fff;padding:0 5px;margin-left:8px;vertical-align:4px}
+#raceC{padding:14px 0 6px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:c}
+.rules li{counter-increment:c;display:grid;grid-template-columns:56px 1fr;font-size:20px;line-height:1.35;font-weight:500;padding:14px 18px;border-bottom:var(--b)}
+.rules li::before{content:counter(c,decimal-leading-zero);font:700 14px 'Space Mono'}
+.scr{width:100%;border-collapse:collapse;font:700 13px 'Space Mono'}
+.scr th{background:var(--ink);color:var(--bg);text-transform:uppercase;font-size:11px;padding:8px 14px;text-align:right}
+.scr td{padding:8px 14px;border-bottom:2px solid var(--ink);text-align:right}
+.scr th:first-child,.scr td:first-child{text-align:left}
+.scr tr.pk td{background:var(--acc);color:var(--acc-ink)}
 @media (max-width:1100px){
+  .lhead,.lrow{grid-template-columns:70px minmax(0,1fr) 120px 120px}
+  .lrow .h1,.lhead .h1{display:none}
   .prow,.phead{grid-template-columns:150px minmax(0,1fr) 130px 140px}
   .prow > .h1,.phead .h1{display:none}
   .two{grid-template-columns:minmax(0,1fr)}
@@ -175,6 +206,11 @@ header nav a:hover{background:var(--ink);color:var(--bg)}
   .two > .sec:first-child{border-bottom:var(--b)}
 }
 @media (max-width:700px){
+  .lhead,.lrow{grid-template-columns:56px minmax(0,1fr) 110px}
+  .lrow .h2,.lhead .h2{display:none}
+  .lrow > *{padding:8px 10px}
+  .lrow .fn{font-size:22px}
+  .fsel{max-width:150px;padding:0 8px}
   header nav{display:none}
   .logo{flex:1;font-size:22px}
   .hero{grid-template-columns:1fr}
@@ -214,14 +250,22 @@ header nav a:hover{background:var(--ink);color:var(--bg)}
 <div class="wrap">
 <header>
   <div class="logo"><i></i>Paper Alpha</div>
-  <nav><a href="#chart">Chart</a><a href="#positions">Positions</a><a href="#decisions">Decisions</a><a href="#allocation">Allocation</a><a href="#journal">Journal</a></nav>
+  <nav><a href="#race">Race</a><a href="#chart">Chart</a><a href="#rules" id="navRules">Rules</a><a href="#positions">Positions</a><a href="#decisions">Decisions</a><a href="#allocation">Allocation</a><a href="#journal">Journal</a></nav>
+  <select class="fsel" id="fundSel" aria-label="Switch fund"></select>
   <button class="tog" id="themeBtn"><i></i><span data-theme-label data-dark="Dark" data-light="Light"></span></button>
 </header>
 
+<section class="sec" id="race">
+  <div class="sh"><h2>The race</h2><p id="raceP">12 funds. $100,000 each. Same start, same market. Click one to load its book.</p></div>
+  <div class="lhead"><span>#</span><span>Fund</span><span>Return</span><span class="h2">Value</span><span class="h1">Vs S&amp;P</span><span class="h1">Today</span><span class="h2">Hold</span></div>
+  <div id="lb"></div>
+  <div style="border-top:var(--b)"><div class="legend" id="rlg"></div><div id="raceC"></div></div>
+</section>
 <section class="hero" id="chart">
-  <div class="kick"><span>Claude's $100,000 vs the S&amp;P 500</span><span class="live" id="asof"></span></div>
+  <div class="kick"><span id="kick">Claude's $100,000 vs the S&amp;P 500</span><span class="live" id="asof"></span></div>
   <div class="bign num" id="hBig">—</div>
   <div class="chgline" id="hChg"></div>
+  <div class="rnote" id="ftag" style="grid-column:1/-1;font-size:14px"></div>
 </section>
 <section class="chartbox">
   <div class="ctrl" id="ctrl"></div>
@@ -231,14 +275,19 @@ header nav a:hover{background:var(--ink);color:var(--bg)}
 </section>
 <section class="stats" id="stats"></section>
 
+<section class="sec" id="rules">
+  <div class="sh"><h2 id="rulesH">Rules</h2><p id="rulesP"></p></div>
+  <div class="two"><div><ol class="rules" id="rulesL"></ol></div><div id="scr" style="border-left:var(--b)"></div></div>
+</section>
+
 <section class="sec" id="positions">
-  <div class="sh"><h2>Positions</h2><p>Seven longs, one hedge, one short. Every one has a stop and a target. Click a row for the full bet.</p></div>
+  <div class="sh"><h2>Positions</h2><p id="posP">Seven longs, one hedge, one short. Every one has a stop and a target. Click a row for the full bet.</p></div>
   <div class="phead"><span>Ticker</span><span class="h2">Today</span><span class="h1">Value</span><span class="h1">P&amp;L</span><span class="h2">Stop → Target</span><span>Weight</span></div>
   <div id="pos"></div>
 </section>
 
 <section class="sec" id="decisions">
-  <div class="sh"><h2>Decisions</h2><p>Every order, with the reasoning written before the trade, and what happened after.</p></div>
+  <div class="sh"><h2>Decisions</h2><p id="decP">Every order, with the reasoning written before the trade, and what happened after.</p></div>
   <div id="decs"></div>
 </section>
 
@@ -293,11 +342,12 @@ const PA = (() => {
 
   /* ---------- data ---------- */
   async function load() {
-    const r = await fetch('./sample.json', { cache: 'no-store' });
+    const r = await fetch((new URLSearchParams(location.search).get('fund') || '').match(/^[a-z]+$/) ? './funds/' + new URLSearchParams(location.search).get('fund') + '.json' : './sample.json', { cache: 'no-store' });
     const d = await r.json();
+    normalizeFund(d);
     const s = d.spark;
     const syms = d.positions.filter((p) => s[p.symbol]);
-    const n = Math.min(...syms.map((p) => s[p.symbol].length));
+    const n = syms.length ? Math.min(...syms.map((p) => s[p.symbol].length)) : 0;
     const raw = [];
     for (let i = 0; i < n; i++) raw.push([s[syms[0].symbol][i][0], d.cash + syms.reduce((a, p) => a + p.qty * s[p.symbol][i][1], 0)]);
     const off = raw.length ? d.equity - raw[raw.length - 1][1] : 0;
@@ -341,8 +391,8 @@ const PA = (() => {
       const th = o.thesis || (p && o.reason ? null : null);
       out.push({
         id: o.id, at: filled ? o.fill.at : Date.parse(o.placedAt), placedAt: Date.parse(o.placedAt), symbol: o.symbol, side: o.side,
-        action: o.side === 'buy' ? 'buy' : o.side, type: o.type, label: (o.type === 'limit' ? 'Limit buy' : 'Buy') + (o.limit ? ' @ ' + fmt.px(o.limit) : ''),
-        notional: o.notional, limit: o.limit, reason: th ? th.summary : o.reason, thesis: o.thesis || (o.reason ? null : null), whyNow: th?.whyNow,
+        action: o.side === 'buy' ? 'buy' : o.side, type: o.type, label: (o.side === 'sell' ? 'Sell' : o.type === 'limit' ? 'Limit buy' : 'Buy') + (o.limit ? ' @ ' + fmt.px(o.limit) : ''),
+        notional: o.notional, limit: o.limit, reason: th ? th.summary : o.reason, thesis: o.thesis || (o.reason ? null : null), whyNow: th?.whyNow ?? o.why?.headline, why: o.why,
         conviction: th?.conviction ?? p?.thesis?.conviction, target: th?.target ?? p?.thesis?.target, status: o.status,
         price: filled ? o.fill.price : null, qty: filled ? o.fill.qty : null, pnl, pnlPct, state,
         outcome: filled ? 'Filled ' + fmt.num(o.fill.qty, 3) + ' @ ' + fmt.px(o.fill.price) : 'Working',
@@ -707,10 +757,94 @@ const PA = (() => {
     const p = d.pos[sym];
     if (!p) return {};
     const markers = d.fills.filter((f) => f.symbol === sym && f.side === 'buy').map((f) => ({ t: f.at, v: f.price, label: 'Bought @ ' + fmt.px(f.price) }));
-    return { hlines: [{ v: p.avgCost, label: 'Entry', kind: 'entry' }, { v: p.stop, label: 'Stop', kind: 'stop' }, { v: p.thesis.target, label: 'Target', kind: 'target' }], markers };
+    return { hlines: [{ v: p.avgCost, label: 'Entry', kind: 'entry' }, { v: p.stop, label: 'Stop', kind: 'stop' }, { v: p.thesis.target, label: 'Target', kind: 'target' }].filter((h) => h.v != null), markers };
   }
 
-  return { fmt, esc, sign, load, RANGES, portfolioSeries, symbolSeries, hasRanges, theme, chart, spark, fluidSpark, detailOpts, svgEl };
+  /* ---------- funds (12-fund race) ---------- */
+  function normalizeFund(d) {
+    const F = d.fund || { rank: 1, id: 'alpha', name: "Claude's Book", tagline: '', kind: 'claude', rules: [], cadence: '', source: '', equity: d.equity, ret: d.ret, benchRet: d.benchRet, dayPnl: d.dayPnl, holdings: d.positions.length, trades: (d.orders || []).length, top: [], curve: d.curve };
+    F.rules = F.rules || []; F.top = F.top || [];
+    d.fund = F;
+    d.funds = (d.funds && d.funds.length ? d.funds : [F]).slice().sort((a, b) => b.ret - a.ret);
+    d.funds.forEach((f, i) => { f.rank = i + 1; f.rules = f.rules || []; f.top = f.top || []; });
+    const me = d.funds.find((f) => f.id === F.id); if (me) F.rank = me.rank;
+    d.isQuant = F.kind === 'quant';
+    d.who = d.isQuant ? F.name : 'Claude';
+    d.extraPositions = d.extraPositions || [];
+    d.journal = d.journal || [];
+    d.fills = d.fills || [];
+    d.orders = d.orders || [];
+    d.spark = d.spark || {};
+    const horizon = F.cadence ? 'Rebalanced ' + F.cadence : 'Until the rules say sell';
+    d.positions.forEach((p) => {
+      if (!d.spark[p.symbol]) d.spark[p.symbol] = [];
+      if (p.stop === undefined) p.stop = null;
+      if (!p.thesis) {
+        const o = d.orders.find((x) => x.symbol === p.symbol && !x.parent && (x.why || x.reason)) || {};
+        const w = o.why || {};
+        p.thesis = { summary: w.headline || o.reason || 'Held because the screen picked it.', whyNow: o.reason || (w.reasoning || [])[0] || '', catalysts: w.reasoning || [], risks: w.risks || [], sources: w.sources || [], conviction: null, target: null, horizon, rule: true };
+      }
+      p.thesis.catalysts = p.thesis.catalysts || []; p.thesis.risks = p.thesis.risks || [];
+    });
+  }
+  const fundHref = (id) => { const q = new URLSearchParams(location.search); q.set('fund', id); return location.pathname + '?' + q.toString(); };
+  const goFund = (id) => { location.href = fundHref(id); };
+  /* race chart: every fund's return curve vs SPY. opts: {cur, onPick(id), labels:n, height} ; colors from --race-* css vars */
+  function race(host, funds, opts = {}) {
+    const o = Object.assign({ cur: 'alpha', height: 260, pad: { t: 12, r: 132, b: 22, l: 44 }, stroke: 1.25 }, opts);
+    host.style.position = 'relative';
+    const draw = () => {
+      const W = Math.max(200, Math.round(host.clientWidth)), H = typeof o.height === 'function' ? o.height(W) : o.height;
+      host.innerHTML = '';
+      const pad = { ...o.pad }; if (W < 520) pad.r = Math.min(pad.r, 92);
+      const c = { o: cssv(host, '--race-o', 'rgba(128,128,128,.45)'), hi: cssv(host, '--race-hi', '#2962ff'), ai: cssv(host, '--race-ai', '#d97757'), bench: cssv(host, '--c-bench', '#888'), grid: cssv(host, '--c-grid', 'rgba(128,128,128,.2)'), axis: cssv(host, '--c-axis', '#888'), font: cssv(host, '--c-font', 'inherit'), fs: parseFloat(cssv(host, '--c-fs', '11')) };
+      const lines = funds.filter((f) => f.curve && f.curve.length).map((f) => ({ f, pts: f.curve.map((p) => [p.t, p.equity / f.curve[0].equity - 1]) }));
+      if (!lines.length) return;
+      const ref = lines.find((l) => l.f.id === o.cur) || lines[0];
+      const b0 = ref.f.curve[0].bench;
+      const bench = ref.f.curve.map((p) => [p.t, p.bench / b0 - 1]);
+      let t0 = Infinity, t1 = -Infinity, lo = 0, hi = 0;
+      [...lines.map((l) => l.pts), bench].forEach((s) => s.forEach(([t, v]) => { t0 = Math.min(t0, t); t1 = Math.max(t1, t); lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+      const sp = hi - lo || 0.01; lo -= sp * 0.06; hi += sp * 0.06;
+      const X = (t) => pad.l + (W - pad.l - pad.r) * ((t - t0) / (t1 - t0 || 1)), Y = (v) => pad.t + (H - pad.t - pad.b) * (1 - (v - lo) / (hi - lo));
+      const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: 'display:block;overflow:visible;font-family:' + c.font, class: 'pa-race' }, host);
+      niceTicks(lo, hi, 4).forEach((tk) => {
+        const y = Y(tk); if (y < pad.t - 1 || y > H - pad.b + 1) return;
+        svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: tk === 0 ? c.axis : c.grid, 'stroke-width': 1, 'stroke-dasharray': tk === 0 ? '2 3' : null, 'shape-rendering': 'crispEdges' }, svg);
+        svgEl('text', { x: pad.l - 6, y: y + 3.5, 'text-anchor': 'end', fill: c.axis, 'font-size': c.fs, class: 'pa-tnum' }, svg).textContent = (tk > 0 ? '+' : '') + (tk * 100).toFixed(Math.abs(hi - lo) < 0.06 ? 1 : 0) + '%';
+      });
+      [[t0, 'start'], [t1, 'end']].forEach(([t, a]) => { svgEl('text', { x: X(t), y: H - 6, 'text-anchor': a, fill: c.axis, 'font-size': c.fs }, svg).textContent = fmt.date(t); });
+      const path = (pts) => pts.map(([t, v], i) => (i ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(v).toFixed(1)).join('');
+      const role = (f) => (f.id === o.cur ? 'cur' : f.id === 'alpha' ? 'ai' : 'o');
+      const order = [...lines].sort((a, b) => ({ o: 0, ai: 1, cur: 2 }[role(a.f)] - { o: 0, ai: 1, cur: 2 }[role(b.f)]));
+      const labels = [];
+      svgEl('path', { d: path(bench), fill: 'none', stroke: c.bench, 'stroke-width': 1.75, 'stroke-dasharray': '5 4' }, svg);
+      labels.push({ y: Y(bench.at(-1)[1]), text: 'S&P 500 ' + fmt.pct(bench.at(-1)[1], 1), col: c.bench, w: 600 });
+      order.forEach(({ f, pts }) => {
+        const r = role(f), col = r === 'cur' ? c.hi : r === 'ai' ? c.ai : c.o;
+        const g = svgEl('g', { class: 'race-l race-' + r, 'data-fund': f.id, style: 'cursor:pointer' }, svg);
+        svgEl('title', {}, g).textContent = `#${f.rank} ${f.name}  ${fmt.pct(f.ret)}`;
+        svgEl('path', { d: path(pts), fill: 'none', stroke: 'transparent', 'stroke-width': 10 }, g);
+        svgEl('path', { d: path(pts), fill: 'none', stroke: col, 'stroke-width': r === 'o' ? o.stroke : 2.5, 'stroke-linejoin': 'round', class: 'race-p' }, g);
+        const end = pts.at(-1);
+        svgEl('circle', { cx: X(end[0]), cy: Y(end[1]), r: r === 'o' ? 2 : 3.5, fill: col }, g);
+        if (r !== 'o' || f.rank <= (o.labels ?? 3) || f.rank === funds.length) labels.push({ y: Y(end[1]), text: f.name.replace(/^The /, '') + ' ' + fmt.pct(f.ret, 1), col: r === 'o' ? c.axis : col, w: r === 'o' ? 400 : 700, id: f.id });
+      });
+      labels.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < c.fs + 2) labels[i].y = labels[i - 1].y + c.fs + 2;
+      const over = labels.length ? labels.at(-1).y - (H - pad.b) : 0;
+      if (over > 0) labels.forEach((l) => (l.y -= over));
+      const maxCh = Math.floor((pad.r - 10) / (c.fs * 0.64));
+      labels.forEach((l) => { const tx = svgEl('text', { x: W - pad.r + 8, y: l.y + 3.5, fill: l.col, 'font-size': c.fs, 'font-weight': l.w, class: 'pa-tnum', style: l.id ? 'cursor:pointer' : '', 'data-fund': l.id || null }, svg); tx.textContent = l.text.length > maxCh ? l.text.slice(0, maxCh - 1) + '…' : l.text; });
+      svg.addEventListener('click', (e) => { const g = e.target.closest('[data-fund]'); if (g) (o.onPick || goFund)(g.dataset.fund); });
+    };
+    draw();
+    let lw = host.clientWidth;
+    new ResizeObserver(() => { if (host.clientWidth !== lw) { lw = host.clientWidth; draw(); } }).observe(host);
+    window.addEventListener('pa-theme', draw);
+  }
+
+  return { normalizeFund, fundHref, goFund, race, fmt, esc, sign, load, RANGES, portfolioSeries, symbolSeries, hasRanges, theme, chart, spark, fluidSpark, detailOpts, svgEl };
 })();
 
 </script>
@@ -723,7 +857,36 @@ $('themeBtn').onclick = PA.theme.toggle;
 let D, range = 'ALL', bench = true, hc, dc, oSym, oRange;
 
 PA.load().then((d) => { D = d; init(); });
+function race() {
+  const F = D.fund;
+  document.title = F.name.toUpperCase() + ' / PAPER ALPHA';
+  $('fundSel').innerHTML = D.funds.map((f) => `<option value="${f.id}" ${f.id === F.id ? 'selected' : ''}>#${f.rank} ${esc(f.name)}</option>`).join('');
+  $('fundSel').onchange = (e) => PA.goFund(e.target.value);
+  $('lb').innerHTML = D.funds.map((f) => `<button class="lrow ${f.id === F.id ? 'cur' : ''}" data-f="${f.id}">
+    <div><span class="rk num">${String(f.rank).padStart(2, '0')}</span></div>
+    <div><span class="fn">${esc(f.name)}${f.kind !== 'quant' ? '<span class="ai">AI</span>' : ''}</span><span class="tg">${esc(f.tagline || '')}</span></div>
+    <div><span class="blk ${cls(f.ret)} bigr num" style="align-self:flex-start">${fmt.pct(f.ret)}</span></div>
+    <div class="h2"><span class="lab">Value</span><span class="val num">${fmt.usd0(f.equity)}</span></div>
+    <div class="h1"><span class="lab">Vs S&amp;P</span><span class="val num">${fmt.pct(f.ret - f.benchRet)}</span></div>
+    <div class="h1"><span class="lab">Today</span><span class="val num">${fmt.sUsd(f.dayPnl, 0)}</span></div>
+    <div class="h2"><span class="lab">Hold</span><span class="val num">${f.holdings ?? '—'}</span></div></button>`).join('');
+  $('lb').onclick = (e) => { const r = e.target.closest('[data-f]'); if (r && r.dataset.f !== F.id) PA.goFund(r.dataset.f); };
+  $('rlg').innerHTML = `<span><i style="background:var(--race-hi)"></i>${esc(F.name)}</span>${F.id !== 'alpha' ? `<span><i style="background:var(--race-ai)"></i>Claude's Book</span>` : ''}<span><i style="background:var(--c-bench)"></i>S&amp;P 500</span><span><i style="background:var(--race-o)"></i>The rest. Click a line.</span>`;
+  PA.race($('raceC'), D.funds, { cur: F.id, stroke: 2, height: () => (innerWidth < 700 ? 260 : 400), pad: { t: 12, r: 170, b: 24, l: 64 } });
+  $('kick').textContent = `#${F.rank}/${D.funds.length} · ${F.name} · $100,000 vs the S&P 500`;
+  $('ftag').textContent = (D.isQuant ? 'Rules, no LLM. ' : 'Run by Claude. ') + (F.tagline || '');
+  $('rulesH').textContent = D.isQuant ? 'Rules' : 'Method';
+  $('rulesP').textContent = [F.cadence && 'Rebalanced ' + F.cadence, F.source].filter(Boolean).join(' · ') || 'Discretionary. Claude decides.';
+  const rules = D.isQuant ? F.rules : ['Claude reads the news and filings and writes a thesis before every order.', 'Every buy has a stop and a target, sized by conviction.', 'Trades after the close; limits for entries it wants cheaper.'];
+  $('rulesL').innerHTML = rules.map((r) => `<li>${esc(r)}</li>`).join('');
+  const sc = D.screen;
+  $('scr').innerHTML = sc && sc.rows?.length ? `<div class="legend" style="border-bottom:var(--b)">${esc(sc.title || 'Screen')}${sc.asOf ? ' · ' + esc(sc.asOf) : ''}</div><table class="scr num"><thead><tr><th>Ticker</th>${(sc.columns || []).map((c) => `<th>${esc(c)}</th>`).join('')}<th>Held</th></tr></thead><tbody>${sc.rows.slice(0, 15).map((r) => `<tr class="${r.picked ? 'pk' : ''}"><td>${esc(r.symbol)}</td>${(r.cells || []).map((c) => `<td>${esc(c)}</td>`).join('')}<td>${r.picked ? 'YES' : '—'}</td></tr>`).join('')}</tbody></table>` : `<div class="jr"><p>${D.isQuant ? 'No screen snapshot.' : 'No screen. Every position is a written bet. Click one below.'}</p></div>`;
+  const n = D.positions.length, x = D.extraPositions.length;
+  $('posP').textContent = D.isQuant ? `${n} positions, picked by the rules. No stops, no targets. They leave when the screen says so.` : `${n} longs${x ? `, ${x} illustrative hedge${x > 1 ? 's' : ''}` : ''}. Every one has a stop and a target. Click a row for the full bet.`;
+  if (D.isQuant) $('decP').textContent = 'Every order the rules placed, and the screen reading behind it.';
+}
 function init() {
+  race();
   $('asof').textContent = 'As of ' + fmt.dt(D.intraday.at(-1).t);
   $('ctrl').innerHTML = PA.RANGES.map((r) => `<button data-r="${r}" aria-pressed="${r === range}">${r}</button>`).join('') + `<button class="bt" id="bt" aria-pressed="${bench}"><span class="bx"></span>vs S&amp;P 500</button>`;
   $('ctrl').onclick = (e) => {
@@ -735,7 +898,7 @@ function init() {
   hc = PA.chart($('hc'), { type: 'bars', barGap: 0.78, curve: 'linear', yAxis: 'right', yAxisW: 76, xAxis: true, grid: true, baseline: true, stroke: 3, crossH: true, pad: { t: 14, r: 12, b: 4, l: 18 }, onScrub: hero });
   update();
   const a = D.ret - D.benchRet;
-  $('stats').innerHTML = [['Claude', fmt.pct(D.ret)], ['S&amp;P 500', fmt.pct(D.benchRet)], ['Alpha', fmt.pct(a)], ['Cash', fmt.upct(D.cashWeight, 0)]].map(([k, v]) => `<div>${k}<b class="num">${v}</b></div>`).join('');
+  $('stats').innerHTML = [[esc(D.fund.name), fmt.pct(D.ret)], ['S&amp;P 500', fmt.pct(D.benchRet)], ['Alpha', fmt.pct(a)], ['Cash', fmt.upct(D.cashWeight, 0)]].map(([k, v]) => `<div>${k}<b class="num">${v}</b></div>`).join('');
   positions(); decisions(); alloc(); journal();
   $('oX').onclick = close; document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
   const h = decodeURIComponent(location.hash.slice(1)); if (D.pos[h]) open(h);
@@ -752,9 +915,10 @@ function hero(i, scrub) {
   $('hBig').innerHTML = `${d}<span class="c">.${c}</span>`;
   const s = hc.series();
   $('hChg').innerHTML = `<span><span class="blk ${cls(i.chg)}">${i.chg >= 0 ? '▲' : '▼'} ${fmt.sUsd(i.chg)}</span></span><span><span class="blk ${cls(i.pct)}">${fmt.pct(i.pct)}</span></span><span class="when">${scrub ? (i.intraday ? fmt.dt(i.t) : fmt.wk(i.t) + ' ' + fmt.dateY(i.t)) : s.intraday ? 'Today vs yesterday\'s close' : range === '1W' ? 'Past week' : 'Since ' + fmt.dateY(D.inception)}</span>`;
-  $('legend').innerHTML = `<span><i style="background:var(--c-up)"></i>Up vs start</span><span><i style="background:var(--c-down)"></i>Down vs start</span>` + (s.bench && i.bPct != null ? `<span><i style="background:var(--c-bench)"></i>S&amp;P 500 ${fmt.pct(i.bPct)}</span><span>Claude ${fmt.pct(i.pct)}</span>` : '');
+  $('legend').innerHTML = `<span><i style="background:var(--c-up)"></i>Up vs start</span><span><i style="background:var(--c-down)"></i>Down vs start</span>` + (s.bench && i.bPct != null ? `<span><i style="background:var(--c-bench)"></i>S&amp;P 500 ${fmt.pct(i.bPct)}</span><span>${esc(D.fund.name)} ${fmt.pct(i.pct)}</span>` : '');
 }
 function ladder(p) {
+  if (p.stop == null || p.thesis.target == null) return `<span class="val" style="font-size:13px">NONE · ${esc(p.thesis.horizon).toUpperCase()}</span>`;
   const lo = p.stop, hi = p.thesis.target, f = (v) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
   return `<div class="ladder"><em style="width:${f(p.last)}%"></em><i style="left:calc(${f(p.avgCost)}% - 2px)"></i></div><div class="lab" style="display:flex;justify-content:space-between;margin-top:4px"><span>${p.stop}</span><span>${p.thesis.target}</span></div>`;
 }
@@ -764,7 +928,7 @@ function positions() {
     <div class="sp h2"><span class="lab">${fmt.pct(p.dayPct)} today · ${p.last.toFixed(2)}</span><div class="fs" data-s="${p.symbol}" style="height:40px;margin-top:6px"></div></div>
     <div class="h1"><span class="lab">Value</span><span class="val num">${fmt.usd0(p.value)}</span></div>
     <div class="h1"><span class="lab">P&amp;L</span><span class="val num">${fmt.sUsd(p.pnl, 0)}</span><span class="tag ${cls(p.pnl)}">${fmt.pct(p.pnlPct, 1)}</span></div>
-    <div class="h2"><span class="lab">Stop → Target</span>${ladder(p)}</div>
+    <div class="h2"><span class="lab">${p.stop != null ? 'Stop → Target' : 'Exit'}</span>${ladder(p)}</div>
     <div><span class="lab">Weight</span><span class="val num" style="font:900 40px/1 Archivo;font-stretch:62%">${fmt.upct(p.weight)}</span></div></button>`).join('') +
     D.extraPositions.map((x) => `<div class="prow x-row"><div><span class="sy" style="font-size:34px">${esc(x.symbol)}</span><span class="nm">${esc(x.note)}</span></div><div class="sp h2"><span class="tag">${x.kind} · illustrative</span></div><div class="h1"><span class="lab">Value</span><span class="val num">${fmt.usd0(x.value)}</span></div><div class="h1"><span class="lab">P&amp;L</span><span class="val num">${fmt.sUsd(x.pnl, 0)}</span><span class="tag">${fmt.pct(x.pnlPct, 1)}</span></div><div class="h2"><span class="lab">Qty @ cost</span><span class="val num">${x.qty} @ ${x.avgCost.toFixed(2)}</span></div><div><span class="lab">Last</span><span class="val num">${x.last.toFixed(2)}</span></div></div>`).join('');
   document.querySelectorAll('.fs').forEach((el) => { const p = D.pos[el.dataset.s]; PA.fluidSpark(el, D.spark[p.symbol].map((x) => x[1]), { h: 40, base: p.prevClose, stroke: 2.5 }); });
@@ -773,17 +937,18 @@ function positions() {
 function decisions() {
   $('decs').innerHTML = D.decisions.map((x, k) => `<div class="dec">
     <div class="ix num">${String(k + 1).padStart(2, '0')}<small>${x.at ? fmt.date(x.at) + ' · ' + fmt.time(x.at) : 'Illustrative'}</small></div>
-    <div class="bd"><div class="tt"><span class="act ${x.action}">${x.closed ? 'Sell / stop hit' : x.action === 'option' ? 'Buy put' : x.action === 'short' ? 'Short' : x.type === 'limit' ? 'Buy / limit' : 'Buy'}</span><b>${esc(x.symbol)}</b>${x.notional ? `<span class="ts">${fmt.usd0(x.notional)}</span>` : ''}</div>
+    <div class="bd"><div class="tt"><span class="act ${x.action}">${x.closed ? 'Sell / stop hit' : x.action === 'option' ? 'Buy put' : x.action === 'short' ? 'Short' : x.action === 'sell' ? 'Sell' : x.type === 'limit' ? 'Buy / limit' : 'Buy'}</span><b>${esc(x.symbol)}</b>${x.notional ? `<span class="ts">${fmt.usd0(x.notional)}</span>` : ''}</div>
       <div class="why">${esc(x.reason)}</div>
       <div class="more">${x.whyNow ? `<p><b>WHY NOW</b>${esc(x.whyNow)}</p>` : ''}${x.stops.map((s) => `<p><b>STOP ${fmt.px(s.stop)}</b>${esc(s.reason || '')} ${s.status === 'filled' ? '— TRIGGERED' : '— ACTIVE'}</p>`).join('')}${x.target ? `<p><b>TARGET</b>${fmt.px(x.target)}</p>` : ''}</div></div>
     <div class="oc"><span>${esc(x.outcome)}</span>${x.pnl != null ? `<span class="pn num">${fmt.sUsd(x.pnl, 0)}</span><span class="blk ${cls(x.pnl)}">${fmt.pct(x.pnlPct)}</span>` : ''}<span>${x.state === 'closed' ? 'Closed' : x.closed ? 'Realized' : 'Open'}</span></div></div>`).join('');
   $('decs').onclick = (e) => { const r = e.target.closest('.dec'); if (r) r.classList.toggle('open'); };
 }
 function alloc() {
-  const mx = D.alloc[0].weight;
+  const mx = D.alloc[0].weight || 1;
   $('alloc').innerHTML = D.alloc.map((a) => `<div class="al ${a.cash ? 'cash' : ''}"><span class="s">${a.cash ? 'CASH' : a.symbol}</span><span class="tr"><i style="width:${(a.weight / mx) * 100}%"></i></span><span class="w num">${fmt.upct(a.weight)}</span></div>`).join('');
 }
 function journal() {
+  if (!D.journal.length) { $('jr').innerHTML = '<p>No entries yet.</p>'; return; }
   $('jr').innerHTML = D.journal.map((j) => `<div class="d">${esc(j.date)}</div><h3>${esc(j.title)}</h3>${j.body.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('');
 }
 function open(sym) {
@@ -792,11 +957,11 @@ function open(sym) {
   $('ov').classList.add('on'); document.body.style.overflow = 'hidden';
   $('oCtrl').innerHTML = PA.RANGES.map((r) => `<button data-r="${r}" aria-pressed="${r === oRange}" ${!PA.hasRanges(sym) && r !== '1D' ? 'disabled style="opacity:.3;cursor:not-allowed"' : ''}>${r}</button>`).join('');
   $('oCtrl').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; oRange = b.dataset.r; $('oCtrl').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); dc.set(PA.symbolSeries(D, sym, oRange)); };
-  const t = p.thesis, up = t.target / p.last - 1, dn = p.stop / p.last - 1;
-  $('oStats').innerHTML = [['Shares', fmt.num(p.qty, 2)], ['Avg cost', fmt.px(p.avgCost)], ['Value', fmt.usd0(p.value)], ['P&amp;L', fmt.sUsd(p.pnl, 0)], ['Stop', fmt.px(p.stop)], ['Target', fmt.px(t.target)], ['To target', fmt.pct(up, 1)], ['To stop', fmt.pct(dn, 1)]].map(([k, v]) => `<div>${k}<b class="num">${v}</b></div>`).join('');
-  $('oTh').innerHTML = `<div class="full"><h4>The bet</h4><p style="font-size:24px;line-height:1.3">${esc(t.summary)}</p></div><div class="full"><h4>Why now</h4><p>${esc(t.whyNow)}</p></div>
-    <div><h4>Catalysts</h4><ol>${t.catalysts.map((c) => `<li>${esc(c)}</li>`).join('')}</ol></div><div><h4>Risks</h4><ol>${t.risks.map((c) => `<li>${esc(c)}</li>`).join('')}</ol></div>
-    <div class="full"><h4>Conviction ${t.conviction}/5</h4><div class="conv">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= t.conviction ? 'on' : ''}"></i>`).join('')}</div></div>`;
+  const t = p.thesis, up = t.target != null ? t.target / p.last - 1 : null, dn = p.stop != null ? p.stop / p.last - 1 : null;
+  $('oStats').innerHTML = [['Shares', fmt.num(p.qty, 2)], ['Avg cost', fmt.px(p.avgCost)], ['Value', fmt.usd0(p.value)], ['P&amp;L', fmt.sUsd(p.pnl, 0)], ...(dn == null ? [['Return', fmt.pct(p.pnlPct, 1)], ['Today', fmt.pct(p.dayPct, 1)], ['Weight', fmt.upct(p.weight)], ['Bought', p.openedAt ? fmt.date(p.openedAt) : '—']] : [['Stop', fmt.px(p.stop)], ['Target', t.target != null ? fmt.px(t.target) : '—'], ['To target', up != null ? fmt.pct(up, 1) : '—'], ['To stop', fmt.pct(dn, 1)]])].map(([k, v]) => `<div>${k}<b class="num">${v}</b></div>`).join('');
+  $('oTh').innerHTML = `<div class="full"><h4>${t.rule ? 'Why the rule bought it' : 'The bet'}</h4><p style="font-size:24px;line-height:1.3">${esc(t.summary)}</p></div>${t.whyNow ? `<div class="full"><h4>${t.rule ? 'The screen' : 'Why now'}</h4><p>${esc(t.whyNow)}</p></div>` : ''}
+    <div><h4>${t.rule ? 'Background' : 'Catalysts'}</h4><ol>${t.catalysts.map((c) => `<li>${esc(c)}</li>`).join('') || '<li>—</li>'}</ol></div><div><h4>Risks</h4><ol>${t.risks.map((c) => `<li>${esc(c)}</li>`).join('') || '<li>—</li>'}</ol></div>
+    ${t.conviction != null ? `<div class="full"><h4>Conviction ${t.conviction}/5</h4><div class="conv">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= t.conviction ? 'on' : ''}"></i>`).join('')}</div></div>` : `<div class="full"><h4>Exit</h4><p>${esc(t.horizon)}. ${esc(D.fund.name)}: rules, no LLM.</p></div>`}`;
   dc?.destroy();
   requestAnimationFrame(() => {
     dc = PA.chart($('dc'), { type: 'step', area: false, yAxis: 'right', yAxisW: 64, xAxis: true, grid: true, baseline: false, stroke: 2, crossH: true, pad: { t: 16, r: 12, b: 4, l: 18 }, ...PA.detailOpts(D, sym), onScrub: oHero });

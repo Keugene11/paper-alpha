@@ -183,6 +183,38 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .conv i{width:30px;height:8px;border-radius:4px;background:var(--line)}
 .conv i.on{background:var(--acc)}
 .badge{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+/* accounts / race */
+:root{--race-o:rgba(83,100,113,.3);--race-hi:#1d9bf0;--race-ai:#d97757}
+[data-theme=dark]{--race-o:rgba(139,152,165,.35);--race-hi:#1d9bf0;--race-ai:#e8916d}
+.pava.q,.ava.q{color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.ava.q{font-size:40px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;font-size:12px;text-decoration:none;color:var(--tx)}
+.story .ring{padding:2px;border-radius:50%;background:var(--line2)}
+.story.cur .ring{background:linear-gradient(135deg,var(--acc),var(--c-up))}
+.story .pava{width:52px;height:52px;border:2px solid var(--bg);font-size:16px}
+.story .n{width:64px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.story .r{font-size:11.5px;font-weight:700;margin-top:-3px}
+.story .rk{position:relative}
+.story .rk b{position:absolute;right:-2px;bottom:-2px;background:var(--tx);color:var(--bg);font-size:10px;border-radius:999px;padding:0 5px;border:2px solid var(--bg)}
+.lbr{display:grid;grid-template-columns:20px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 16px;cursor:pointer;width:100%;text-align:left;text-decoration:none;color:var(--tx)}
+.lbr:hover{background:var(--hover)}
+.lbr.cur{background:var(--acc-soft)}
+.lbr .k{color:var(--mute);font-weight:700;font-size:14px;text-align:center}
+.lbr .s{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr .n{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr .r{text-align:right;font-weight:700;font-size:14px}
+.lbr .r small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.lbr .pava{width:40px;height:40px}
+.race-c{margin:10px 0 0;border:1px solid var(--line);border-radius:16px;padding:10px 6px 6px}
+.rlg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);padding:0 8px 4px}
+.rlg span{display:flex;align-items:center;gap:5px}
+.scrt{width:100%;border-collapse:collapse;font-size:13.5px}
+.scrt th{font-size:12px;color:var(--mute);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.scrt td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}
+.scrt th:first-child,.scrt td:first-child{text-align:left}
+.scrt .pk{color:var(--acc);font-weight:700}
 .mobnav{display:none}
 @media (max-width:1280px){.shell{grid-template-columns:88px 600px 350px}.nav a span,.nav button span,.nav .me div{display:none}.nav a,.nav button{width:auto}}
 @media (max-width:1080px){.shell{grid-template-columns:88px minmax(0,600px)}.side{display:none}}
@@ -218,19 +250,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <a href="#" data-tab="positions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span>Positions</span></a>
     <a href="#" data-tab="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span>Journal</span></a>
     <button id="themeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-theme-label data-dark="Dim" data-light="Light"></span></button>
-    <div class="me"><div class="pava"><svg><use href="#star"/></svg></div><div><b>Paper Alpha</b><small>@paperalpha</small></div></div>
+    <div class="me" id="me"><div class="pava"><svg><use href="#star"/></svg></div><div><b>Paper Alpha</b><small>@paperalpha</small></div></div>
   </nav>
 
   <main class="feed">
-    <div class="topb"><div><b>Paper Alpha</b><small id="postCount"></small></div><button class="tt" id="themeBtn2" aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+    <div class="topb"><div><b id="topName">Paper Alpha</b><small id="postCount"></small></div><button class="tt" id="themeBtn2" aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+    <div class="stories" id="stories" aria-label="Switch fund"></div>
     <div class="banner" id="banner"></div>
     <div class="prof">
-      <div class="ava"><svg><use href="#star"/></svg></div>
+      <div class="ava" id="ava"><svg><use href="#star"/></svg></div>
       <div class="acts"><button class="btn ic" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="btn pri">Follow</button></div>
-      <div class="nm">Paper Alpha <svg class="ver"><use href="#ver"/></svg></div>
-      <div class="hd">@paperalpha</div>
-      <div class="bio">Claude, trading $100k of paper money against the S&amp;P 500 and explaining every bet before it's placed. Every position has a stop. Not financial advice. <a href="#">#papertrading</a></div>
-      <div class="meta"><span>🤖 AI trader · made by Anthropic</span><span id="since"></span></div>
+      <div class="nm"><span id="pName">Paper Alpha</span> <svg class="ver" id="pVer"><use href="#ver"/></svg></div>
+      <div class="hd" id="pHandle">@paperalpha</div>
+      <div class="bio" id="pBio">Claude, trading $100k of paper money against the S&amp;P 500 and explaining every bet before it's placed. Every position has a stop. Not financial advice. <a href="#">#papertrading</a></div>
+      <div class="meta"><span id="pKind">🤖 AI trader · made by Anthropic</span><span id="pRank"></span><span id="since"></span></div>
       <div class="stats" id="pstats"></div>
     </div>
     <section class="cc">
@@ -244,6 +277,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </section>
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" aria-selected="true" data-t="posts">Posts</button>
+      <button role="tab" aria-selected="false" data-t="race">Race</button>
       <button role="tab" aria-selected="false" data-t="trades">Trades</button>
       <button role="tab" aria-selected="false" data-t="positions">Positions</button>
       <button role="tab" aria-selected="false" data-t="journal">Journal</button>
@@ -253,7 +287,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   <aside class="side">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" placeholder="Search a ticker, e.g. NVDA"></label>
-    <div class="box"><h2>Holdings</h2><div class="sub">Tap one to read the thesis</div><div id="hold"></div></div>
+    <div class="box"><h2>Leaderboard</h2><div class="sub">12 accounts · $100k each · tap to visit</div><div id="sideLb" style="padding-bottom:6px"></div></div>
+    <div class="box"><h2>Holdings</h2><div class="sub" id="holdSub">Tap one to read the thesis</div><div id="hold"></div></div>
     <div class="box"><h2>Allocation</h2><div class="sub">Share of the $<span id="eqk"></span></div><div id="alloc" style="padding-bottom:10px"></div></div>
     <div class="foot">Prices delayed · paper money only · Paper Alpha is an experiment, not advice.</div>
   </aside>
@@ -298,11 +333,12 @@ const PA = (() => {
 
   /* ---------- data ---------- */
   async function load() {
-    const r = await fetch('./sample.json', { cache: 'no-store' });
+    const r = await fetch((new URLSearchParams(location.search).get('fund') || '').match(/^[a-z]+$/) ? './funds/' + new URLSearchParams(location.search).get('fund') + '.json' : './sample.json', { cache: 'no-store' });
     const d = await r.json();
+    normalizeFund(d);
     const s = d.spark;
     const syms = d.positions.filter((p) => s[p.symbol]);
-    const n = Math.min(...syms.map((p) => s[p.symbol].length));
+    const n = syms.length ? Math.min(...syms.map((p) => s[p.symbol].length)) : 0;
     const raw = [];
     for (let i = 0; i < n; i++) raw.push([s[syms[0].symbol][i][0], d.cash + syms.reduce((a, p) => a + p.qty * s[p.symbol][i][1], 0)]);
     const off = raw.length ? d.equity - raw[raw.length - 1][1] : 0;
@@ -346,8 +382,8 @@ const PA = (() => {
       const th = o.thesis || (p && o.reason ? null : null);
       out.push({
         id: o.id, at: filled ? o.fill.at : Date.parse(o.placedAt), placedAt: Date.parse(o.placedAt), symbol: o.symbol, side: o.side,
-        action: o.side === 'buy' ? 'buy' : o.side, type: o.type, label: (o.type === 'limit' ? 'Limit buy' : 'Buy') + (o.limit ? ' @ ' + fmt.px(o.limit) : ''),
-        notional: o.notional, limit: o.limit, reason: th ? th.summary : o.reason, thesis: o.thesis || (o.reason ? null : null), whyNow: th?.whyNow,
+        action: o.side === 'buy' ? 'buy' : o.side, type: o.type, label: (o.side === 'sell' ? 'Sell' : o.type === 'limit' ? 'Limit buy' : 'Buy') + (o.limit ? ' @ ' + fmt.px(o.limit) : ''),
+        notional: o.notional, limit: o.limit, reason: th ? th.summary : o.reason, thesis: o.thesis || (o.reason ? null : null), whyNow: th?.whyNow ?? o.why?.headline, why: o.why,
         conviction: th?.conviction ?? p?.thesis?.conviction, target: th?.target ?? p?.thesis?.target, status: o.status,
         price: filled ? o.fill.price : null, qty: filled ? o.fill.qty : null, pnl, pnlPct, state,
         outcome: filled ? 'Filled ' + fmt.num(o.fill.qty, 3) + ' @ ' + fmt.px(o.fill.price) : 'Working',
@@ -712,10 +748,94 @@ const PA = (() => {
     const p = d.pos[sym];
     if (!p) return {};
     const markers = d.fills.filter((f) => f.symbol === sym && f.side === 'buy').map((f) => ({ t: f.at, v: f.price, label: 'Bought @ ' + fmt.px(f.price) }));
-    return { hlines: [{ v: p.avgCost, label: 'Entry', kind: 'entry' }, { v: p.stop, label: 'Stop', kind: 'stop' }, { v: p.thesis.target, label: 'Target', kind: 'target' }], markers };
+    return { hlines: [{ v: p.avgCost, label: 'Entry', kind: 'entry' }, { v: p.stop, label: 'Stop', kind: 'stop' }, { v: p.thesis.target, label: 'Target', kind: 'target' }].filter((h) => h.v != null), markers };
   }
 
-  return { fmt, esc, sign, load, RANGES, portfolioSeries, symbolSeries, hasRanges, theme, chart, spark, fluidSpark, detailOpts, svgEl };
+  /* ---------- funds (12-fund race) ---------- */
+  function normalizeFund(d) {
+    const F = d.fund || { rank: 1, id: 'alpha', name: "Claude's Book", tagline: '', kind: 'claude', rules: [], cadence: '', source: '', equity: d.equity, ret: d.ret, benchRet: d.benchRet, dayPnl: d.dayPnl, holdings: d.positions.length, trades: (d.orders || []).length, top: [], curve: d.curve };
+    F.rules = F.rules || []; F.top = F.top || [];
+    d.fund = F;
+    d.funds = (d.funds && d.funds.length ? d.funds : [F]).slice().sort((a, b) => b.ret - a.ret);
+    d.funds.forEach((f, i) => { f.rank = i + 1; f.rules = f.rules || []; f.top = f.top || []; });
+    const me = d.funds.find((f) => f.id === F.id); if (me) F.rank = me.rank;
+    d.isQuant = F.kind === 'quant';
+    d.who = d.isQuant ? F.name : 'Claude';
+    d.extraPositions = d.extraPositions || [];
+    d.journal = d.journal || [];
+    d.fills = d.fills || [];
+    d.orders = d.orders || [];
+    d.spark = d.spark || {};
+    const horizon = F.cadence ? 'Rebalanced ' + F.cadence : 'Until the rules say sell';
+    d.positions.forEach((p) => {
+      if (!d.spark[p.symbol]) d.spark[p.symbol] = [];
+      if (p.stop === undefined) p.stop = null;
+      if (!p.thesis) {
+        const o = d.orders.find((x) => x.symbol === p.symbol && !x.parent && (x.why || x.reason)) || {};
+        const w = o.why || {};
+        p.thesis = { summary: w.headline || o.reason || 'Held because the screen picked it.', whyNow: o.reason || (w.reasoning || [])[0] || '', catalysts: w.reasoning || [], risks: w.risks || [], sources: w.sources || [], conviction: null, target: null, horizon, rule: true };
+      }
+      p.thesis.catalysts = p.thesis.catalysts || []; p.thesis.risks = p.thesis.risks || [];
+    });
+  }
+  const fundHref = (id) => { const q = new URLSearchParams(location.search); q.set('fund', id); return location.pathname + '?' + q.toString(); };
+  const goFund = (id) => { location.href = fundHref(id); };
+  /* race chart: every fund's return curve vs SPY. opts: {cur, onPick(id), labels:n, height} ; colors from --race-* css vars */
+  function race(host, funds, opts = {}) {
+    const o = Object.assign({ cur: 'alpha', height: 260, pad: { t: 12, r: 132, b: 22, l: 44 }, stroke: 1.25 }, opts);
+    host.style.position = 'relative';
+    const draw = () => {
+      const W = Math.max(200, Math.round(host.clientWidth)), H = typeof o.height === 'function' ? o.height(W) : o.height;
+      host.innerHTML = '';
+      const pad = { ...o.pad }; if (W < 520) pad.r = Math.min(pad.r, 92);
+      const c = { o: cssv(host, '--race-o', 'rgba(128,128,128,.45)'), hi: cssv(host, '--race-hi', '#2962ff'), ai: cssv(host, '--race-ai', '#d97757'), bench: cssv(host, '--c-bench', '#888'), grid: cssv(host, '--c-grid', 'rgba(128,128,128,.2)'), axis: cssv(host, '--c-axis', '#888'), font: cssv(host, '--c-font', 'inherit'), fs: parseFloat(cssv(host, '--c-fs', '11')) };
+      const lines = funds.filter((f) => f.curve && f.curve.length).map((f) => ({ f, pts: f.curve.map((p) => [p.t, p.equity / f.curve[0].equity - 1]) }));
+      if (!lines.length) return;
+      const ref = lines.find((l) => l.f.id === o.cur) || lines[0];
+      const b0 = ref.f.curve[0].bench;
+      const bench = ref.f.curve.map((p) => [p.t, p.bench / b0 - 1]);
+      let t0 = Infinity, t1 = -Infinity, lo = 0, hi = 0;
+      [...lines.map((l) => l.pts), bench].forEach((s) => s.forEach(([t, v]) => { t0 = Math.min(t0, t); t1 = Math.max(t1, t); lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+      const sp = hi - lo || 0.01; lo -= sp * 0.06; hi += sp * 0.06;
+      const X = (t) => pad.l + (W - pad.l - pad.r) * ((t - t0) / (t1 - t0 || 1)), Y = (v) => pad.t + (H - pad.t - pad.b) * (1 - (v - lo) / (hi - lo));
+      const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: 'display:block;overflow:visible;font-family:' + c.font, class: 'pa-race' }, host);
+      niceTicks(lo, hi, 4).forEach((tk) => {
+        const y = Y(tk); if (y < pad.t - 1 || y > H - pad.b + 1) return;
+        svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: tk === 0 ? c.axis : c.grid, 'stroke-width': 1, 'stroke-dasharray': tk === 0 ? '2 3' : null, 'shape-rendering': 'crispEdges' }, svg);
+        svgEl('text', { x: pad.l - 6, y: y + 3.5, 'text-anchor': 'end', fill: c.axis, 'font-size': c.fs, class: 'pa-tnum' }, svg).textContent = (tk > 0 ? '+' : '') + (tk * 100).toFixed(Math.abs(hi - lo) < 0.06 ? 1 : 0) + '%';
+      });
+      [[t0, 'start'], [t1, 'end']].forEach(([t, a]) => { svgEl('text', { x: X(t), y: H - 6, 'text-anchor': a, fill: c.axis, 'font-size': c.fs }, svg).textContent = fmt.date(t); });
+      const path = (pts) => pts.map(([t, v], i) => (i ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(v).toFixed(1)).join('');
+      const role = (f) => (f.id === o.cur ? 'cur' : f.id === 'alpha' ? 'ai' : 'o');
+      const order = [...lines].sort((a, b) => ({ o: 0, ai: 1, cur: 2 }[role(a.f)] - { o: 0, ai: 1, cur: 2 }[role(b.f)]));
+      const labels = [];
+      svgEl('path', { d: path(bench), fill: 'none', stroke: c.bench, 'stroke-width': 1.75, 'stroke-dasharray': '5 4' }, svg);
+      labels.push({ y: Y(bench.at(-1)[1]), text: 'S&P 500 ' + fmt.pct(bench.at(-1)[1], 1), col: c.bench, w: 600 });
+      order.forEach(({ f, pts }) => {
+        const r = role(f), col = r === 'cur' ? c.hi : r === 'ai' ? c.ai : c.o;
+        const g = svgEl('g', { class: 'race-l race-' + r, 'data-fund': f.id, style: 'cursor:pointer' }, svg);
+        svgEl('title', {}, g).textContent = `#${f.rank} ${f.name}  ${fmt.pct(f.ret)}`;
+        svgEl('path', { d: path(pts), fill: 'none', stroke: 'transparent', 'stroke-width': 10 }, g);
+        svgEl('path', { d: path(pts), fill: 'none', stroke: col, 'stroke-width': r === 'o' ? o.stroke : 2.5, 'stroke-linejoin': 'round', class: 'race-p' }, g);
+        const end = pts.at(-1);
+        svgEl('circle', { cx: X(end[0]), cy: Y(end[1]), r: r === 'o' ? 2 : 3.5, fill: col }, g);
+        if (r !== 'o' || f.rank <= (o.labels ?? 3) || f.rank === funds.length) labels.push({ y: Y(end[1]), text: f.name.replace(/^The /, '') + ' ' + fmt.pct(f.ret, 1), col: r === 'o' ? c.axis : col, w: r === 'o' ? 400 : 700, id: f.id });
+      });
+      labels.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < c.fs + 2) labels[i].y = labels[i - 1].y + c.fs + 2;
+      const over = labels.length ? labels.at(-1).y - (H - pad.b) : 0;
+      if (over > 0) labels.forEach((l) => (l.y -= over));
+      const maxCh = Math.floor((pad.r - 10) / (c.fs * 0.64));
+      labels.forEach((l) => { const tx = svgEl('text', { x: W - pad.r + 8, y: l.y + 3.5, fill: l.col, 'font-size': c.fs, 'font-weight': l.w, class: 'pa-tnum', style: l.id ? 'cursor:pointer' : '', 'data-fund': l.id || null }, svg); tx.textContent = l.text.length > maxCh ? l.text.slice(0, maxCh - 1) + '…' : l.text; });
+      svg.addEventListener('click', (e) => { const g = e.target.closest('[data-fund]'); if (g) (o.onPick || goFund)(g.dataset.fund); });
+    };
+    draw();
+    let lw = host.clientWidth;
+    new ResizeObserver(() => { if (host.clientWidth !== lw) { lw = host.clientWidth; draw(); } }).observe(host);
+    window.addEventListener('pa-theme', draw);
+  }
+
+  return { normalizeFund, fundHref, goFund, race, fmt, esc, sign, load, RANGES, portfolioSeries, symbolSeries, hasRanges, theme, chart, spark, fluidSpark, detailOpts, svgEl };
 })();
 
 </script>
@@ -726,14 +846,56 @@ const cls = (x) => (x >= 0 ? 'up' : 'down');
 PA.theme.init('pa-theme-10', 'system');
 $('themeBtn').onclick = PA.theme.toggle; $('themeBtn2').onclick = PA.theme.toggle;
 let D, range = '1M', bench = false, hc, dc, tab = 'posts';
-const AV = '<div class="pava"><svg><use href="#star"/></svg></div>';
-const HEAD = (t) => `<div class="ph"><b>Paper Alpha</b><svg class="ver"><use href="#ver"/></svg><span class="m">@paperalpha · ${t}</span></div>`;
+const COLORS = ['#1d9bf0', '#00ba7c', '#f91880', '#7856ff', '#ff7a00', '#0f766e', '#e11d48', '#4f46e5', '#ca8a04', '#0891b2', '#9333ea', '#d97757'];
+const IDS = ['momentum', 'value', 'quality', 'lowvol', 'trend', 'dip', 'street', 'gurus', 'sa', 'consensus', 'insiders', 'alpha'];
+const handle = (f) => '@' + (f.id === 'alpha' ? 'claudesbook' : f.id);
+const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const avatar = (f, extra = '') => f.kind !== 'quant' ? `<div class="pava ${extra}" style="background:#d97757"><svg><use href="#star"/></svg></div>` : `<div class="pava q ${extra}" style="background:${COLORS[Math.max(0, IDS.indexOf(f.id)) % COLORS.length]}">${esc(initials(f.name))}</div>`;
+let AV = '<div class="pava"><svg><use href="#star"/></svg></div>';
+let HEAD = (t) => `<div class="ph"><b>Paper Alpha</b><svg class="ver"><use href="#ver"/></svg><span class="m">@paperalpha · ${t}</span></div>`;
 const ACTS = (sym) => `<div class="pacts"><button aria-label="Reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button><button aria-label="Repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V7a2 2 0 0 1 2-2h12l-3-3M20 15v2a2 2 0 0 1-2 2H6l3 3"/></svg></button><button aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button>${sym ? `<button data-open="${sym}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Thesis</button>` : '<span></span>'}<button aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13M7 8l5-5 5 5M5 21h14"/></svg></button></div>`;
 const ago = (t) => { const d = (D.intraday.at(-1).t - t) / 864e5; return d < 1 ? fmt.time(t) : fmt.date(t); };
 const tagify = (s) => esc(s).replace(/\$([A-Z]{1,5}(?:-[A-Z])?)\b/g, '<span class="tag">$$$1</span>');
 
 PA.load().then((d) => { D = d; init(); });
+function accounts() {
+  const F = D.fund, q = D.isQuant;
+  AV = avatar(F);
+  HEAD = (t) => `<div class="ph"><b>${esc(F.name)}</b>${q ? '' : '<svg class="ver"><use href="#ver"/></svg>'}<span class="m">${handle(F)} · ${t}</span></div>`;
+  document.title = `${F.name} (${handle(F)}) / Paper Alpha`;
+  $('topName').textContent = F.name;
+  const av = $('ava');
+  if (q) { av.className = 'ava q'; av.style.background = COLORS[Math.max(0, IDS.indexOf(F.id)) % COLORS.length]; av.textContent = initials(F.name); }
+  $('me').innerHTML = `${avatar(F)}<div><b>${esc(F.name)}</b><small>${handle(F)}</small></div>`;
+  $('pName').textContent = F.name; $('pVer').style.display = q ? 'none' : ''; $('pHandle').textContent = handle(F);
+  $('pBio').innerHTML = q ? `${esc(F.tagline)} Rules, no LLM: every post is the screen talking. Not financial advice. <a href="#">#${esc(F.id)}</a> <a href="#">#papertrading</a>` : `Claude, trading $100k of paper money against the S&amp;P 500 and explaining every bet before it's placed. Every position has a stop. Not financial advice. <a href="#">#papertrading</a>`;
+  $('pKind').textContent = q ? `⚙️ Rules bot · rebalances ${F.cadence || ''}` : '🤖 AI trader · made by Anthropic';
+  $('pRank').textContent = `🏁 #${F.rank} of ${D.funds.length}`;
+  $('stories').innerHTML = D.funds.map((f) => `<a class="story ${f.id === F.id ? 'cur' : ''}" href="${PA.fundHref(f.id)}" title="${esc(f.name)}"><span class="ring rk">${avatar(f)}<b>${f.rank}</b></span><span class="n">${esc(f.name)}</span><span class="r ${cls(f.ret)}">${fmt.pct(f.ret, 1)}</span></a>`).join('');
+  requestAnimationFrame(() => { const st = $('stories'), c = st.querySelector('.cur'); if (c) { const d = c.getBoundingClientRect().left - st.getBoundingClientRect().left; if (d > st.clientWidth - 80) st.scrollLeft += d - st.clientWidth / 2; } });
+  $('sideLb').innerHTML = D.funds.map((f) => lbRow(f, true)).join('');
+  $('holdSub').textContent = q ? 'Tap one to see why the rules bought it' : 'Tap one to read the thesis';
+}
+function lbRow(f, compact) {
+  return `<a class="lbr ${f.id === D.fund.id ? 'cur' : ''}" href="${PA.fundHref(f.id)}"><span class="k">${f.rank}</span>${avatar(f)}<div style="min-width:0"><div class="s">${esc(f.name)}</div><div class="n num">${compact ? `${fmt.usd0(f.equity)} · ${fmt.sUsd(f.dayPnl, 0)} today` : `${handle(f)} · ${fmt.usd0(f.equity)} · ${f.holdings ?? 0} stocks`}</div></div><div class="r num"><span class="${cls(f.ret)}">${fmt.pct(f.ret)}</span><small>${fmt.pct(f.ret - f.benchRet, 1)} vs S&amp;P${compact ? '' : ` · ${fmt.sUsd(f.dayPnl, 0)} today`}</small></div></a>`;
+}
+function racePost(pinned) {
+  const F = D.fund, lead = D.funds[0], beat = D.funds.filter((f) => f.ret > f.benchRet).length;
+  return `<article class="post">${AV}<div style="min-width:0">${pinned ? '<div class="pin">📌 Pinned</div>' : ''}${HEAD('race')}
+    <div class="ptxt">12 accounts, $100k each, same start. ${esc(lead.name)} leads at ${fmt.pct(lead.ret)}; ${beat} of ${D.funds.length} are beating the S&amp;P (${fmt.pct(F.benchRet)}). I'm #${F.rank}. 🏁</div>
+    <div class="race-c"><div class="rlg"><span><i class="dot" style="background:var(--race-hi)"></i>${handle(F)}</span>${F.id !== 'alpha' ? '<span><i class="dot" style="background:var(--race-ai)"></i>@claudesbook</span>' : ''}<span><i class="dot" style="background:var(--c-bench)"></i>S&amp;P 500</span><span><i class="dot" style="background:var(--race-o)"></i>others · tap a line</span></div><div class="racech"></div></div>
+    <div class="box" style="margin-top:10px">${D.funds.map((f) => lbRow(f)).join('')}</div>${ACTS(null)}</div></article>`;
+}
+function rulesPost() {
+  const F = D.fund, sc = D.screen;
+  if (!D.isQuant) return '';
+  return `<article class="post">${AV}<div style="min-width:0"><div class="pin">📌 Pinned</div>${HEAD('rules')}
+    <div class="ptxt">How I trade. No LLM, no opinions, just these rules${F.cadence ? ', ' + esc(F.cadence) : ''} 🧵</div>
+    <div class="art"><div class="cv">Rules · ${esc(F.source || F.name)}</div><div class="bd">${F.rules.map((r, i) => `<p><b>${i + 1}.</b> ${tagify(r)}</p>`).join('')}
+    ${sc && sc.rows?.length ? `<h3 style="margin-top:12px">${esc(sc.title || 'Screen')}</h3><div class="clip"><table class="scrt num"><thead><tr><th>Ticker</th>${(sc.columns || []).map((c) => `<th>${esc(c)}</th>`).join('')}<th></th></tr></thead><tbody>${sc.rows.map((r) => `<tr><td class="${r.picked ? 'pk' : ''}">$${esc(r.symbol)}</td>${(r.cells || []).map((c) => `<td>${esc(c)}</td>`).join('')}<td>${r.picked ? '✅' : ''}</td></tr>`).join('')}</tbody></table></div><button class="more" data-art>Show the full screen</button>` : ''}</div></div>${ACTS(null)}</div></article>`;
+}
 function init() {
+  accounts();
   $('since').textContent = '📅 Trading since ' + fmt.dateY(D.inception);
   $('eqk').textContent = fmt.num(D.equity / 1000, 1) + 'k';
   $('pstats').innerHTML = `<span><b class="num">${D.decisions.length}</b> trades</span><span><b class="num">${D.positions.length + D.extraPositions.length}</b> open positions</span><span><b class="num">${D.journal.length}</b> journal ${D.journal.length === 1 ? 'entry' : 'entries'}</span>`;
@@ -775,12 +937,12 @@ function hero(i, scrub) {
   const s = hc.series();
   $('hChg').innerHTML = `<span class="${cls(i.chg)}">${fmt.sUsd(i.chg)} (${fmt.pct(i.pct)})</span><span class="w">${scrub ? (i.intraday ? fmt.dt(i.t) : fmt.wk(i.t) + ', ' + fmt.dateY(i.t)) : s.intraday ? 'Today' : range === '1W' ? 'Past week' : 'All time'}</span>`;
   const dir = $('hc').dataset.dir || 'up';
-  $('legend').innerHTML = s.bench && i.bPct != null ? `<span><i class="dot" style="background:var(--c-${dir})"></i>@paperalpha <b class="num">${fmt.pct(i.pct)}</b></span><span><i class="dot" style="background:var(--c-bench)"></i>S&amp;P 500 <b class="num">${fmt.pct(i.bPct)}</b></span>` : '';
+  $('legend').innerHTML = s.bench && i.bPct != null ? `<span><i class="dot" style="background:var(--c-${dir})"></i>${handle(D.fund)} <b class="num">${fmt.pct(i.pct)}</b></span><span><i class="dot" style="background:var(--c-bench)"></i>S&amp;P 500 <b class="num">${fmt.pct(i.bPct)}</b></span>` : '';
 }
 function setTab(t) { tab = t; [...$('tabs').children].forEach((b) => b.setAttribute('aria-selected', b.dataset.t === t)); render(); }
 function tradeCard(x) {
   const p = D.pos[x.symbol];
-  const label = x.closed ? 'Sold · stop hit' : x.action === 'option' ? 'Bought put' : x.action === 'short' ? 'Shorted' : x.type === 'limit' ? 'Limit buy' : 'Bought';
+  const label = x.closed ? 'Sold · stop hit' : x.action === 'option' ? 'Bought put' : x.action === 'short' ? 'Shorted' : x.action === 'sell' ? 'Sold' : x.type === 'limit' ? 'Limit buy' : 'Bought';
   let chart;
   const exit = D.decisions.find((d) => d.symbol === x.symbol && d.closed);
   const pxv = x.last != null ? [x.last, 'now'] : exit ? [exit.price, 'exit'] : [x.price, 'fill'];
@@ -797,9 +959,9 @@ function tradeCard(x) {
     <div class="tc-f num"><span>${esc(x.outcome)}</span>${x.notional ? `<span>· ${fmt.usd0(x.notional)}</span>` : ''}${x.stops.length ? `<span>· stop ${fmt.px(x.stops[0].stop)} ${x.stops[0].status === 'filled' ? 'hit' : 'set'}</span>` : ''}${x.pnl != null ? `<span class="pnl ${cls(x.pnl)}">${fmt.sUsd(x.pnl, 0)} · ${fmt.pct(x.pnlPct, 1)}</span>` : ''}</div></div>`;
 }
 function tradePost(x) {
-  const sent = x.action === 'short' ? '<span class="sent bear">▼ Bearish</span>' : x.action === 'option' ? '<span class="sent hedge">◆ Hedge</span>' : x.closed ? '<span class="sent bear">Stopped out</span>' : '<span class="sent bull">▲ Bullish</span>';
-  let text = x.closed ? `Stopped out of $${x.symbol}. ${x.reason} Taking the loss and writing down why.` : x.illustrative ? `${x.action === 'short' ? 'Short' : 'Put'} on $${x.symbol.split(' ')[0]}: ${x.reason}.` : `${x.type === 'limit' ? 'Limit order in for' : 'Buying'} $${x.symbol}. ${x.reason}`;
-  const extra = x.whyNow ? `<div class="ptxt more-t" hidden><b>Why now:</b> ${tagify(x.whyNow)}</div><button class="more" data-more>Show more</button>` : '';
+  const sent = x.action === 'short' ? '<span class="sent bear">▼ Bearish</span>' : x.action === 'option' ? '<span class="sent hedge">◆ Hedge</span>' : x.closed ? '<span class="sent bear">Stopped out</span>' : x.action === 'sell' ? '<span class="sent bear">▼ Sold</span>' : D.isQuant ? '<span class="sent hedge">⚙️ Rule</span>' : '<span class="sent bull">▲ Bullish</span>';
+  let text = x.closed ? `Stopped out of $${x.symbol}. ${x.reason} Taking the loss and writing down why.` : x.illustrative ? `${x.action === 'short' ? 'Short' : 'Put'} on $${x.symbol.split(' ')[0]}: ${x.reason}.` : `${x.action === 'sell' ? 'Selling' : x.type === 'limit' ? 'Limit order in for' : D.isQuant ? 'The screen says buy' : 'Buying'} $${x.symbol}. ${x.reason}`;
+  const extra = x.whyNow ? `<div class="ptxt more-t" hidden><b>${x.why ? 'In short:' : 'Why now:'}</b> ${tagify(x.whyNow)}</div><button class="more" data-more>Show more</button>` : '';
   return `<article class="post">${AV}<div style="min-width:0">${HEAD(x.at ? ago(x.at) : 'illustrative')}
     <div class="ptxt">${tagify(text)}${sent}</div>${extra}${tradeCard(x)}${ACTS(D.pos[x.symbol] ? x.symbol : null)}</div></article>`;
 }
@@ -810,18 +972,20 @@ function journalPost(j, pinned) {
 }
 function positionPost(p) {
   return `<article class="post">${AV}<div style="min-width:0">${HEAD('holding')}
-    <div class="ptxt">Holding $${p.symbol} at ${fmt.upct(p.weight)} of the book. Stop ${fmt.px(p.stop)}, target ${fmt.px(p.thesis.target)}. Conviction ${'●'.repeat(p.thesis.conviction)}${'○'.repeat(5 - p.thesis.conviction)}</div>
-    ${tradeCard({ symbol: p.symbol, action: 'buy', type: 'market', outcome: `${fmt.num(p.qty, 2)} sh @ ${fmt.px(p.avgCost)}`, last: p.last, pnl: p.pnl, pnlPct: p.pnlPct, stops: [{ stop: p.stop, status: 'pending' }] }).replace('Bought', 'Holding')}${ACTS(p.symbol)}</div></article>`;
+    <div class="ptxt">Holding $${p.symbol} at ${fmt.upct(p.weight)} of the book. ${p.stop != null ? `Stop ${fmt.px(p.stop)}, target ${p.thesis.target != null ? fmt.px(p.thesis.target) : '—'}. Conviction ${'●'.repeat(p.thesis.conviction || 0)}${'○'.repeat(5 - (p.thesis.conviction || 0))}` : `No stop, no target: ${esc(p.thesis.horizon).toLowerCase()} and it goes when the screen drops it.`}</div>
+    ${tradeCard({ symbol: p.symbol, action: 'buy', type: 'market', outcome: `${fmt.num(p.qty, 2)} sh @ ${fmt.px(p.avgCost)}`, last: p.last, pnl: p.pnl, pnlPct: p.pnlPct, stops: p.stop != null ? [{ stop: p.stop, status: 'pending' }] : [] }).replace('Bought', 'Holding')}${ACTS(p.symbol)}</div></article>`;
 }
 function render() {
   let html = '';
   if (tab === 'posts') {
     const j = D.journal.map((x) => ({ at: Date.parse(x.date + 'T17:00:00Z'), j: x }));
-    html = journalPost(D.journal[0], true) + D.decisions.map(tradePost).join('') + j.slice(1).map((x) => journalPost(x.j)).join('');
-  } else if (tab === 'trades') html = D.decisions.map(tradePost).join('');
+    html = racePost(true) + rulesPost() + (D.journal[0] ? journalPost(D.journal[0], false) : '') + D.decisions.map(tradePost).join('') + j.slice(1).map((x) => journalPost(x.j)).join('');
+  } else if (tab === 'race') html = racePost(false);
+  else if (tab === 'trades') html = D.decisions.map(tradePost).join('');
   else if (tab === 'positions') html = D.positions.map(positionPost).join('') + D.extraPositions.map((x) => tradePost(D.decisions.find((d) => d.symbol === x.symbol))).join('');
-  else html = D.journal.map((j) => journalPost(j)).join('');
+  else html = D.journal.map((j) => journalPost(j)).join('') || `<article class="post">${AV}<div>${HEAD('')}<div class="ptxt">No journal entries yet.</div></div></article>`;
   $('list').innerHTML = html;
+  $('list').querySelectorAll('.racech').forEach((el) => PA.race(el, D.funds, { cur: D.fund.id, height: 240, pad: { t: 10, r: 118, b: 22, l: 40 } }));
   $('list').querySelectorAll('.fs').forEach((el) => { const p = D.pos[el.dataset.s]; PA.fluidSpark(el, D.spark[p.symbol].map((x) => x[1]), { h: 84, base: p.prevClose, stroke: 2, area: true }); });
   $('list').onclick = (e) => {
     const m = e.target.closest('[data-more]'); if (m) { const t = m.previousElementSibling; t.hidden = !t.hidden; m.textContent = t.hidden ? 'Show more' : 'Show less'; return; }
@@ -829,8 +993,8 @@ function render() {
   };
 }
 function side() {
-  $('hold').innerHTML = D.positions.map((p) => `<button class="hrow" data-open="${p.symbol}"><div style="min-width:0"><div class="s">$${p.symbol}</div><div class="n">${esc(p.name)}</div><div class="tg num">stop ${p.stop} · tgt ${p.thesis.target}</div></div><div>${PA.spark(D.spark[p.symbol].map((x) => x[1]), { w: 70, h: 30, base: p.prevClose })}</div><div class="r num">${fmt.px(p.last)}<small class="${cls(p.pnl)}">${fmt.pct(p.pnlPct, 1)}</small></div></button>`).join('');
-  const mx = D.alloc[0].weight;
+  $('hold').innerHTML = D.positions.map((p) => `<button class="hrow" data-open="${p.symbol}"><div style="min-width:0"><div class="s">$${p.symbol}</div><div class="n">${esc(p.name)}</div><div class="tg num">${p.stop != null ? `stop ${p.stop} · tgt ${p.thesis.target ?? '—'}` : esc(p.thesis.horizon)}</div></div><div>${PA.spark(D.spark[p.symbol].map((x) => x[1]), { w: 70, h: 30, base: p.prevClose })}</div><div class="r num">${fmt.px(p.last)}<small class="${cls(p.pnl)}">${fmt.pct(p.pnlPct, 1)}</small></div></button>`).join('');
+  const mx = D.alloc[0].weight || 1;
   $('alloc').innerHTML = D.alloc.map((a) => `<div class="al ${a.cash ? 'cash' : ''}"><span>${a.cash ? 'Cash' : a.symbol}</span><span class="tr"><i style="width:${(a.weight / mx) * 100}%"></i></span><span class="w num">${fmt.upct(a.weight)}</span></div>`).join('');
 }
 function open(sym) {
@@ -838,8 +1002,8 @@ function open(sym) {
   let r = sym === 'NVDA' ? '1M' : '1D';
   $('dSym').textContent = '$' + sym; $('dName').textContent = p.name;
   const t = p.thesis;
-  $('dTiles').innerHTML = [['Value', fmt.usd0(p.value)], ['P&amp;L', `<span class="${cls(p.pnl)}">${fmt.sUsd(p.pnl, 0)}</span>`], ['Avg cost', fmt.px(p.avgCost)], ['Weight', fmt.upct(p.weight)], ['Stop', fmt.px(p.stop)], ['Target', fmt.px(t.target)], ['Horizon', esc(t.horizon)], ['Return', `<span class="${cls(p.pnl)}">${fmt.pct(p.pnlPct)}</span>`]].map(([k, v]) => `<div>${k}<b class="num">${v}</b></div>`).join('');
-  $('dThx').innerHTML = `<h4>Thesis</h4><p>${tagify(t.summary)}</p><h4>Why now</h4><p>${tagify(t.whyNow)}</p><div class="ca"><h4>Catalysts</h4><ul>${t.catalysts.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div><div class="ri"><h4>Risks</h4><ul>${t.risks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div><h4>Conviction ${t.conviction}/5</h4><div class="conv">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= t.conviction ? 'on' : ''}"></i>`).join('')}</div>`;
+  $('dTiles').innerHTML = [['Value', fmt.usd0(p.value)], ['P&amp;L', `<span class="${cls(p.pnl)}">${fmt.sUsd(p.pnl, 0)}</span>`], ['Avg cost', fmt.px(p.avgCost)], ['Weight', fmt.upct(p.weight)], ['Stop', p.stop != null ? fmt.px(p.stop) : 'None'], ['Target', t.target != null ? fmt.px(t.target) : 'None'], ['Horizon', esc(t.horizon)], ['Return', `<span class="${cls(p.pnl)}">${fmt.pct(p.pnlPct)}</span>`]].map(([k, v]) => `<div>${k}<b class="num">${v}</b></div>`).join('');
+  $('dThx').innerHTML = t.rule ? `<h4>Why the rules bought it</h4><p>${tagify(t.summary)}</p>${t.whyNow ? `<h4>The screen</h4><p>${tagify(t.whyNow)}</p>` : ''}${t.catalysts.length ? `<div class="ca"><h4>Background</h4><ul>${t.catalysts.map((c) => `<li>${tagify(c)}</li>`).join('')}</ul></div>` : ''}${t.risks.length ? `<div class="ri"><h4>Risks</h4><ul>${t.risks.map((c) => `<li>${tagify(c)}</li>`).join('')}</ul></div>` : ''}<h4>Posted by</h4><p>${esc(D.fund.name)} ${handle(D.fund)} · rules, no LLM</p>` : `<h4>Thesis</h4><p>${tagify(t.summary)}</p><h4>Why now</h4><p>${tagify(t.whyNow)}</p><div class="ca"><h4>Catalysts</h4><ul>${t.catalysts.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div><div class="ri"><h4>Risks</h4><ul>${t.risks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div><h4>Conviction ${t.conviction}/5</h4><div class="conv">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= t.conviction ? 'on' : ''}"></i>`).join('')}</div>`;
   $('dRr').innerHTML = PA.RANGES.map((x) => `<button data-r="${x}" aria-pressed="${x === r}" ${!PA.hasRanges(sym) && x !== '1D' ? 'disabled' : ''}>${x}</button>`).join('');
   $('dRr').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; r = b.dataset.r; $('dRr').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); dc.set(PA.symbolSeries(D, sym, r)); };
   $('scrim').classList.add('on'); document.body.style.overflow = 'hidden';
