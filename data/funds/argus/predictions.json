@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "P1",
+    "made": "2026-12-05",
+    "claim": "The FOMC raises the fed funds target by exactly 25bp at the Dec 10 meeting (Polymarket: 97% for +25bp).",
+    "p": 0.95,
+    "resolveBy": "2026-12-10",
+    "tags": ["macro", "fed"]
+  },
+  {
+    "id": "P2",
+    "made": "2026-12-05",
+    "claim": "NVDA files its Q3 FY27 10-Q (quarter ended Oct 25, 2026) with the SEC on or before Dec 9, 2026, i.e. within the 12b-25 extension (Polymarket: 67%).",
+    "p": 0.6,
+    "resolveBy": "2026-12-09",
+    "tags": ["nvda", "governance"]
+  },
+  {
+    "id": "P3",
+    "made": "2026-12-05",
+    "claim": "NVDA has a daily close below $125.53 on any day from Dec 7 through Dec 11, 2026 (Polymarket: 45%; Dec 4 close $138.81, ~-3.7% after hours).",
+    "p": 0.4,
+    "resolveBy": "2026-12-11",
+    "tags": ["nvda", "governance", "semis"]
+  },
+  {
+    "id": "P4",
+    "made": "2026-12-05",
+    "claim": "AVGO closes above $317.18 (its Dec 4 close) on Dec 11, 2026, after its Dec 9 earnings, FOMC and CPI (Dec 11 options imply a ~±11% move).",
+    "p": 0.52,
+    "resolveBy": "2026-12-11",
+    "tags": ["avgo", "earnings", "semis"]
+  },
+  {
+    "id": "P5",
+    "made": "2026-12-05",
+    "claim": "SMH outperforms XLV on total price return from the Dec 4 close to the Dec 18 close.",
+    "p": 0.45,
+    "resolveBy": "2026-12-18",
+    "tags": ["semis", "rotation"]
+  },
+  {
+    "id": "P6",
+    "made": "2026-12-05",
+    "claim": "November core CPI, released Dec 11, prints +0.3% m/m or higher (consensus +0.2%, prior +0.3%).",
+    "p": 0.35,
+    "resolveBy": "2026-12-11",
+    "tags": ["macro", "inflation"]
+  }
+]
