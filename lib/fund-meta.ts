@@ -156,7 +156,7 @@ export const FUNDS: FundMeta[] = [
   {
     id: "sa",
     name: "Situational Awareness",
-    tagline: "Clone Leopold Aschenbrenner's AGI hedge fund: copy every position in its latest 13F, at the same weights.",
+    tagline: "Clone Leopold Aschenbrenner's AGI hedge fund: copy every position in its latest 13F, plus the Anthropic stake its investor letter says is its largest.",
     kind: "quant",
     source: "Situational Awareness LP 13F-HR filings (SEC EDGAR, CIK 2045724)",
     sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002045724&type=13F-HR",
@@ -166,6 +166,7 @@ export const FUNDS: FundMeta[] = [
       "Call options count as stock exposure (a 13F reports calls at the value of the underlying shares). Puts are ignored because this fund is long only.",
       "Checked every weekday; it only trades when a new 13F is filed (mid-Feb, May, Aug, Nov). 13Fs arrive up to 45 days after the quarter ends, so this copies their book with a lag.",
       "Positions without clean daily price data are skipped and the rest re-weighted.",
+      "Private stakes a 13F can't show are pinned from the fund's investor letters: Anthropic (ANT) at 25%, its largest position per Letter 5. The 13F names split the remaining 75% at their filed weights.",
     ],
   },
   {

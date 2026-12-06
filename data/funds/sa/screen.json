@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-06",
   "title": "Situational Awareness LP 13F for the quarter ending 2026-09-30 (filed 2026-11-16), $1.6B reported",
   "columns": [
     "13F value",
@@ -9,13 +9,24 @@
   ],
   "rows": [
     {
+      "symbol": "ANT",
+      "name": "Anthropic, PBC",
+      "cells": [
+        "not on 13F",
+        "private stake",
+        "investor letter",
+        "25.0%"
+      ],
+      "picked": true
+    },
+    {
       "symbol": "SHAZ",
       "name": "SHARONAI HOLDINGS INC",
       "cells": [
         "$441M",
         "27.9%",
         "shares",
-        "31.6%"
+        "21.0%"
       ],
       "picked": true
     },
@@ -26,7 +37,7 @@
         "$389M",
         "24.7%",
         "via call options",
-        "27.9%"
+        "18.5%"
       ],
       "picked": true
     },
@@ -37,7 +48,7 @@
         "$333M",
         "21.1%",
         "via call options",
-        "23.8%"
+        "15.8%"
       ],
       "picked": true
     },
@@ -48,9 +59,9 @@
         "$183M",
         "11.6%",
         "via call options",
-        "skipped (no clean price data)"
+        "8.7%"
       ],
-      "picked": false
+      "picked": true
     },
     {
       "symbol": "DRAM",
@@ -59,7 +70,7 @@
         "$140M",
         "8.9%",
         "via call options",
-        "10.1%"
+        "6.7%"
       ],
       "picked": true
     },
@@ -70,7 +81,7 @@
         "$39M",
         "2.5%",
         "shares",
-        "2.8%"
+        "1.8%"
       ],
       "picked": true
     },
@@ -81,7 +92,7 @@
         "$22M",
         "1.4%",
         "shares",
-        "1.5%"
+        "1.0%"
       ],
       "picked": true
     },
@@ -92,7 +103,7 @@
         "$20M",
         "1.3%",
         "shares",
-        "1.5%"
+        "1.0%"
       ],
       "picked": true
     },
@@ -103,7 +114,7 @@
         "$11M",
         "0.7%",
         "shares",
-        "0.8%"
+        "0.5%"
       ],
       "picked": true
     }

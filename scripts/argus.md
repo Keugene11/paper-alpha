@@ -18,7 +18,7 @@ These are cheap: prefer them over web searches for facts, and use web searches f
 - Every new buy/short: full `thesis` object (summary, whyNow, target, horizon, catalysts, risks, conviction 1-5), a child stop (`"ref"`/`"parent"`), and `"tags": [<playbook entry name(s)> or "discretionary"]` so the scorecard can attribute it.
 - Every order without a thesis (sells, covers, stop moves, hedges, trims) needs a `reason` (1-3 sentences) and a `why`: `{"headline": "...", "reasoning": ["2-4 short paragraphs"], "risks": ["2-3"], "sources": [{"title": "...", "url": "..."}]}`. Every order with a thesis also gets a one-line `reason`.
 - Trailing a stop = `node scripts/trade.mjs --fund argus --cancel <id>`, then add a new stop.
-- Never trade ANT (Anthropic, conflict of interest).
+- ANT (Anthropic) is allowed (owner's call, 2026-12-06). Judge it like any other name.
 - Write orders to `scripts/.cache/argus-<date>-<mode>.json`, then `node scripts/trade.mjs --fund argus scripts/.cache/argus-<date>-<mode>.json`. Never set `id`, `placedAt`, `fillPrice`, `filledAt`. Market orders placed while the market is open fill live at the current price; otherwise at the next open.
 - Doing nothing is a decision and usually the right one. Never trade just because a session is running.
 

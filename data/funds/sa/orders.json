@@ -251,5 +251,59 @@
       ],
       "by": "Claude Sonnet"
     }
+  },
+  {
+    "type": "market",
+    "symbol": "SHAZ",
+    "side": "sell",
+    "qty": 373.9632,
+    "reason": "Trim back to 21% (grew to 29.9%).",
+    "id": "009",
+    "placedAt": "2026-12-06T23:01:40.472Z"
+  },
+  {
+    "type": "market",
+    "symbol": "BE",
+    "side": "sell",
+    "qty": 47.4011,
+    "reason": "Trim back to 19% (grew to 29.1%).",
+    "id": "010",
+    "placedAt": "2026-12-06T23:01:40.472Z"
+  },
+  {
+    "type": "market",
+    "symbol": "NBIS",
+    "side": "sell",
+    "qty": 74.3946,
+    "reason": "Trim back to 16% (grew to 23.6%).",
+    "id": "011",
+    "placedAt": "2026-12-06T23:01:40.472Z"
+  },
+  {
+    "type": "market",
+    "symbol": "DRAM",
+    "side": "sell",
+    "qty": 89.4668,
+    "reason": "Trim back to 7% (grew to 10.6%).",
+    "id": "012",
+    "placedAt": "2026-12-06T23:01:40.472Z"
+  },
+  {
+    "type": "market",
+    "symbol": "ANT",
+    "side": "buy",
+    "notional": 22658,
+    "reason": "SALP's largest position per its Q3 2026 investor letter (Letter 5): bought privately at ~$60B, 'highly bullish at the IPO price'. Private shares never show up on a 13F, so it's pinned at 25% (the letter gives no exact size). Copied at 25% of this fund.",
+    "id": "013",
+    "placedAt": "2026-12-06T23:01:40.472Z"
+  },
+  {
+    "type": "market",
+    "symbol": "SNDK",
+    "side": "buy",
+    "notional": 7872,
+    "reason": "11.6% of Situational Awareness's 2026-09-30 13F ($183M, via call options). Copied at 8.7% of this fund (13F names share the 75% left after pinned private stakes).",
+    "id": "014",
+    "placedAt": "2026-12-06T23:01:40.472Z"
   }
 ]

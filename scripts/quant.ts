@@ -59,7 +59,7 @@ function due(fund: FundMeta, st: State) {
 // Data-quality gate: only buy symbols whose last month of daily bars is complete (Yahoo's feed for a
 // few tickers, e.g. SNDK in Dec 2026, has blank opens/closes, and the engine can't fill against those).
 const clean = new Map<string, boolean>();
-async function tradeable(sym: string) {
+async function tradeable(sym: string, minBars = 15) {
   if (!clean.has(sym)) {
     let j: any;
     for (let k = 0; k < 3 && !j; k++) {
@@ -73,7 +73,7 @@ async function tradeable(sym: string) {
       .then((j) => {
         const r = j.chart.result[0], q = r.indicators.quote[0], n = r.timestamp?.length ?? 0;
         const good = (r.timestamp ?? []).filter((_: number, i: number) => q.open[i] != null && q.close[i] != null).length;
-        return n >= 15 && good >= n - 1;
+        return n >= minBars && good >= n - 1;
       })
       .catch(() => false);
     if (!ok) console.log(`  skipping ${sym}: incomplete price data`);
@@ -391,7 +391,14 @@ const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
 
   async sa(f) {
     const filing = await M.latest13F(2045724);
-    if (curState.filing === filing.accession && !FORCE) {
+    // Holdings a 13F can't show (private stakes, pre-IPO shares), pinned from the fund's own investor letters.
+    // Bump the tag when this list changes so the fund rebalances without waiting for a new 13F.
+    const PINNED = [
+      { symbol: "ANT", name: "Anthropic, PBC", weight: 0.25, why: "SALP's largest position per its Q3 2026 investor letter (Letter 5): bought privately at ~$60B, 'highly bullish at the IPO price'. Private shares never show up on a 13F, so it's pinned at 25% (the letter gives no exact size)." },
+    ];
+    const PIN_TAG = "pin:ANT25";
+    const filingKey = `${filing.accession}+${PIN_TAG}`;
+    if (curState.filing === filingKey && !FORCE) {
       console.log(`  no new 13F (latest ${filing.period}, filed ${filing.filed})`);
       return false;
     }
@@ -408,19 +415,28 @@ const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
       agg.set(a.symbol, a);
     }
     const all = [...agg.values()].sort((a, b) => b.value - a.value);
-    const ok = await takeClean(all, 99, 99);
+    const ok = await takeClean(all.filter((r) => !PINNED.some((p) => p.symbol === r.symbol)), 99, 99);
     const sum = ok.reduce((a, r) => a + r.value, 0);
+    const pins: typeof PINNED = [];
+    for (const p of PINNED) if (await tradeable(p.symbol, 5)) pins.push(p);
+    const rest = 1 - pins.reduce((a, p) => a + p.weight, 0);
     const how = (r: { calls: number; shares: number }) => (r.calls && r.shares ? `${Math.round((r.calls / (r.calls + r.shares)) * 100)}% via calls` : r.calls ? "via call options" : "shares");
     const puts = filing.holdings.filter((h) => h.putCall === "Put").reduce((a, h) => a + h.value, 0);
     saveScreen(f.id, {
       asOf: TODAY, title: `${filing.fund} 13F for the quarter ending ${filing.period} (filed ${filing.filed}), ${bn(total)} reported${puts ? `, ${bn(puts)} in puts ignored` : ""}`,
       columns: ["13F value", "% of 13F", "Held as", "Our weight"],
-      rows: all.map((r) => ({ symbol: r.symbol, name: r.name, cells: [bn(r.value), ((r.value / total) * 100).toFixed(1) + "%", how(r), ok.includes(r) ? ((r.value / sum) * 100).toFixed(1) + "%" : "skipped (no clean price data)"], picked: ok.includes(r) })),
+      rows: [
+        ...pins.map((p) => ({ symbol: p.symbol, name: p.name, cells: ["not on 13F", "private stake", "investor letter", (p.weight * 100).toFixed(1) + "%"], picked: true })),
+        ...all.map((r) => ({ symbol: r.symbol, name: r.name, cells: [bn(r.value), ((r.value / total) * 100).toFixed(1) + "%", how(r), ok.includes(r) ? ((rest * r.value / sum) * 100).toFixed(1) + "%" : "skipped (no clean price data)"], picked: ok.includes(r) })),
+      ],
     });
-    stateExtra = { filing: filing.accession };
+    stateExtra = { filing: filingKey };
     return rebalance(
       f,
-      ok.map((r) => ({ symbol: r.symbol, weight: r.value / sum, signal: `${((r.value / total) * 100).toFixed(1)}% of Situational Awareness's ${filing.period} 13F (${bn(r.value)}, ${how(r)}). Copied at ${((r.value / sum) * 100).toFixed(1)}% of this fund.` })),
+      [
+        ...pins.map((p) => ({ symbol: p.symbol, weight: p.weight, signal: `${p.why} Copied at ${(p.weight * 100).toFixed(0)}% of this fund.` })),
+        ...ok.map((r) => ({ symbol: r.symbol, weight: (rest * r.value) / sum, signal: `${((r.value / total) * 100).toFixed(1)}% of Situational Awareness's ${filing.period} 13F (${bn(r.value)}, ${how(r)}). Copied at ${((rest * r.value / sum) * 100).toFixed(1)}% of this fund (13F names share the ${(rest * 100).toFixed(0)}% left after pinned private stakes).` })),
+      ],
       () => `Situational Awareness no longer reports it in its ${filing.period} 13F (filed ${filing.filed}).`
     );
   },

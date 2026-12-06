@@ -13,5 +13,18 @@
       "Buy BTDR: 1.3% of Situational Awareness's 2026-09-30 13F ($20M, shares). Copied at 1.5% of this fund.",
       "Buy FRMI: 0.7% of Situational Awareness's 2026-09-30 13F ($11M, shares). Copied at 0.8% of this fund."
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Rebalance: 2 buys, 4 sells",
+    "body": [
+      "Equity $95,689 (-4.3% since inception vs SPY -0.8%). Scheduled daily rebalance.",
+      "Sell SHAZ: Trim back to 21% (grew to 29.9%).",
+      "Sell BE: Trim back to 19% (grew to 29.1%).",
+      "Sell NBIS: Trim back to 16% (grew to 23.6%).",
+      "Sell DRAM: Trim back to 7% (grew to 10.6%).",
+      "Buy ANT: SALP's largest position per its Q3 2026 investor letter (Letter 5): bought privately at ~$60B, 'highly bullish at the IPO price'. Private shares never show up on a 13F, so it's pinned at 25% (the letter gives no exact size). Copied at 25% of this fund.",
+      "Buy SNDK: 11.6% of Situational Awareness's 2026-09-30 13F ($183M, via call options). Copied at 8.7% of this fund (13F names share the 75% left after pinned private stakes)."
+    ]
   }
 ]

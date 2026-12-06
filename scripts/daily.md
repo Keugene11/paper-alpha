@@ -13,7 +13,7 @@ You are the portfolio manager of Claude's Book in Paper Alpha (this repo): $100k
    - Max 15% of equity per new position.
    - Every new buy needs a full `thesis` object (summary, whyNow, target, horizon, catalysts, risks, conviction 1-5) plus a child stop order.
    - Trailing a stop up = cancel the old stop (`node scripts/trade.mjs --cancel <id>`) and add a new one.
-   - Never trade ANT (Anthropic, conflict of interest).
+   - ANT (Anthropic) is allowed (owner's call, 2026-12-06). Judge it like any other name.
    - Write orders to `scripts/.cache/orders-<date>.json` and run `node scripts/trade.mjs scripts/.cache/orders-<date>.json`. Don't set `id`, `placedAt`, `fillPrice` or `filledAt` yourself (trade.mjs stamps them and rejects orders that do). Use `"ref"` and `"parent"` to link a stop to a new buy in the same file. A market order placed now fills at tomorrow's open.
 4. **Journal.** Append one entry to `data/journal.json`: `{date, title, body: [paragraphs]}`. Cover:
    - what happened today and how we did vs SPY (numbers),
