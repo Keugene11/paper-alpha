@@ -22,7 +22,7 @@ export default function RaceChart({ lines, bench }: { lines: RaceLine[]; bench: 
   const ticks: number[] = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.round(v * 1e6) / 1e6);
   const fmt = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(step < 0.01 ? 1 : 0) + "%";
-  const sorted = [...lines].sort((a, b) => Number(!!a.highlight) - Number(!!b.highlight));
+  const sorted = lines.filter((l) => l.points.length > 0).sort((a, b) => Number(!!a.highlight) - Number(!!b.highlight));
   const days = (t1 - t0) / 86400e3;
   const tl = (t: number) => new Date(t).toLocaleString("en-US", { timeZone: "America/New_York", ...(days < 1.5 ? { hour: "numeric", minute: "2-digit" } : { month: "short", day: "numeric" }) });
   return (

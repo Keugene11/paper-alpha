@@ -198,3 +198,12 @@ section { margin-top: 40px; }
 .why-src { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
 .why-src a { color: var(--muted); text-decoration: underline; display: inline-flex; gap: 3px; align-items: center; }
 .why-head { font-size: 16px; margin: 0 0 4px; }
+
+/* Argus: strategy / experiments / forecasts */
+.brain h2 svg, .brain h3 svg { vertical-align: -2px; }
+.brain h3 { font-size: 14px; margin: 18px 0 6px; }
+.brain ul { padding-left: 18px; font-size: 14px; color: var(--muted); }
+.brain ul b { color: var(--text); }
+.brain li { margin: 4px 0; }
+.brain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .brain-grid { grid-template-columns: 1fr; } }

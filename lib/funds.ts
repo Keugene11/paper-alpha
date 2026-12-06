@@ -3,6 +3,10 @@ import { computeBook, prepare, parseOption, BENCHMARK, type Order, type Book } f
 import { FUNDS, type FundMeta } from "./fund-meta";
 import alphaOrders from "@/data/orders.json";
 import alphaJournal from "@/data/journal.json";
+import argusO from "@/data/funds/argus/orders.json";
+import argusJ from "@/data/funds/argus/journal.json";
+import argusStrategy from "@/data/funds/argus/strategy.json";
+import argusPredictions from "@/data/funds/argus/predictions.json";
 import momentumO from "@/data/funds/momentum/orders.json";
 import momentumJ from "@/data/funds/momentum/journal.json";
 import momentumS from "@/data/funds/momentum/screen.json";
@@ -39,10 +43,23 @@ import consensusS from "@/data/funds/consensus/screen.json";
 
 export type Journal = { date: string; title: string; body: string[] }[];
 export type Screen = { asOf: string; title: string; columns: string[]; rows: { symbol: string; name: string; cells: string[]; picked: boolean }[] };
-type Data = { orders: Order[]; journal: Journal; screen?: Screen };
+export type Strategy = {
+  version: number;
+  updated: string;
+  mandate: string;
+  principles: string[];
+  playbook: { name: string; rule: string }[];
+  riskRules: string[];
+  experiments: { id: string; hypothesis: string; started: string; measure: string; status: string; result?: string }[];
+  changelog: { date: string; version: number; change: string; why: string }[];
+};
+/** A forecast Argus made. `outcome` is filled in when it resolves (true = happened). */
+export type Prediction = { id: string; made: string; claim: string; p: number; resolveBy: string; tags?: string[]; outcome?: boolean; resolvedOn?: string; note?: string };
+type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[] };
 
 const DATA: Record<string, Data> = {
   alpha: { orders: alphaOrders as Order[], journal: alphaJournal as Journal },
+  argus: { orders: argusO as Order[], journal: argusJ as Journal, strategy: argusStrategy as Strategy, predictions: argusPredictions as Prediction[] },
   momentum: { orders: momentumO as Order[], journal: momentumJ as Journal, screen: momentumS as Screen },
   value: { orders: valueO as Order[], journal: valueJ as Journal, screen: valueS as Screen },
   quality: { orders: qualityO as Order[], journal: qualityJ as Journal, screen: qualityS as Screen },

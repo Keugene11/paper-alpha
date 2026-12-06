@@ -10,5 +10,5 @@ export default async function FundPage({ params }: { params: Promise<{ id: strin
   const fund = FUNDS.find((f) => f.id === id);
   const data = fundData(id);
   if (!fund || !data) notFound();
-  return <FundView fund={fund} book={await fundBook(id)} journal={data.journal} screen={data.screen} />;
+  return <FundView fund={fund} book={await fundBook(id)} journal={data.journal} screen={data.screen} strategy={data.strategy} predictions={data.predictions} />;
 }

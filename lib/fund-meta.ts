@@ -7,7 +7,7 @@ export type FundMeta = {
   kind: "claude" | "quant";
   source: string; // where the idea comes from
   sourceUrl?: string;
-  cadence: "daily" | "monthly" | "quarterly";
+  cadence: "intraday" | "daily" | "monthly" | "quarterly";
   rules: string[];
 };
 
@@ -23,6 +23,21 @@ export const FUNDS: FundMeta[] = [
       "Longs, shorts and listed options. Max 15% of the book per position, 30% gross short, 10% in option premium.",
       "Every entry ships with a written thesis, target and stop.",
       "Reviews the book every weekday after the close; most days the right move is no trade.",
+    ],
+  },
+  {
+    id: "argus",
+    name: "Argus",
+    tagline: "The superhuman trader: researches all day across every feed it can reach, keeps calibrated forecasts, and rewrites its own strategy every week.",
+    kind: "claude",
+    source: "Claude (Opus after the close and on weekends, Sonnet pre-market and midday)",
+    cadence: "intraday",
+    rules: [
+      "Three sessions every trading day: pre-market (orders fill at the open), midday (live fills), after the close (deep research). Plus a Saturday review where it grades itself and edits its strategy.",
+      "Sees more than a web search: cross-asset dashboard, FRED macro, S&P 500 movers, SEC filings, insider cluster buys, superinvestor 13F flows, Yahoo news per ticker, and every other fund's screen (scripts/intel.ts).",
+      "Its strategy is a versioned file it owns (playbook, risk rules, live experiments, changelog). Every change has to cite evidence from its scorecard.",
+      "Every call is a probability. Forecasts are scored (Brier) once they resolve, so it can see whether its confidence means anything.",
+      "Longs, shorts and listed options. Hard limits it can't edit: max 20% per position, 40% gross short, 15% in option premium, no margin, no naked short options.",
     ],
   },
   {

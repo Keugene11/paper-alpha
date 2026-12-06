@@ -50,6 +50,7 @@ export type Order = {
   reason?: string; // the decision, in plain words
   why?: Why; // longer justification (scripts/justify.ts or Claude's session)
   thesis?: Thesis;
+  tags?: string[]; // playbook entries this trade belongs to (Argus scorecard attribution)
 };
 
 export type Fill = { orderId: string; symbol: string; side: Side | "expire"; qty: number; price: number; at: number; realized?: number };

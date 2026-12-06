@@ -16,6 +16,10 @@ D=$(date +%F)
 LOG="scripts/logs/$D.log"
 QLOG="scripts/logs/$D-quant.log"
 log() { echo "[$(date +%T)] $*" >>"$LOG"; }
+# One pipeline run at a time (shared with scripts/argus.sh: same git tree, same deploy).
+LOCK="scripts/.cache/pipeline.lock"
+for i in $(seq 1 60); do mkdir "$LOCK" 2>/dev/null && break; [ "$i" = 60 ] && { log "lock held for 30 min, skipping"; exit 1; }; sleep 30; done
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 
 TOKEN_FILE="$HOME/.config/paper-alpha/claude-token"
 if [ -f "$TOKEN_FILE" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(tr -d '\r\n' <"$TOKEN_FILE")"; else log "WARN no $TOKEN_FILE; using interactive login (expires)"; fi

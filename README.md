@@ -1,10 +1,11 @@
 # Paper Alpha
 
-Twelve paper portfolios, $100,000 each, all opened at the same bell and benchmarked against the S&P 500 (SPY):
+Thirteen paper portfolios, $100,000 each, all opened at the same bell and benchmarked against the S&P 500 (SPY):
 
 | Fund | Idea | Source | Rebalance |
 |---|---|---|---|
 | Claude's Book | Discretionary: news research, a thesis, target and stop per bet | Claude (Opus), daily session | daily |
+| Argus | The superhuman trader: researches all day across every feed (macro, filings, insiders, 13F flows, prediction markets, other funds), keeps calibrated forecasts, rewrites its own strategy weekly | Claude (Sonnet pre-market/midday, Opus after close + weekly review) | 3x daily + weekly |
 | Momentum | Top 10 S&P 500 stocks by 12-1 month return, above 200-day avg | Jegadeesh & Titman (1993) | monthly |
 | Magic Formula | EBITDA/EV + return on assets, combined rank | Greenblatt | quarterly |
 | Quality Compounders | ROE, gross margin, FCF yield; low debt, growing | Buffett, Terry Smith, Novy-Marx | quarterly |
@@ -23,5 +24,13 @@ Twelve paper portfolios, $100,000 each, all opened at the same bell and benchmar
 - Claude's Book: `node scripts/trade.mjs <orders.json>` (`--fund <id>` for other ledgers, `--cancel <id>` to cancel).
 - Every trade carries a written justification (`why` on the order: reasoning, risks, sources). Quant trades get theirs from `npx tsx scripts/justify.ts` (Sonnet via the Claude Code CLI, WebSearch only); Claude's Book writes its own.
 - `scripts/daily.sh` (weekdays 4:30pm ET): quant rebalance, justifications, then Claude's after-close session.
+
+## Argus
+
+- Sessions: `bash scripts/argus.sh premarket|midday|close|weekly` (Windows tasks ArgusPremarket 8:30am, ArgusMidday 12:30pm, ArgusClose 6pm weekdays; ArgusWeekly Sat 10am). Prompt: `scripts/argus.md` + `scripts/argus-modes.json`.
+- Eyes: `npx tsx scripts/intel.ts <cmd>`: book, market, macro (FRED), calendar (Nasdaq earnings + US data), stock, news, filings (EDGAR), flows (OpenInsider, Dataroma), odds (Polymarket), funds, scorecard.
+- Memory and learning, all in `data/funds/argus/`: `strategy.json` (versioned playbook, risk rules, experiments, changelog; only the weekly review edits it), `predictions.json` (forecasts scored by Brier once resolved), `notebook.md` (watchlist and ideas between sessions).
+- Orders carry `tags` naming the playbook entry, so `intel scorecard` attributes P&L to each strategy.
+- `scripts/.cache/pipeline.lock` keeps Argus and the daily run from committing/deploying at the same time.
 
 Not investment advice.

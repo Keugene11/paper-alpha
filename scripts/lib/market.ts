@@ -1,6 +1,6 @@
 // Market data for the quant funds: S&P 500 list, daily bars, fundamentals, 13F and insider feeds.
 // All free, no API keys. Yahoo's fundamentals endpoints need a cookie + crumb, fetched once per run.
-const UA = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" };
+export const UA = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" };
 
 export async function pool<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
@@ -92,7 +92,7 @@ export async function daily(symbol: string, range = "2y"): Promise<Daily | null>
 }
 
 let session: { cookie: string; crumb: string } | null = null;
-async function yahooSession() {
+export async function yahooSession() {
   if (session) return session;
   const r1 = await fetch("https://fc.yahoo.com", { headers: UA, redirect: "manual" });
   const cookie = (r1.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
@@ -236,7 +236,7 @@ export function vol(adj: number[], n = 252) {
 
 // ---- SEC 13F (EDGAR) ----
 // SEC asks automated clients for a descriptive User-Agent; this one is generic on purpose.
-const SEC_UA = { "User-Agent": "PaperAlpha research script admin@paperalpha.example" };
+export const SEC_UA = { "User-Agent": "PaperAlpha research script admin@paperalpha.example" };
 
 export type Holding13F = { name: string; cusip: string; value: number; shares: number; putCall: "" | "Put" | "Call" };
 export type Filing13F = { fund: string; filed: string; period: string; accession: string; holdings: Holding13F[] };
