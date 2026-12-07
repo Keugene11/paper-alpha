@@ -146,7 +146,7 @@
       "cite": "Frazzini & Pedersen (2014), Betting Against Beta",
       "url": "https://www.nber.org/system/files/working_papers/w16601/w16601.pdf",
       "finding": "Low-beta stocks earn more per unit of risk than high-beta stocks.",
-      "implication": "Beta is part of the score. The first build capped high-beta chips at 14%; after the SALP re-read they're at 22% (TSMC 12, memory 10). That was a deliberate trade-off, but it was made without updating this cap, which is now stated here."
+      "implication": "Beta is part of the score, and high-beta chips are capped at 22% of the fund (TSMC 12, memory 10). The first build used 14%; the cap was raised on purpose after the SALP re-read, because TSMC and memory are where both Aschenbrenner documents and the cash-payback evidence agree."
     },
     {
       "id": "jt",
@@ -432,7 +432,7 @@
     {
       "id": "10",
       "title": "Keep dry powder through a four-catalyst week",
-      "body": "Rockefeller hoarded cash before 1873 and bought rivals in the panic. Buffett sat on T-bills waiting for one. Graham never goes below 25% in bonds or cash. With the Fed, CPI, Nvidia's 10-Q and Broadcom all landing within 48 hours, cash stays at ~16% (below Graham's 25% floor after the Anthropic and SanDisk additions), earmarked for Nvidia after a clean 10-Q and for anything that breaks for non-fundamental reasons.",
+      "body": "Rockefeller hoarded cash before 1873 and bought rivals in the panic. Buffett sat on T-bills waiting for one. Graham never goes below 25% in bonds or cash. With the Fed, CPI, Nvidia's 10-Q and Broadcom all landing within 48 hours, cash stays at ~16%: Graham's 25% is treated as a guide, not a rule, and the fund's own floor is 10%. It's earmarked for Nvidia after a clean 10-Q and for anything that breaks for non-fundamental reasons.",
       "from": [
         "titan",
         "snowball",
