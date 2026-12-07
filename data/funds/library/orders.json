@@ -653,5 +653,46 @@
     "reason": "Stop ~20% below entry (~0.8% of the fund). A break there would mean the politics are winning against the economics.",
     "id": "034",
     "placedAt": "2026-12-07T05:54:45.979Z"
+  },
+  {
+    "symbol": "ANT",
+    "side": "buy",
+    "type": "market",
+    "notional": 6000,
+    "reason": "The lab that won the revenue race the 2024 essay predicted; the book owned the suppliers but not the winner.",
+    "tags": [
+      "discretionary"
+    ],
+    "thesis": {
+      "summary": "Anthropic is where AI revenue is actually landing: run-rate went from $47B in May to $81B in October, past the ~$100B lab-revenue mark the 2024 Situational Awareness essay called for 2026, while OpenAI stalled near $50B. SALP Letter 5's core thesis (AI accelerating AI research) is a bet on the frontier labs, and Anthropic is its largest position. The fund already owns the pipeline (TSMC, memory, power); this owns the company collecting the revenue.",
+      "whyNow": "Trading near its highs after the Nov 19 IPO, so the trend is up (insight 6). Starting at 6% rather than full size because the first lockup expiry on Dec 15 adds supply.",
+      "target": 170,
+      "horizon": "12 months",
+      "catalysts": [
+        "Monthly run-rate disclosures",
+        "Lockup expiries Dec 15 to Feb 2 (a dip there is the add point)",
+        "First quarterly report as a public company"
+      ],
+      "risks": [
+        "~$1.7T at ~20x run-rate: priced for growth to continue",
+        "22% gross margin and operating losses: compute costs scale with revenue",
+        "IPO base rates (Ritter) and lockup selling",
+        "Its own call for an AI slowdown, regulation, copyright settlements"
+      ],
+      "conviction": 3
+    },
+    "id": "035",
+    "placedAt": "2026-12-07T08:42:39.216Z"
+  },
+  {
+    "parent": "035",
+    "symbol": "ANT",
+    "side": "sell",
+    "type": "stop",
+    "stop": 98,
+    "qty": "all",
+    "reason": "Stop ~22% below the ~$126 entry, ~1.3% of the fund: below that, the IPO trend has broken.",
+    "id": "036",
+    "placedAt": "2026-12-07T08:42:39.216Z"
   }
 ]
