@@ -237,3 +237,10 @@ section { margin-top: 40px; }
 .model-kpi { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-variant-numeric: tabular-nums; }
 .calc-steps { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
 .model-scen td { vertical-align: top; }
+
+.assume-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 10px 0 18px; }
+.assume { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.assume h3 { margin: 0 0 4px; font-size: 15px; }
+.sens td, .sens th { text-align: center; }
+.callout { border-left: 3px solid var(--text); padding: 6px 12px; background: var(--surface-2); }
+.findings li { margin-bottom: 8px; line-height: 1.5; }

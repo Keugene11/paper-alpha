@@ -64,7 +64,27 @@ export type Calc = {
   cagr3: number | null;
   scenarios: ScenarioResult[];
   expected: number; priceRet: number; dividend: number; expectedRet: number;
+  implied: Implied | null; // what the price already assumes
+  rdcf: ReverseDcf | null; // reverse DCF: the 10-year growth the price implies
+  payback: Payback | null; // "abbreviated DCF": cash earned in 3 years vs the price
+  grid: Grid | null; // growth x multiple sensitivity
+  test: QuarterTest | null; // the next print that confirms or breaks the base case
 };
+export type QuarterTest = { quarterAfter: string; base: number; bear: number; how: string };
+export type Implied = { growth: number; baseGrowth: number; steps: Step[] };
+export type ReverseDcf = { growth: number; e0: number; discount: number; terminal: number; steps: Step[] };
+export type Payback = { years: { year: number; growth: number; cash: number }[]; total: number; pctOfCap: number; steps: Step[] };
+export type Grid = { margin: number; growths: number[]; multiples: number[]; returns: number[][]; method: Valuation["method"] };
+
+export const DISCOUNT = 0.09; // ~5% T-bills + ~4% equity risk premium
+export const TERMINAL = 0.03;
+/** Present value of earnings growing at g for 10 years, then at the terminal rate forever. */
+function dcf(e0: number, g: number, r = DISCOUNT, tg = TERMINAL) {
+  let pv = 0, e = e0;
+  for (let t = 1; t <= 10; t++) { e *= 1 + g; pv += e / Math.pow(1 + r, t); }
+  return pv + (e * (1 + tg)) / (r - tg) / Math.pow(1 + r, 10);
+}
+const spread = (a: number, b: number, c: number) => [a, (a + b) / 2, b, (b + c) / 2, c];
 
 const fmtBig = (n: number, cur = "$") => {
   const a = Math.abs(n), s = n < 0 ? "-" : "";
@@ -141,6 +161,102 @@ export function compute(m: Model, v: Valuation | undefined, priceUSD: number, fx
       scenarios.push({ name, p: s.p, value: valueUSD, ret: valueUSD / priceUSD - 1, steps, why: s.why });
     }
   }
+  // ---- What the price already assumes (Leopold: back out the market's forecast, then argue with it) ----
+  let implied: Implied | null = null, rdcf: ReverseDcf | null = null, payback: Payback | null = null, grid: Grid | null = null;
+  const base = v?.scenarios?.base;
+  if (base && revBase != null && revBase > 0 && shares > 0 && marketCap > 0) {
+    const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
+    const st: Step[] = [{ label: "Market cap", formula: `${cur}${localPerShare.toFixed(2)} × ${(shares / 1e6).toFixed(0)}M shares`, value: fmtBig(marketCap, cur) }];
+    let g: number;
+    if (v!.method === "evSales") {
+      st.push({ label: "Enterprise value", formula: `market cap ${netCash >= 0 ? "−" : "+"} net ${netCash >= 0 ? "cash" : "debt"}`, value: fmtBig(ev, cur) });
+      const rev = ev / base.multiple;
+      st.push({ label: "Revenue the price needs", formula: `${fmtBig(ev, cur)} ÷ ${base.multiple}x sales (base multiple)`, value: fmtBig(rev, cur) });
+      g = rev / revBase - 1;
+      st.push({ label: "Growth the price needs", formula: `${fmtBig(rev, cur)} ÷ ${fmtBig(revBase, cur)} − 1`, value: pct(g) });
+    } else {
+      const ni = marketCap / base.multiple;
+      st.push({ label: "Earnings the price needs", formula: `${fmtBig(marketCap, cur)} ÷ ${base.multiple}x P/E (base multiple)`, value: fmtBig(ni, cur) });
+      const rev = ni / base.margin;
+      st.push({ label: "Revenue the price needs", formula: `${fmtBig(ni, cur)} ÷ ${(base.margin * 100).toFixed(1)}% net margin (base)`, value: fmtBig(rev, cur) });
+      g = rev / revBase - 1;
+      st.push({ label: "Growth the price needs", formula: `${fmtBig(rev, cur)} ÷ ${fmtBig(revBase, cur)} − 1`, value: pct(g) });
+    }
+    st.push({ label: "Our base case", formula: "growth assumed in the base scenario", value: pct(base.growth) });
+    implied = { growth: g, baseGrowth: base.growth, steps: st };
+
+    // Reverse DCF on normalized earnings (base margin on today's revenue).
+    const e0 = revBase * base.margin;
+    const target = marketCap - netCash;
+    if (e0 > 0) {
+      let lo = -0.5, hi = 1.5;
+      if (dcf(e0, hi) >= target && dcf(e0, lo) <= target) {
+        for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (dcf(e0, mid) < target) lo = mid; else hi = mid; }
+        const gr = (lo + hi) / 2;
+        rdcf = {
+          growth: gr, e0, discount: DISCOUNT, terminal: TERMINAL,
+          steps: [
+            { label: "Normalized earnings today", formula: `${fmtBig(revBase, cur)} × ${(base.margin * 100).toFixed(1)}% (base margin)`, value: fmtBig(e0, cur) },
+            { label: "Value to explain", formula: `market cap ${netCash >= 0 ? "−" : "+"} net ${netCash >= 0 ? "cash" : "debt"}`, value: fmtBig(target, cur) },
+            { label: "Solve for g", formula: `Σ(t=1..10) E₀(1+g)ᵗ/1.09ᵗ + terminal at ${TERMINAL * 100}% growth = ${fmtBig(target, cur)}`, value: `g = ${pct(gr)}/yr` },
+            { label: "Earnings in year 10", formula: `${fmtBig(e0, cur)} × (1+${pct(gr)})¹⁰`, value: `${fmtBig(e0 * Math.pow(1 + gr, 10), cur)} (${Math.pow(1 + gr, 10).toFixed(1)}x)` },
+          ],
+        };
+      }
+    }
+
+    // Abbreviated DCF: how much of the price comes back as earnings in 3 years (growth fades 100% -> 75% -> 50%).
+    if (base.margin > 0) {
+      const years: Payback["years"] = [];
+      let r = revBase;
+      [1, 0.75, 0.5].forEach((f, i) => { const gy = base.growth * f; r *= 1 + gy; years.push({ year: i + 1, growth: gy, cash: r * base.margin }); });
+      const total = years.reduce((a, y) => a + y.cash, 0);
+      payback = {
+        years, total, pctOfCap: total / marketCap,
+        steps: [
+          ...years.map((y) => ({ label: `Year ${y.year} earnings`, formula: `revenue +${pct(y.growth)} × ${(base.margin * 100).toFixed(1)}% margin`, value: fmtBig(y.cash, cur) })),
+          { label: "3-year total", formula: years.map((y) => fmtBig(y.cash, cur)).join(" + "), value: fmtBig(total, cur) },
+          { label: "Share of today's price", formula: `${fmtBig(total, cur)} ÷ ${fmtBig(marketCap, cur)}`, value: pct(total / marketCap) },
+        ],
+      };
+    }
+
+    // Sensitivity: growth x multiple at the base margin.
+    const sc = v!.scenarios!;
+    // Axes run low -> high with the base case in the middle cell. For cyclicals the bear multiple is often the
+    // highest (trough earnings), so the range is taken from the min/max of all three scenarios.
+    const gs = [sc.bear.growth, sc.base.growth, sc.bull.growth], ms = [sc.bear.multiple, sc.base.multiple, sc.bull.multiple];
+    const growths = spread(Math.min(...gs, sc.base.growth - 0.1), sc.base.growth, Math.max(...gs, sc.base.growth + 0.1));
+    const multiples = spread(Math.min(...ms, sc.base.multiple * 0.7), sc.base.multiple, Math.max(...ms, sc.base.multiple * 1.3));
+    const val = (gg: number, mult: number) => {
+      const rn = revBase * (1 + gg);
+      const local = v!.method === "evSales" ? (rn * mult + netCash) / shares : ((rn * base.margin) / shares) * mult;
+      return ((local / fx / div) * ratio) / priceUSD - 1;
+    };
+    grid = { margin: base.margin, growths, multiples, returns: growths.map((gg) => multiples.map((mm) => val(gg, mm))), method: v!.method };
+  }
+
+  // ---- The falsification test: what next quarter's revenue has to be ----
+  let test: QuarterTest | null = null;
+  const sc2 = v?.scenarios;
+  const qs = m.lines.revenue ?? [];
+  if (sc2 && revBase != null && qs.length) {
+    const yAgo = qs.at(-4);
+    if (v!.basis === "runRate" || v!.basis === "override") {
+      // compounding quarter-on-quarter growth x with sum_{i=1..4} q(1+x)^i = revBase(1+g), q = revBase/4
+      const need = (g: number) => {
+        const q = revBase / 4, target = revBase * (1 + g);
+        let lo = -0.9, hi = 3;
+        for (let i = 0; i < 80; i++) { const x = (lo + hi) / 2; const sum = [1, 2, 3, 4].reduce((a, k) => a + q * Math.pow(1 + x, k), 0); if (sum < target) lo = x; else hi = x; }
+        return q * (1 + (lo + hi) / 2);
+      };
+      test = { quarterAfter: m.quarters.at(-1)!, base: need(sc2.base.growth), bear: need(sc2.bear.growth), how: "quarter-on-quarter path from the run-rate" };
+    } else if (yAgo != null && revTTM) {
+      // same y/y growth as the scenario, so seasonality is respected
+      test = { quarterAfter: m.quarters.at(-1)!, base: yAgo * (revBase * (1 + sc2.base.growth)) / revTTM, bear: yAgo * (revBase * (1 + sc2.bear.growth)) / revTTM, how: "same quarter a year earlier, grown at the scenario's rate" };
+    }
+  }
+
   const expected = scenarios.reduce((a, s) => a + s.p * s.value, 0);
   const priceRet = scenarios.length ? expected / priceUSD - 1 : 0;
   const dividend = v?.dividendYield ?? 0;
@@ -155,6 +271,7 @@ export function compute(m: Model, v: Valuation | undefined, priceUSD: number, fx
     netMargin: niTTM != null && revTTM ? niTTM / revTTM : null,
     cagr3,
     scenarios, expected, priceRet, dividend, expectedRet: scenarios.length ? priceRet + dividend : 0,
+    implied, rdcf, payback, grid, test,
   };
 }
 

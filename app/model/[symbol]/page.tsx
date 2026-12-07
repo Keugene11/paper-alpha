@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calculator, Table2 } from "lucide-react";
+import { ArrowLeft, Calculator, Scale, Table2 } from "lucide-react";
 import Header from "@/components/Header";
 import { fundBook } from "@/lib/funds";
-import { ALL_MODELS, ALL_VALUATIONS, compute, curSym, fmtBig, livePrice, yoy, type Model, type Num } from "@/lib/models";
+import { ALL_MODELS, ALL_VALUATIONS, compute, curSym, fmtBig, livePrice, yoy, type Model, type Num, type Step } from "@/lib/models";
 
 export const revalidate = 300;
 export function generateStaticParams() {
@@ -82,6 +82,63 @@ export default async function ModelPage({ params }: { params: Promise<{ symbol: 
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {(c.implied || c.rdcf || c.payback) && (
+        <section>
+          <h2><Scale size={18} /> What the price already assumes</h2>
+          <p className="muted small">Before arguing about the future, back out what the market is already pricing, then compare it to the base case. Three independent checks.</p>
+          <div className="assume-grid">
+            {c.implied && (
+              <div className="assume">
+                <h3>1. Growth the price needs next year</h3>
+                <p className="muted small">If the base-case margin and multiple hold, how much does revenue have to grow to justify today&apos;s price?</p>
+                <Steps steps={c.implied.steps} />
+                <p><b>{c.implied.growth <= c.implied.baseGrowth ? `The price needs ${p1(c.implied.growth, 0)}; the base case has ${p1(c.implied.baseGrowth, 0)}. Room to be wrong: ${p1(c.implied.baseGrowth - c.implied.growth, 0)} of growth.` : `The price needs ${p1(c.implied.growth, 0)}, more than the base case's ${p1(c.implied.baseGrowth, 0)}. The stock is pricing in more than we expect.`}</b></p>
+              </div>
+            )}
+            {c.rdcf && (
+              <div className="assume">
+                <h3>2. Reverse DCF</h3>
+                <p className="muted small">The constant 10-year earnings growth that makes a {(c.rdcf.discount * 100).toFixed(0)}% discount rate (~5% T-bills + ~4% equity premium) reproduce today&apos;s price, with {(c.rdcf.terminal * 100).toFixed(0)}% growth after year 10.</p>
+                <Steps steps={c.rdcf.steps} />
+                <p><b>The market is underwriting {p1(c.rdcf.growth, 1)} a year of earnings growth for a decade.</b> {c.cagr3 != null && `For scale, revenue compounded ${p1(c.cagr3, 0)} a year over the last 3 years.`}{c.rdcf.growth < 0 && " A negative number means the market expects earnings to shrink: it is treating today's margins as a cyclical peak. The bet is that it is wrong about how long the peak lasts."}</p>
+              </div>
+            )}
+            {c.payback && (
+              <div className="assume">
+                <h3>3. Abbreviated DCF: 3-year payback</h3>
+                <p className="muted small">Count only the earnings the base case produces in the next three years (growth fading 100% → 75% → 50%). The higher this share, the less the price depends on the distant future.</p>
+                <Steps steps={c.payback.steps} />
+                <p><b>{p1(c.payback.pctOfCap, 0)} of the price comes back in 3 years</b>{c.payback.pctOfCap >= 0.25 ? ", so most of the bet is on near-term numbers we can check." : c.payback.pctOfCap >= 0.12 ? ", a normal share for a quality compounder." : ", so the price rests mostly on years 4+."}</p>
+              </div>
+            )}
+          </div>
+          {c.test && (
+            <p className="callout"><b>The test.</b> Next quarter (the one after {c.test.quarterAfter}) the base case needs revenue of about <b>{fmtBig(c.test.base, cur)}</b>; {fmtBig(c.test.bear, cur)} or less puts the stock on the bear path. Computed from the {c.test.how}. Reported revenue for that quarter is the first hard check on this position.</p>
+          )}
+          {c.grid && (
+            <>
+              <h3>Sensitivity: return from ${price.toFixed(2)} by next-year growth × {c.grid.method === "evSales" ? "EV/sales" : "P/E"} multiple</h3>
+              <p className="muted small">{c.grid.method === "evSales" ? "EV/sales valuation, so margin does not enter." : `Net margin held at the base case's ${p1(c.grid.margin, 1)}.`} The outlined cell is the base case. Rows and columns run low → high, covering at least ±10 points of growth and ±30% on the multiple.</p>
+              <div className="table-wrap">
+                <table className="screen sens">
+                  <thead><tr><th>growth ↓ / multiple →</th>{c.grid.multiples.map((x, j) => <th key={j}>{x.toFixed(1)}x</th>)}</tr></thead>
+                  <tbody>
+                    {c.grid.growths.map((g, i) => (
+                      <tr key={i}>
+                        <th>{p1(g, 0)}</th>
+                        {c.grid!.returns[i].map((r, j) => (
+                          <td key={j} className={r >= 0 ? "up" : "down"} style={i === 2 && j === 2 ? { fontWeight: 700, outline: "1px solid currentColor" } : undefined}>{p1(r, 0)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </section>
       )}
 
@@ -180,5 +237,13 @@ function ModelTable({ m }: { m: Model }) {
         </table>
       </div>
     </>
+  );
+}
+
+function Steps({ steps }: { steps: Step[] }) {
+  return (
+    <ol className="calc-steps">
+      {steps.map((st) => <li key={st.label}><span className="muted">{st.label}:</span> {st.formula} = <b>{st.value}</b></li>)}
+    </ol>
   );
 }

@@ -96,6 +96,11 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
           </section>
 
           {research && <Library research={research} fund={fund.id} />}
+          {fund.id === "library" && (
+            <p className="callout">
+              <b>Top-down model:</b> <Link href="/economy">The compute economy</Link> follows hyperscaler capex to the suppliers that receive it and the revenue that comes back, converts dollars into gigawatts, and checks every AI holding against it. It also lists what the market is pricing for each stock and the dated tests.
+            </p>
+          )}
           {fund.id === "library" && <ModelsIndex book={book} />}
 
           {strategy && <Brain strategy={strategy} predictions={predictions ?? []} />}

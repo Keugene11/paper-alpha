@@ -25,6 +25,7 @@ import m_NOW from "./NOW.json";
 import m_NVDA from "./NVDA.json";
 import m_ORCL from "./ORCL.json";
 import m_SHAZ from "./SHAZ.json";
+import m_SKHY from "./SKHY.json";
 import m_SNDK from "./SNDK.json";
 import m_SPGI from "./SPGI.json";
 import m_TRV from "./TRV.json";
@@ -61,6 +62,7 @@ export const MODELS: Record<string, unknown> = {
   "NVDA": m_NVDA,
   "ORCL": m_ORCL,
   "SHAZ": m_SHAZ,
+  "SKHY": m_SKHY,
   "SNDK": m_SNDK,
   "SPGI": m_SPGI,
   "TRV": m_TRV,

@@ -1,966 +1,996 @@
 {
- "MU": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "dividendYield": 0.001,
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": -0.35,
-    "margin": 0.4,
-    "multiple": 8,
-    "why": "The memory cycle turns in 2027: contract prices fall, revenue drops a third from today's run-rate and margins compress toward the 2023-24 range. Trough-ish earnings get a mid-cycle 8x."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.1,
-    "margin": 0.6,
-    "multiple": 7,
-    "why": "Take-or-pay contracts hold pricing; revenue grows modestly off the Q4 FY26 run-rate and margins ease from 70% to 60%. The market keeps paying a peak-cycle 7x, below today's ~10x trailing."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.35,
-    "margin": 0.65,
-    "multiple": 8,
-    "why": "HBM and DRAM shortages run through 2027 as SALP Letter 5 argues; revenue keeps compounding and the market pays a little more for durability."
-   }
+  "MU": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "dividendYield": 0.001,
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": -0.35,
+        "margin": 0.4,
+        "multiple": 8,
+        "why": "The memory cycle turns in 2027: contract prices fall, revenue drops a third from today's run-rate and margins compress toward the 2023-24 range. Trough-ish earnings get a mid-cycle 8x."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.1,
+        "margin": 0.6,
+        "multiple": 7,
+        "why": "Take-or-pay contracts hold pricing; revenue grows modestly off the Q4 FY26 run-rate and margins ease from 70% to 60%. The market keeps paying a peak-cycle 7x, below today's ~10x trailing."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.35,
+        "margin": 0.65,
+        "multiple": 8,
+        "why": "HBM and DRAM shortages run through 2027 as SALP Letter 5 argues; revenue keeps compounding and the market pays a little more for durability."
+      }
+    },
+    "thesis": "Micron's last quarter was $54B of revenue at a 70% net margin, an annualized ~$217B. Even if margins fall to 60% and the stock stays at a peak-cycle 7x, the base case is worth ~20% more; the bear case (the cycle turning) is the reason it's 4% of the fund with a stop 30% below.",
+    "verdict": "Buy, sized small: +16% expected, but a third of the outcomes lose 40%+."
   },
-  "thesis": "Micron's last quarter was $54B of revenue at a 70% net margin, an annualized ~$217B. Even if margins fall to 60% and the stock stays at a peak-cycle 7x, the base case is worth ~20% more; the bear case (the cycle turning) is the reason it's 4% of the fund with a stop 30% below.",
-  "verdict": "Buy, sized small: +16% expected, but a third of the outcomes lose 40%+."
- },
- "SNDK": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": -0.4,
-    "margin": 0.4,
-    "multiple": 7,
-    "why": "NAND prices roll over (they're up 3x since end-2025); revenue falls 40% from the run-rate and margins halve."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.05,
-    "margin": 0.6,
-    "multiple": 6,
-    "why": "Prices plateau; revenue roughly flat on the run-rate, margins ease from ~67% to 60%, and it stays at a peak-cycle 6x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.3,
-    "margin": 0.65,
-    "multiple": 7,
-    "why": "KV-cache offload and high-bandwidth flash keep NAND tight through 2027 (SALP's Kioxia thesis)."
-   }
+  "SNDK": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": -0.4,
+        "margin": 0.4,
+        "multiple": 7,
+        "why": "NAND prices roll over (they're up 3x since end-2025); revenue falls 40% from the run-rate and margins halve."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.05,
+        "margin": 0.6,
+        "multiple": 6,
+        "why": "Prices plateau; revenue roughly flat on the run-rate, margins ease from ~67% to 60%, and it stays at a peak-cycle 6x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.3,
+        "margin": 0.65,
+        "multiple": 7,
+        "why": "KV-cache offload and high-bandwidth flash keep NAND tight through 2027 (SALP's Kioxia thesis)."
+      }
+    },
+    "thesis": "SanDisk's last quarter annualizes to ~$44B of revenue at a ~67% net margin against a ~$117B market cap: about 4x run-rate earnings with no debt. The base case only assumes the run-rate holds and margins slip.",
+    "verdict": "Buy, sized small: high expected return, but a cyclical peak is the main risk."
   },
-  "thesis": "SanDisk's last quarter annualizes to ~$44B of revenue at a ~67% net margin against a ~$117B market cap: about 4x run-rate earnings with no debt. The base case only assumes the run-rate holds and margins slip.",
-  "verdict": "Buy, sized small: high expected return, but a cyclical peak is the main risk."
- },
- "TRV": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.011,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.02,
-    "margin": 0.105,
-    "multiple": 11,
-    "why": "A normal or heavy catastrophe year: net margin goes back to its 2021-24 range (7-12%) as commercial pricing softens."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.04,
-    "margin": 0.14,
-    "multiple": 11.5,
-    "why": "Margins come halfway back from today's 17%, which is a light-catastrophe peak. Normalized earnings get a slightly higher multiple than peak earnings."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.05,
-    "margin": 0.165,
-    "multiple": 12,
-    "why": "Another benign catastrophe year and 5% rates on the float keep margins near the peak."
-   }
+  "TRV": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.011,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.02,
+        "margin": 0.105,
+        "multiple": 11,
+        "why": "A normal or heavy catastrophe year: net margin goes back to its 2021-24 range (7-12%) as commercial pricing softens."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.04,
+        "margin": 0.14,
+        "multiple": 11.5,
+        "why": "Margins come halfway back from today's 17%, which is a light-catastrophe peak. Normalized earnings get a slightly higher multiple than peak earnings."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.05,
+        "margin": 0.165,
+        "multiple": 12,
+        "why": "Another benign catastrophe year and 5% rates on the float keep margins near the peak."
+      }
+    },
+    "thesis": "Travelers earns a 17% net margin today, well above its 7-12% history, so a 10x P/E on trailing earnings is really ~14x normal earnings. The float thesis is right, but the price already reflects it.",
+    "verdict": "Cancelled before the open: ~-5% expected. Peak 17% margins at a 10x multiple are ~14x normal earnings."
   },
-  "thesis": "Travelers earns a 17% net margin today, well above its 7-12% history, so a 10x P/E on trailing earnings is really ~14x normal earnings. The float thesis is right, but the price already reflects it.",
-  "verdict": "Cancelled before the open: ~-5% expected. Peak 17% margins at a 10x multiple are ~14x normal earnings."
- },
- "V": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.006,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.08,
-    "margin": 0.51,
-    "multiple": 26,
-    "why": "Spending slows and the agentic-payments/stablecoin story compresses the multiple toward the market's."
-   },
-   "base": {
-    "p": 0.55,
-    "growth": 0.11,
-    "margin": 0.53,
-    "multiple": 32,
-    "why": "Revenue keeps its 11-15% pace, margins normalize up from litigation-heavy GAAP, multiple eases slightly from ~34x GAAP."
-   },
-   "bull": {
-    "p": 0.2,
-    "growth": 0.13,
-    "margin": 0.55,
-    "multiple": 35,
-    "why": "Inflation-boosted nominal spending and value-added services keep growth at the top of the range."
-   }
+  "V": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.006,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.08,
+        "margin": 0.51,
+        "multiple": 26,
+        "why": "Spending slows and the agentic-payments/stablecoin story compresses the multiple toward the market's."
+      },
+      "base": {
+        "p": 0.55,
+        "growth": 0.11,
+        "margin": 0.53,
+        "multiple": 32,
+        "why": "Revenue keeps its 11-15% pace, margins normalize up from litigation-heavy GAAP, multiple eases slightly from ~34x GAAP."
+      },
+      "bull": {
+        "p": 0.2,
+        "growth": 0.13,
+        "margin": 0.55,
+        "multiple": 35,
+        "why": "Inflation-boosted nominal spending and value-added services keep growth at the top of the range."
+      }
+    },
+    "thesis": "Visa grows revenue 13-17% a year at a 51% net margin, but at ~34x GAAP earnings most of that growth is priced in. The base case only gets back to today's price plus growth if the multiple holds.",
+    "verdict": "Cancelled before the open: ~+5% expected, no better than T-bills for a stock's risk."
   },
-  "thesis": "Visa grows revenue 13-17% a year at a 51% net margin, but at ~34x GAAP earnings most of that growth is priced in. The base case only gets back to today's price plus growth if the multiple holds.",
-  "verdict": "Cancelled before the open: ~+5% expected, no better than T-bills for a stock's risk."
- },
- "SPGI": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "dividendYield": 0.008,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.04,
-    "margin": 0.32,
-    "multiple": 22,
-    "why": "Debt issuance slows (ratings revenue is ~a third), and the AI-replaces-data argument compresses the multiple."
-   },
-   "base": {
-    "p": 0.55,
-    "growth": 0.08,
-    "margin": 0.34,
-    "multiple": 27,
-    "why": "Post-Mobility-spin run-rate grows 8% with stable 34% net margins; the multiple holds near today's ~27x."
-   },
-   "bull": {
-    "p": 0.2,
-    "growth": 0.11,
-    "margin": 0.35,
-    "multiple": 30,
-    "why": "The hyperscaler, Oracle and neocloud borrowing wave drives a ratings boom, as in 2020-21."
-   }
+  "SPGI": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "dividendYield": 0.008,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.04,
+        "margin": 0.32,
+        "multiple": 22,
+        "why": "Debt issuance slows (ratings revenue is ~a third), and the AI-replaces-data argument compresses the multiple."
+      },
+      "base": {
+        "p": 0.55,
+        "growth": 0.08,
+        "margin": 0.34,
+        "multiple": 27,
+        "why": "Post-Mobility-spin run-rate grows 8% with stable 34% net margins; the multiple holds near today's ~27x."
+      },
+      "bull": {
+        "p": 0.2,
+        "growth": 0.11,
+        "margin": 0.35,
+        "multiple": 30,
+        "why": "The hyperscaler, Oracle and neocloud borrowing wave drives a ratings boom, as in 2020-21."
+      }
+    },
+    "thesis": "S&P Global's run-rate (after spinning off Mobility) is ~$14.7B of revenue at a ~34% net margin. At ~27x, the stock compounds with earnings, about 8-10% a year, if nothing changes.",
+    "verdict": "Cancelled before the open: ~+4% expected; a fair-value compounder, not a mispricing."
   },
-  "thesis": "S&P Global's run-rate (after spinning off Mobility) is ~$14.7B of revenue at a ~34% net margin. At ~27x, the stock compounds with earnings, about 8-10% a year, if nothing changes.",
-  "verdict": "Cancelled before the open: ~+4% expected; a fair-value compounder, not a mispricing."
- },
- "CME": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "hedge",
-  "dividendYield": 0.033,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": -0.02,
-    "margin": 0.6,
-    "multiple": 21,
-    "why": "Volatility fades and rate-futures volume falls; the multiple drifts back to its 10-year average."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.07,
-    "margin": 0.62,
-    "multiple": 25.5,
-    "why": "Hiking cycle, war and inflation keep hedging volume growing mid-single digits; the multiple holds."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.13,
-    "margin": 0.63,
-    "multiple": 28,
-    "why": "A volatility spike (Fed mistake, war escalation) drives record volume, as in 2022."
-   }
+  "CME": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "hedge",
+    "dividendYield": 0.033,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": -0.02,
+        "margin": 0.6,
+        "multiple": 21,
+        "why": "Volatility fades and rate-futures volume falls; the multiple drifts back to its 10-year average."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.07,
+        "margin": 0.62,
+        "multiple": 25.5,
+        "why": "Hiking cycle, war and inflation keep hedging volume growing mid-single digits; the multiple holds."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.13,
+        "margin": 0.63,
+        "multiple": 28,
+        "why": "A volatility spike (Fed mistake, war escalation) drives record volume, as in 2022."
+      }
+    },
+    "thesis": "CME earns a 63% net margin on ~$7B of revenue and pays out nearly all of it (~3.3% a year including the special dividend). It's a volatility hedge that gets paid while waiting.",
+    "verdict": "Hedge: ~+4% expected (mostly the 3.3% dividend), but volume and earnings rise when markets panic."
   },
-  "thesis": "CME earns a 63% net margin on ~$7B of revenue and pays out nearly all of it (~3.3% a year including the special dividend). It's a volatility hedge that gets paid while waiting.",
-  "verdict": "Hedge: ~+4% expected (mostly the 3.3% dividend), but volume and earnings rise when markets panic."
- },
- "LLY": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "hedge",
-  "dividendYield": 0.005,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.15,
-    "margin": 0.33,
-    "multiple": 27,
-    "why": "GLP-1 price cuts (Medicare negotiation, compounding, oral competition) slow growth to 15%; the multiple drops to a normal pharma premium."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.32,
-    "margin": 0.36,
-    "multiple": 34,
-    "why": "Mounjaro and Zepbound keep growing (together ~$16B a quarter, +40% y/y); margin expands with scale; multiple compresses from ~46x trailing to ~34x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.42,
-    "margin": 0.39,
-    "multiple": 38,
-    "why": "Oral GLP-1 launches globally and China adds a new leg."
-   }
+  "LLY": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "hedge",
+    "dividendYield": 0.005,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.15,
+        "margin": 0.33,
+        "multiple": 27,
+        "why": "GLP-1 price cuts (Medicare negotiation, compounding, oral competition) slow growth to 15%; the multiple drops to a normal pharma premium."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.32,
+        "margin": 0.36,
+        "multiple": 34,
+        "why": "Mounjaro and Zepbound keep growing (together ~$16B a quarter, +40% y/y); margin expands with scale; multiple compresses from ~46x trailing to ~34x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.42,
+        "margin": 0.39,
+        "multiple": 38,
+        "why": "Oral GLP-1 launches globally and China adds a new leg."
+      }
+    },
+    "thesis": "Lilly grew revenue 39-56% y/y in each of the last six quarters, and Mounjaro plus Zepbound are now ~$16B a quarter. At 46x trailing earnings the base case needs both 32% growth and only modest multiple compression to make ~10%.",
+    "verdict": "Diversifier: ~+9% expected, just under the 10% bar for a return position; held because it's low-beta (0.4) and unrelated to the AI book."
   },
-  "thesis": "Lilly grew revenue 39-56% y/y in each of the last six quarters, and Mounjaro plus Zepbound are now ~$16B a quarter. At 46x trailing earnings the base case needs both 32% growth and only modest multiple compression to make ~10%.",
-  "verdict": "Diversifier: ~+9% expected, just under the 10% bar for a return position; held because it's low-beta (0.4) and unrelated to the AI book."
- },
- "VLO": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "hedge",
-  "dividendYield": 0.0135,
-  "scenarios": {
-   "bear": {
-    "p": 0.35,
-    "growth": -0.1,
-    "margin": 0.04,
-    "multiple": 10,
-    "why": "The war premium in crack spreads fades: margins fall back to ~4%, close to the 2023-24 average."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.0,
-    "margin": 0.075,
-    "multiple": 8.5,
-    "why": "Refining margins stay elevated but below last quarter's 15% spike."
-   },
-   "bull": {
-    "p": 0.2,
-    "growth": 0.1,
-    "margin": 0.1,
-    "multiple": 7,
-    "why": "The conflict widens and product shortages keep margins near Q3's record."
-   }
+  "VLO": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "hedge",
+    "dividendYield": 0.0135,
+    "scenarios": {
+      "bear": {
+        "p": 0.35,
+        "growth": -0.1,
+        "margin": 0.04,
+        "multiple": 10,
+        "why": "The war premium in crack spreads fades: margins fall back to ~4%, close to the 2023-24 average."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.0,
+        "margin": 0.075,
+        "multiple": 8.5,
+        "why": "Refining margins stay elevated but below last quarter's 15% spike."
+      },
+      "bull": {
+        "p": 0.2,
+        "growth": 0.1,
+        "margin": 0.1,
+        "multiple": 7,
+        "why": "The conflict widens and product shortages keep margins near Q3's record."
+      }
+    },
+    "thesis": "Valero's last quarter made a 15% net margin, triple its normal level, because the war blew out refining margins. On normal margins it's worth well below today's price; it earns its place only as insurance if the conflict widens.",
+    "verdict": "A hedge, not a return bet: negative expected return unless the war premium lasts."
   },
-  "thesis": "Valero's last quarter made a 15% net margin, triple its normal level, because the war blew out refining margins. On normal margins it's worth well below today's price; it earns its place only as insurance if the conflict widens.",
-  "verdict": "A hedge, not a return bet: negative expected return unless the war premium lasts."
- },
- "BRK-B": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "hedge",
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.02,
-    "margin": 0.105,
-    "multiple": 22,
-    "why": "Operating earnings soften with the economy and T-bill income falls as rates are cut."
-   },
-   "base": {
-    "p": 0.55,
-    "growth": 0.05,
-    "margin": 0.12,
-    "multiple": 25,
-    "why": "Operating earnings (excluding investment gains, which swing GAAP net income) of ~12% of revenue, at today's multiple."
-   },
-   "bull": {
-    "p": 0.2,
-    "growth": 0.06,
-    "margin": 0.13,
-    "multiple": 27,
-    "why": "A market panic lets it deploy its cash pile at bargain prices, as in 2008."
-   }
+  "BRK-B": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "hedge",
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.02,
+        "margin": 0.105,
+        "multiple": 22,
+        "why": "Operating earnings soften with the economy and T-bill income falls as rates are cut."
+      },
+      "base": {
+        "p": 0.55,
+        "growth": 0.05,
+        "margin": 0.12,
+        "multiple": 25,
+        "why": "Operating earnings (excluding investment gains, which swing GAAP net income) of ~12% of revenue, at today's multiple."
+      },
+      "bull": {
+        "p": 0.2,
+        "growth": 0.06,
+        "margin": 0.13,
+        "multiple": 27,
+        "why": "A market panic lets it deploy its cash pile at bargain prices, as in 2008."
+      }
+    },
+    "thesis": "Berkshire's GAAP profit includes swings in its stock portfolio, so the model uses operating earnings (~12% of revenue). At ~25x those, it's fairly priced; the value is the cash pile that can buy in a crash.",
+    "verdict": "Fairly priced ballast: ~0% expected, held for what it does in a crash."
   },
-  "thesis": "Berkshire's GAAP profit includes swings in its stock portfolio, so the model uses operating earnings (~12% of revenue). At ~25x those, it's fairly priced; the value is the cash pile that can buy in a crash.",
-  "verdict": "Fairly priced ballast: ~0% expected, held for what it does in a crash."
- },
- "NEM": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "hedge",
-  "dividendYield": 0.009,
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": -0.18,
-    "margin": 0.25,
-    "multiple": 11,
-    "why": "Real rates keep rising and gold falls ~20% (SALP Letter 5's view); miners fall more than gold."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.03,
-    "margin": 0.33,
-    "multiple": 13,
-    "why": "Gold flat to slightly up; margins hold near today's."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.15,
-    "margin": 0.38,
-    "multiple": 14,
-    "why": "Inflation stays above 4% or the war widens and gold breaks out."
-   }
+  "NEM": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "hedge",
+    "dividendYield": 0.009,
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": -0.18,
+        "margin": 0.25,
+        "multiple": 11,
+        "why": "Real rates keep rising and gold falls ~20% (SALP Letter 5's view); miners fall more than gold."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.03,
+        "margin": 0.33,
+        "multiple": 13,
+        "why": "Gold flat to slightly up; margins hold near today's."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.15,
+        "margin": 0.38,
+        "multiple": 14,
+        "why": "Inflation stays above 4% or the war widens and gold breaks out."
+      }
+    },
+    "thesis": "Newmont is a leveraged bet on the gold price: 35% net margin at today's gold, much less if it falls. Its job is to rise when inflation, war or a Fed mistake hurts everything else.",
+    "verdict": "A hedge: near-zero expected return by design."
   },
-  "thesis": "Newmont is a leveraged bet on the gold price: 35% net margin at today's gold, much less if it falls. Its job is to rise when inflation, war or a Fed mistake hurts everything else.",
-  "verdict": "A hedge: near-zero expected return by design."
- },
- "CEG": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "dividendYield": 0.006,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": -0.05,
-    "margin": 0.1,
-    "multiple": 15,
-    "why": "Data-center moratoria spread and regulators cap co-location deals; power prices soften."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.05,
-    "margin": 0.125,
-    "multiple": 20,
-    "why": "Calpine-enlarged revenue grows modestly; margins average out the summer peak; multiple near today's forward ~19x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.1,
-    "margin": 0.14,
-    "multiple": 24,
-    "why": "New hyperscaler nuclear contracts at premium prices, as the 2024 essay predicted for power."
-   }
+  "CEG": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "dividendYield": 0.006,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": -0.05,
+        "margin": 0.1,
+        "multiple": 15,
+        "why": "Data-center moratoria spread and regulators cap co-location deals; power prices soften."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.05,
+        "margin": 0.125,
+        "multiple": 20,
+        "why": "Calpine-enlarged revenue grows modestly; margins average out the summer peak; multiple near today's forward ~19x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.1,
+        "margin": 0.14,
+        "multiple": 24,
+        "why": "New hyperscaler nuclear contracts at premium prices, as the 2024 essay predicted for power."
+      }
+    },
+    "thesis": "With Calpine, Constellation's last quarter annualizes to ~$38B of revenue. At a 12.5% net margin and 20x, the base case is worth ~14% more; it fell 35% on politics while estimates rose.",
+    "verdict": "Buy: +13% expected, but the -38% bear case is why it's only 4%."
   },
-  "thesis": "With Calpine, Constellation's last quarter annualizes to ~$38B of revenue. At a 12.5% net margin and 20x, the base case is worth ~14% more; it fell 35% on politics while estimates rose.",
-  "verdict": "Buy: +13% expected, but the -38% bear case is why it's only 4%."
- },
- "ANT": {
-  "method": "evSales",
-  "basis": "override",
-  "role": "return",
-  "baseOverride": {
-   "value": 81000000000,
-   "label": "Annualized run-rate revenue, Oct 2026 (company-reported)"
+  "ANT": {
+    "method": "evSales",
+    "basis": "override",
+    "role": "return",
+    "baseOverride": {
+      "value": 81000000000,
+      "label": "Annualized run-rate revenue, Oct 2026 (company-reported)"
+    },
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.15,
+        "margin": 0.1,
+        "multiple": 10,
+        "why": "Q3's slowdown (47% q/q after 130%+) persists: pacing, regulation or a price war. Next-12-month revenue only 15% above today's run-rate, and the multiple derates to a normal hypergrowth software range."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.6,
+        "margin": 0.15,
+        "multiple": 13,
+        "why": "Next-12-month revenue of ~$130B: run-rate reaching ~$170B by late 2027, the middle of the buyside's $120-200B range. ~13x forward sales, below today's ~19x on run-rate."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 1.3,
+        "margin": 0.2,
+        "multiple": 14,
+        "why": "SALP Letter 5's path: run-rate approaching $300B+ by end-2027 as agents and multi-agent systems diffuse."
+      }
+    },
+    "thesis": "Anthropic is valued at ~$1.67T with ~$126B of net cash; its company-reported run-rate is $81B (Oct), with Q3 revenue of $17B at an ~85% gross margin. The base case needs revenue over the next year of ~$130B, which is slower than its 2026 pace.",
+    "verdict": "Buy at half size: the base case is modest; the upside is the bull path SALP argues for."
   },
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.15,
-    "margin": 0.1,
-    "multiple": 10,
-    "why": "Q3's slowdown (47% q/q after 130%+) persists: pacing, regulation or a price war. Next-12-month revenue only 15% above today's run-rate, and the multiple derates to a normal hypergrowth software range."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.6,
-    "margin": 0.15,
-    "multiple": 13,
-    "why": "Next-12-month revenue of ~$130B: run-rate reaching ~$170B by late 2027, the middle of the buyside's $120-200B range. ~13x forward sales, below today's ~19x on run-rate."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 1.3,
-    "margin": 0.2,
-    "multiple": 14,
-    "why": "SALP Letter 5's path: run-rate approaching $300B+ by end-2027 as agents and multi-agent systems diffuse."
-   }
+  "NVDA": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": -0.1,
+        "margin": 0.55,
+        "multiple": 12,
+        "why": "The governance probe or a restated 10-Q, plus export controls and hyperscaler digestion, cut revenue and the multiple."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.15,
+        "margin": 0.6,
+        "multiple": 17,
+        "why": "Run-rate grows 15% and the multiple holds near today's ~17x trailing."
+      },
+      "bull": {
+        "p": 0.2,
+        "growth": 0.35,
+        "margin": 0.62,
+        "multiple": 22,
+        "why": "A clean 10-Q removes the overhang and Rubin ramps as the AI-acceleration thesis plays out."
+      }
+    },
+    "thesis": "Nvidia's last quarter annualizes to ~$385B of revenue at a 64% net margin, about 14x run-rate earnings. On numbers alone it's one of the cheapest large companies on the list.",
+    "verdict": "Numbers say buy; waiting on the Dec 9 10-Q because the governance risk isn't in the numbers."
   },
-  "thesis": "Anthropic is valued at ~$1.67T with ~$126B of net cash; its company-reported run-rate is $81B (Oct), with Q3 revenue of $17B at an ~85% gross margin. The base case needs revenue over the next year of ~$130B, which is slower than its 2026 pace.",
-  "verdict": "Buy at half size: the base case is modest; the upside is the bull path SALP argues for."
- },
- "NVDA": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": -0.1,
-    "margin": 0.55,
-    "multiple": 12,
-    "why": "The governance probe or a restated 10-Q, plus export controls and hyperscaler digestion, cut revenue and the multiple."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.15,
-    "margin": 0.6,
-    "multiple": 17,
-    "why": "Run-rate grows 15% and the multiple holds near today's ~17x trailing."
-   },
-   "bull": {
-    "p": 0.2,
-    "growth": 0.35,
-    "margin": 0.62,
-    "multiple": 22,
-    "why": "A clean 10-Q removes the overhang and Rubin ramps as the AI-acceleration thesis plays out."
-   }
+  "META": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.0035,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.12,
+        "margin": 0.24,
+        "multiple": 16,
+        "why": "Capex ($34B last quarter) keeps rising while ad growth slows; margins fall further, as in 2022."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.2,
+        "margin": 0.28,
+        "multiple": 21,
+        "why": "Ads keep growing ~20%, but depreciation from the capex wave pulls net margin below today's 31%."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.26,
+        "margin": 0.31,
+        "multiple": 24,
+        "why": "AI-driven ad targeting keeps growth in the high 20s and the capex pays back."
+      }
+    },
+    "thesis": "Meta grows ~25% with an 81% gross margin, but operating margin fell from 43% to 20% in a year as R&D and G&A ballooned and capex rose to $34B a quarter. FCF yield is under 2%.",
+    "verdict": "Pass: ~4% expected, the capex anomaly in action."
   },
-  "thesis": "Nvidia's last quarter annualizes to ~$385B of revenue at a 64% net margin, about 14x run-rate earnings. On numbers alone it's one of the cheapest large companies on the list.",
-  "verdict": "Numbers say buy; waiting on the Dec 9 10-Q because the governance risk isn't in the numbers."
- },
- "META": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.0035,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.12,
-    "margin": 0.24,
-    "multiple": 16,
-    "why": "Capex ($34B last quarter) keeps rising while ad growth slows; margins fall further, as in 2022."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.2,
-    "margin": 0.28,
-    "multiple": 21,
-    "why": "Ads keep growing ~20%, but depreciation from the capex wave pulls net margin below today's 31%."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.26,
-    "margin": 0.31,
-    "multiple": 24,
-    "why": "AI-driven ad targeting keeps growth in the high 20s and the capex pays back."
-   }
+  "MSFT": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.008,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.12,
+        "margin": 0.37,
+        "multiple": 18,
+        "why": "AI capex depreciation squeezes margins and SALP's 'Office and Windows get replaced' argument starts to bite."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.17,
+        "margin": 0.4,
+        "multiple": 23,
+        "why": "Azure keeps the 17-19% growth pace; margin eases slightly with depreciation; multiple holds."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.2,
+        "margin": 0.42,
+        "multiple": 27,
+        "why": "Copilot and Azure AI monetize faster than the capex."
+      }
+    },
+    "thesis": "Microsoft grows 17-19% a year at a 41% net margin and ~23x earnings. The numbers alone give a ~10% expected return.",
+    "verdict": "Numbers say a modest buy (~10%); passed on the capex-anomaly evidence and SALP's moat argument. The closest call on the passed list."
   },
-  "thesis": "Meta grows ~25% with an 81% gross margin, but operating margin fell from 43% to 20% in a year as R&D and G&A ballooned and capex rose to $34B a quarter. FCF yield is under 2%.",
-  "verdict": "Pass: ~4% expected, the capex anomaly in action."
- },
- "MSFT": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.008,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.12,
-    "margin": 0.37,
-    "multiple": 18,
-    "why": "AI capex depreciation squeezes margins and SALP's 'Office and Windows get replaced' argument starts to bite."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.17,
-    "margin": 0.4,
-    "multiple": 23,
-    "why": "Azure keeps the 17-19% growth pace; margin eases slightly with depreciation; multiple holds."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.2,
-    "margin": 0.42,
-    "multiple": 27,
-    "why": "Copilot and Azure AI monetize faster than the capex."
-   }
+  "AMZN": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.08,
+        "margin": 0.095,
+        "multiple": 24,
+        "why": "Retail slows and AWS capex depreciation compresses margins."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.12,
+        "margin": 0.11,
+        "multiple": 30,
+        "why": "Net margin of ~11%, excluding the mark-to-market gains on its Anthropic stake that inflate the trailing 17%."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.15,
+        "margin": 0.125,
+        "multiple": 34,
+        "why": "AWS reaccelerates on Anthropic's compute demand."
+      }
+    },
+    "thesis": "Amazon's trailing net margin (17%) is inflated by gains on its Anthropic stake; on an operating basis it's ~11%, so the real multiple is ~30x, not 21x.",
+    "verdict": "Pass: ~6% expected, and its best asset (the Anthropic stake) can be owned directly."
   },
-  "thesis": "Microsoft grows 17-19% a year at a 41% net margin and ~23x earnings. The numbers alone give a ~10% expected return.",
-  "verdict": "Numbers say a modest buy (~10%); passed on the capex-anomaly evidence and SALP's moat argument. The closest call on the passed list."
- },
- "AMZN": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.08,
-    "margin": 0.095,
-    "multiple": 24,
-    "why": "Retail slows and AWS capex depreciation compresses margins."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.12,
-    "margin": 0.11,
-    "multiple": 30,
-    "why": "Net margin of ~11%, excluding the mark-to-market gains on its Anthropic stake that inflate the trailing 17%."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.15,
-    "margin": 0.125,
-    "multiple": 34,
-    "why": "AWS reaccelerates on Anthropic's compute demand."
-   }
+  "AVGO": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "dividendYield": 0.008,
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": 0.05,
+        "margin": 0.4,
+        "multiple": 20,
+        "why": "Dec 9 guide disappoints on OpenAI pushouts; custom-ASIC growth stalls."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.25,
+        "margin": 0.44,
+        "multiple": 28,
+        "why": "AI revenue keeps compounding off an 86% y/y quarter; multiple holds near today's ~30x run-rate."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.45,
+        "margin": 0.46,
+        "multiple": 32,
+        "why": "Raised FY27 AI guide; Google, Meta and Anthropic ASIC ramps."
+      }
+    },
+    "thesis": "Broadcom's last quarter grew 86% y/y at a 44% net margin. On the run-rate it's ~30x earnings, with a binary Dec 9 earnings call.",
+    "verdict": "Leans positive (~+13%); waiting for the Dec 9 guide rather than guessing it."
   },
-  "thesis": "Amazon's trailing net margin (17%) is inflated by gains on its Anthropic stake; on an operating basis it's ~11%, so the real multiple is ~30x, not 21x.",
-  "verdict": "Pass: ~6% expected, and its best asset (the Anthropic stake) can be owned directly."
- },
- "AVGO": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "dividendYield": 0.008,
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": 0.05,
-    "margin": 0.4,
-    "multiple": 20,
-    "why": "Dec 9 guide disappoints on OpenAI pushouts; custom-ASIC growth stalls."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.25,
-    "margin": 0.44,
-    "multiple": 28,
-    "why": "AI revenue keeps compounding off an 86% y/y quarter; multiple holds near today's ~30x run-rate."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.45,
-    "margin": 0.46,
-    "multiple": 32,
-    "why": "Raised FY27 AI guide; Google, Meta and Anthropic ASIC ramps."
-   }
+  "AAPL": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.004,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.05,
+        "margin": 0.26,
+        "multiple": 27,
+        "why": "iPhone cycle fades and agents bypass the App Store."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.1,
+        "margin": 0.275,
+        "multiple": 34,
+        "why": "Folding iPhone cycle plus services at ~12% growth; multiple compresses slightly from 38x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.14,
+        "margin": 0.285,
+        "multiple": 40,
+        "why": "A strong upgrade cycle and on-device AI keep the premium."
+      }
+    },
+    "thesis": "Apple at ~38x earnings with ~12% growth: the price assumes the premium multiple survives.",
+    "verdict": "Pass: negative expected return at 38x."
   },
-  "thesis": "Broadcom's last quarter grew 86% y/y at a 44% net margin. On the run-rate it's ~30x earnings, with a binary Dec 9 earnings call.",
-  "verdict": "Leans positive (~+13%); waiting for the Dec 9 guide rather than guessing it."
- },
- "AAPL": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.004,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.05,
-    "margin": 0.26,
-    "multiple": 27,
-    "why": "iPhone cycle fades and agents bypass the App Store."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.1,
-    "margin": 0.275,
-    "multiple": 34,
-    "why": "Folding iPhone cycle plus services at ~12% growth; multiple compresses slightly from 38x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.14,
-    "margin": 0.285,
-    "multiple": 40,
-    "why": "A strong upgrade cycle and on-device AI keep the premium."
-   }
+  "ADBE": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": 0.03,
+        "margin": 0.25,
+        "multiple": 9,
+        "why": "AI-generated design tools erode seats; growth stalls."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.09,
+        "margin": 0.28,
+        "multiple": 12,
+        "why": "Growth holds near 10-13%; multiple stays at today's ~12x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.12,
+        "margin": 0.3,
+        "multiple": 16,
+        "why": "Dec 9 earnings show AI features lifting revenue; the stock re-rates."
+      }
+    },
+    "thesis": "Adobe grows 10-13% at a 28% net margin and trades at ~12x earnings, a Graham-cheap price for a durable franchise if AI doesn't erode it.",
+    "verdict": "Cheap on numbers (~+10%); passed on the falling trend. First to revisit after Dec 9 earnings."
   },
-  "thesis": "Apple at ~38x earnings with ~12% growth: the price assumes the premium multiple survives.",
-  "verdict": "Pass: negative expected return at 38x."
- },
- "ADBE": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": 0.03,
-    "margin": 0.25,
-    "multiple": 9,
-    "why": "AI-generated design tools erode seats; growth stalls."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.09,
-    "margin": 0.28,
-    "multiple": 12,
-    "why": "Growth holds near 10-13%; multiple stays at today's ~12x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.12,
-    "margin": 0.3,
-    "multiple": 16,
-    "why": "Dec 9 earnings show AI features lifting revenue; the stock re-rates."
-   }
+  "ORCL": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.35,
+        "growth": 0.08,
+        "margin": 0.2,
+        "multiple": 10,
+        "why": "OpenAI (~45% of backlog) can't pay as contracted; Oracle's debt-funded buildout strains its balance sheet."
+      },
+      "base": {
+        "p": 0.4,
+        "growth": 0.2,
+        "margin": 0.24,
+        "multiple": 15,
+        "why": "Cloud backlog converts at a slower pace; multiple stays depressed."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.3,
+        "margin": 0.26,
+        "multiple": 20,
+        "why": "OpenAI raises and pays; backlog converts on schedule."
+      }
+    },
+    "thesis": "Oracle is 61% off its high and cheap at ~15x, but its outcome rides on one customer that's behind its revenue plan.",
+    "verdict": "Pass: ~2% expected with a fat left tail."
   },
-  "thesis": "Adobe grows 10-13% at a 28% net margin and trades at ~12x earnings, a Graham-cheap price for a durable franchise if AI doesn't erode it.",
-  "verdict": "Cheap on numbers (~+10%); passed on the falling trend. First to revisit after Dec 9 earnings."
- },
- "ORCL": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.35,
-    "growth": 0.08,
-    "margin": 0.2,
-    "multiple": 10,
-    "why": "OpenAI (~45% of backlog) can't pay as contracted; Oracle's debt-funded buildout strains its balance sheet."
-   },
-   "base": {
-    "p": 0.4,
-    "growth": 0.2,
-    "margin": 0.24,
-    "multiple": 15,
-    "why": "Cloud backlog converts at a slower pace; multiple stays depressed."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.3,
-    "margin": 0.26,
-    "multiple": 20,
-    "why": "OpenAI raises and pays; backlog converts on schedule."
-   }
+  "GEV": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.1,
+        "margin": 0.1,
+        "multiple": 25,
+        "why": "Turbine orders slow after the moratoria and the multiple compresses."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.18,
+        "margin": 0.12,
+        "multiple": 34,
+        "why": "Normalized ~12% net margin (trailing 23.5% includes one-offs); multiple near today's forward."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.25,
+        "margin": 0.13,
+        "multiple": 42,
+        "why": "Pricing on new slots rises faster than costs."
+      }
+    },
+    "thesis": "GE Vernova's turbines are the AI bottleneck, but slots are sold years ahead at fixed prices and the stock is ~34x normalized earnings.",
+    "verdict": "Pass: ~0% expected; the scarcity mostly accrues to power owners like Constellation."
   },
-  "thesis": "Oracle is 61% off its high and cheap at ~15x, but its outcome rides on one customer that's behind its revenue plan.",
-  "verdict": "Pass: ~2% expected with a fat left tail."
- },
- "GEV": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.1,
-    "margin": 0.1,
-    "multiple": 25,
-    "why": "Turbine orders slow after the moratoria and the multiple compresses."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.18,
-    "margin": 0.12,
-    "multiple": 34,
-    "why": "Normalized ~12% net margin (trailing 23.5% includes one-offs); multiple near today's forward."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.25,
-    "margin": 0.13,
-    "multiple": 42,
-    "why": "Pricing on new slots rises faster than costs."
-   }
+  "TSM": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "dividendYield": 0.012,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": -0.1,
+        "margin": 0.45,
+        "multiple": 14,
+        "why": "A 2027 AI-capex digestion year: wafer demand dips, margins slip as 2nm ramps, multiple back to its 10-year average."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.2,
+        "margin": 0.5,
+        "multiple": 20,
+        "why": "Revenue grows 20% off the Q3 run-rate (HPC is now 68% of sales and 2nm is ramping); net margin stays ~50%; ~20x run-rate earnings, today's multiple."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.35,
+        "margin": 0.52,
+        "multiple": 23,
+        "why": "Both Aschenbrenner documents' path: trillion-dollar clusters keep leading-edge capacity sold out and TSMC raises prices."
+      }
+    },
+    "thesis": "TSMC's Q3 revenue was NT$1.49T (+32% y/y) at a 51% net margin; HPC alone was NT$1.02T. Annualized, that's ~NT$118 of EPS per share, ~19x at today's ADR price. The base case is just 20% growth at a steady multiple.",
+    "verdict": "Buy: the core position. Positive in every case except a capex bust."
   },
-  "thesis": "GE Vernova's turbines are the AI bottleneck, but slots are sold years ahead at fixed prices and the stock is ~34x normalized earnings.",
-  "verdict": "Pass: ~0% expected; the scarcity mostly accrues to power owners like Constellation."
- },
- "TSM": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "dividendYield": 0.012,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": -0.1,
-    "margin": 0.45,
-    "multiple": 14,
-    "why": "A 2027 AI-capex digestion year: wafer demand dips, margins slip as 2nm ramps, multiple back to its 10-year average."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.2,
-    "margin": 0.5,
-    "multiple": 20,
-    "why": "Revenue grows 20% off the Q3 run-rate (HPC is now 68% of sales and 2nm is ramping); net margin stays ~50%; ~20x run-rate earnings, today's multiple."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.35,
-    "margin": 0.52,
-    "multiple": 23,
-    "why": "Both Aschenbrenner documents' path: trillion-dollar clusters keep leading-edge capacity sold out and TSMC raises prices."
-   }
+  "GOOGL": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.003,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.1,
+        "margin": 0.27,
+        "multiple": 17,
+        "why": "Search loses share to AI assistants; Cloud capex depreciation weighs."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.15,
+        "margin": 0.3,
+        "multiple": 22,
+        "why": "Net margin of ~30% (the trailing 50% includes gains on its Anthropic stake); growth holds mid-teens."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.2,
+        "margin": 0.32,
+        "multiple": 26,
+        "why": "Gemini and Cloud keep growth in the 20s."
+      }
+    },
+    "thesis": "Alphabet's trailing 50% net margin is inflated by mark-to-market gains on its Anthropic stake; on ~30% normalized margins it's ~25x earnings.",
+    "verdict": "Pass: roughly fair once the Anthropic gains are stripped out; and Anthropic itself can be owned directly."
   },
-  "thesis": "TSMC's Q3 revenue was NT$1.49T (+32% y/y) at a 51% net margin; HPC alone was NT$1.02T. Annualized, that's ~NT$118 of EPS per share, ~19x at today's ADR price. The base case is just 20% growth at a steady multiple.",
-  "verdict": "Buy: the core position. Positive in every case except a capex bust."
- },
- "GOOGL": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.003,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.1,
-    "margin": 0.27,
-    "multiple": 17,
-    "why": "Search loses share to AI assistants; Cloud capex depreciation weighs."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.15,
-    "margin": 0.3,
-    "multiple": 22,
-    "why": "Net margin of ~30% (the trailing 50% includes gains on its Anthropic stake); growth holds mid-teens."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.2,
-    "margin": 0.32,
-    "multiple": 26,
-    "why": "Gemini and Cloud keep growth in the 20s."
-   }
+  "VST": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": -0.05,
+        "margin": 0.1,
+        "multiple": 12,
+        "why": "Texas power prices fall and moratoria slow data-center load."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.08,
+        "margin": 0.14,
+        "multiple": 16,
+        "why": "Steady growth at today's ~16x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.15,
+        "margin": 0.17,
+        "multiple": 20,
+        "why": "Nuclear and gas plants sign premium data-center contracts."
+      }
+    },
+    "thesis": "Vistra earns ~13% net margins on $20.6B of revenue, with $18B of net debt. Constellation is the cleaner nuclear exposure.",
+    "verdict": "Clears the bar on the math (+17%), but with a -46% bear case, $18B of net debt and revenue that swings ±40% y/y. Candidate for the freed cash after diligence on its hedging book."
   },
-  "thesis": "Alphabet's trailing 50% net margin is inflated by mark-to-market gains on its Anthropic stake; on ~30% normalized margins it's ~25x earnings.",
-  "verdict": "Pass: roughly fair once the Anthropic gains are stripped out; and Anthropic itself can be owned directly."
- },
- "VST": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": -0.05,
-    "margin": 0.1,
-    "multiple": 12,
-    "why": "Texas power prices fall and moratoria slow data-center load."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.08,
-    "margin": 0.14,
-    "multiple": 16,
-    "why": "Steady growth at today's ~16x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.15,
-    "margin": 0.17,
-    "multiple": 20,
-    "why": "Nuclear and gas plants sign premium data-center contracts."
-   }
+  "LITE": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.1,
+        "margin": 0.2,
+        "multiple": 22,
+        "why": "Optical scale-up adoption slips a generation."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.3,
+        "margin": 0.25,
+        "multiple": 35,
+        "why": "Revenue grows 30% off the run-rate at a 25% net margin (Q3's level)."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.5,
+        "margin": 0.28,
+        "multiple": 45,
+        "why": "Nvidia's optical scale-up ramps fast."
+      }
+    },
+    "thesis": "Lumentum's revenue is growing 137% y/y and Q3 net margin was 28.5% (the trailing figure includes a large one-off loss). The growth is real, but the stock prices most of it.",
+    "verdict": "Pass: SALP sold it in Q1 2026 for the same reason, upside compressed."
   },
-  "thesis": "Vistra earns ~13% net margins on $20.6B of revenue, with $18B of net debt. Constellation is the cleaner nuclear exposure.",
-  "verdict": "Clears the bar on the math (+17%), but with a -46% bear case, $18B of net debt and revenue that swings \u00b140% y/y. Candidate for the freed cash after diligence on its hedging book."
- },
- "LITE": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.1,
-    "margin": 0.2,
-    "multiple": 22,
-    "why": "Optical scale-up adoption slips a generation."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.3,
-    "margin": 0.25,
-    "multiple": 35,
-    "why": "Revenue grows 30% off the run-rate at a 25% net margin (Q3's level)."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.5,
-    "margin": 0.28,
-    "multiple": 45,
-    "why": "Nvidia's optical scale-up ramps fast."
-   }
+  "BE": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": 0.1,
+        "margin": 0.12,
+        "multiple": 30,
+        "why": "Oracle's 2.8GW deal stretches out; multiple derates."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.3,
+        "margin": 0.15,
+        "multiple": 45,
+        "why": "Revenue grows 30% at a 15% net margin; multiple compresses from 130x trailing."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.5,
+        "margin": 0.18,
+        "multiple": 60,
+        "why": "Fuel cells keep winning behind-the-meter data-center power."
+      }
+    },
+    "thesis": "Bloom grows 130%+ y/y but trades at ~130x trailing earnings.",
+    "verdict": "Pass: negative expected return at this multiple."
   },
-  "thesis": "Lumentum's revenue is growing 137% y/y and Q3 net margin was 28.5% (the trailing figure includes a large one-off loss). The growth is real, but the stock prices most of it.",
-  "verdict": "Pass: SALP sold it in Q1 2026 for the same reason, upside compressed."
- },
- "BE": {
-  "method": "pe",
-  "basis": "runRate",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": 0.1,
-    "margin": 0.12,
-    "multiple": 30,
-    "why": "Oracle's 2.8GW deal stretches out; multiple derates."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.3,
-    "margin": 0.15,
-    "multiple": 45,
-    "why": "Revenue grows 30% at a 15% net margin; multiple compresses from 130x trailing."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.5,
-    "margin": 0.18,
-    "multiple": 60,
-    "why": "Fuel cells keep winning behind-the-meter data-center power."
-   }
+  "COST": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.005,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.06,
+        "margin": 0.029,
+        "multiple": 38,
+        "why": "Multiple compresses toward the market's."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.08,
+        "margin": 0.03,
+        "multiple": 48,
+        "why": "Steady 8% growth at ~3% net margin; multiple eases slightly from 53x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.1,
+        "margin": 0.031,
+        "multiple": 55,
+        "why": "The premium holds."
+      }
+    },
+    "thesis": "Costco is a superb business at 53x earnings with 3% margins: Graham's test fails by a mile at a 5% 10-year yield.",
+    "verdict": "Pass: negative expected return."
   },
-  "thesis": "Bloom grows 130%+ y/y but trades at ~130x trailing earnings.",
-  "verdict": "Pass: negative expected return at this multiple."
- },
- "COST": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.005,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.06,
-    "margin": 0.029,
-    "multiple": 38,
-    "why": "Multiple compresses toward the market's."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.08,
-    "margin": 0.03,
-    "multiple": 48,
-    "why": "Steady 8% growth at ~3% net margin; multiple eases slightly from 53x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.1,
-    "margin": 0.031,
-    "multiple": 55,
-    "why": "The premium holds."
-   }
+  "WMT": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.008,
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.03,
+        "margin": 0.027,
+        "multiple": 33,
+        "why": "Multiple compresses toward the market's."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.05,
+        "margin": 0.0285,
+        "multiple": 42,
+        "why": "5% growth, margin edges up; multiple eases from 48x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.06,
+        "margin": 0.03,
+        "multiple": 48,
+        "why": "Ads and membership keep the premium."
+      }
+    },
+    "thesis": "Walmart grows ~5-6% at a ~2.8% net margin and trades at ~48x earnings.",
+    "verdict": "Pass: negative expected return."
   },
-  "thesis": "Costco is a superb business at 53x earnings with 3% margins: Graham's test fails by a mile at a 5% 10-year yield.",
-  "verdict": "Pass: negative expected return."
- },
- "WMT": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.008,
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.03,
-    "margin": 0.027,
-    "multiple": 33,
-    "why": "Multiple compresses toward the market's."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.05,
-    "margin": 0.0285,
-    "multiple": 42,
-    "why": "5% growth, margin edges up; multiple eases from 48x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.06,
-    "margin": 0.03,
-    "multiple": 48,
-    "why": "Ads and membership keep the premium."
-   }
+  "INTU": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "dividendYield": 0.016,
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": 0.05,
+        "margin": 0.19,
+        "multiple": 12,
+        "why": "AI agents file taxes and run small-business books; growth stalls."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.12,
+        "margin": 0.22,
+        "multiple": 16,
+        "why": "Growth holds low-teens at today's ~15x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.15,
+        "margin": 0.24,
+        "multiple": 22,
+        "why": "AI features lift ARPU; multiple recovers toward history."
+      }
+    },
+    "thesis": "Intuit grows 10-18% at a 22% net margin and trades at ~15x, far below its history, because the market fears AI disruption.",
+    "verdict": "Clears the bar on the math (~+20% with the dividend) at ~15x. Passed on the trend and AI-disruption risk; candidate for the freed cash, with Adobe, after diligence."
   },
-  "thesis": "Walmart grows ~5-6% at a ~2.8% net margin and trades at ~48x earnings.",
-  "verdict": "Pass: negative expected return."
- },
- "INTU": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "dividendYield": 0.016,
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": 0.05,
-    "margin": 0.19,
-    "multiple": 12,
-    "why": "AI agents file taxes and run small-business books; growth stalls."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.12,
-    "margin": 0.22,
-    "multiple": 16,
-    "why": "Growth holds low-teens at today's ~15x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.15,
-    "margin": 0.24,
-    "multiple": 22,
-    "why": "AI features lift ARPU; multiple recovers toward history."
-   }
+  "NOW": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": 0.15,
+        "margin": 0.08,
+        "multiple": 35,
+        "why": "AI agents compress seat-based workflow software."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.2,
+        "margin": 0.105,
+        "multiple": 52,
+        "why": "Growth holds ~20%; multiple eases from 61x GAAP."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.23,
+        "margin": 0.12,
+        "multiple": 65,
+        "why": "ServiceNow becomes the agent platform."
+      }
+    },
+    "thesis": "ServiceNow grows 21-24% but earns only a 9% GAAP net margin (heavy stock comp), so it's ~61x earnings.",
+    "verdict": "Just clears the bar on the math (~+11%) but with a -44% bear case if AI agents compress seat-based software. Passed on that risk."
   },
-  "thesis": "Intuit grows 10-18% at a 22% net margin and trades at ~15x, far below its history, because the market fears AI disruption.",
-  "verdict": "Clears the bar on the math (~+20% with the dividend) at ~15x. Passed on the trend and AI-disruption risk; candidate for the freed cash, with Adobe, after diligence."
- },
- "NOW": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.3,
-    "growth": 0.15,
-    "margin": 0.08,
-    "multiple": 35,
-    "why": "AI agents compress seat-based workflow software."
-   },
-   "base": {
-    "p": 0.45,
-    "growth": 0.2,
-    "margin": 0.105,
-    "multiple": 52,
-    "why": "Growth holds ~20%; multiple eases from 61x GAAP."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.23,
-    "margin": 0.12,
-    "multiple": 65,
-    "why": "ServiceNow becomes the agent platform."
-   }
+  "AMD": {
+    "method": "pe",
+    "basis": "ttm",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.25,
+        "growth": 0.2,
+        "margin": 0.16,
+        "multiple": 35,
+        "why": "MI400 ramp disappoints against Nvidia and custom ASICs."
+      },
+      "base": {
+        "p": 0.5,
+        "growth": 0.35,
+        "margin": 0.2,
+        "multiple": 45,
+        "why": "Data center grows 35%+; margin expands; multiple compresses from ~98x."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.5,
+        "margin": 0.24,
+        "multiple": 55,
+        "why": "OpenAI's 6GW deal ramps on time."
+      }
+    },
+    "thesis": "AMD grows 34-50% but trades at ~98x trailing earnings.",
+    "verdict": "Pass: negative expected return at today's multiple."
   },
-  "thesis": "ServiceNow grows 21-24% but earns only a 9% GAAP net margin (heavy stock comp), so it's ~61x earnings.",
-  "verdict": "Just clears the bar on the math (~+11%) but with a -44% bear case if AI agents compress seat-based software. Passed on that risk."
- },
- "AMD": {
-  "method": "pe",
-  "basis": "ttm",
-  "role": "return",
-  "scenarios": {
-   "bear": {
-    "p": 0.25,
-    "growth": 0.2,
-    "margin": 0.16,
-    "multiple": 35,
-    "why": "MI400 ramp disappoints against Nvidia and custom ASICs."
-   },
-   "base": {
-    "p": 0.5,
-    "growth": 0.35,
-    "margin": 0.2,
-    "multiple": 45,
-    "why": "Data center grows 35%+; margin expands; multiple compresses from ~98x."
-   },
-   "bull": {
-    "p": 0.25,
-    "growth": 0.5,
-    "margin": 0.24,
-    "multiple": 55,
-    "why": "OpenAI's 6GW deal ramps on time."
-   }
+  "CRWV": {
+    "thesis": "CoreWeave grows 110-170% y/y but loses money, with ~$66B of debt behind its buildout.",
+    "verdict": "Not valued: the outcome depends on refinancing and contract execution, which I haven't diligenced. Passed as a debt-funded driller."
   },
-  "thesis": "AMD grows 34-50% but trades at ~98x trailing earnings.",
-  "verdict": "Pass: negative expected return at today's multiple."
- },
- "CRWV": {
-  "thesis": "CoreWeave grows 110-170% y/y but loses money, with ~$66B of debt behind its buildout.",
-  "verdict": "Not valued: the outcome depends on refinancing and contract execution, which I haven't diligenced. Passed as a debt-funded driller."
- },
- "IREN": {
-  "thesis": "IREN is converting from bitcoin mining to AI cloud (a $9.7B Microsoft contract) with ~$6.4B of net debt.",
-  "verdict": "Not valued: the equity is a residual on financing and deployment I haven't diligenced. Passed."
- },
- "SHAZ": {
-  "thesis": "Sharon AI has $3.8B of contracted revenue (mostly Nvidia's $4.9B floor), $1.34B of cash committed to GPUs, and ~$1.0B of convertible notes.",
-  "verdict": "Not valued: the total build cost and how it's funded aren't disclosed yet. Revisit with the Q4 report (Mar 31)."
- }
+  "IREN": {
+    "thesis": "IREN is converting from bitcoin mining to AI cloud (a $9.7B Microsoft contract) with ~$6.4B of net debt.",
+    "verdict": "Not valued: the equity is a residual on financing and deployment I haven't diligenced. Passed."
+  },
+  "SHAZ": {
+    "thesis": "Sharon AI has $3.8B of contracted revenue (mostly Nvidia's $4.9B floor), $1.34B of cash committed to GPUs, and ~$1.0B of convertible notes.",
+    "verdict": "Not valued: the total build cost and how it's funded aren't disclosed yet. Revisit with the Q4 report (Mar 31)."
+  },
+  "SKHY": {
+    "method": "pe",
+    "basis": "runRate",
+    "role": "return",
+    "scenarios": {
+      "bear": {
+        "p": 0.3,
+        "growth": -0.35,
+        "margin": 0.35,
+        "multiple": 7,
+        "why": "Same cycle turn as the Micron bear case: contract prices fall in 2027, revenue drops a third from the 3Q26 run-rate and net margin compresses toward 35%. Trough earnings get a mid-cycle 7x (one turn under Micron's, the usual Korea discount)."
+      },
+      "base": {
+        "p": 0.45,
+        "growth": 0.1,
+        "margin": 0.55,
+        "multiple": 6,
+        "why": "HBM contracts hold pricing; revenue grows modestly off the 3Q26 run-rate (KRW 104.6T a quarter) and net margin eases from ~61% (80% operating margin less ~24% Korean tax) to 55%. 6x, one turn under Micron, close to today's ~5x run-rate multiple."
+      },
+      "bull": {
+        "p": 0.25,
+        "growth": 0.35,
+        "margin": 0.6,
+        "multiple": 7,
+        "why": "The shortage runs through 2027 as Letter 5 argues: revenue keeps compounding and margins stay near today's."
+      }
+    },
+    "thesis": "SK hynix made KRW 104.6T of revenue in 3Q26 at an 80% operating margin, an annualized ~KRW 418T. The market pays about 5x that run-rate's after-tax earnings, cheaper than Micron's ~5.5x, for the HBM leader. Same cycle risk as MU, so it gets the same structure: a third of outcomes lose ~45%, which is why it is 3% of the fund.",
+    "verdict": "Hold at 3%: ~+18% expected, same cycle risk as Micron at a lower multiple."
+  }
 }
