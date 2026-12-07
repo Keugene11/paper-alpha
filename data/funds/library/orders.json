@@ -578,7 +578,8 @@
       ]
     },
     "id": "030",
-    "placedAt": "2026-12-07T05:54:45.979Z"
+    "placedAt": "2026-12-07T05:54:45.979Z",
+    "cancelledAt": "2026-12-07T08:45:35.302Z"
   },
   {
     "symbol": "SKHY",
@@ -694,5 +695,45 @@
     "reason": "Stop ~22% below the ~$126 entry, ~1.3% of the fund: below that, the IPO trend has broken.",
     "id": "036",
     "placedAt": "2026-12-07T08:42:39.216Z"
+  },
+  {
+    "symbol": "SNDK",
+    "side": "buy",
+    "type": "market",
+    "notional": 3000,
+    "reason": "The US-listed way to own the NAND thesis behind SALP's Kioxia position, at ~3x forward with no debt.",
+    "tags": [
+      "discretionary"
+    ],
+    "thesis": {
+      "summary": "SanDisk makes NAND in the same fabs as Kioxia (a joint venture), so it carries the thesis behind one of SALP Letter 5's largest positions: AI agents need flash for KV-cache offload and high-bandwidth flash, NAND prices are up more than 3x since end-2025, and the stock prices in a bust. It passes this fund's own cash tests better than anything else in memory: ~80% gross margin, ~73% operating margin, ~$11B of free cash flow, no debt, ~3x forward earnings. The first build passed on Kioxia as OTC-only and missed that SanDisk is the listed route to the same fabs.",
+      "whyNow": "Down ~65% from its $294 high with no break in the contracts; Micron's Dec 17 earnings are the next read on memory pricing.",
+      "target": 180,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "Micron earnings Dec 17 (read-across)",
+        "1Q27 NAND contract prices",
+        "Hyperscaler 2027 capex guides late January"
+      ],
+      "risks": [
+        "A memory downturn: 3x peak earnings can become 15x",
+        "Beta and crowding: SALP's memory longs fell 55-65% in one month with no news",
+        "Below its 200-day average, so it's sized small with a wide stop"
+      ],
+      "conviction": 2
+    },
+    "id": "037",
+    "placedAt": "2026-12-07T08:45:35.386Z"
+  },
+  {
+    "parent": "037",
+    "symbol": "SNDK",
+    "side": "sell",
+    "type": "stop",
+    "stop": 70,
+    "qty": "all",
+    "reason": "Stop ~32% below entry, ~0.9% of the fund. Memory swings hard, so the stop sits outside normal moves.",
+    "id": "038",
+    "placedAt": "2026-12-07T08:45:35.386Z"
   }
 ]

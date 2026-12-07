@@ -573,13 +573,13 @@
     },
     {
       "symbol": "MU",
-      "weight": "6%",
+      "weight": "4%",
       "insights": [
         "3",
         "12",
         "8"
       ],
-      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Raised to 6% after SALP Letter 5's cash-payback case; capped because the same letter shows memory can fall 60% on no news. Earnings Dec 17."
+      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Earnings Dec 17. Kept at 4% rather than 6%: SALP Letter 5 shorted Micron as the weakest memory name against its Hynix and Kioxia longs, so the extra memory weight went to SanDisk instead."
     },
     {
       "symbol": "SKHY",
@@ -589,6 +589,16 @@
         "3"
       ],
       "why": "The HBM leader, now US-listed, at ~3x forward and 33% off its high, with long-term agreements covering more than half of 2027-28 capacity. The memory name the letter actually owns."
+    },
+    {
+      "symbol": "SNDK",
+      "weight": "3%",
+      "insights": [
+        "12",
+        "3",
+        "8"
+      ],
+      "why": "The listed route to Kioxia's fabs (a joint venture), one of SALP Letter 5's largest positions. ~3x forward, ~80% gross margin, ~$11B free cash flow, no debt, 65% off its high. The first build passed on Kioxia as OTC-only and missed this. Memory in total stays near 10%."
     },
     {
       "symbol": "CEG",
@@ -634,8 +644,12 @@
       "why": "The cheapest generator (13x), but the most Texas-exposed just as an incoming governor promises a data-center moratorium."
     },
     {
-      "symbol": "Kioxia / SHAZ / neoclouds",
-      "why": "The letter's favorites. Kioxia trades only over the counter until its US listing. Sharon AI and the neoclouds are the debt- and dilution-funded 'drillers' from insight 3."
+      "symbol": "SHAZ / NBIS / CRWV / IREN",
+      "why": "The letter's spot-compute theme. Sharon AI is a SALP deal (it led the equity raise) with a -420% operating margin and beta ~6.6: too small and too binary to size inside the 2% stop rule. Nebius, CoreWeave and IREN are named as cheap, but the letter doesn't say it owns them, and together they burn ~$49B of free cash flow on borrowed money: insight 3's drillers. Kioxia itself is covered through SanDisk."
+    },
+    {
+      "symbol": "LITE / BE",
+      "why": "Lumentum and Bloom were SALP wins, but the letter exited Lumentum in Q1 2026 because the upside had compressed, and cut Bloom from May. They're case studies in what it sold, not current calls."
     }
   ]
 }
