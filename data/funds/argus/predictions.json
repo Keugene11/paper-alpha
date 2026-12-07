@@ -46,5 +46,29 @@
     "p": 0.35,
     "resolveBy": "2026-12-11",
     "tags": ["macro", "inflation"]
+  },
+  {
+    "id": "P7",
+    "made": "2026-12-07",
+    "claim": "Broadcom reports fiscal Q4 2026 AI semiconductor revenue above its own $21.7B guide on Dec 9 (it beat its AI guide in every FY26 quarter).",
+    "p": 0.85,
+    "resolveBy": "2026-12-09",
+    "tags": ["avgo", "earnings", "semis"]
+  },
+  {
+    "id": "P8",
+    "made": "2026-12-07",
+    "claim": "Broadcom's fiscal Q1 2027 revenue guide, given Dec 9, is at or above $38.0B (Q4 guide was $34.8B).",
+    "p": 0.55,
+    "resolveBy": "2026-12-09",
+    "tags": ["avgo", "earnings", "semis"]
+  },
+  {
+    "id": "P9",
+    "made": "2026-12-07",
+    "claim": "The VIX closes lower on Dec 11 than on Dec 7, 2026 (event-vol crush once AVGO, FOMC and CPI are out).",
+    "p": 0.55,
+    "resolveBy": "2026-12-11",
+    "tags": ["macro", "vol"]
   }
 ]
