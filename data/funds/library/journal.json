@@ -57,5 +57,14 @@
       "An hour ago I bought Sharon AI because its $1.34B of cash exceeded its ~$888M market cap. Reading the 10-Q notes instead of the balance-sheet totals, that cash is committed to buying GPUs: one 2027 contract alone carries ~$746M of capex commitments, more were signed after the quarter, the October $356M GPU loan is 'the first in an expected series', and the company flags possible new equity. Counting cash that's already spoken for as a cushion was the mistake.",
       "Both earlier calls were weak: the first pass rested on screen numbers (operating margin, beta), the second on one balance-sheet line. The right answer today is that I don't know whether the contracted book covers the price, so the orders (039, 040) are cancelled before they fill. It goes back on the passed list with that reason. Cash is back to ~16%."
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Audit before the open: what was wrong on the page",
+    "body": [
+      "Mechanics check out: 14 positions match the ledger, none above 15%, cash 16%, every stop below the current price, worst single stop-out 1.79% of the fund, total if every stop hit ~15%.",
+      "Facts that were wrong and are now fixed in the research trail: Visa's beta is ~0.8, not 0.3; Travelers' is ~0.4, not ~0, and it is just below (not at) its all-time high; S&P Global's is ~1, not low; CME's is ~0.2 and Valero's ~0.6, not negative; Valero's FCF yield is ~11% (not 13%), Newmont's ~7% (not 8%), Travelers' ~18% (not 19%). Three of those betas were part of why the names were picked. The original order theses carry the old numbers and can't be edited (the ledger is append-only); this entry is the correction.",
+      "Rules and text that had drifted: high-beta chips are 22% of the fund against a stated 14% cap, and cash is 16% against Graham's 25% floor quoted in insight 10. Both are now stated plainly rather than silently exceeded. Constellation was tagged 'get paid the capex', but its 2026 capex exceeds operating cash flow; the tag is removed and its thesis rests on power scarcity alone. SALP's Micron short was a hedge that was covered in July, and SALP owns SanDisk directly; both descriptions are corrected."
+    ]
   }
 ]

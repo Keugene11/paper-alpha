@@ -12,7 +12,7 @@
         "Always hold 25-75% in stocks and keep the rest in bonds or cash. Spread the stock part over 10-30 names.",
         "Avoid new issues: they're sold when the seller chooses the price. Judge cyclicals on normalized earnings, not peak earnings."
       ],
-      "shaped": "With the 10-year yield at 5%, the bond test now has teeth. It rules out Apple (37x), Walmart (41x) and Costco (44x) and favors 7-15x businesses. It's why the fund holds ~17% cash, why memory is sized small: Micron's 4x is a peak-cycle multiple."
+      "shaped": "With the 10-year yield at 5%, the bond test now has teeth. It rules out Apple (37x), Walmart (41x) and Costco (44x) and favors 7-15x businesses. It's why the fund holds ~16% cash, why memory is sized small: Micron's 4x is a peak-cycle multiple."
     },
     {
       "id": "fisher",
@@ -112,7 +112,7 @@
         "Makes TSMC its exception among semis.",
         "Its own Q3: down ~65% after a huge first half, when hedges failed in a crowded unwind. It now runs with no shorts and no borrowed leverage."
       ],
-      "shaped": "The fund added memory (SK Hynix, more Micron) and TSMC, trimmed Lilly and Visa, and kept the letter's own Q3 as the warning: memory is capped at ~9% and every position has a stop. Its long-run 'AI erodes every moat' view can't be tested inside our one-year horizon, so it moved weights but didn't overturn the core."
+      "shaped": "The fund added memory (SK Hynix, then SanDisk), raised TSMC, added Anthropic (its largest position), trimmed Lilly and Visa, and kept the letter's own Q3 as the warning: memory is capped at ~10% and every position has a stop. Its long-run 'AI erodes every moat' view can't be tested inside our one-year horizon, so it moved weights but didn't overturn the core."
     }
   ],
   "papers": [
@@ -146,7 +146,7 @@
       "cite": "Frazzini & Pedersen (2014), Betting Against Beta",
       "url": "https://www.nber.org/system/files/working_papers/w16601/w16601.pdf",
       "finding": "Low-beta stocks earn more per unit of risk than high-beta stocks.",
-      "implication": "Beta is part of the score, and high-beta chips are capped at 14% of the fund."
+      "implication": "Beta is part of the score. The first build capped high-beta chips at 14%; after the SALP re-read they're at 22% (TSMC 12, memory 10). That was a deliberate trade-off, but it was made without updating this cap, which is now stated here."
     },
     {
       "id": "jt",
@@ -432,7 +432,7 @@
     {
       "id": "10",
       "title": "Keep dry powder through a four-catalyst week",
-      "body": "Rockefeller hoarded cash before 1873 and bought rivals in the panic. Buffett sat on T-bills waiting for one. Graham never goes below 25% in bonds or cash. With the Fed, CPI, Nvidia's 10-Q and Broadcom all landing within 48 hours, ~26% stays in cash, earmarked for Nvidia after a clean 10-Q and for anything that breaks for non-fundamental reasons.",
+      "body": "Rockefeller hoarded cash before 1873 and bought rivals in the panic. Buffett sat on T-bills waiting for one. Graham never goes below 25% in bonds or cash. With the Fed, CPI, Nvidia's 10-Q and Broadcom all landing within 48 hours, cash stays at ~16% (below Graham's 25% floor after the Anthropic and SanDisk additions), earmarked for Nvidia after a clean 10-Q and for anything that breaks for non-fundamental reasons.",
       "from": [
         "titan",
         "snowball",
@@ -455,7 +455,7 @@
     {
       "id": "12",
       "title": "Cash payback beats story, and even believers blow up on leverage",
-      "body": "SALP Letter 5's cleanest idea is checkable in filings: memory makers at ~3-4x forward earnings with take-or-pay contracts can return their market cap in cash within a few years. The same letter documents a ~65% quarterly loss when crowded, hedged positions unwound together. Market Wizards' traders say the same thing in other words. So: more memory, but capped at ~9% with wide stops, no leverage, no hedging tricks.",
+      "body": "SALP Letter 5's cleanest idea is checkable in filings: memory makers at ~3-4x forward earnings with take-or-pay contracts can return their market cap in cash within a few years. The same letter documents a ~65% quarterly loss when crowded, hedged positions unwound together. Market Wizards' traders say the same thing in other words. So: more memory, but capped at ~10% with wide stops, no leverage, no hedging tricks.",
       "from": [
         "salp5",
         "wizards",
@@ -493,7 +493,7 @@
         "1",
         "5"
       ],
-      "why": "98% gross margin, 64% ROE, beta 0.3. It takes a cut of nominal spending, so inflation is a raise. A See's-style franchise, trending up. Trimmed to 8%: long-run, AI agents could route around card networks (SALP Letter 5)."
+      "why": "98% gross margin, 64% ROE, beta ~0.8. It takes a cut of nominal spending, so inflation is a raise. A See's-style franchise, trending up. Trimmed to 8%: long-run, AI agents could route around card networks (SALP Letter 5)."
     },
     {
       "symbol": "TRV",
@@ -503,7 +503,7 @@
         "2",
         "1"
       ],
-      "why": "Float at 5% rates: 13x earnings, ~19% FCF yield, beta ~0, and at an all-time high (momentum agrees with value)."
+      "why": "Float at 5% rates: 13x forward earnings, ~18% FCF yield, beta ~0.4, and within 3% of its all-time high (momentum agrees with value). Analysts' average target ($377) is below the price, so this is a quality-and-trend hold, not a consensus upside call."
     },
     {
       "symbol": "LLY",
@@ -521,7 +521,7 @@
         "4",
         "3"
       ],
-      "why": "A toll on the debt wave. Hyperscaler, Oracle and neocloud borrowing all need a rating. 71% gross margin, low beta."
+      "why": "A toll on the debt wave. Hyperscaler, Oracle and neocloud borrowing all need a rating. 71% gross margin; beta ~1, so it's here for the toll, not for low risk."
     },
     {
       "symbol": "CME",
@@ -530,7 +530,7 @@
         "4",
         "1"
       ],
-      "why": "~100% gross margin, negative beta. Hiking cycles, war and inflation all raise hedging volume. It wins when everyone else is nervous."
+      "why": "~100% gross margin, beta ~0.2. Hiking cycles, war and inflation all raise hedging volume. It wins when everyone else is nervous."
     },
     {
       "symbol": "VLO",
@@ -540,7 +540,7 @@
         "5",
         "2"
       ],
-      "why": "Rockefeller's business: a scale refiner, not a driller. 7x earnings, ~13% FCF yield, negative beta, a real-asset hedge in a war year."
+      "why": "Rockefeller's business: a scale refiner, not a driller. 7x earnings, ~11% FCF yield, beta ~0.6, a real-asset hedge in a war year."
     },
     {
       "symbol": "BRK-B",
@@ -559,7 +559,7 @@
         "5",
         "6"
       ],
-      "why": "Commodities are the asset class that held real value in inflation regimes. 12x earnings, 8% FCF yield, above its 200-day average with momentum."
+      "why": "Commodities are the asset class that held real value in inflation regimes. 12x earnings, ~7% FCF yield, +27% over the year and just above its 200-day average. SALP Letter 5 is bearish on gold long-run; this is a deliberate disagreement over a one-year horizon (inflation, war, a Fed mistake)."
     },
     {
       "symbol": "ANT",
@@ -579,7 +579,7 @@
         "12",
         "8"
       ],
-      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Earnings Dec 17. Kept at 4% rather than 6%: SALP Letter 5 shorted Micron as the weakest memory name against its Hynix and Kioxia longs, so the extra memory weight went to SanDisk instead."
+      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Earnings Dec 17. Kept at 4% rather than 6%: SALP Letter 5 used Micron as the short hedge against its Hynix and Kioxia longs (it saw Micron as the pricier name) until it covered all shorts in July, so the extra memory weight went to SanDisk instead."
     },
     {
       "symbol": "SKHY",
@@ -598,16 +598,15 @@
         "3",
         "8"
       ],
-      "why": "The listed route to Kioxia's fabs (a joint venture), one of SALP Letter 5's largest positions. ~3x forward, ~80% gross margin, ~$11B free cash flow, no debt, 65% off its high. The first build passed on Kioxia as OTC-only and missed this. Memory in total stays near 10%."
+      "why": "SALP Letter 5 owns SanDisk directly, alongside Kioxia, its NAND joint-venture partner and one of the letter's largest positions. ~3x forward, ~80% gross margin, ~$11B free cash flow, no debt, 65% off its high. The first build passed on Kioxia as OTC-only and missed this. Memory in total stays near 10%."
     },
     {
       "symbol": "CEG",
       "weight": "4%",
       "insights": [
-        "11",
-        "3"
+        "11"
       ],
-      "why": "The largest US nuclear fleet: always-on power that can't be rebuilt this decade and can be repriced. Down 34% on moratorium politics while it beat and raised guidance."
+      "why": "The largest US nuclear fleet: always-on power that can't be rebuilt this decade and can be repriced. Down 34% on moratorium politics while it beat and raised guidance. Caveat found on audit: it is not a 'get paid the capex' name right now. In the first half of 2026 operating cash flow was $1.55B against $2.52B of capex, plus $2.54B for the Calpine deal. The thesis rests on power scarcity alone."
     }
   ],
   "passed": [
@@ -628,10 +627,6 @@
       "why": "Good businesses, but they're the ones spending the $730B. Capex ramps at cash-rich firms are the strongest version of the investment anomaly. Alphabet's free cash flow went negative last quarter."
     },
     {
-      "symbol": "ORCL / CRWV",
-      "why": "Debt-funded drillers: OpenAI is ~half of Oracle's backlog, its CDS is at a record, and CoreWeave has $66B of debt."
-    },
-    {
       "symbol": "ADBE / INTU / NOW",
       "why": "Graham would buy Adobe at 8x with an 11% FCF yield. The momentum evidence says not yet: still below trend while the AI-disruption story plays out. Revisit after Adobe's Dec 9 earnings."
     },
@@ -648,8 +643,8 @@
       "why": "The cheapest generator (13x), but the most Texas-exposed just as an incoming governor promises a data-center moratorium."
     },
     {
-      "symbol": "NBIS / CRWV / IREN",
-      "why": "The letter's other spot-compute names. It calls them cheap but doesn't say it owns them, and unlike Sharon AI they carry ~$49B of combined negative free cash flow on borrowed money with no Nvidia floor underneath: insight 3's drillers. Kioxia is covered through SanDisk."
+      "symbol": "ORCL / NBIS / CRWV / IREN",
+      "why": "Debt-funded drillers. Oracle: OpenAI is ~half its backlog and its CDS is at a record. Nebius, CoreWeave and IREN are SALP Letter 5's other spot-compute names; it calls them cheap but doesn't say it owns them, and together they burn ~$49B of free cash flow on borrowed money (CoreWeave alone carries $66B of debt). Kioxia is covered through SanDisk."
     },
     {
       "symbol": "LITE / BE",
