@@ -261,7 +261,7 @@
  },
  "segments": {},
  "products": {
-  "Service revenue": [
+  "Service revenues": [
    3511000000,
    3771000000,
    3668000000,
@@ -279,7 +279,7 @@
    4922000000,
    5255000000
   ],
-  "Data processing": [
+  "Data processing revenues": [
    3827000000,
    3819000000,
    4105000000,
@@ -297,7 +297,7 @@
    6042000000,
    6245000000
   ],
-  "International transaction": [
+  "Other revenues (tagged 'other services')": [
    587000000,
    551000000,
    597000000,
@@ -315,7 +315,7 @@
    1496000000,
    1647000000
   ],
-  "Client incentives (contra)": [
+  "Client incentives (contra-revenue)": [
    -2786000000,
    -2905000000,
    -3167000000,
@@ -333,7 +333,7 @@
    -4680000000,
    -5123000000
   ],
-  "Value-added services": [
+  "Value-added services (separate cut; overlaps the lines above)": [
    null,
    null,
    null,

@@ -1,5 +1,88 @@
 {
-  "LLY": {"noSegments": true, "products": {"Mounjaro": null, "Zepbound": null, "Trulicity": null, "Jardiance": null, "Verzenio": null, "Taltz": null, "Other Cardiometabolic Health": null, "Other Oncology": null, "Other Immunology": null, "Neuroscience": null, "Collaborationand Other Revenue": "Collaboration and other"}},
-  "V": {"products": {"Service": "Service revenue", "Data Processing Revenues": "Data processing", "Service Other": "International transaction", "Value Added Services": "Value-added services", "Client Incentives": "Client incentives (contra)"}},
-  "CME": {"products": {"Clearingandtransactionfees": "Clearing and transaction fees", "Market Data": "Market data", "Other Revenue": "Other"}}
+ "LLY": {
+  "noSegments": true,
+  "products": {
+   "Mounjaro": null,
+   "Zepbound": null,
+   "Trulicity": null,
+   "Jardiance": null,
+   "Verzenio": null,
+   "Taltz": null,
+   "Other Cardiometabolic Health": null,
+   "Other Oncology": null,
+   "Other Immunology": null,
+   "Neuroscience": null,
+   "Collaborationand Other Revenue": "Collaboration and other"
+  }
+ },
+ "V": {
+  "products": {
+   "Service": "Service revenues",
+   "Data Processing Revenues": "Data processing revenues",
+   "Service Other": "Other revenues (tagged 'other services')",
+   "Client Incentives": "Client incentives (contra-revenue)",
+   "Value Added Services": "Value-added services (separate cut; overlaps the lines above)"
+  }
+ },
+ "CME": {
+  "products": {
+   "Clearingandtransactionfees": "Clearing and transaction fees",
+   "Market Data": "Market data",
+   "Other Revenue": "Other"
+  }
+ },
+ "NVDA": {
+  "products": {
+   "Compute": "Data center compute",
+   "Networking": "Data center networking",
+   "Gaming": null,
+   "Professional Visualization": null,
+   "Automotive": null,
+   "OEM And Other": "OEM and other"
+  }
+ },
+ "AMZN": {
+  "products": {
+   "Online Stores": null,
+   "Physical Stores": null,
+   "Third Party Seller Services": "Third-party seller services",
+   "Subscription Services": null,
+   "Advertising Services": null,
+   "Amazon Web Services": "AWS",
+   "Other Services": null
+  }
+ },
+ "MSFT": {
+  "products": {
+   "Server Products And Cloud Services": "Server products and cloud (Azure)",
+   "Microsoft Three Six Five Commercial Products And Cloud Services": "Microsoft 365 commercial",
+   "Microsoft Three Six Five Consumer Products And Cloud Services": "Microsoft 365 consumer",
+   "Gaming": null,
+   "Linked In Corporation": "LinkedIn",
+   "Search And News Advertising": "Search and news advertising",
+   "Windows And Devices": "Windows and devices",
+   "Dynamics Products And Cloud Services": "Dynamics",
+   "Enterprise And Partner Services": "Enterprise and partner services",
+   "Other Products And Services": "Other"
+  }
+ },
+ "MU": {
+  "segments": [
+   "CMBU",
+   "CDBU",
+   "MCBU",
+   "AEBU"
+  ],
+  "products": {
+   "DRAM Products": "DRAM",
+   "NAND Products": "NAND",
+   "Other Product Sales": "Other"
+  }
+ },
+ "META": {
+  "products": {
+   "Advertising": null,
+   "Service Other": "Other revenue"
+  }
+ }
 }

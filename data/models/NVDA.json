@@ -464,7 +464,7 @@
    null,
    null
   ],
-  "OEM And Other": [
+  "OEM and other": [
    73000000,
    84000000,
    77000000,
@@ -482,7 +482,7 @@
    null,
    null
   ],
-  "Compute": [
+  "Data center compute": [
    null,
    null,
    3357000000,
@@ -500,7 +500,7 @@
    null,
    null
   ],
-  "Networking": [
+  "Data center networking": [
    null,
    null,
    927000000,
@@ -517,60 +517,6 @@
    10980000000,
    null,
    null
-  ],
-  "Hyperscale": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   17599000000,
-   24168000000,
-   null,
-   null,
-   37869000000,
-   48710000000
-  ],
-  "AI Clouds Industrial Enterprise": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   21513000000,
-   16928000000,
-   null,
-   null,
-   37377000000,
-   40313000000
-  ],
-  "Edge Computing": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   4950000000,
-   5647000000,
-   null,
-   null,
-   6369000000,
-   7198000000
   ]
  },
  "balance": {

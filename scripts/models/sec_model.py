@@ -252,15 +252,20 @@ def build(sym):
         return out
 
     # product facts often come crossed with a business segment (META: Family of Apps x Advertising); sum over segments
+    # Sum per crossing axis separately, then use one crossing (segment first, else geography) so a quarter tagged
+    # both ways isn't counted twice.
     agg = {}
     for (c, dims, st, en), v in list(store.items()):
         if c not in LINES["revenue"] or len(dims) != 2: continue
-        axes = {a: m for a, m in dims}
         pm = next((m for a, m in dims if a in PROD_AXES), None)
-        if pm and any(a in SEG_AXES for a in axes):
-            agg[(c, (("ProductOrServiceAxis", pm),), st, en)] = agg.get((c, (("ProductOrServiceAxis", pm),), st, en), 0) + v
-    for k, v in agg.items():
-        store.setdefault(k, v)
+        other = next((a for a, m in dims if a not in PROD_AXES), None)
+        if pm and other and (other in SEG_AXES or other == "StatementGeographicalAxis"):
+            k = (c, (("ProductOrServiceAxis", pm),), st, en)
+            agg.setdefault(k, {}).setdefault(other, 0)
+            agg[k][other] += v
+    for k, by in agg.items():
+        val = next((by[a] for a in SEG_AXES + ["StatementGeographicalAxis"] if a in by), None)
+        if val is not None: store.setdefault(k, val)
     seg = segs(SEG_AXES, SEG_LINES)
     prod = segs(PROD_AXES, {"revenue": LINES["revenue"]})
 
@@ -294,6 +299,10 @@ def build(sym):
         prod_rev = {k: v for k, v in prod.get("revenue", {}).items() if k in cfg["products"]}
         prod = {"revenue": {cfg["products"][k] or k: v for k, v in prod_rev.items()}}
     if cfg.get("noProducts"): prod = {}
+    if cfg.get("segments"):
+        seg = {line: {k: v for k, v in d.items() if k in cfg["segments"]} for line, d in seg.items()}
+    # "Reportable" / "Consolidated" members are totals, not segments
+    seg = {line: {k: v for k, v in d.items() if k not in ("Reportable", "Consolidated", "Operating")} for line, d in seg.items()}
     if cfg.get("noSegments"): seg = {}
     model = {
         "symbol": sym.upper(), "name": name, "cik": cik, "source": "SEC XBRL (10-Q/10-K)", "built": date.today().isoformat(),

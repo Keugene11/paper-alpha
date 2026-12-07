@@ -610,43 +610,7 @@
   }
  },
  "products": {
-  "Product": [
-   16517000000,
-   15588000000,
-   16853000000,
-   15535000000,
-   18941000000,
-   17080000000,
-   13217000000,
-   15272000000,
-   16219000000,
-   15319000000,
-   17136000000,
-   15922000000,
-   16451000000,
-   15089000000,
-   17234000000,
-   14631000000
-  ],
-  "Service Other": [
-   36230000000,
-   37269000000,
-   39336000000,
-   40982000000,
-   43079000000,
-   44778000000,
-   51510000000,
-   50313000000,
-   53413000000,
-   54747000000,
-   59305000000,
-   61751000000,
-   64822000000,
-   67797000000,
-   72773000000,
-   77648000000
-  ],
-  "Server Products And Cloud Services": [
+  "Server products and cloud (Azure)": [
    19594000000,
    20025000000,
    7000000000,
@@ -662,42 +626,6 @@
    30865000000,
    32592000000,
    37096000000,
-   null
-  ],
-  "Office Products And Cloud Services": [
-   11867000000,
-   12468000000,
-   12936000000,
-   13140000000,
-   13477000000,
-   13911000000,
-   14347000000,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ],
-  "Windows": [
-   4808000000,
-   5328000000,
-   6058000000,
-   5567000000,
-   5262000000,
-   5929000000,
-   6486000000,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
    null
   ],
   "Gaming": [
@@ -718,7 +646,7 @@
    null,
    null
   ],
-  "Linked In Corporation": [
+  "LinkedIn": [
    3833000000,
    3659000000,
    3869000000,
@@ -736,7 +664,7 @@
    5189000000,
    null
   ],
-  "Search And News Advertising": [
+  "Search and news advertising": [
    3209000000,
    3036000000,
    2967000000,
@@ -754,25 +682,7 @@
    null,
    null
   ],
-  "Devices": [
-   1430000000,
-   1282000000,
-   1361000000,
-   1125000000,
-   1298000000,
-   1067000000,
-   1216000000,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ],
-  "Other Products And Services": [
+  "Other": [
    39000000,
    16000000,
    8000000,
@@ -790,7 +700,7 @@
    97000000,
    null
   ],
-  "Enterprise And Partner Services": [
+  "Enterprise and partner services": [
    1907000000,
    2047000000,
    2017000000,
@@ -808,7 +718,7 @@
    2113000000,
    null
   ],
-  "Dynamics Products And Cloud Services": [
+  "Dynamics": [
    1302000000,
    1389000000,
    null,
@@ -826,7 +736,7 @@
    2374000000,
    null
   ],
-  "Microsoft Three Six Five Commercial Products And Cloud Services": [
+  "Microsoft 365 commercial": [
    null,
    null,
    null,
@@ -844,7 +754,7 @@
    27914000000,
    null
   ],
-  "Windows And Devices": [
+  "Windows and devices": [
    null,
    null,
    null,
@@ -862,7 +772,7 @@
    4013000000,
    null
   ],
-  "Microsoft Three Six Five Consumer Products And Cloud Services": [
+  "Microsoft 365 consumer": [
    null,
    null,
    null,
@@ -879,168 +789,6 @@
    2297000000,
    2369000000,
    null
-  ],
-  "Search Advertising": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   3504000000,
-   null,
-   null,
-   null,
-   3808000000,
-   null,
-   null
-  ],
-  "XBOX": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   5508000000,
-   null,
-   null,
-   null,
-   5379000000
-  ],
-  "Azure": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   22384000000,
-   null,
-   null,
-   null,
-   33165000000
-  ],
-  "Microsoft Three Six Five Cloud": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   23694000000,
-   null,
-   null,
-   null,
-   27778000000
-  ],
-  "Productivity And Server Licensing": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   8678000000,
-   null,
-   null,
-   null,
-   8407000000
-  ],
-  "Search And Advertising": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   5942000000,
-   null,
-   null,
-   null,
-   6554000000
-  ],
-  "Industry Solutions": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   4894000000,
-   null,
-   null,
-   null,
-   5337000000
-  ],
-  "Windows OEM And Devices": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   4551000000,
-   null,
-   null,
-   null,
-   3551000000
-  ],
-  "Frontier And Support Services": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   2022000000,
-   null,
-   null,
-   null,
-   2108000000
   ]
  },
  "balance": {

@@ -278,40 +278,8 @@
   ]
  },
  "segments": {
-  "revenue": {
-   "Reportable": [
-    null,
-    null,
-    null,
-    null,
-    1883000000,
-    1876000000,
-    1695000000,
-    1901000000,
-    2308000000,
-    3025000000,
-    5950000000,
-    8965000000,
-    11031000000
-   ]
-  },
-  "opIncome": {
-   "Reportable": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    -1881000000,
-    null,
-    176000000,
-    null,
-    4111000000,
-    null,
-    8780000000
-   ]
-  }
+  "revenue": {},
+  "opIncome": {}
  },
  "products": {
   "Cloud": [
