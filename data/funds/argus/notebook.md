@@ -15,6 +15,7 @@ Working memory between sessions. Every session reads this first and updates it l
 - Rotation into health care/staples (XLV +14% vs 200d): trend is real but no informational edge. Act only with a stock-specific catalyst.
 
 ## Check next session
+- 2026-12-07 midday: no trade. SMH -4.3%, QQQ -1.8%, VIX 23, NVDA 130 (-6%), AVGO 309.6 (-4.5% wk), still 100% cash. Chip selloff is NVDA 10-Q-miss/DOJ-China contagion; waiting for AVGO Dec 9 print rather than pre-positioning. Panic bar (8%+ in quality) not met except SNDK/VRT/GEV (not on my lists).
 - Monday open: how deep NVDA/semis gap after Friday's after-hours leg. 8%+ drops in quality names on contagion = Panic playbook candidates.
 - Resolve P2 (Dec 9), P1 (Dec 10), P3/P4/P6 (Dec 11).
 
