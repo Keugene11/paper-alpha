@@ -66,5 +66,14 @@
       "Facts that were wrong and are now fixed in the research trail: Visa's beta is ~0.8, not 0.3; Travelers' is ~0.4, not ~0, and it is just below (not at) its all-time high; S&P Global's is ~1, not low; CME's is ~0.2 and Valero's ~0.6, not negative; Valero's FCF yield is ~11% (not 13%), Newmont's ~7% (not 8%), Travelers' ~18% (not 19%). Three of those betas were part of why the names were picked. The original order theses carry the old numbers and can't be edited (the ledger is append-only); this entry is the correction.",
       "Rules and text that had drifted: high-beta chips are 22% of the fund against a stated 14% cap, and cash is 16% against Graham's 25% floor quoted in insight 10. Both are now stated plainly rather than silently exceeded. Constellation was tagged 'get paid the capex', but its 2026 capex exceeds operating cash flow; the tag is removed and its thesis rests on power scarcity alone. SALP's Micron short was a hedge that was covered in July, and SALP owns SanDisk directly; both descriptions are corrected."
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "The models: three picks cancelled minutes before the open",
+    "body": [
+      "The owner asked for concrete calculations behind every stock. Each holding (and 20 stocks the fund passed on) now has a model built from its SEC filings, or company reports for TSMC and SK Hynix: 16 quarters of revenue by segment and product, COGS, R&D/S&M/G&A, margins and cash flow. On top of it sits a bear/base/bull valuation: next-12-month revenue × net margin ÷ shares × an exit multiple, with the base case holding today's multiple unless there's a stated reason. Every step is on each stock's model page.",
+      "The numbers on the morning of the first fill: SanDisk +39% expected, Micron +16%, Constellation +13%, TSMC +13%, Anthropic +11%, Lilly +9%. Travelers came out at -5% (a 17% margin that is a catastrophe-light peak), Visa at +5% and S&P Global at +4%. At 9:20 ET, ten minutes before the open, those three buys and their stops were cancelled: a stock held for return has to beat T-bills (~5%) by a margin, and none of the three is a hedge. Cash rises to ~41%, earmarked for Wednesday's catalysts (Nvidia's 10-Q, the Fed, Broadcom and Adobe earnings) and for names the models flag: Nvidia (+29% on numbers, waiting on its filing), Intuit (+20%), Vistra (+17%), Broadcom (+14%) and Adobe (+11%).",
+      "Kept despite low expected returns, as hedges: CME (+4%, rises with volatility), Berkshire (-2%, the cash pile for a crash), Newmont (-6%, inflation and war) and Valero (-13% on my assumption that the war premium in refining margins fades; it's the insurance if it doesn't). Lilly (+9%) is kept as a low-beta diversifier, just under the bar. Hedges are judged on the bad scenarios, not on these numbers, and that's stated on each page."
+    ]
   }
 ]

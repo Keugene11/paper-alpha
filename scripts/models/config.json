@@ -1,0 +1,5 @@
+{
+  "LLY": {"noSegments": true, "products": {"Mounjaro": null, "Zepbound": null, "Trulicity": null, "Jardiance": null, "Verzenio": null, "Taltz": null, "Other Cardiometabolic Health": null, "Other Oncology": null, "Other Immunology": null, "Neuroscience": null, "Collaborationand Other Revenue": "Collaboration and other"}},
+  "V": {"products": {"Service": "Service revenue", "Data Processing Revenues": "Data processing", "Service Other": "International transaction", "Value Added Services": "Value-added services", "Client Incentives": "Client incentives (contra)"}},
+  "CME": {"products": {"Clearingandtransactionfees": "Clearing and transaction fees", "Market Data": "Market data", "Other Revenue": "Other"}}
+}

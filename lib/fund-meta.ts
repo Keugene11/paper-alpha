@@ -48,8 +48,9 @@ export const FUNDS: FundMeta[] = [
     source: "Nine finance texts, ~30 papers and a night of market research (Opus, with a team of reader agents)",
     cadence: "quarterly",
     rules: [
-      "10-15 positions, max 15% each, at least 10% cash. Long only, no options, no margin. A full stop-out on any name costs at most ~2% of the fund.",
+      "10-15 positions (fewer while cash waits for a catalyst), max 15% each, at least 10% cash. Long only, no options, no margin. A full stop-out on any name costs at most ~2% of the fund.",
       "Every pick has to trace back to a written insight from the reading, and every insight to its sources (shown below).",
+      "Every stock has a model from its own filings and a bear/base/bull valuation. A position held for return needs ~10%+ probability-weighted expected return (T-bills pay ~5%); a hedge must name the bad scenario it pays off in.",
       "Every entry ships with a thesis, target and stop. Fisher's sell rules: sell only on a factual mistake, a broken business, or a clearly better use of the money.",
       "Built once and held; stops run mechanically. Rebalanced quarterly, not traded on news.",
     ],

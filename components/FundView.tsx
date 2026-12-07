@@ -11,6 +11,7 @@ import Decisions from "./Decisions";
 import Header from "./Header";
 import Brain from "./Brain";
 import Library from "./Library";
+import ModelsIndex from "./ModelsIndex";
 
 export default async function FundView({ fund, book, journal, screen, strategy, predictions, research }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research }) {
   const series = await portfolioSeries("1D", book);
@@ -95,6 +96,7 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
           </section>
 
           {research && <Library research={research} fund={fund.id} />}
+          {fund.id === "library" && <ModelsIndex book={book} />}
 
           {strategy && <Brain strategy={strategy} predictions={predictions ?? []} />}
 

@@ -1,0 +1,330 @@
+{
+ "symbol": "IREN",
+ "name": "IREN Ltd",
+ "cik": 1878848,
+ "source": "SEC XBRL (10-Q/10-K)",
+ "built": "2026-12-07",
+ "fiscalYearEnd": "0630",
+ "quarters": [
+  "2024-09-30",
+  "2024-12-31",
+  "2025-03-31",
+  "2025-06-30",
+  "2025-09-30",
+  "2025-12-31",
+  "2026-03-31",
+  "2026-06-30",
+  "2026-09-30"
+ ],
+ "lines": {
+  "revenue": [
+   52764000,
+   116144000,
+   144823000,
+   187292000,
+   240000000,
+   184692000,
+   144795000,
+   370520000,
+   228000000
+  ],
+  "cogs": [
+   31859000,
+   32294000,
+   41951000,
+   52888000,
+   81000000,
+   65763000,
+   39933000,
+   33010000,
+   46000000
+  ],
+  "grossProfit": [
+   20905000,
+   83850000,
+   102872000,
+   134404000,
+   160000000,
+   118929000,
+   104862000,
+   103510000,
+   182000000
+  ],
+  "rnd": [
+   null,
+   null,
+   null,
+   null,
+   0,
+   null,
+   null,
+   null,
+   7000000
+  ],
+  "sga": [
+   25172000,
+   28892000,
+   29097000,
+   53297000,
+   138000000,
+   100755000,
+   81750000,
+   128610000,
+   217000000
+  ],
+  "opex": [
+   25172000,
+   28892000,
+   29097000,
+   53297000,
+   138000000,
+   100755000,
+   81750000,
+   128610000,
+   224000000
+  ],
+  "opIncome": [
+   -47086000,
+   17310000,
+   29215000,
+   17888000,
+   -76000000,
+   -116403000,
+   -233523000,
+   -620788000,
+   -186000000
+  ],
+  "pretax": [
+   -50421000,
+   -18883000,
+   -11106000,
+   173910000,
+   575000000,
+   -337927000,
+   -254086000,
+   -691687000,
+   -261000000
+  ],
+  "tax": [
+   1282000,
+   3005000,
+   5038000,
+   -2725000,
+   191000000,
+   -182520000,
+   -6259000,
+   -8321000,
+   2000000
+  ],
+  "netIncome": [
+   -51703000,
+   -21888000,
+   -16144000,
+   176676000,
+   385000000,
+   -155407000,
+   -247827000,
+   -684387000,
+   -263000000
+  ],
+  "eps": [
+   -0.27,
+   -0.1,
+   -0.07,
+   0.8079947558727464,
+   1.08,
+   -0.52,
+   -0.74,
+   -2.050694981864848,
+   -0.66
+  ],
+  "shares": [
+   189262447,
+   210470186,
+   218659835,
+   218659835,
+   361680593,
+   298027356,
+   333734176,
+   333734176,
+   398557846
+  ],
+  "capex": [
+   105831000,
+   139059000,
+   144452000,
+   184114000,
+   180000000,
+   540001000,
+   949156000,
+   1328849000,
+   2131000000
+  ],
+  "cfo": [
+   -3915000,
+   53556000,
+   93104000,
+   103141000,
+   142000000,
+   72004000,
+   75322000,
+   1811074000,
+   529000000
+  ],
+  "sbc": [
+   8184000,
+   7975000,
+   7770000,
+   18713000,
+   72000000,
+   58636000,
+   31487000,
+   42900000,
+   106000000
+  ],
+  "da": [
+   33931000,
+   36077000,
+   47311000,
+   63817000,
+   85000000,
+   99176000,
+   121245000,
+   112308000,
+   148000000
+  ]
+ },
+ "segments": {
+  "revenue": {
+   "Bitcoin Mining Revenue": [
+    49575000,
+    113483000,
+    141242000,
+    null,
+    232948000,
+    167394000,
+    111160000,
+    null,
+    null
+   ],
+   "AI Cloud Services": [
+    3189000,
+    2661000,
+    3581000,
+    6963000,
+    7347000,
+    17298000,
+    33635000,
+    70515000,
+    null
+   ],
+   "Bitcoin Mining": [
+    null,
+    null,
+    null,
+    null,
+    233000000,
+    null,
+    null,
+    null,
+    28000000
+   ],
+   "AI Cloud": [
+    null,
+    null,
+    null,
+    null,
+    7000000,
+    null,
+    null,
+    null,
+    200000000
+   ]
+  }
+ },
+ "products": {
+  "Bitcoin Mining Revenue": [
+   49575000,
+   113483000,
+   141242000,
+   180329000,
+   232948000,
+   167394000,
+   111160000,
+   null,
+   null
+  ],
+  "AI Cloud Services": [
+   3189000,
+   2661000,
+   3581000,
+   6963000,
+   7000000,
+   17298000,
+   33635000,
+   70862000,
+   135000000
+  ],
+  "AI Cloud Lease": [
+   null,
+   null,
+   null,
+   null,
+   0,
+   null,
+   null,
+   null,
+   65000000
+  ]
+ },
+ "balance": {
+  "cash": {
+   "value": 3522000000,
+   "asOf": "2026-09-30",
+   "concept": "CashAndCashEquivalentsAtCarryingValue"
+  },
+  "stInvest": {
+   "value": 0,
+   "asOf": "2025-06-30",
+   "concept": "ShortTermInvestments"
+  },
+  "ltDebt": {
+   "value": 8947000000,
+   "asOf": "2026-09-30",
+   "concept": "LongTermDebtNoncurrent"
+  },
+  "stDebt": {
+   "value": 950000000,
+   "asOf": "2026-09-30",
+   "concept": "LongTermDebtCurrent"
+  },
+  "equity": {
+   "value": 5116000000,
+   "asOf": "2026-09-30",
+   "concept": "StockholdersEquity"
+  },
+  "sharesOut": {
+   "value": 357378674,
+   "asOf": "2026-04-30",
+   "concept": "EntityCommonStockSharesOutstanding"
+  }
+ },
+ "concepts": {
+  "revenue": "Revenues",
+  "cogs": "CostOfRevenue",
+  "grossProfit": "GrossProfit",
+  "rnd": "ResearchAndDevelopmentExpense",
+  "sga": "SellingGeneralAndAdministrativeExpense",
+  "opIncome": "OperatingIncomeLoss",
+  "pretax": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "tax": "IncomeTaxExpenseBenefit",
+  "netIncome": "NetIncomeLoss",
+  "eps": "EarningsPerShareDiluted",
+  "shares": "WeightedAverageNumberOfDilutedSharesOutstanding",
+  "capex": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "cfo": "NetCashProvidedByUsedInOperatingActivities",
+  "sbc": "ShareBasedCompensation",
+  "da": "DepreciationDepletionAndAmortization"
+ },
+ "filingsParsed": 6
+}

@@ -472,6 +472,16 @@
         "salp5",
         "w-ai"
       ]
+    },
+    {
+      "id": "14",
+      "title": "Every position needs a number",
+      "body": "Each holding now has a model built from its own filings (16 quarters of segment revenue, COGS, opex, margins and cash flow) and a bear/base/bull valuation at today's price. A position held for return needs a probability-weighted expected return of at least ~10% (T-bills pay ~5%, plus a premium for stock risk). A hedge can expect less, but must name the bad scenario it pays off in. Travelers, Visa and S&P Global failed that test on the morning of the first fill and were cancelled.",
+      "from": [
+        "graham",
+        "brealey",
+        "fkp"
+      ]
     }
   ],
   "picks": [
@@ -484,26 +494,7 @@
         "6",
         "12"
       ],
-      "why": "The pipeline of the AI boom: every leading-edge chip passes through it, customers prepay, and it's paid in cash. 15-17x forward with October sales +60%, 26% below its high. It's below its 200-day average, so it has a hard stop. Raised to 12% after both Aschenbrenner documents singled it out as the semis exception."
-    },
-    {
-      "symbol": "V",
-      "weight": "8%",
-      "insights": [
-        "1",
-        "5"
-      ],
-      "why": "98% gross margin, 64% ROE, beta ~0.8. It takes a cut of nominal spending, so inflation is a raise. A See's-style franchise, trending up. Trimmed to 8%: long-run, AI agents could route around card networks (SALP Letter 5)."
-    },
-    {
-      "symbol": "TRV",
-      "weight": "9%",
-      "insights": [
-        "4",
-        "2",
-        "1"
-      ],
-      "why": "Float at 5% rates: 13x forward earnings, ~18% FCF yield, beta ~0.4, and within 3% of its all-time high (momentum agrees with value). Analysts' average target ($377) is below the price, so this is a quality-and-trend hold, not a consensus upside call."
+      "why": "The pipeline of the AI boom: every leading-edge chip passes through it, customers prepay, and it's paid in cash. 15-17x forward with October sales +60%, 26% below its high. It's below its 200-day average, so it has a hard stop. Raised to 12% after both Aschenbrenner documents singled it out as the semis exception. See the model for the calculation."
     },
     {
       "symbol": "LLY",
@@ -512,16 +503,7 @@
         "1",
         "5"
       ],
-      "why": "The non-AI growth engine: oral GLP-1 approved and launched in China, ~34%/yr EPS growth forecast, low beta. At 28x it fails Graham's test, but the earnings growth justifies the multiple. Trimmed to 5% after SALP Letter 5 named it among moats AI erodes; kept as the fund's non-AI diversifier."
-    },
-    {
-      "symbol": "SPGI",
-      "weight": "8%",
-      "insights": [
-        "4",
-        "3"
-      ],
-      "why": "A toll on the debt wave. Hyperscaler, Oracle and neocloud borrowing all need a rating. 71% gross margin; beta ~1, so it's here for the toll, not for low risk."
+      "why": "The non-AI growth engine: oral GLP-1 approved and launched in China, ~34%/yr EPS growth forecast, low beta. At 28x it fails Graham's test, but the earnings growth justifies the multiple. Trimmed to 5% after SALP Letter 5 named it among moats AI erodes; kept as the fund's non-AI diversifier. See the model for the calculation."
     },
     {
       "symbol": "CME",
@@ -530,7 +512,7 @@
         "4",
         "1"
       ],
-      "why": "~100% gross margin, beta ~0.2. Hiking cycles, war and inflation all raise hedging volume. It wins when everyone else is nervous."
+      "why": "~100% gross margin, beta ~0.2. Hiking cycles, war and inflation all raise hedging volume. It wins when everyone else is nervous. See the model for the calculation."
     },
     {
       "symbol": "VLO",
@@ -540,7 +522,7 @@
         "5",
         "2"
       ],
-      "why": "Rockefeller's business: a scale refiner, not a driller. 7x earnings, ~11% FCF yield, beta ~0.6, a real-asset hedge in a war year."
+      "why": "Rockefeller's business: a scale refiner, not a driller. 7x earnings, ~11% FCF yield, beta ~0.6, a real-asset hedge in a war year. See the model for the calculation."
     },
     {
       "symbol": "BRK-B",
@@ -550,7 +532,7 @@
         "10",
         "1"
       ],
-      "why": "The original recipe plus a giant T-bill pile earning 5%. It's a call option on the next panic, with someone else holding the cash."
+      "why": "The original recipe plus a giant T-bill pile earning 5%. It's a call option on the next panic, with someone else holding the cash. See the model for the calculation."
     },
     {
       "symbol": "NEM",
@@ -559,7 +541,7 @@
         "5",
         "6"
       ],
-      "why": "Commodities are the asset class that held real value in inflation regimes. 12x earnings, ~7% FCF yield, +27% over the year and just above its 200-day average. SALP Letter 5 is bearish on gold long-run; this is a deliberate disagreement over a one-year horizon (inflation, war, a Fed mistake)."
+      "why": "Commodities are the asset class that held real value in inflation regimes. 12x earnings, ~7% FCF yield, +27% over the year and just above its 200-day average. SALP Letter 5 is bearish on gold long-run; this is a deliberate disagreement over a one-year horizon (inflation, war, a Fed mistake). See the model for the calculation."
     },
     {
       "symbol": "ANT",
@@ -569,7 +551,7 @@
         "6",
         "8"
       ],
-      "why": "The lab that won the revenue race: $47B to $81B run-rate from May to October, the ~$100B call from the 2024 essay landing here rather than at Google or Microsoft. The book owned the pipeline (TSMC, memory, power) but not the company collecting the revenue. Half size (6%) with a $98 stop because of the Dec 15 lockup and IPO base rates; add toward ~10% if it holds through the lockups."
+      "why": "The lab that won the revenue race: $47B to $81B run-rate from May to October, the ~$100B call from the 2024 essay landing here rather than at Google or Microsoft. The book owned the pipeline (TSMC, memory, power) but not the company collecting the revenue. Half size (6%) with a $98 stop because of the Dec 15 lockup and IPO base rates; add toward ~10% if it holds through the lockups. See the model for the calculation."
     },
     {
       "symbol": "MU",
@@ -579,7 +561,7 @@
         "12",
         "8"
       ],
-      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Earnings Dec 17. Kept at 4% rather than 6%: SALP Letter 5 used Micron as the short hedge against its Hynix and Kioxia longs (it saw Micron as the pricier name) until it covered all shorts in July, so the extra memory weight went to SanDisk instead."
+      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Earnings Dec 17. Kept at 4% rather than 6%: SALP Letter 5 used Micron as the short hedge against its Hynix and Kioxia longs (it saw Micron as the pricier name) until it covered all shorts in July, so the extra memory weight went to SanDisk instead. See the model for the calculation."
     },
     {
       "symbol": "SKHY",
@@ -588,7 +570,7 @@
         "12",
         "3"
       ],
-      "why": "The HBM leader, now US-listed, at ~3x forward and 33% off its high, with long-term agreements covering more than half of 2027-28 capacity. The memory name the letter actually owns."
+      "why": "The HBM leader, now US-listed, at ~3x forward and 33% off its high, with long-term agreements covering more than half of 2027-28 capacity. The memory name the letter actually owns. See the model for the calculation."
     },
     {
       "symbol": "SNDK",
@@ -598,7 +580,7 @@
         "3",
         "8"
       ],
-      "why": "SALP Letter 5 owns SanDisk directly, alongside Kioxia, its NAND joint-venture partner and one of the letter's largest positions. ~3x forward, ~80% gross margin, ~$11B free cash flow, no debt, 65% off its high. The first build passed on Kioxia as OTC-only and missed this. Memory in total stays near 10%."
+      "why": "SALP Letter 5 owns SanDisk directly, alongside Kioxia, its NAND joint-venture partner and one of the letter's largest positions. ~3x forward, ~80% gross margin, ~$11B free cash flow, no debt, 65% off its high. The first build passed on Kioxia as OTC-only and missed this. Memory in total stays near 10%. See the model for the calculation."
     },
     {
       "symbol": "CEG",
@@ -606,10 +588,22 @@
       "insights": [
         "11"
       ],
-      "why": "The largest US nuclear fleet: always-on power that can't be rebuilt this decade and can be repriced. Down 34% on moratorium politics while it beat and raised guidance. Caveat found on audit: it is not a 'get paid the capex' name right now. In the first half of 2026 operating cash flow was $1.55B against $2.52B of capex, plus $2.54B for the Calpine deal. The thesis rests on power scarcity alone."
+      "why": "The largest US nuclear fleet: always-on power that can't be rebuilt this decade and can be repriced. Down 34% on moratorium politics while it beat and raised guidance. Caveat found on audit: it is not a 'get paid the capex' name right now. In the first half of 2026 operating cash flow was $1.55B against $2.52B of capex, plus $2.54B for the Calpine deal. The thesis rests on power scarcity alone. See the model for the calculation."
     }
   ],
   "passed": [
+    {
+      "symbol": "TRV",
+      "why": "Expected return ~-5% on the valuation model: today's 17% net margin is a light-catastrophe peak (history 7-12%), so the 10x trailing P/E is ~14x normal earnings. Cancelled before the open."
+    },
+    {
+      "symbol": "V",
+      "why": "Expected return ~+5% on the valuation model: at ~34x GAAP earnings, its 11-15% growth is priced in. No better than T-bills for a stock's risk. Cancelled before the open."
+    },
+    {
+      "symbol": "SPGI",
+      "why": "Expected return ~+4% on the valuation model: a ~27x compounder at fair value, not a mispricing. Cancelled before the open."
+    },
     {
       "symbol": "SHAZ",
       "why": "SALP Letter 5's spot-compute deal: Nvidia guarantees a $4.9B revenue floor and the letter says the contracted book covers the price. The 10-Q doesn't let me confirm that. Its $1.34B of cash (more than the ~$888M market cap) is earmarked for GPUs: one contract alone carries ~$746M of capex commitments, more were signed after the quarter, the company calls its October $356M GPU loan 'the first in an expected series', and it flags possible new equity. Until the full build cost and its funding are known, the downside isn't covered as far as I can tell. Revisit with the Q4 report (Mar 31)."
