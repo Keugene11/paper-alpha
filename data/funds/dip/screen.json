@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-04",
-  "title": "12 uptrending S&P 500 stocks with 2-day RSI under 10",
+  "asOf": "2026-12-07",
+  "title": "13 uptrending S&P 500 stocks with 2-day RSI under 10",
   "columns": [
     "RSI(2)",
     "Price",
@@ -8,92 +8,72 @@
   ],
   "rows": [
     {
-      "symbol": "CTAS",
-      "name": "Cintas",
+      "symbol": "AMP",
+      "name": "Ameriprise Financial",
       "cells": [
-        "2.8",
-        "$218",
-        "$194"
+        "2.4",
+        "$493",
+        "$493"
       ],
       "picked": false
     },
     {
-      "symbol": "EBAY",
-      "name": "eBay Inc.",
+      "symbol": "PRU",
+      "name": "Prudential Financial",
       "cells": [
-        "3.9",
-        "$107",
-        "$107"
+        "3.1",
+        "$118",
+        "$110"
       ],
       "picked": false
     },
     {
-      "symbol": "AIZ",
-      "name": "Assurant",
+      "symbol": "BLK",
+      "name": "BlackRock",
       "cells": [
-        "4.4",
-        "$312",
-        "$264"
+        "3.8",
+        "$1,134",
+        "$1,073"
       ],
       "picked": false
     },
     {
-      "symbol": "GILD",
-      "name": "Gilead Sciences",
+      "symbol": "RL",
+      "name": "Ralph Lauren Corporation",
       "cells": [
-        "5.4",
-        "$172",
+        "4.2",
+        "$388",
+        "$371"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BNY",
+      "name": "BNY Mellon",
+      "cells": [
+        "5.2",
+        "$144",
         "$143"
       ],
       "picked": false
     },
     {
-      "symbol": "FISV",
-      "name": "Fiserv",
+      "symbol": "DRI",
+      "name": "Darden Restaurants",
       "cells": [
-        "5.8",
-        "$55.14",
-        "$54.34"
+        "5.3",
+        "$238",
+        "$209"
       ],
       "picked": false
     },
     {
-      "symbol": "MSFT",
-      "name": "Microsoft",
+      "symbol": "BEN",
+      "name": "Franklin Resources",
       "cells": [
-        "5.9",
-        "$467",
-        "$447"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "AAPL",
-      "name": "Apple Inc.",
-      "cells": [
-        "6.2",
-        "$347",
-        "$307"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "WMT",
-      "name": "Walmart",
-      "cells": [
-        "6.4",
-        "$126",
-        "$119"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "AON",
-      "name": "Aon plc",
-      "cells": [
-        "6.9",
-        "$335",
-        "$326"
+        "5.5",
+        "$33.6",
+        "$31.18"
       ],
       "picked": false
     },
@@ -101,29 +81,59 @@
       "symbol": "MET",
       "name": "MetLife",
       "cells": [
-        "8.9",
-        "$99.48",
-        "$88.35"
+        "6.2",
+        "$98.98",
+        "$88.56"
       ],
       "picked": false
     },
     {
-      "symbol": "ORLY",
-      "name": "O'Reilly Automotive",
+      "symbol": "IVZ",
+      "name": "Invesco",
+      "cells": [
+        "7.9",
+        "$28.61",
+        "$28.12"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FERG",
+      "name": "Ferguson Enterprises",
       "cells": [
         "9.0",
-        "$90.85",
-        "$90.08"
+        "$253",
+        "$237"
       ],
       "picked": false
     },
     {
-      "symbol": "DHI",
-      "name": "D. R. Horton",
+      "symbol": "EG",
+      "name": "Everest Group",
+      "cells": [
+        "9.5",
+        "$416",
+        "$365"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "PFG",
+      "name": "Principal Financial Group",
       "cells": [
         "9.6",
-        "$147",
-        "$147"
+        "$107",
+        "$106"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "APH",
+      "name": "Amphenol",
+      "cells": [
+        "9.6",
+        "$76.15",
+        "$75.92"
       ],
       "picked": false
     }

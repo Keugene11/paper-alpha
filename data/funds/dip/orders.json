@@ -269,5 +269,166 @@
       ],
       "by": "Claude Sonnet"
     }
+  },
+  {
+    "type": "market",
+    "symbol": "EBAY",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Closed at $110, above its 5-day average ($109): bounce done, take it (+1.1%).",
+    "id": "011",
+    "placedAt": "2026-12-07T21:30:12.167Z",
+    "why": {
+      "headline": "Sold eBay after it closed at $110, just above its 5-day average of $109, for a gain of about 1.1%.",
+      "reasoning": [
+        "eBay runs the ebay.com marketplace and related apps, and earns mainly from fees on sales and payments that pass through the platform.",
+        "The fund bought eBay after a sharp 2-day drop while it was above its 200-day average (about $107). The exit rule triggered when the close moved above the 5-day average, which marks the bounce as done. The position made roughly 1.1%.",
+        "The stock is down 11.2% over the past month but up 30.6% over the year, and its price is only about 2% above the 200-day line. I found quotes showing it near $118.59 on Nov 17 and about $109.50 on Dec 2. I did not find a specific news item that explains the November decline."
+      ],
+      "risks": [
+        "The stock is only about $2 above its 200-day average of $107.45. A further slide would break the uptrend the rule relies on, but the position is already closed, so this mostly affects re-entry.",
+        "The sale captured only 1.1% of a drop from the $118 area in mid-November. If the stock keeps recovering toward its $127 mean analyst target, the early exit leaves that gain behind.",
+        "The cause of the November decline is unknown to me. If it came from a fundamental problem, the bounce could be weak and short-lived."
+      ],
+      "sources": [
+        {
+          "title": "eBay Inc (EBAY) quote",
+          "url": "https://www.investing.com/equities/ebay-inc"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "AAPL",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Closed at $349, above its 5-day average ($349): bounce done, take it (-0.1%).",
+    "id": "012",
+    "placedAt": "2026-12-07T21:30:12.167Z",
+    "why": {
+      "headline": "Sold Apple at $349 once it closed at its 5-day average, for a loss of about 0.1% on the trade.",
+      "reasoning": [
+        "Apple sells iPhones, Macs, iPads and wearables, and also earns from services such as the App Store and subscriptions.",
+        "The fund bought Apple after a short, sharp selloff while it sat well above its 200-day average of $307. The sell rule fired because the close of $349 was at its 5-day average of $349. The trade ended about flat, down 0.1%.",
+        "The stock is down 1.3% over the past week but up 10.5% over three months and 25.8% over a year. It is trading near its $347 mean analyst target, and I did not search for the cause of the short dip."
+      ],
+      "risks": [
+        "The exit triggered on a hair's-width cross of the 5-day average. A sale at a price equal to the average captures almost none of the rebound, so the trade leaves no cushion if the stock drifts down.",
+        "Apple trades at 33x forward earnings and is near its mean analyst target of $347. A small disappointment could push it down further, leaving the dip as the start of a larger pullback.",
+        "The rule exits on any close above the short average, so a sustained recovery from here would not be captured."
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "AON",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Closed at $337, above its 5-day average ($337): bounce done, take it (-1.0%).",
+    "id": "013",
+    "placedAt": "2026-12-07T21:30:12.167Z",
+    "why": {
+      "headline": "Sold Aon at $337, level with its 5-day average, for a loss of about 1.0%.",
+      "reasoning": [
+        "Aon is an insurance broker and professional services firm. It earns fees and commissions from advising clients on risk, insurance and human capital.",
+        "The fund bought Aon after a sharp 2-day drop while it was above its 200-day average of $326. The close of $337 matched the 5-day average, which triggered the sale. The trade lost about 1.0%.",
+        "Aon is down 1.5% over the past week and 2.1% over the past month, and it is down 1.8% over the year. Revenue growth is 2.6%. I did not search for news behind its recent moves."
+      ],
+      "risks": [
+        "The stock closed only about 3% above its 200-day average. A further slide below that line would end the uptrend that justified the original buy.",
+        "The exit fired at a price equal to the 5-day average, which means the dip never produced a real bounce and the trade closed at a loss. Short-term weakness might have been the start of a continued decline instead of a pause.",
+        "Aon carries debt equal to 283% of equity and growth of only 2.6%. A weak spell in insurance brokerage could extend the decline."
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "AMP",
+    "side": "buy",
+    "notional": 9885,
+    "reason": "2-day RSI 2.4 (deeply oversold) while still above its 200-day average ($493). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "id": "014",
+    "placedAt": "2026-12-07T21:30:12.167Z",
+    "why": {
+      "headline": "Bought Ameriprise after its 2-day RSI fell to 2.4, while the price of $493 still sat right at its 200-day average of $493.",
+      "reasoning": [
+        "Ameriprise is a financial services firm that earns fees from wealth advice, asset management and retirement and insurance products.",
+        "The 2-day RSI of 2.4 was among the most oversold readings on the screen, and the stock still qualified because its price was right at the 200-day average. The stock is down 11.4% over three months and 3.2% over the past month, though still up 3.4% over a year.",
+        "I could not find the cause of this week's drop. Earlier 2026 selloffs in wealth managers were tied to AI product launches and private-credit worries. Other reports said Ameriprise fell on days with no company-specific news. None of those reports explains this week's move.",
+        "It trades at 9.6x forward earnings with a mean analyst target of $545, which is the case for a rebound."
+      ],
+      "risks": [
+        "The price of $492.94 is only $0.10 above the 200-day average of $492.84. A small further drop would put the stock outside the uptrend the rule requires, so this is the weakest trend filter of the three buys.",
+        "The stock has fallen 11.4% over three months. Persistent sector selling, rather than a quick bounce, would keep it below the 5-day average and hold the position for the full 10 days.",
+        "Wealth-manager stocks have repeatedly sold off on AI and credit worries in 2026. A new wave of either could extend the drop."
+      ],
+      "sources": [
+        {
+          "title": "Financial stocks fall with AI and flattening yield curve in focus",
+          "url": "https://www.kitco.com/news/off-the-wire/2026-09-22/financial-stocks-fall-ai-and-flattening-yield-curve-focus"
+        },
+        {
+          "title": "Financial Firms' Shares Walloped by More 'Cockroach' Credit Woes, AI",
+          "url": "https://www.thinkadvisor.com/2026/02/27/financial-firms-shares-walloped-by-more-cockroach-credit-woes-ai/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "PRU",
+    "side": "buy",
+    "notional": 9885,
+    "reason": "2-day RSI 3.1 (deeply oversold) while still above its 200-day average ($110). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "id": "015",
+    "placedAt": "2026-12-07T21:30:12.167Z",
+    "why": {
+      "headline": "Bought Prudential after its 2-day RSI fell to 3.1, with the stock at $118 still about 7% above its 200-day average of $110.",
+      "reasoning": [
+        "Prudential is a life insurer and asset manager. Its businesses include PGIM investment management, retirement, group and individual life insurance, and international operations, with a large presence in Japan.",
+        "The rule bought because the 2-day RSI of 3.1 showed an extreme short-term selloff while the stock remained in an uptrend. The stock is down 2.9% over the past week and 3.7% over the past month.",
+        "I could not find news that explains this week's drop, and one search of financial stocks turned up no Prudential-specific item. Revenue is down 19.2% year over year, which I did not look into. The stock yields 4.7% and trades at 8.5x forward earnings."
+      ],
+      "risks": [
+        "Revenue fell 19.2% year over year and analyst sentiment is lukewarm at 3.47 on a 1-to-5 scale. The stock sits near its $115.88 mean target, so there is little analyst-implied upside to support a bounce.",
+        "The cause of the drop is unknown to me. If it reflects a real concern about the business, the stock could keep falling instead of bouncing.",
+        "The rule only sells on a close above the 5-day average or after 10 days. A slow decline could hold the position through the full 10 days with a loss."
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "BLK",
+    "side": "buy",
+    "notional": 9885,
+    "reason": "2-day RSI 3.8 (deeply oversold) while still above its 200-day average ($1,073). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "id": "016",
+    "placedAt": "2026-12-07T21:30:12.167Z",
+    "why": {
+      "headline": "Bought BlackRock after its 2-day RSI fell to 3.8, with the stock at $1,134 still 6% above its 200-day average of $1,073.",
+      "reasoning": [
+        "BlackRock is the world's largest asset manager. It earns fees on assets under management, including iShares ETFs, and on technology services.",
+        "The rule bought because the 2-day RSI of 3.8 marked a sharp short-term selloff while the stock stayed above its 200-day average. The stock is down 2.6% over the past week and 3.1% over the past month, but up 3.5% over three months. Revenue grew 19.1% year over year.",
+        "I could not find a cause for this week's drop. Earlier 2026 selloffs in asset managers were tied to private-credit worries and AI concerns. I did not find evidence that either applies this week."
+      ],
+      "risks": [
+        "Asset managers have sold off repeatedly in 2026 on private-credit worries. A new round could push BlackRock below its $1,073 trend line.",
+        "The stock is a high-beta name at 1.36, so it can fall further with a weak market. A broad-market slide would keep it below its 5-day average and tie up 10% of the fund for the full 10 days.",
+        "The cause of this drop is unknown. If it reflects a real change in flows or fees, the bounce may not come."
+      ],
+      "sources": [
+        {
+          "title": "Banks, Asset Manager Stocks Fall as Credit Concerns Persist",
+          "url": "https://www.bloomberg.com/news/articles/2026-03-06/banks-asset-manager-stocks-tumble-as-credit-concerns-persist"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

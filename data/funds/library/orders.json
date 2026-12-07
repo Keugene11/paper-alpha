@@ -23,7 +23,31 @@
       "conviction": 4
     },
     "id": "001",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "why": {
+      "headline": "Bought $10,000 of TSMC at $340.80 because the stock is 22% below its 52-week high of $487.47 while revenue is growing 51% and it trades at 14.6x forward earnings.",
+      "reasoning": [
+        "TSMC makes the chips that other companies design. Nvidia and most AI chip designers depend on its factories, so it earns money on AI spending without taking the risk of the buyers.",
+        "The fund's model gave TSMC about +13% expected return, above the ~10% bar for a position held for return. Revenue is up 50.9% y/y, operating margin is 58%, and analysts' mean target is $590 against the $340.80 price.",
+        "The stock fell 22.4% over three months. The search found no TSMC-specific bad news. It dropped 10.8% on November 5 and 2.0% on November 25 in broad chip selloffs tied to worries about AI spending. Meanwhile October revenue was a record NT$586.9 billion, up 59.7%, and CEO C.C. Wei said demand is far above supply."
+      ],
+      "risks": [
+        "The selloff is about AI spending. If customers cut data-center budgets, TSMC's revenue growth could slow even though demand is high today.",
+        "Beta is 1.24 and the stock sits below its 200-day average of $403, so the downtrend could continue before it turns.",
+        "Taiwan geopolitical risk is not in the model's numbers. A blockade or conflict would hit the whole company."
+      ],
+      "sources": [
+        {
+          "title": "TSMC Is Still Up 27% in a Year After the AI Rout. C.C. Wei Says Demand Is Far Above Supply",
+          "url": "https://www.tikr.com/blog/tsmc-is-still-up-27-in-a-year-after-the-ai-rout-c-c-wei-says-demand-is-far-above-supply"
+        },
+        {
+          "title": "TSMC Stock (TSM) Falls 10.8% as Chip Stocks Slide (Nov 5)",
+          "url": "https://www.heygotrade.com/en/news/tsmc-tsm-stock-news-november-6-2026/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "001",
@@ -216,7 +240,21 @@
       "conviction": 3
     },
     "id": "011",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "why": {
+      "headline": "Bought $7,000 of CME as a hedge that earns more when markets get volatile, even though the model shows only +4% expected return.",
+      "reasoning": [
+        "CME runs the exchanges where futures on interest rates, stock indexes, currencies and commodities trade, and it clears those trades. It collects fees on volume, with a 66% operating margin.",
+        "The model's +4% is below the ~10% bar, so this is held as a hedge, not for return. Its bad scenario is a volatility spike or crash, when trading volume and fees rise. Beta is 0.17 and revenue is up 13% y/y.",
+        "The stock is at $320.22, near its 52-week high of $329.16 and up 15.1% in three months. The mean analyst target is $319.38, essentially the current price, so analysts see little upside. I did not search for CME-specific news."
+      ],
+      "risks": [
+        "If markets stay calm and trading volumes fall, CME's fees drop and the hedge earns almost nothing.",
+        "At 24x forward earnings with the price at the analyst target, the stock has little cushion if volumes merely normalize.",
+        "Falling interest-rate volatility, such as a settled Fed path, would reduce demand for its largest product category."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "011",
@@ -331,7 +369,27 @@
       "conviction": 2
     },
     "id": "017",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "why": {
+      "headline": "Bought $5,000 of Newmont at $112.52 as an inflation and war hedge, accepting a model return of -6%.",
+      "reasoning": [
+        "Newmont mines gold, plus some copper and silver, with operations across the Americas, Africa and Australia. Its profit rises and falls with the gold price.",
+        "The model shows -6%, so it fails the return test. It stays as a hedge for an inflation or war scenario. It trades at 11.6x forward earnings with a 55.6% operating margin and $9.15B of free cash flow.",
+        "Gold has been falling. Trefis reports the gold fund GLD fell 18.2% in the three months to November 27, and Newmont fell 16.1%. Gold futures were about $3,899 in late October against a January record of $5,595, with Fed rate-hike expectations cited as the pressure. Newmont also guided 2026 production down to 5.3 million ounces from 5.89 million."
+      ],
+      "risks": [
+        "If the Fed raises rates, gold can keep falling and the hedge loses in the same scenario that hurts other holdings.",
+        "Lower production guidance and cost overruns can hurt earnings even when gold is steady.",
+        "The model already expects a loss, so the hedge only works if the inflation or war scenario actually arrives."
+      ],
+      "sources": [
+        {
+          "title": "Newmont Stock Is Falling Less Than Gold This Time",
+          "url": "https://www.trefis.com/stock/nem/articles/629727/newmont-stock-is-falling-less-than-gold-this-time/2026-11-30"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "017",
@@ -368,7 +426,31 @@
       "conviction": 2
     },
     "id": "019",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "why": {
+      "headline": "Bought $4,000 of Micron, sized small, because the model gives +16% even though the stock is down 32% in three months and the memory cycle looks like a bubble.",
+      "reasoning": [
+        "Micron makes DRAM and NAND memory chips, including the high-bandwidth memory AI servers need. Revenue is up 379% y/y with an 81% gross margin.",
+        "The model gives +16%. The stock is at $678 with a forward P/E of 3.3, against a 52-week high of $1,255 and a mean analyst target of $1,481. A forward P/E that low means the market expects earnings to fall hard when the cycle turns.",
+        "Memory stocks have fallen repeatedly: Micron dropped 12.2% in a November 20 chip rout, and about 3% on December 4 after SK hynix cancelled a planned New York NAND factory. TrendForce also cut its DRAM pricing forecast. Micron reports fiscal first-quarter results on December 17."
+      ],
+      "risks": [
+        "Memory prices are cyclical. If DRAM prices roll over, the huge current earnings could fall by more than the model assumes, so the low P/E would be a trap.",
+        "The December 17 earnings report could bring weaker guidance. Beta is 2.46, so a bad print moves this stock several times the market.",
+        "Customers building their own memory supply or chip designs needing less memory would remove the bottleneck argument."
+      ],
+      "sources": [
+        {
+          "title": "Why Did Micron Stock Drop on Friday?",
+          "url": "https://fool.com/investing/2026/12/04/why-did-micron-stock-drop-on-friday"
+        },
+        {
+          "title": "MU, SKHY, SNDK Stocks In Focus After TrendForce Lowers DRAM Pricing Forecast",
+          "url": "https://stocktwits.com/news-articles/markets/equity/mu-skhy-sndk-stocks-in-focus-after-trend-force-lowers-dram-pricing-forecast/cNbH7VLR9l8"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "019",
@@ -444,7 +526,21 @@
       "conviction": 3
     },
     "id": "023",
-    "placedAt": "2026-12-07T05:54:25.747Z"
+    "placedAt": "2026-12-07T05:54:25.747Z",
+    "why": {
+      "headline": "Bought $5,000 of Eli Lilly at $1,428.54 as the fund's low-beta, non-AI diversifier, though the model's +9% sits just under the bar.",
+      "reasoning": [
+        "Lilly develops and sells drugs, led by diabetes and weight-loss products. Revenue is up 38.6% y/y with a 51% operating margin and a beta of 0.40.",
+        "The position was cut from 8% to 5% after the Situational Awareness letter named Lilly among moats AI could erode. It is kept because the rest of the book is mostly AI-linked and Lilly moves independently of it.",
+        "The stock is up 27.1% in three months and 43.2% in a year, near its 52-week high of $1,475. The mean analyst target of $1,492 is only 4% above the price. My searches found no dated December news on Lilly, so I can't say what drove the recent rise."
+      ],
+      "risks": [
+        "At 28x forward earnings, with the price near the analyst target, a clinical or pricing disappointment could cut the stock sharply.",
+        "The fund's own model gives +9%, below the ~10% bar, so the return case is thin.",
+        "Drug-pricing pressure or competition in weight-loss drugs would hit the growth the valuation relies on."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "023",
@@ -481,7 +577,27 @@
       "conviction": 3
     },
     "id": "025",
-    "placedAt": "2026-12-07T05:54:25.747Z"
+    "placedAt": "2026-12-07T05:54:25.747Z",
+    "why": {
+      "headline": "Bought $5,000 of Valero at $350.93 as insurance against refining margins staying high, even though the model gives -13%.",
+      "reasoning": [
+        "Valero is the largest independent refiner. It buys crude oil, turns it into gasoline, diesel and jet fuel, and earns the spread between the two.",
+        "The model assumes the war premium in refining margins fades, which gives -13%. The position is a hedge for the scenario where it does not fade. Forward P/E is 7.1 and free cash flow is $12.6B; the stock is up 102% in a year.",
+        "Q3 results showed how large the spread was: refining margin of $39.24 per barrel against $13.14 a year earlier, and net income of $6.8B against $1.1B. One early-December report says margins have eased from summer peaks while refineries run near maximum capacity. Q4 results aren't due until late January."
+      ],
+      "risks": [
+        "If refining margins stay high, the stock rises, but only the hedge side pays off. If they fade as modeled, the position loses about the 13% the model shows.",
+        "The stock already doubled in a year, so earnings at peak margins are being capitalized at a low multiple that signals the market expects a fall.",
+        "Weaker fuel demand from a recession would compress margins without any change in war risk."
+      ],
+      "sources": [
+        {
+          "title": "Valero Q3 Earnings Surge Sixfold to $6.8 Billion on Refining Boom",
+          "url": "https://oilprice.com/Company-News/Valero-Q3-Earnings-Surge-Sixfold-to-68-Billion-on-Refining-Boom.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "025",
@@ -518,7 +634,21 @@
       "conviction": 3
     },
     "id": "027",
-    "placedAt": "2026-12-07T05:54:25.747Z"
+    "placedAt": "2026-12-07T05:54:25.747Z",
+    "why": {
+      "headline": "Bought $5,000 of Berkshire Hathaway at $576.28 as the fund's crash hedge, with a model return of -2%.",
+      "reasoning": [
+        "Berkshire owns insurance companies, a freight railroad, utilities and manufacturing businesses, and holds a very large cash and T-bill pile. Free cash flow is $52.5B and beta is 0.55.",
+        "The model's -2% fails the return test, so this is a hedge. Its bad scenario is a market crash, when Berkshire's cash can buy assets cheaply. The stock is up 13.9% in three months and near its high of $596.92.",
+        "The $576.28 price is above the analyst mean of $564.67, though only 3 analysts cover it. I did not search for Berkshire-specific news."
+      ],
+      "risks": [
+        "In a crash that is not a buying opportunity, such as one with falling insurance profits, Berkshire still falls with the market.",
+        "The model expects slightly negative returns, so the position costs a little if no crash comes.",
+        "The cash pile only helps if management deploys it. Berkshire has a history of waiting, so the benefit may arrive late."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "027",
@@ -611,7 +741,31 @@
       "conviction": 2
     },
     "id": "031",
-    "placedAt": "2026-12-07T05:54:45.979Z"
+    "placedAt": "2026-12-07T05:54:45.979Z",
+    "why": {
+      "headline": "Bought $3,000 of SK hynix at $124.67 because it is the high-bandwidth memory leader at about 3x forward earnings.",
+      "reasoning": [
+        "SK hynix is a Korean memory chipmaker making DRAM, NAND and HBM, the stacked memory used in AI chips. Revenue is up 328% y/y with a 77% gross margin.",
+        "The stock trades at 3.1x forward earnings and is down 32.8% in three months, with a mean analyst target of $253. It is the memory name that Situational Awareness Letter 5 actually owns.",
+        "Recent news is negative for the group. SK hynix fell 10.4% in a November 20 chip rout, and about 4% on December 4 after it cancelled a planned NAND factory in New York. Earlier in the year, a weak HBM4 outlook rattled memory stocks in July."
+      ],
+      "risks": [
+        "Memory earnings are cyclical, so a 3x P/E may mean the market expects profit to drop sharply when prices turn.",
+        "The stock has no 200-day average yet and has a beta of 2.48, so it can move far more than the market in either direction.",
+        "HBM share loss to Samsung or Micron, or a delay in HBM4 qualification with Nvidia, would damage the premium story."
+      ],
+      "sources": [
+        {
+          "title": "Why Did Micron Stock Drop on Friday?",
+          "url": "https://fool.com/investing/2026/12/04/why-did-micron-stock-drop-on-friday"
+        },
+        {
+          "title": "Micron, SanDisk, Western Digital Fall 6% as SK Hynix's Weak Outlook Rattles Memory Stocks",
+          "url": "https://247wallst.com/investing/2026/07/13/micron-sandisk-western-digital-fall-6-as-sk-hynixs-weak-outlook-rattles-memory-stocks/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "031",
@@ -648,7 +802,27 @@
       "conviction": 3
     },
     "id": "033",
-    "placedAt": "2026-12-07T05:54:45.979Z"
+    "placedAt": "2026-12-07T05:54:45.979Z",
+    "why": {
+      "headline": "Bought $4,000 of Constellation Energy at $243.23 because power is a bottleneck for AI, and the stock is down 32% in a year.",
+      "reasoning": [
+        "Constellation is the largest US nuclear power producer, with about 31,700 megawatts of capacity. It sells electricity and gas to utilities and large customers.",
+        "The model gives +13%. The thesis rests on power scarcity alone, since 2026 capex exceeds operating cash flow and free cash flow is -$5.4B. The stock trades at 18x forward earnings, and the mean analyst target is $338 against the $243 price.",
+        "The decline has several causes. 2026 EPS guidance of $11 to $12 came in slightly below the $11.60 consensus, the Three Mile Island (Crane) restart was delayed by power-line issues, and PJM grid policy raised concern about capped prices. Citi cut its target to $297. The stock is 18.7% lower over three months."
+      ],
+      "risks": [
+        "Regulators in the PJM grid region could cap prices on existing plants, which would remove much of the scarcity premium.",
+        "Negative free cash flow of $5.4B means spending has to turn into contracted data-center revenue, or the balance sheet gets stretched.",
+        "A slowdown in AI data-center building would reduce the demand that supports the power-scarcity argument."
+      ],
+      "sources": [
+        {
+          "title": "Why Constellation Energy Stock Slumped in March",
+          "url": "https://www.fool.com/investing/2026/04/08/why-constellation-energy-stock-slumped-in-march"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "033",
@@ -689,7 +863,27 @@
       "conviction": 3
     },
     "id": "035",
-    "placedAt": "2026-12-07T08:42:39.216Z"
+    "placedAt": "2026-12-07T08:42:39.216Z",
+    "why": {
+      "headline": "Bought $6,000 of Anthropic at $115.68 because the model gives +11% on revenue growing 1,127% y/y, though the stock is priced at 232x forward earnings.",
+      "reasoning": [
+        "Anthropic develops the Claude AI models and sells them through a platform for developers and businesses, including Claude Code. The fund owned suppliers of the AI build-out but not the lab that won the revenue race.",
+        "The IPO prospectus showed about $33.2B in revenue for the first nine months of 2026. The company is not yet profitable: operating margin is -11.6% and gross margin is 22.3%. The model's +11% is just above the ~10% bar.",
+        "Anthropic listed on Nasdaq on November 19 at $83 a share, opened at $111.50 and closed the first day at $97.17. At $115.68 the stock is about 39% above the IPO price and near its 52-week high of $128.27. The mean analyst target is $131.09, only 13% higher."
+      ],
+      "risks": [
+        "The stock has risen about 39% since the IPO price with only +11% expected, so a small miss on growth or margins could erase the expected return.",
+        "Negative operating margin and a 22% gross margin mean compute costs could keep absorbing revenue growth.",
+        "The stock is newly listed, so share-lockup expirations and a thin trading history can cause large price swings the model does not capture."
+      ],
+      "sources": [
+        {
+          "title": "Anthropic IPO: Claude Maker Opens at $111.50 in Record Nasdaq Debut",
+          "url": "https://www.techrepublic.com/article/news-anthropic-ipo-nasdaq-trading-debut/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "035",
@@ -729,7 +923,36 @@
       "conviction": 2
     },
     "id": "037",
-    "placedAt": "2026-12-07T08:45:35.386Z"
+    "placedAt": "2026-12-07T08:45:35.386Z",
+    "why": {
+      "headline": "Claude bought $3,000 of Sandisk because the fund's model gives +39% expected return, the highest in the book, with the stock at about 2.6x forward earnings and almost no debt.",
+      "reasoning": [
+        "Sandisk makes NAND flash storage, mainly solid state drives and embedded storage for PCs, phones and data centers, and earns money by selling those chips and drives at whatever the NAND market price is. It is a pure NAND company, so its profits move with flash prices.",
+        "Claude bought it as the US-listed way to own the NAND thesis behind the SALP fund's Kioxia position. The fact sheet shows trailing P/E 5.8, forward P/E 2.6, EV/EBITDA 5.3, 378% revenue growth, 73% operating margin and $11.2B of free cash flow on a $103B market cap. Debt/equity is 1%. The model's bear/base/bull valuation came out at +39% expected on the morning of the first fill, well above Micron at +16% and the ~10% bar.",
+        "The price is 90.83, down 58% in 3 months and 10% in the last month, against a 52-week high of 294.30 and a 200-day average of 161.41. The drop traces to NAND pricing. TrendForce projected Q1 2027 contract prices flat to down 5% and cut its Q4 2026 increase forecast to 8-13% from 15-20%. It also noted spot prices were already down more than 20%. Reports tie this to Chinese cloud providers cutting enterprise SSD orders. A Counterpoint report also had Sandisk's NAND share slipping back to 11% in Q2. The cheap multiples reflect the market pricing a peak in earnings, and the model is betting that it is too pessimistic.",
+        "The recent price history also includes an eight-for-one forward split, so some quoted drops of 87% in the news are a split artifact and not a real collapse."
+      ],
+      "risks": [
+        "If NAND contract prices fall through 2027 as TrendForce's forecast implies, the 73% operating margin shrinks fast, and a stock at 2.6x forward earnings is cheap only if those earnings hold.",
+        "Sandisk is entirely NAND, so it has no other business to cushion a pricing downturn the way Micron's DRAM does, and a share loss to rivals would add to it.",
+        "The stock is already down 58% in 3 months with spot prices falling, so the stop could be hit quickly, though the loss is capped at about 2% of the fund."
+      ],
+      "sources": [
+        {
+          "title": "Why Sandisk Stock Dropped Again Today",
+          "url": "https://fool.com/investing/2026/11/20/why-sandisk-stock-dropped-again-today"
+        },
+        {
+          "title": "SNDK Stock Falls Overnight: NAND Price Forecast Turns Bearish For 2027, According To TrendForce",
+          "url": "https://stocktwits.com/news-articles/markets/equity/sndk-stock-falls-overnight-nand-price-forecast-turns-bearish-for-2027-according-to-trend-force/cNbSJomR9Kh"
+        },
+        {
+          "title": "Why Sandisk Stock Just Dropped Again",
+          "url": "https://www.fool.com/investing/2026/11/25/why-sandisk-stock-just-dropped-again/?.tsrc=rss"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "037",

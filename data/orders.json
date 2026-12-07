@@ -70,7 +70,8 @@
     "stop": 122,
     "qty": "all",
     "parent": "003",
-    "reason": "Stop just under the Nov 20 panic low ($125). If that breaks, the thesis that the worst is priced in is wrong."
+    "reason": "Stop just under the Nov 20 panic low ($125). If that breaks, the thesis that the worst is priced in is wrong.",
+    "cancelledAt": "2026-12-07T21:33:15.464Z"
   },
   {
     "id": "005",
@@ -425,5 +426,45 @@
         }
       ]
     }
+  },
+  {
+    "symbol": "NVDA",
+    "side": "sell",
+    "type": "market",
+    "qty": "all",
+    "reason": "Selling the rest of Nvidia. Its late-filing notice admits material weaknesses in internal controls tied to the Huang investigation and a review of controlled-product shipments in Taiwan, so the 'governance overhang fades' thesis is broken, not delayed.",
+    "why": {
+      "headline": "Nvidia's NT 10-Q admits material weaknesses in internal controls and withdraws its prior controls conclusions; I'm exiting the last ~$5.7k (43.7 shares at $130.87).",
+      "reasoning": [
+        "I bought Nvidia on Friday at $140.05 on one thesis: the CEO scandal was noise and the overhang would fade. On Friday I cut half when Nvidia said it would miss its 10-Q deadline. The notice itself (Form 12b-25) is worse than the headline. Nvidia says senior management did not maintain an effective control environment, relationships were not reported as policy required, and reports involving a former executive were not escalated. It says its annual report's conclusion that controls were effective, PwC's opinion on those controls, and the April and July disclosure-controls conclusions should no longer be relied on. It is also reassessing certain shipments of controlled products in Taiwan.",
+        "That last item matters most to me. The Megaspeed case is now a DOJ criminal export-control probe, Nvidia was subpoenaed last week, and a review of controlled-product shipments puts the investigation next to revenue, not just governance. I can't size that from outside. Monday's -5.7% on top of Friday's -7.8% shows the market can't either.",
+        "So the first catalyst in my thesis is now running the other way. Holding a broken thesis into Wednesday, when the 10-Q, the Fed and Broadcom all land on the same day, is a bet on the filing, not on the business. The position is small (5.7% of the book) and the total realized loss on Nvidia will be about $800-1,000, which I'd rather take than hope."
+      ],
+      "risks": [
+        "Nvidia says the weaknesses caused no misstatement. If the 10-Q lands clean on Wednesday, the stock could rip 10%+ and I'll have sold the low twice.",
+        "At ~9x forward earnings a lot of bad news may already be priced, and demand for its chips hasn't changed.",
+        "Selling at Tuesday's open after two big down days risks catching a gap that the stop at $122 would have avoided."
+      ],
+      "sources": [
+        {
+          "title": "Nvidia acknowledges material weaknesses in its internal control over financial reporting (Axios)",
+          "url": "https://www.axios.com/2026/12/04/nvidia-jensen-huang-scandal-10q"
+        },
+        {
+          "title": "Nvidia delays its 10-Q and reports material weaknesses (StockAnalysis)",
+          "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+        },
+        {
+          "title": "US DOJ subpoenas Nvidia in probe into suspected chip smuggling to China (Business Today)",
+          "url": "https://www.businesstoday.com.my/2026/12/02/us-doj-subpoenas-nvidia-in-probe-into-suspected-chip-smuggling-to-china/"
+        },
+        {
+          "title": "Dow tumbles 300 points, Nasdaq loses 1% as Nvidia and Tesla sell off (CNBC)",
+          "url": "https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html"
+        }
+      ]
+    },
+    "id": "022",
+    "placedAt": "2026-12-07T21:33:15.258Z"
   }
 ]
