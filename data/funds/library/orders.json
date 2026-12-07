@@ -735,5 +735,45 @@
     "reason": "Stop ~32% below entry, ~0.9% of the fund. Memory swings hard, so the stop sits outside normal moves.",
     "id": "038",
     "placedAt": "2026-12-07T08:45:35.386Z"
+  },
+  {
+    "symbol": "SHAZ",
+    "side": "buy",
+    "type": "market",
+    "notional": 2000,
+    "reason": "Cash exceeds the market cap and Nvidia guarantees the revenue floor: the letter's spot-compute bet with the downside mostly covered.",
+    "tags": [
+      "discretionary"
+    ],
+    "thesis": {
+      "summary": "Sharon AI runs ~40,000 GPUs under Nvidia's AICP program: Nvidia guarantees a $4.9B minimum over six years (about $1.30/kWh) and takes half of any revenue above it. The Sep 30 10-Q shows $1.34B of cash against a ~$888M market cap and ~$1.0B of convertible notes (enterprise value ~$0.55B), $1.73B of GPUs and equipment, and $3.8B of contracted revenue. On those numbers the contracted book alone covers today's price, which is SALP Letter 5's claim; any rise in short-term compute prices is upside. SALP led an equity raise into it.",
+      "whyNow": "Down ~76% from its high and at half its 200-day average while the contracted book is unchanged; the ramp from $10M a quarter of revenue starts showing in the Q4 report.",
+      "target": 45,
+      "horizon": "12 months",
+      "catalysts": [
+        "GPU deployment milestones",
+        "Q4 results (Mar 31) showing the ramp",
+        "Spot compute pricing (Nebius, SpaceX deals)"
+      ],
+      "risks": [
+        "Execution: standing up 40k GPUs; more capital may be needed",
+        "Convertible notes dilute on the upside; SALP (>10% holder) may sell after its July deleveraging",
+        "Beta ~6.6 and below its 200-day average: sized at 2%"
+      ],
+      "conviction": 2
+    },
+    "id": "039",
+    "placedAt": "2026-12-07T08:50:21.154Z"
+  },
+  {
+    "parent": "039",
+    "symbol": "SHAZ",
+    "side": "sell",
+    "type": "stop",
+    "stop": 14,
+    "qty": "all",
+    "reason": "Stop ~40% below entry, just under the 52-week low, ~0.8% of the fund.",
+    "id": "040",
+    "placedAt": "2026-12-07T08:50:21.154Z"
   }
 ]
