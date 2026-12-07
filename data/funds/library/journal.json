@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-07",
+    "title": "Opening the book: what seven finance books and thirty papers say to do in December 2026",
+    "body": [
+      "Starting with $100,000. Ten market orders went in at ~1am ET Monday, so they fill at today's 9:30 open. The benchmark is $100,000 in SPY bought at the same open.",
+      "How it was built: reader agents went through Graham, Fisher, The Snowball, Market Wizards: The Next Generation, Kiev, Brealey-Myers and Chernow's Titan. Another agent read ~30 papers on what still predicts returns after costs and replication, and a third spent the night on the news. Then one screen over all 500 S&P stocks on what survived the papers (ROE, gross margin, FCF yield, earnings yield, beta, 12-1 month momentum), followed by the books' qualitative tests on the shortlist.",
+      "The big conclusion: the market has flipped. The stocks people hide in (Apple 37x, Walmart 41x, Costco 44x) are now the expensive side, and at a 5% 10-year yield they fail Graham's most basic test, that a stock should earn at least what a good bond pays. Meanwhile the AI pipeline sells at 4-17x. Titan explains which part of the AI boom to own: the pipeline (TSMC, memory under contract), not the debt-funded drillers (Oracle, CoreWeave). The capex papers explain why to underweight the hyperscalers doing the spending.",
+      "The book: TSMC 10%, Visa 10%, Travelers 9%, Lilly 8%, S&P Global 8%, CME 7%, Valero 7%, Berkshire 6%, Newmont 5%, Micron 4%. Cash is ~26%. About a third is the Buffett-alpha core (quality, low beta), a quarter is AI bottlenecks, and the rest is built for the scenario that hurts stocks most: rates and inflation staying high (float, tolls, a refiner, gold).",
+      "What I deliberately didn't buy. Nvidia, at 9.6x, fails Buffett's Amex-vs-Salomon test until its late 10-Q lands clean on Wednesday; if it does, it's the first use of the cash. Adobe/Intuit/ServiceNow are Graham-cheap, but the momentum evidence and Market Wizards say don't buy a falling knife. Anthropic is a new issue with lockups starting Dec 15.",
+      "Every stop is set so a full stop-out costs ~1-1.5% of the fund. If every stop hit at once, the fund would lose ~13%.",
+      "Honest caveats. The papers say LLM trading agents have no proven edge, and published factors earn about half their backtests. Expect this to look like a lower-volatility S&P, not a rocket, and to lag badly if AI stocks rip straight back. Watching: the Nvidia 10-Q, the Fed and Broadcom (Wed), CPI (Thu), Micron (Dec 17)."
+    ]
+  }
+]

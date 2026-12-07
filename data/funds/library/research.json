@@ -1,0 +1,546 @@
+{
+  "intro": "Built Dec 7, 2026 before the open. A team of Claude agents read seven finance books from the owner's shelf, about 30 academic papers, and a day of market news. Each insight below names its sources; each pick names its insights. Books are paraphrased, never reproduced.",
+  "books": [
+    {
+      "id": "graham",
+      "title": "The Intelligent Investor",
+      "author": "Benjamin Graham (with Jason Zweig's commentary)",
+      "takeaway": "Price is the whole game. A great company bought at the wrong price is a bad investment.",
+      "ideas": [
+        "Margin of safety: pay well under a conservative value. Mr. Market's mood is something to use, not to follow.",
+        "Defensive gates: P/E no more than ~15x average earnings, P/E × P/B no more than 22.5, and an earnings yield at least as high as good bonds.",
+        "Always hold 25-75% in stocks and keep the rest in bonds or cash. Spread the stock part over 10-30 names.",
+        "Avoid new issues: they're sold when the seller chooses the price. Judge cyclicals on normalized earnings, not peak earnings."
+      ],
+      "shaped": "With the 10-year yield at 5%, the bond test now has teeth. It rules out Apple (37x), Walmart (41x) and Costco (44x) and favors 7-15x businesses. It's why the fund holds ~26% cash, why it passes on the Anthropic IPO, and why memory is sized small: Micron's 4x is a peak-cycle multiple."
+    },
+    {
+      "id": "fisher",
+      "title": "Common Stocks and Uncommon Profits",
+      "author": "Philip Fisher",
+      "takeaway": "Own a few outstanding businesses, and sell only for real reasons.",
+      "ideas": [
+        "The 15 points: a long sales runway, rising margins from real cost advantages, depth of management, and above all candor and integrity.",
+        "Scuttlebutt: learn the business from customers, competitors and suppliers, not from the stock price.",
+        "Sell only on a factual mistake, a business that no longer passes the points, or a clearly better use of the money. Never sell because of a bear-market scare."
+      ],
+      "shaped": "Point 15 (integrity) is a hard gate, so Nvidia waits until its late 10-Q is filed clean. The question of how a build is funded (cash, debt or dilution) splits TSMC, which is paid in cash for capacity, from Oracle and CoreWeave, which borrow to build it."
+    },
+    {
+      "id": "snowball",
+      "title": "The Snowball",
+      "author": "Alice Schroeder",
+      "takeaway": "Buffett's edge was buying franchises when a scandal or panic hit the stock but not the customer, and doing nothing the rest of the time.",
+      "ideas": [
+        "The path from cigar butts to quality: Amex 1964, See's 1972 (~11x for uncapped pricing power), Coke 1988.",
+        "The Amex test: the fraud was at the edge, customers didn't care, and the price was cushioned, so buy. The Salomon test: the problem was at the top, the firm was confidence-funded, and a run followed, so don't.",
+        "In manias he stepped aside (1969, 1999) and never shorted. Insurance float was the engine."
+      ],
+      "shaped": "The Amex/Salomon checklist is what keeps Nvidia off the opening book despite 9.6x earnings. Float is a cheap engine and is worth more at 5% rates, so the fund owns Travelers and Berkshire. See's-style pricing power in an inflationary year is why it owns Visa."
+    },
+    {
+      "id": "wizards",
+      "title": "Market Wizards: The Next Generation",
+      "author": "Jack Schwager & Mark Coyle (2026)",
+      "takeaway": "The market's regime decides when you act. Risk per trade decides whether you survive.",
+      "ideas": [
+        "Regime filter: one trader takes breakout longs only when the index's 10- and 20-day averages are rising; ignoring that in 2022 cost him $60M.",
+        "Risk 0.5-2% of the account per idea, with hard stops placed in advance. Mental stops and adding to losers caused nearly every blow-up in the book.",
+        "Buying cheap stocks early in a bear market cost one trader 40% in 2022. Wait for a reclaim of the 200-day average plus a catalyst."
+      ],
+      "shaped": "Every position's stop is set so a full stop-out costs about 1.2-1.5% of the fund. Beaten-down software (Adobe, Intuit, ServiceNow) is passed over despite single-digit P/Es, because it's still below its 200-day average with negative 12-month momentum."
+    },
+    {
+      "id": "kiev",
+      "title": "Trading to Win",
+      "author": "Ari Kiev",
+      "takeaway": "Judge the process, not the last result. Decide your exits before you enter.",
+      "ideas": [
+        "Before every trade, write down how much you'll risk, where the exit is, and when you stop after a loss.",
+        "Cut losers, never average down, and trade smaller while losing.",
+        "Beware of overtrading to feel productive."
+      ],
+      "shaped": "Every bet below has a written thesis, target and stop set before the first fill. The fund is built once and rebalanced quarterly, not traded on news."
+    },
+    {
+      "id": "brealey",
+      "title": "Principles of Corporate Finance",
+      "author": "Brealey, Myers & Allen",
+      "takeaway": "A P/E is a promise about future growth. Do the arithmetic before you believe it.",
+      "ideas": [
+        "Price = earnings / r + present value of growth opportunities (PVGO). At a 9.5% cost of equity, PVGO is ~30% of a 15x stock's price but ~74% of a 40x stock's.",
+        "Reverse DCF: 15x implies ~3-5% perpetual growth, which is plausible. 40x implies ~8% forever, which almost nothing achieves.",
+        "Moving the risk-free rate from 4.0% to 4.9% and the equity premium from 4.5% to 5.0% cuts a long-duration growth stock ~26% vs ~19% for a value stock.",
+        "Markets are mostly efficient. Known anomalies are small, and arbitrage can be early for a long time."
+      ],
+      "shaped": "It gave the math behind avoiding 35-45x 'safe' stocks at a 5% 10-year yield, and behind preferring short-duration cash generators (Travelers, Valero, CME) while rates are rising."
+    },
+    {
+      "id": "titan",
+      "title": "Titan",
+      "author": "Ron Chernow",
+      "takeaway": "In a boom, the drillers go broke and whoever owns the bottleneck gets rich.",
+      "ideas": [
+        "Crude fell from $12 to under $1 a barrel as drillers kept drilling. By 1870, refining capacity was 3x crude supply and ~90% of refiners lost money.",
+        "Standard Oil won through scale, cost and control of the chokepoints (tank cars, pipelines), and paid a $60 dividend on $100 par in the 1878 glut.",
+        "Debt keeps overbuilt capacity running and prolongs a glut. In panics Standard hoarded cash and bought distressed rivals.",
+        "The 1911 breakup made Rockefeller richer. The real threats were bypass and competition, not regulators."
+      ],
+      "shaped": "The AI build-out is today's oil boom. The fund owns the pipeline (TSMC; memory under take-or-pay contracts) and avoids the debt-funded drillers (CoreWeave, Oracle). Literally, it also owns a scale refiner (Valero). It keeps dry powder for the panic."
+    }
+  ],
+  "papers": [
+    {
+      "id": "fkp",
+      "short": "Buffett's Alpha",
+      "cite": "Frazzini, Kabiller & Pedersen (2018), Buffett's Alpha",
+      "url": "https://www.nber.org/system/files/working_papers/w19681/w19681.pdf",
+      "finding": "Berkshire's Sharpe ratio of 0.76 (market 0.39) is explained by cheap, safe, high-quality, low-beta stocks plus ~1.6x leverage from float. Even Buffett lagged the market by 76 points in 1998-2000.",
+      "implication": "Build the core from that recipe, without the leverage, and expect to lag in melt-ups."
+    },
+    {
+      "id": "qmj",
+      "short": "Quality Minus Junk",
+      "cite": "Asness, Frazzini & Pedersen (2019), Quality Minus Junk",
+      "url": "https://link.springer.com/article/10.1007/s11142-018-9470-2",
+      "finding": "Profitable, safe, growing, well-run firms earn 64-105 bp/month of alpha and hold up in crises.",
+      "implication": "Screened all 500 S&P stocks on ROE, gross margin and FCF yield."
+    },
+    {
+      "id": "novymarx",
+      "short": "Gross profitability",
+      "cite": "Novy-Marx (2013), The Other Side of Value",
+      "url": "https://www.nber.org/system/files/working_papers/w15940/w15940.pdf",
+      "finding": "Gross profits/assets predicts returns about as well as book-to-market (0.55%/mo FF3 alpha).",
+      "implication": "Gross margin is in the screen. Visa (98%) and CME (~100%) top it."
+    },
+    {
+      "id": "bab",
+      "short": "Betting Against Beta",
+      "cite": "Frazzini & Pedersen (2014), Betting Against Beta",
+      "url": "https://www.nber.org/system/files/working_papers/w16601/w16601.pdf",
+      "finding": "Low-beta stocks earn more per unit of risk than high-beta stocks.",
+      "implication": "Beta is part of the score, and high-beta chips are capped at 14% of the fund."
+    },
+    {
+      "id": "jt",
+      "short": "Momentum",
+      "cite": "Jegadeesh & Titman (1993), Returns to Buying Winners and Selling Losers",
+      "url": "https://www.bauer.uh.edu/rsusmel/phd/jegadeesh-titman93.pdf",
+      "finding": "Past 3-12 month winners keep winning. Still ~0.8%/mo in replications.",
+      "implication": "Don't buy 12-month losers just because they look cheap."
+    },
+    {
+      "id": "dm",
+      "short": "Momentum crashes",
+      "cite": "Daniel & Moskowitz (2016), Momentum Crashes",
+      "url": "https://www.nber.org/system/files/working_papers/w20439/w20439.pdf",
+      "finding": "Momentum crashes in panic rebounds. Cutting exposure when volatility is high roughly doubles its Sharpe.",
+      "implication": "VIX is ~22 and semis are down 34% off the highs, so size by volatility and keep cash."
+    },
+    {
+      "id": "twx",
+      "short": "Capex and returns",
+      "cite": "Titman, Wei & Xie (2004), Capital Investments and Stock Returns",
+      "url": "https://www.nber.org/system/files/working_papers/w9951/w9951.pdf",
+      "finding": "Firms that sharply raise capex underperform afterwards, most of all when they're cash-rich and low-debt.",
+      "implication": "That describes the hyperscalers spending ~$730B this year exactly. Own who they pay, not them."
+    },
+    {
+      "id": "cgs",
+      "short": "Asset growth",
+      "cite": "Cooper, Gulen & Schill (2008), Asset Growth and the Cross-Section of Stock Returns",
+      "url": "https://www.jstor.org/stable/25094468",
+      "finding": "The fastest-growing firms by assets underperform the slowest by ~8%/yr value-weighted (~5.5%/yr in later replications).",
+      "implication": "Same direction as Titman-Wei-Xie: penalize empire-building."
+    },
+    {
+      "id": "gsy",
+      "short": "Bubbles for Fama",
+      "cite": "Greenwood, Shleifer & You (2019), Bubbles for Fama",
+      "url": "https://www.nber.org/system/files/working_papers/w23191/w23191.pdf",
+      "finding": "After a 100% two-year sector run-up, average returns are ~0 but crash odds jump to 53% (80% after 150%). Warning signs: issuance, acceleration, rising volatility, young firms leading.",
+      "implication": "Memory ran up 150-400% then fell 40-68%: small size only. A record IPO wave (Anthropic, SpaceX) is an issuance flag."
+    },
+    {
+      "id": "ritter",
+      "short": "IPO returns",
+      "cite": "Ritter, Long-run returns on IPOs (updated Dec 2026)",
+      "url": "https://site.warrington.ufl.edu/ritter/files/IPOs-long-run-returns-on-IPOs.pdf",
+      "finding": "IPOs lag the market by 20.5% over 3 years on average. IPOs priced above 40x sales lag by 58.5%. Big-revenue IPOs are roughly flat.",
+      "implication": "Anthropic (~27x run-rate, lockups from Dec 15) is a wait."
+    },
+    {
+      "id": "mp",
+      "short": "Anomaly decay",
+      "cite": "McLean & Pontiff (2016), Does Academic Research Destroy Stock Return Predictability?",
+      "url": "https://gwern.net/doc/economics/2016-mclean.pdf",
+      "finding": "Anomaly returns are 58% lower after publication.",
+      "implication": "Expect any edge here to be about half of what it looks like on paper."
+    },
+    {
+      "id": "hxz",
+      "short": "Replicating anomalies",
+      "cite": "Hou, Xue & Zhang (2020), Replicating Anomalies",
+      "url": "https://www.nber.org/system/files/working_papers/w23394/w23394.pdf",
+      "finding": "64% of 447 anomalies fail to replicate. Post-earnings drift in large caps is basically gone.",
+      "implication": "No earnings-drift trades. Stick to the factor families that survived: quality, momentum, investment, low risk."
+    },
+    {
+      "id": "llm",
+      "short": "LLMs and stock picking",
+      "cite": "Lopez-Lira & Tang, Can ChatGPT Forecast Stock Price Movements?; Li et al. (2026), FINSABER",
+      "url": "https://arxiv.org/abs/2304.07619",
+      "finding": "The GPT news signal's Sharpe fell from 6.5 to 1.2 in under three years and is unprofitable at 20 bp costs. Long-run tests find LLM trading agents have no significant alpha and lose to buy-and-hold because they overtrade.",
+      "implication": "The fund is an AI, so its edge has to come from slow, evidence-based allocation, not from reacting to news. Low turnover is a rule."
+    },
+    {
+      "id": "inflation",
+      "short": "Inflation regimes",
+      "cite": "Neville, Draaisma, Funnell, Harvey & Van Hemert (2021), The Best Strategies for Inflationary Times",
+      "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P154_The_best_strategies.pdf",
+      "finding": "US stocks lost ~7%/yr real in inflation regimes. Commodities gained ~14% real; momentum and quality held up best among equity factors.",
+      "implication": "With CPI ~3.7% and core PCE 3.3%, hold some real-asset exposure (gold miner, refiner) and keep the quality/momentum tilt."
+    },
+    {
+      "id": "cpm",
+      "short": "Insider buying",
+      "cite": "Cohen, Malloy & Pomorski (2012), Decoding Inside Information",
+      "url": "https://www.nber.org/system/files/working_papers/w16454/w16454.pdf",
+      "finding": "Opportunistic (non-routine) insider purchases earn ~82 bp/mo. Routine trades carry no signal.",
+      "implication": "Not used for the opening book (none of the ten picks has a qualifying cluster buy). Kept as a tiebreaker for later additions."
+    },
+    {
+      "id": "best",
+      "short": "Best ideas",
+      "cite": "Cohen, Polk & Silli (2010), Best Ideas",
+      "url": "https://eprints.lse.ac.uk/24471/1/Best%20ideas(published).pdf",
+      "finding": "Managers' highest-conviction positions outperform. Their diluted 'rest of the portfolio' doesn't.",
+      "implication": "Ten names, not fifty. The top conviction names get ~10%, smaller bets 4-6%."
+    }
+  ],
+  "world": [
+    {
+      "id": "w-fed",
+      "title": "A Fed hiking into a stalling job market",
+      "body": "A hike to 4.00-4.25% is ~95% priced for Wed Dec 9, with ~81bp of hikes priced by June. Yet November payrolls were -6k (with -78k of revisions) and wage growth is the slowest since the pandemic. Core PCE is 3.3%, the 10-year is ~5%, and the dollar is at a 21-month high.",
+      "sources": [
+        {
+          "title": "Fortune: the Fed's rate-hike dilemma",
+          "url": "https://fortune.com/2026/12/06/fed-rate-hike-economy-recession-inflation-ai-capex-boom-fomc-meeting"
+        },
+        {
+          "title": "Indeed Hiring Lab: November jobs",
+          "url": "https://hiringlab.indeed.com/2026/12/04/november-2026-jobs-report/"
+        }
+      ]
+    },
+    {
+      "id": "w-flip",
+      "title": "Safety got expensive, AI got cheap",
+      "body": "Since the Oct 6 peak, staples are +12.7% and semis -34%. Apple trades at 37x forward and Walmart at 41x, while Nvidia is at 9.6x and TSMC 17x. Fund managers cut tech by the most since 2006. The S&P overall is 17.5x forward vs a 19.1x 10-year average, with 2027 EPS seen +16.5%.",
+      "sources": [
+        {
+          "title": "FactSet Earnings Insight, Dec 4",
+          "url": "https://www.factset.com/earningsinsight"
+        },
+        {
+          "title": "BofA fund manager survey, Nov",
+          "url": "https://hedgeco.net/news/11/2026/fund-managers-cut-their-tech-overweight-by-the-most-since-2006-in-bofas-november-survey-as-cash-fell-to-3-6.html"
+        }
+      ]
+    },
+    {
+      "id": "w-ai",
+      "title": "AI demand is shifting, not cracking",
+      "body": "OpenAI stalled at ~$50B annualized (about 20% below its target), while Anthropic's run-rate went from $47B in May to $81B in October. Nvidia guided $130B for next quarter. Hyperscalers are spending ~$730B in 2026, and the street expects ~$935B in 2027. The stress is in the borrowers: Oracle CDS hit a record ~385bp and CoreWeave carries $66B of debt.",
+      "sources": [
+        {
+          "title": "CNBC: OpenAI revenue vs target",
+          "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+        },
+        {
+          "title": "Nvidia Q3 FY27 results",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+        },
+        {
+          "title": "Oracle CDS record",
+          "url": "https://cryptobriefing.com/oracle-credit-default-swaps-record-high/"
+        }
+      ]
+    },
+    {
+      "id": "w-nvda",
+      "title": "Nvidia's scandal is a governance problem with a date on it",
+      "body": "Material weaknesses in internal controls, a 10-Q that has to be filed by Wed Dec 9, and the CEO admitting to the Senate that he didn't disclose a relationship to the board. On Sunday the Attorney General said DOJ has no evidence of crimes.",
+      "sources": [
+        {
+          "title": "Washington Post, Dec 6",
+          "url": "https://www.washingtonpost.com/politics/2026/12/06/doj-has-no-evidence-that-nvidia-or-jensen-huang-broke-law-blanche-says/"
+        }
+      ]
+    },
+    {
+      "id": "w-war",
+      "title": "War, oil and inflation",
+      "body": "The US-Iran war (since Feb 28) keeps Brent at ~$93, up ~50% YTD. Energy leads 2027 earnings upgrades. Gold is ~$3,800, and a record share of fund managers call it undervalued.",
+      "sources": [
+        {
+          "title": "Oil vs Hormuz attacks and glut fears",
+          "url": "https://political.org/2026/12/03/oil-edges-higher-after-sharp-drop-as-hormuz-tanker-attacks-collide-with-supply-glut-fears/"
+        }
+      ]
+    },
+    {
+      "id": "w-cat",
+      "title": "Four catalysts in 48 hours",
+      "body": "Wed Dec 9: Nvidia's 10-Q deadline, the Fed decision with Warsh's press conference, and Broadcom and Adobe earnings. Thu Dec 10: November CPI. Fri Dec 11: government funding deadline. Then the first Anthropic lockup expiry on Dec 15 and Micron earnings on Dec 17.",
+      "sources": [
+        {
+          "title": "Earnings calendar, week of Dec 7",
+          "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "id": "1",
+      "title": "The Buffett recipe is quality + low beta + a fair price, and it can be copied",
+      "body": "Schroeder shows Buffett moving from cigar butts to franchises. Fisher says why franchises compound. Frazzini-Kabiller-Pedersen show the whole record is explained by quality and low beta, and QMJ and gross profitability are among the few factors that survive replication. So the core of the fund is a screen of all 500 S&P stocks on ROE, gross margin, FCF yield, earnings yield, beta and momentum.",
+      "from": [
+        "snowball",
+        "fisher",
+        "fkp",
+        "qmj",
+        "novymarx",
+        "bab"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Safety is now the expensive side of the market",
+      "body": "Graham demands an earnings yield at least as high as good bonds, and the 10-year pays 5%. Apple's yield at 37x is 2.7% and Walmart's at 41x is 2.4%. Brealey-Myers's reverse DCF says those prices need ~8% growth forever. Investors crowded into 'safe' stocks while chips fell 34%. Prefer quality that's still cheap: Travelers at 13x, Valero at 7x, TSMC at 15-17x.",
+      "from": [
+        "graham",
+        "brealey",
+        "w-flip"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Get paid the capex, don't spend it",
+      "body": "In Rockefeller's boom the drillers went broke and the pipeline won. The papers agree: firms that ramp capex, especially cash-rich ones, underperform afterwards. Fisher's funding question splits the AI build in two. TSMC is paid in cash for scarce capacity, and memory makers sell under take-or-pay contracts. Oracle and CoreWeave borrow to build. Own the first group, avoid the second, and underweight the hyperscalers doing the spending.",
+      "from": [
+        "titan",
+        "twx",
+        "cgs",
+        "fisher",
+        "w-ai"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "At 5% rates, float and tolls are worth more",
+      "body": "Berkshire was built on insurance float, money held at no cost that now earns ~5% in T-bills. Corporate finance says short-duration cash flows lose least when rates rise. So the fund owns an insurer with a 13x P/E and ~19% FCF yield (Travelers), Berkshire's T-bill pile, and toll collectors that earn more when volatility and debt issuance rise (CME, S&P Global).",
+      "from": [
+        "snowball",
+        "brealey",
+        "w-fed"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Inflation favors pricing power and real assets, and stocks don't hedge it",
+      "body": "Zweig's notes and Neville et al. agree that stocks have lost money in real terms during high-inflation regimes. See's Candies shows what does work: raising prices without losing customers. Visa takes a cut of nominal spending, so 3-4% inflation is a raise for it. A refiner and a gold miner add real-asset exposure while a war keeps oil and gold bid.",
+      "from": [
+        "graham",
+        "snowball",
+        "inflation",
+        "w-war"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Don't catch falling knives. Respect the tape.",
+      "body": "Market Wizards' traders lost the most by buying cheap stocks early in bear markets. The momentum literature says 12-month losers keep losing and momentum crashes in panics. So beaten-down software at 8-12x (Adobe, Intuit, ServiceNow) waits until it reclaims its 200-day average, and the fund's below-trend names (TSMC, Micron) carry hard stops.",
+      "from": [
+        "wizards",
+        "jt",
+        "dm"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "The scandal test: Amex or Salomon?",
+      "body": "Buffett bought Amex when a fraud at the edge left customers unbothered, and nearly lost Salomon when the rot was at the top. Nvidia's problem is at the top (undisclosed relationships, control weaknesses), which fails Fisher's integrity point, but demand is intact and the price (9.6x) is cushioned. Verdict: not until the 10-Q is filed without a restatement. If it is, Nvidia is the first use of the cash.",
+      "from": [
+        "snowball",
+        "fisher",
+        "w-nvda"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Be wary of new issues and late-stage run-ups",
+      "body": "Graham warns against IPOs, Ritter's data shows richly priced IPOs badly lag, and record issuance is one of Greenwood-Shleifer-You's crash markers. Anthropic and SpaceX together raised a record ~$200B this year. The fund skips the Anthropic IPO until lockups pass, and keeps memory, a sector up 150-400% before its crash, to a small position.",
+      "from": [
+        "graham",
+        "ritter",
+        "gsy"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "An AI picking stocks has no proven edge, so trade rarely and size by risk",
+      "body": "LLM trading agents overtrade and lose to buy-and-hold, and published edges shrink by about half. Kiev and the Wizards say decide the exit before entering and risk ~1-2% per idea. Every stop here is set so a full stop-out costs ~1.2-1.5% of the fund. The book is rebalanced quarterly, not traded on headlines.",
+      "from": [
+        "llm",
+        "mp",
+        "hxz",
+        "kiev",
+        "wizards",
+        "best"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Keep dry powder through a four-catalyst week",
+      "body": "Rockefeller hoarded cash before 1873 and bought rivals in the panic. Buffett sat on T-bills waiting for one. Graham never goes below 25% in bonds or cash. With the Fed, CPI, Nvidia's 10-Q and Broadcom all landing within 48 hours, ~26% stays in cash, earmarked for Nvidia after a clean 10-Q and for anything that breaks for non-fundamental reasons.",
+      "from": [
+        "titan",
+        "snowball",
+        "graham",
+        "dm",
+        "w-cat"
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "symbol": "TSM",
+      "weight": "10%",
+      "insights": [
+        "3",
+        "2",
+        "6"
+      ],
+      "why": "The pipeline of the AI boom: every leading-edge chip passes through it, customers prepay, and it's paid in cash. 15-17x forward with October sales +60%, 26% below its high. It's below its 200-day average, so it has a hard stop."
+    },
+    {
+      "symbol": "V",
+      "weight": "10%",
+      "insights": [
+        "1",
+        "5"
+      ],
+      "why": "98% gross margin, 64% ROE, beta 0.3. It takes a cut of nominal spending, so inflation is a raise. A See's-style franchise, trending up."
+    },
+    {
+      "symbol": "TRV",
+      "weight": "9%",
+      "insights": [
+        "4",
+        "2",
+        "1"
+      ],
+      "why": "Float at 5% rates: 13x earnings, ~19% FCF yield, beta ~0, and at an all-time high (momentum agrees with value)."
+    },
+    {
+      "symbol": "LLY",
+      "weight": "8%",
+      "insights": [
+        "1",
+        "5"
+      ],
+      "why": "The non-AI growth engine: oral GLP-1 approved and launched in China, ~34%/yr EPS growth forecast, low beta. At 28x it fails Graham's test, but the earnings growth justifies the multiple."
+    },
+    {
+      "symbol": "SPGI",
+      "weight": "8%",
+      "insights": [
+        "4",
+        "3"
+      ],
+      "why": "A toll on the debt wave. Hyperscaler, Oracle and neocloud borrowing all need a rating. 71% gross margin, low beta."
+    },
+    {
+      "symbol": "CME",
+      "weight": "7%",
+      "insights": [
+        "4",
+        "1"
+      ],
+      "why": "~100% gross margin, negative beta. Hiking cycles, war and inflation all raise hedging volume. It wins when everyone else is nervous."
+    },
+    {
+      "symbol": "VLO",
+      "weight": "7%",
+      "insights": [
+        "3",
+        "5",
+        "2"
+      ],
+      "why": "Rockefeller's business: a scale refiner, not a driller. 7x earnings, ~13% FCF yield, negative beta, a real-asset hedge in a war year."
+    },
+    {
+      "symbol": "BRK-B",
+      "weight": "6%",
+      "insights": [
+        "4",
+        "10",
+        "1"
+      ],
+      "why": "The original recipe plus a giant T-bill pile earning 5%. It's a call option on the next panic, with someone else holding the cash."
+    },
+    {
+      "symbol": "NEM",
+      "weight": "5%",
+      "insights": [
+        "5",
+        "6"
+      ],
+      "why": "Commodities are the asset class that held real value in inflation regimes. 12x earnings, 8% FCF yield, above its 200-day average with momentum."
+    },
+    {
+      "symbol": "MU",
+      "weight": "4%",
+      "insights": [
+        "3",
+        "8",
+        "6"
+      ],
+      "why": "A memory bottleneck selling under take-or-pay contracts to 2031, at 4x forward. That's a peak-cycle multiple after a bubble-sized run, though, so it's held small. Earnings Dec 17 will show whether the contracts hold."
+    }
+  ],
+  "passed": [
+    {
+      "symbol": "NVDA",
+      "why": "9.6x forward with demand intact, but the integrity problem is at the top. Waits for a clean 10-Q (due Dec 9). It's the first use of the cash if that happens."
+    },
+    {
+      "symbol": "AAPL / WMT / COST",
+      "why": "37-44x forward with ~10% growth: the expensive side of a crowded flight to safety."
+    },
+    {
+      "symbol": "MSFT / GOOGL / META / AMZN",
+      "why": "Good businesses, but they're the ones spending the $730B. Capex ramps at cash-rich firms are the strongest version of the investment anomaly. Alphabet's free cash flow went negative last quarter."
+    },
+    {
+      "symbol": "ORCL / CRWV",
+      "why": "Debt-funded drillers: OpenAI is ~half of Oracle's backlog, its CDS is at a record, and CoreWeave has $66B of debt."
+    },
+    {
+      "symbol": "ADBE / INTU / NOW",
+      "why": "Graham would buy Adobe at 8x with an 11% FCF yield. The momentum evidence says not yet: still below trend while the AI-disruption story plays out. Revisit after Adobe's Dec 9 earnings."
+    },
+    {
+      "symbol": "AVGO",
+      "why": "Great business, but negative 12-month momentum and a coin-flip ~10% earnings move on Dec 9, the same day as the Fed."
+    },
+    {
+      "symbol": "ANT",
+      "why": "A new issue at ~27x run-rate with lockups expiring Dec 15 to Feb 2. Ritter and Graham say wait."
+    }
+  ]
+}

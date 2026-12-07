@@ -207,3 +207,21 @@ section { margin-top: 40px; }
 .brain li { margin: 4px 0; }
 .brain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 @media (max-width: 760px) { .brain-grid { grid-template-columns: 1fr; } }
+
+/* The Library fund's research trail */
+.library h2 svg, .library h3 svg { vertical-align: -2px; }
+.library h3 { font-size: 14px; margin: 20px 0 8px; }
+.lib-books { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .lib-books { grid-template-columns: 1fr; } }
+.lib-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.lib-card ul { padding-left: 18px; color: var(--muted); margin: 6px 0; }
+.lib-card li { margin: 3px 0; }
+.lib-took { margin: 6px 0 0; }
+.lib-took span { font-weight: 600; }
+.lib-papers { padding-left: 18px; font-size: 14px; }
+.lib-papers li { margin: 8px 0; }
+.lib-insights { padding-left: 20px; font-size: 14px; }
+.lib-insights li { margin: 10px 0; }
+.lib-insights p { margin: 4px 0; color: var(--muted); }
+.lib-from { display: flex; flex-wrap: wrap; gap: 4px; }
+.lib-why { font-size: 13px; min-width: 280px; }

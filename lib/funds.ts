@@ -7,6 +7,9 @@ import argusO from "@/data/funds/argus/orders.json";
 import argusJ from "@/data/funds/argus/journal.json";
 import argusStrategy from "@/data/funds/argus/strategy.json";
 import argusPredictions from "@/data/funds/argus/predictions.json";
+import libraryO from "@/data/funds/library/orders.json";
+import libraryJ from "@/data/funds/library/journal.json";
+import libraryR from "@/data/funds/library/research.json";
 import momentumO from "@/data/funds/momentum/orders.json";
 import momentumJ from "@/data/funds/momentum/journal.json";
 import momentumS from "@/data/funds/momentum/screen.json";
@@ -55,11 +58,22 @@ export type Strategy = {
 };
 /** A forecast Argus made. `outcome` is filled in when it resolves (true = happened). */
 export type Prediction = { id: string; made: string; claim: string; p: number; resolveBy: string; tags?: string[]; outcome?: boolean; resolvedOn?: string; note?: string };
-type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[] };
+/** The Library fund's research trail (data/funds/library/research.json). */
+export type Research = {
+  intro: string;
+  books: { id: string; title: string; author: string; takeaway: string; ideas: string[]; shaped: string }[];
+  papers: { id: string; short: string; cite: string; url: string; finding: string; implication: string }[];
+  world?: { id: string; title: string; body: string; sources: { title: string; url: string }[] }[];
+  insights: { id: string; title: string; body: string; from: string[] }[];
+  picks: { symbol: string; weight: string; insights: string[]; why: string }[];
+  passed: { symbol: string; why: string }[];
+};
+type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research };
 
 const DATA: Record<string, Data> = {
   alpha: { orders: alphaOrders as Order[], journal: alphaJournal as Journal },
   argus: { orders: argusO as Order[], journal: argusJ as Journal, strategy: argusStrategy as Strategy, predictions: argusPredictions as Prediction[] },
+  library: { orders: libraryO as Order[], journal: libraryJ as Journal, research: libraryR as Research },
   momentum: { orders: momentumO as Order[], journal: momentumJ as Journal, screen: momentumS as Screen },
   value: { orders: valueO as Order[], journal: valueJ as Journal, screen: valueS as Screen },
   quality: { orders: qualityO as Order[], journal: qualityJ as Journal, screen: qualityS as Screen },

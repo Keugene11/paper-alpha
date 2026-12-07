@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Clock, ExternalLink, ShieldAlert } from "lucide-react";
 import { labelOf, START_CASH, type Book } from "@/lib/engine";
-import type { FundMeta, Journal, Prediction, Screen, Strategy } from "@/lib/funds";
+import type { FundMeta, Journal, Prediction, Research, Screen, Strategy } from "@/lib/funds";
 import { portfolioSeries } from "@/lib/series";
 import { getSeries } from "@/lib/yahoo";
 import { usd, pct, tone, when } from "@/lib/format";
@@ -10,8 +10,9 @@ import Sparkline from "./Sparkline";
 import Decisions from "./Decisions";
 import Header from "./Header";
 import Brain from "./Brain";
+import Library from "./Library";
 
-export default async function FundView({ fund, book, journal, screen, strategy, predictions }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[] }) {
+export default async function FundView({ fund, book, journal, screen, strategy, predictions, research }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research }) {
   const series = await portfolioSeries("1D", book);
   const alpha = book.ret - book.benchRet;
   const q = (s: string) => `/stock/${encodeURIComponent(s)}?fund=${fund.id}`;
@@ -92,6 +93,8 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
               {!bets.length && <p className="muted">No positions yet. The rules haven&apos;t fired.</p>}
             </div>
           </section>
+
+          {research && <Library research={research} fund={fund.id} />}
 
           {strategy && <Brain strategy={strategy} predictions={predictions ?? []} />}
 

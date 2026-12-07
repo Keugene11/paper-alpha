@@ -1,0 +1,372 @@
+[
+  {
+    "symbol": "TSM",
+    "side": "buy",
+    "type": "market",
+    "notional": 10000,
+    "reason": "Own the pipeline of the AI build-out, not the borrowers.",
+    "thesis": {
+      "summary": "The bottleneck of the AI boom. Every leading-edge accelerator (Nvidia, Broadcom, AMD, Google TPU) goes through TSMC, customers prepay for capacity, and it's paid in cash while others borrow to build. 15-17x forward earnings with October sales +60% y/y, yet 26% below its high after the chip selloff.",
+      "whyNow": "Fund managers cut tech by the most since 2006 and semis are down 34% from the October peak, while TSMC's own numbers keep rising. November sales (~Dec 10) are the first read after the China order halt.",
+      "target": 470,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "November sales ~Dec 10",
+        "Q4 results and 2027 capex/revenue guide mid-January",
+        "Hyperscaler 2027 capex guides late January"
+      ],
+      "risks": [
+        "Taiwan/China geopolitical risk can't be diversified away",
+        "A real AI capex cut in 2027 would hit volumes",
+        "High beta (~2.3) while below the 200-day average: hence the stop"
+      ],
+      "conviction": 4
+    },
+    "id": "001",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "001",
+    "symbol": "TSM",
+    "side": "sell",
+    "type": "stop",
+    "stop": 305,
+    "qty": "all",
+    "reason": "Stop ~15% below entry, so a full stop-out costs ~1.5% of the fund. A break below $305 would mean the market is pricing an actual AI capex cut.",
+    "id": "002",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "V",
+    "side": "buy",
+    "type": "market",
+    "notional": 10000,
+    "reason": "A See's-style pricing-power franchise for an inflationary year.",
+    "thesis": {
+      "summary": "98% gross margin, 64% ROE, beta ~0.3. Visa takes a cut of nominal spending, so 3-4% inflation is a raise for it with no extra capital. It's what the Buffett-alpha paper says compounds: high quality, low beta.",
+      "whyNow": "Near its high while the market hides in 40x staples. At 25x it's cheaper than Walmart or Costco and grows faster.",
+      "target": 500,
+      "horizon": "12 months",
+      "catalysts": [
+        "Holiday spending (Cyber Monday a record $15.6B)",
+        "Fiscal Q1 results late January",
+        "Cross-border travel"
+      ],
+      "risks": [
+        "Interchange regulation under a Democratic Congress",
+        "A consumer recession (payrolls -6k) slows volume",
+        "Stablecoin/real-time payment rails over the long run"
+      ],
+      "conviction": 4
+    },
+    "id": "003",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "003",
+    "symbol": "V",
+    "side": "sell",
+    "type": "stop",
+    "stop": 380,
+    "qty": "all",
+    "reason": "Stop ~12% below entry (~1.2% of the fund). Visa rarely falls that far without a real regulatory or demand problem.",
+    "id": "004",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "TRV",
+    "side": "buy",
+    "type": "market",
+    "notional": 9000,
+    "reason": "Float earns 5% now: Buffett's engine at 13x earnings.",
+    "thesis": {
+      "summary": "A disciplined P&C insurer at ~13x earnings with ~19% FCF yield and a beta near zero. Insurance float is invested mostly in bonds that now yield ~5%, so higher rates flow straight into earnings. It's also at an all-time high, so value and momentum agree.",
+      "whyNow": "A hawkish Fed and a 5% 10-year hurt long-duration growth stocks but raise an insurer's investment income. This is the fund's hedge against the rates scenario.",
+      "target": 460,
+      "horizon": "12 months",
+      "catalysts": [
+        "Q4 results ~late January",
+        "Reinvestment yields on the bond portfolio",
+        "Commercial pricing"
+      ],
+      "risks": [
+        "A large catastrophe year",
+        "Social inflation raising liability claims",
+        "Softening commercial insurance prices"
+      ],
+      "conviction": 4
+    },
+    "id": "005",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "005",
+    "symbol": "TRV",
+    "side": "sell",
+    "type": "stop",
+    "stop": 350,
+    "qty": "all",
+    "reason": "Stop ~14% below entry (~1.3% of the fund): that's a reserve or catastrophe problem, not noise.",
+    "id": "006",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "LLY",
+    "side": "buy",
+    "type": "market",
+    "notional": 8000,
+    "reason": "The biggest non-AI growth story, with a low beta.",
+    "thesis": {
+      "summary": "The leader in GLP-1 obesity drugs: oral orforglipron approved in the US and launched in China Dec 4, positive Phase 3 oral data, retatrutide filing in Q1. ~34%/yr EPS growth forecast and a beta of ~0.3. At 28x it fails Graham's test, but per Brealey-Myers the growth is the kind that earns well above its cost of capital.",
+      "whyNow": "Innovation Day is today. Health care was just upgraded and is leading 2027 EPS growth (+22%). It diversifies the fund away from AI.",
+      "target": 1700,
+      "horizon": "12 months",
+      "catalysts": [
+        "Innovation Day Dec 7",
+        "Oral GLP-1 launch ramp",
+        "Retatrutide filing Q1 2027"
+      ],
+      "risks": [
+        "US drug pricing policy under the new Congress",
+        "Compounders/competition compressing GLP-1 prices (see Novo's decline)",
+        "Priced for success: a stumble hurts at 28x"
+      ],
+      "conviction": 3
+    },
+    "id": "007",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "007",
+    "symbol": "LLY",
+    "side": "sell",
+    "type": "stop",
+    "stop": 1170,
+    "qty": "all",
+    "reason": "Stop ~18% below entry (~1.4% of the fund). That would mean a clinical or pricing setback, which is the thesis breaking.",
+    "id": "008",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "SPGI",
+    "side": "buy",
+    "type": "market",
+    "notional": 8000,
+    "reason": "A toll on every dollar the AI build-out borrows.",
+    "thesis": {
+      "summary": "S&P Global rates the debt the AI boom runs on: hyperscaler bonds, Oracle, neoclouds, data-center ABS. It's a duopoly with 71% gross margins and a low beta. It's paid whether the borrowers win or lose, like Standard's rebates on every barrel shipped.",
+      "whyNow": "Hyperscaler capex is expected to go from ~$730B to ~$935B in 2027, increasingly debt-funded, and record IPOs mean heavy capital-markets activity. The stock is only 8% off its high and trending up.",
+      "target": 560,
+      "horizon": "12 months",
+      "catalysts": [
+        "2027 issuance calendars",
+        "Q4 results February",
+        "Index business growth"
+      ],
+      "risks": [
+        "A credit event freezes issuance for a while",
+        "Rates staying high slows refinancing",
+        "AI/data competition in its information businesses"
+      ],
+      "conviction": 3
+    },
+    "id": "009",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "009",
+    "symbol": "SPGI",
+    "side": "sell",
+    "type": "stop",
+    "stop": 400,
+    "qty": "all",
+    "reason": "Stop ~15% below entry (~1.2% of the fund).",
+    "id": "010",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "CME",
+    "side": "buy",
+    "type": "market",
+    "notional": 7000,
+    "reason": "The toll on fear: a near-100% margin business with negative beta.",
+    "thesis": {
+      "summary": "CME runs the main futures market for rates, oil, equities and gold. Hiking cycles, a war and inflation all mean more hedging, so it earns more when everyone else is nervous. ~100% gross margin, a negative beta over the past year, near its high.",
+      "whyNow": "The Fed, CPI, oil and the AI-credit scare are all live at once. Volume tends to rise exactly when the rest of the fund suffers.",
+      "target": 370,
+      "horizon": "12 months",
+      "catalysts": [
+        "Record rates/energy volumes",
+        "Fed path repricing",
+        "Year-end dividend"
+      ],
+      "risks": [
+        "Volatility collapsing to calm markets",
+        "Competition in Treasury futures",
+        "Fee pressure"
+      ],
+      "conviction": 3
+    },
+    "id": "011",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "011",
+    "symbol": "CME",
+    "side": "sell",
+    "type": "stop",
+    "stop": 272,
+    "qty": "all",
+    "reason": "Stop ~15% below entry (~1% of the fund).",
+    "id": "012",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "VLO",
+    "side": "buy",
+    "type": "market",
+    "notional": 7000,
+    "reason": "Rockefeller's business: be the scale refiner, not the driller.",
+    "thesis": {
+      "summary": "The largest independent US refiner at ~7x earnings, ~13% FCF yield and a negative beta. In Chernow's telling the drillers went broke and the scale refiner got rich. Refiners earn the spread, not the oil price, and a war that disrupts flows widens spreads.",
+      "whyNow": "Energy leads 2027 upward earnings revisions. The stock is above its 200-day average with strong momentum but 22% below its high, a real-asset hedge in a war year.",
+      "target": 420,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "Iran war / Hormuz disruptions",
+        "Winter distillate demand",
+        "Q4 results late January"
+      ],
+      "risks": [
+        "A ceasefire collapses crack spreads",
+        "A 2027 oil surplus (ING) and demand weakness",
+        "Cyclical: 7x is a mid-to-high-cycle multiple"
+      ],
+      "conviction": 3
+    },
+    "id": "013",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "013",
+    "symbol": "VLO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 285,
+    "qty": "all",
+    "reason": "Stop ~20% below entry (~1.4% of the fund). Refiners are volatile, so the stop sits outside normal swings.",
+    "id": "014",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "BRK-B",
+    "side": "buy",
+    "type": "market",
+    "notional": 6000,
+    "reason": "The original recipe, plus a T-bill pile waiting for the next panic.",
+    "thesis": {
+      "summary": "Berkshire is the Buffett's-alpha recipe in one stock: quality businesses, low beta, insurance float. It also holds a huge cash/T-bill pile earning ~5% while it waits for a panic. Owning it means owning that option without holding the cash ourselves.",
+      "whyNow": "Rates are at the highest in two decades (more income on the pile), and markets are wobbling (more chances to deploy it).",
+      "target": 660,
+      "horizon": "12 months",
+      "catalysts": [
+        "Deploying cash into a selloff",
+        "Insurance earnings",
+        "Buybacks below intrinsic value"
+      ],
+      "risks": [
+        "Succession: the post-Buffett era",
+        "Lagging in a speculative melt-up (as in 1999)",
+        "At 25x earnings it isn't Graham-cheap"
+      ],
+      "conviction": 3
+    },
+    "id": "015",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "015",
+    "symbol": "BRK-B",
+    "side": "sell",
+    "type": "stop",
+    "stop": 512,
+    "qty": "all",
+    "reason": "Stop ~12% below entry (~0.7% of the fund).",
+    "id": "016",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "NEM",
+    "side": "buy",
+    "type": "market",
+    "notional": 5000,
+    "reason": "The real-asset hedge the inflation research points to.",
+    "thesis": {
+      "summary": "Neville et al. find commodities were the asset class that kept its real value in inflation regimes, while stocks lost ~7%/yr real. Newmont is the largest gold miner at ~12x earnings with an ~8% FCF yield, above its 200-day average.",
+      "whyNow": "Gold ~$3,800, a war, a central bank hiking into weak jobs (policy-error risk), and a record share of fund managers calling gold undervalued.",
+      "target": 140,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "Fed policy error / pivot",
+        "Geopolitics",
+        "Q4 production and costs"
+      ],
+      "risks": [
+        "A strong dollar (21-month high) and higher real rates weigh on gold",
+        "Mining cost inflation",
+        "Miners amplify gold moves both ways"
+      ],
+      "conviction": 2
+    },
+    "id": "017",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "017",
+    "symbol": "NEM",
+    "side": "sell",
+    "type": "stop",
+    "stop": 86,
+    "qty": "all",
+    "reason": "Stop ~25% below entry (~1.25% of the fund). Miners are volatile.",
+    "id": "018",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "MU",
+    "side": "buy",
+    "type": "market",
+    "notional": 4000,
+    "reason": "A memory bottleneck under contract, sized small because it's a bubble-sized cycle.",
+    "thesis": {
+      "summary": "Memory is an AI bottleneck: 75% of Micron's 2027 HBM is committed under take-or-pay contracts, some running to 2031, at ~4x forward earnings. But it rose 240% before falling 40%, and Graham says to judge cyclicals on normalized earnings, so this is a small option on the contracts holding, not a core position.",
+      "whyNow": "The market prices a 2027-28 memory collapse that the contracts partly prevent. Earnings on Dec 17 are the test.",
+      "target": 1050,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "Earnings Dec 17",
+        "TrendForce 1Q27 contract prices",
+        "New long-term agreements"
+      ],
+      "risks": [
+        "Contract price growth already slowing (+10-15% in Q4 vs +90% in Q1)",
+        "Peak-cycle earnings: 4x could become 15x on falling EPS",
+        "Beta ~3.5"
+      ],
+      "conviction": 2
+    },
+    "id": "019",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "parent": "019",
+    "symbol": "MU",
+    "side": "sell",
+    "type": "stop",
+    "stop": 510,
+    "qty": "all",
+    "reason": "Stop ~30% below entry (~1.2% of the fund). Memory is volatile, so the stop has to sit outside normal swings.",
+    "id": "020",
+    "placedAt": "2026-12-07T05:35:03.587Z"
+  }
+]
