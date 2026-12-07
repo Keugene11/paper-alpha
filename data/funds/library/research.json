@@ -1,5 +1,5 @@
 {
-  "intro": "Built Dec 7, 2026 before the open. A team of Claude agents read seven finance books from the owner's shelf, about 30 academic papers, and a day of market news. Each insight below names its sources; each pick names its insights. Books are paraphrased, never reproduced.",
+  "intro": "Built Dec 7, 2026 before the open. A team of Claude agents read nine finance texts from the owner's shelf and the web, about 30 academic papers, and a night of market news. Each insight below names its sources; each pick names its insights. Books are paraphrased, never reproduced.",
   "books": [
     {
       "id": "graham",
@@ -56,11 +56,12 @@
       "author": "Ari Kiev",
       "takeaway": "Judge the process, not the last result. Decide your exits before you enter.",
       "ideas": [
-        "Before every trade, write down how much you'll risk, where the exit is, and when you stop after a loss.",
-        "Cut losers, never average down, and trade smaller while losing.",
-        "Beware of overtrading to feel productive."
+        "Before entering, write down the risk, the exit and what would prove you wrong. Never risk more than ~5% of capital on one idea.",
+        "Get smaller when losing, never average down, and step away after a run of losing days. Don't go back to a stock that has stopped you out twice.",
+        "Profits cluster in a few trades, and holding winners longer correlates with success. Track what a stock does after you sell it.",
+        "The goal is a lens, not a daily dollar target. Grade the process separately from the result."
       ],
-      "shaped": "Every bet below has a written thesis, target and stop set before the first fill. The fund is built once and rebalanced quarterly, not traded on news."
+      "shaped": "The operating rules: a written card (thesis, falsifier, stop, max loss) for every position; stops only move up; no averaging down; a full quarter's bar on a name stopped out twice; process graded separately from return. Read in full on a second pass (Dec 7) after the first copy was only sampled."
     },
     {
       "id": "brealey",
@@ -87,6 +88,31 @@
         "The 1911 breakup made Rockefeller richer. The real threats were bypass and competition, not regulators."
       ],
       "shaped": "The AI build-out is today's oil boom. The fund owns the pipeline (TSMC; memory under take-or-pay contracts) and avoids the debt-funded drillers (CoreWeave, Oracle). Literally, it also owns a scale refiner (Valero). It keeps dry powder for the panic."
+    },
+    {
+      "id": "sa2024",
+      "title": "Situational Awareness: The Decade Ahead",
+      "author": "Leopold Aschenbrenner (June 2024)",
+      "takeaway": "Count the orders of magnitude. The money will come, and the binding constraint is power.",
+      "ideas": [
+        "Compute and algorithmic gains add ~1 order of magnitude of 'effective compute' a year, pointing to AGI around 2027.",
+        "The trillion-dollar cluster: ~$500B a year of AI investment and ~1 GW clusters by 2026, ~10 GW by 2028.",
+        "Power, not chips, is the hardest bottleneck: gas turbines, grid hookups, permitting."
+      ],
+      "shaped": "Scored against Dec 2026: investment beat his forecast (~$730B vs $500B), 1 GW clusters arrived on time, and AI lab revenue hit ~$100B+ (but at Anthropic, not Google/Microsoft). Power is late, but because of voters, not permitting. The book owned no power at all, so it added Constellation (existing nuclear that can reprice) rather than turbine makers that sold out at fixed prices."
+    },
+    {
+      "id": "salp5",
+      "title": "Situational Awareness LP, Letter 5 (Q3 2026)",
+      "author": "Leopold Aschenbrenner's fund (private letter, paraphrased)",
+      "takeaway": "If AI progress compounds, own assets that pay back their price in cash fast, and distrust moats that AI can erode.",
+      "ideas": [
+        "Argues AI is now accelerating AI research, and that the market prices AI progress far below its own forecast.",
+        "Favors memory makers and short-term compute, which it says trade near the value of contracts already signed. It's skeptical of high-multiple franchises (it names Lilly and most mega-caps) and of software.",
+        "Makes TSMC its exception among semis.",
+        "Its own Q3: down ~65% after a huge first half, when hedges failed in a crowded unwind. It now runs with no shorts and no borrowed leverage."
+      ],
+      "shaped": "The fund added memory (SK Hynix, more Micron) and TSMC, trimmed Lilly and Visa, and kept the letter's own Q3 as the warning: memory is capped at ~9% and every position has a stop. Its long-run 'AI erodes every moat' view can't be tested inside our one-year horizon, so it moved weights but didn't overturn the core."
     }
   ],
   "papers": [
@@ -414,27 +440,50 @@
         "dm",
         "w-cat"
       ]
+    },
+    {
+      "id": "11",
+      "title": "Power is the bottleneck that was called in advance, and the book owned none",
+      "body": "The 2024 essay's best call was that power, not chips, would bind. By 2026 turbines were sold out to ~2030 and grid hookups took years. Titan says the chokepoint owner wins, but only if it can reprice: turbine makers sold forward at fixed prices (Aschenbrenner's fund exited Siemens Energy for exactly that). Existing nuclear plants can reprice. Price momentum is against power after the midterm sell-off, so the position starts small.",
+      "from": [
+        "sa2024",
+        "salp5",
+        "titan",
+        "w-ai"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Cash payback beats story, and even believers blow up on leverage",
+      "body": "SALP Letter 5's cleanest idea is checkable in filings: memory makers at ~3-4x forward earnings with take-or-pay contracts can return their market cap in cash within a few years. The same letter documents a ~65% quarterly loss when crowded, hedged positions unwound together. Market Wizards' traders say the same thing in other words. So: more memory, but capped at ~9% with wide stops, no leverage, no hedging tricks.",
+      "from": [
+        "salp5",
+        "wizards",
+        "kiev",
+        "gsy"
+      ]
     }
   ],
   "picks": [
     {
       "symbol": "TSM",
-      "weight": "10%",
+      "weight": "12%",
       "insights": [
         "3",
         "2",
-        "6"
+        "6",
+        "12"
       ],
-      "why": "The pipeline of the AI boom: every leading-edge chip passes through it, customers prepay, and it's paid in cash. 15-17x forward with October sales +60%, 26% below its high. It's below its 200-day average, so it has a hard stop."
+      "why": "The pipeline of the AI boom: every leading-edge chip passes through it, customers prepay, and it's paid in cash. 15-17x forward with October sales +60%, 26% below its high. It's below its 200-day average, so it has a hard stop. Raised to 12% after both Aschenbrenner documents singled it out as the semis exception."
     },
     {
       "symbol": "V",
-      "weight": "10%",
+      "weight": "8%",
       "insights": [
         "1",
         "5"
       ],
-      "why": "98% gross margin, 64% ROE, beta 0.3. It takes a cut of nominal spending, so inflation is a raise. A See's-style franchise, trending up."
+      "why": "98% gross margin, 64% ROE, beta 0.3. It takes a cut of nominal spending, so inflation is a raise. A See's-style franchise, trending up. Trimmed to 8%: long-run, AI agents could route around card networks (SALP Letter 5)."
     },
     {
       "symbol": "TRV",
@@ -448,12 +497,12 @@
     },
     {
       "symbol": "LLY",
-      "weight": "8%",
+      "weight": "5%",
       "insights": [
         "1",
         "5"
       ],
-      "why": "The non-AI growth engine: oral GLP-1 approved and launched in China, ~34%/yr EPS growth forecast, low beta. At 28x it fails Graham's test, but the earnings growth justifies the multiple."
+      "why": "The non-AI growth engine: oral GLP-1 approved and launched in China, ~34%/yr EPS growth forecast, low beta. At 28x it fails Graham's test, but the earnings growth justifies the multiple. Trimmed to 5% after SALP Letter 5 named it among moats AI erodes; kept as the fund's non-AI diversifier."
     },
     {
       "symbol": "SPGI",
@@ -475,7 +524,7 @@
     },
     {
       "symbol": "VLO",
-      "weight": "7%",
+      "weight": "5%",
       "insights": [
         "3",
         "5",
@@ -485,7 +534,7 @@
     },
     {
       "symbol": "BRK-B",
-      "weight": "6%",
+      "weight": "5%",
       "insights": [
         "4",
         "10",
@@ -504,13 +553,31 @@
     },
     {
       "symbol": "MU",
-      "weight": "4%",
+      "weight": "6%",
       "insights": [
         "3",
-        "8",
-        "6"
+        "12",
+        "8"
       ],
-      "why": "A memory bottleneck selling under take-or-pay contracts to 2031, at 4x forward. That's a peak-cycle multiple after a bubble-sized run, though, so it's held small. Earnings Dec 17 will show whether the contracts hold."
+      "why": "Memory bottleneck under take-or-pay contracts to 2031 at ~4x forward. Raised to 6% after SALP Letter 5's cash-payback case; capped because the same letter shows memory can fall 60% on no news. Earnings Dec 17."
+    },
+    {
+      "symbol": "SKHY",
+      "weight": "3%",
+      "insights": [
+        "12",
+        "3"
+      ],
+      "why": "The HBM leader, now US-listed, at ~3x forward and 33% off its high, with long-term agreements covering more than half of 2027-28 capacity. The memory name the letter actually owns."
+    },
+    {
+      "symbol": "CEG",
+      "weight": "4%",
+      "insights": [
+        "11",
+        "3"
+      ],
+      "why": "The largest US nuclear fleet: always-on power that can't be rebuilt this decade and can be repriced. Down 34% on moratorium politics while it beat and raised guidance."
     }
   ],
   "passed": [
@@ -541,6 +608,18 @@
     {
       "symbol": "ANT",
       "why": "A new issue at ~27x run-rate with lockups expiring Dec 15 to Feb 2. Ritter and Graham say wait."
+    },
+    {
+      "symbol": "GEV / Siemens Energy",
+      "why": "Turbines are the bottleneck, but they're sold out years ahead at fixed prices, so the maker doesn't capture the scarcity. GEV is also 34x."
+    },
+    {
+      "symbol": "VST",
+      "why": "The cheapest generator (13x), but the most Texas-exposed just as an incoming governor promises a data-center moratorium."
+    },
+    {
+      "symbol": "Kioxia / SHAZ / neoclouds",
+      "why": "The letter's favorites. Kioxia trades only over the counter until its US listing. Sharon AI and the neoclouds are the debt- and dilution-funded 'drillers' from insight 3."
     }
   ]
 }

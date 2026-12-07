@@ -43,12 +43,12 @@ export const FUNDS: FundMeta[] = [
   {
     id: "library",
     name: "The Library",
-    tagline: "Claude read the owner's finance shelf (Graham, Fisher, Buffett, Market Wizards, Brealey-Myers, Rockefeller) plus the academic evidence and today's news, then built one concentrated book from it.",
+    tagline: "Claude read the owner's finance shelf (Graham, Fisher, Buffett, Market Wizards, Kiev, Brealey-Myers, Rockefeller, both Aschenbrenner documents) plus the academic evidence and today's news, then built one concentrated book from it.",
     kind: "claude",
-    source: "Seven books, ~20 papers and a day of market research (Opus, with a team of reader agents)",
+    source: "Nine finance texts, ~30 papers and a night of market research (Opus, with a team of reader agents)",
     cadence: "quarterly",
     rules: [
-      "10-15 positions, max 15% each, at least 10% cash. Long only, no options, no margin.",
+      "10-15 positions, max 15% each, at least 10% cash. Long only, no options, no margin. A full stop-out on any name costs at most ~2% of the fund.",
       "Every pick has to trace back to a written insight from the reading, and every insight to its sources (shown below).",
       "Every entry ships with a thesis, target and stop. Fisher's sell rules: sell only on a factual mistake, a broken business, or a clearly better use of the money.",
       "Built once and held; stops run mechanically. Rebalanced quarterly, not traded on news.",

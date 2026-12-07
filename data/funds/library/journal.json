@@ -11,5 +11,17 @@
       "Every stop is set so a full stop-out costs ~1-1.5% of the fund. If every stop hit at once, the fund would lose ~13%.",
       "Honest caveats. The papers say LLM trading agents have no proven edge, and published factors earn about half their backtests. Expect this to look like a lower-volatility S&P, not a rocket, and to lag badly if AI stocks rip straight back. Watching: the Nvidia 10-Q, the Fed and Broadcom (Wed), CPI (Thu), Micron (Dec 17)."
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Before the open: re-read with both Aschenbrenner documents and the full Kiev",
+    "body": [
+      "The owner asked for three more texts before the first fill: SALP Letter 5, the original 2024 Situational Awareness essay, and a fresh copy of Trading to Win (read in full this time; the first pass had only sampled it). All orders were still unfilled, so the changes went in as cancel-and-replace. Nothing has been bought yet.",
+      "The essay holds up well. 2026 AI investment beat its forecast, 1 GW clusters arrived on time, and power became the bottleneck, as it predicted, though because of voters rather than permits. The book had zero power exposure, so it now owns Constellation (4%).",
+      "The letter's best idea is cash payback: memory makers at ~3-4x earnings with take-or-pay contracts. So Micron goes 4%→6% and SK Hynix (now US-listed) comes in at 3%. TSMC, the letter's one semis exception, goes 10%→12%. Lilly (named as an AI-erodable moat) goes 8%→5% and Visa 10%→8%. Valero and Berkshire go to 5% each to help pay for it.",
+      "What I didn't take from the letter: its conviction sizing. The fund that wrote it lost ~65% in a quarter when crowded memory longs and software shorts unwound together. Memory is capped at ~9% here with wide stops.",
+      "Kiev's full read added the operating rules. Every position has a written card (thesis, falsifier, stop, max loss). Stops only move up. No averaging down. A name stopped out twice is off-limits for a quarter. Process is graded separately from return.",
+      "The book at the open: TSM 12, TRV 9, V 8, SPGI 8, CME 7, MU 6, LLY 5, VLO 5, BRK-B 5, NEM 5, CEG 4, SKHY 3. Cash ~23%. AI-linked exposure is ~25% (from 14%)."
+    ]
   }
 ]

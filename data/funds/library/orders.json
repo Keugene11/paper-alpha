@@ -60,7 +60,8 @@
       "conviction": 4
     },
     "id": "003",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.345Z"
   },
   {
     "parent": "003",
@@ -71,7 +72,8 @@
     "qty": "all",
     "reason": "Stop ~12% below entry (~1.2% of the fund). Visa rarely falls that far without a real regulatory or demand problem.",
     "id": "004",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.391Z"
   },
   {
     "symbol": "TRV",
@@ -134,7 +136,8 @@
       "conviction": 3
     },
     "id": "007",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.441Z"
   },
   {
     "parent": "007",
@@ -145,7 +148,8 @@
     "qty": "all",
     "reason": "Stop ~18% below entry (~1.4% of the fund). That would mean a clinical or pricing setback, which is the thesis breaking.",
     "id": "008",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.486Z"
   },
   {
     "symbol": "SPGI",
@@ -245,7 +249,8 @@
       "conviction": 3
     },
     "id": "013",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.530Z"
   },
   {
     "parent": "013",
@@ -256,7 +261,8 @@
     "qty": "all",
     "reason": "Stop ~20% below entry (~1.4% of the fund). Refiners are volatile, so the stop sits outside normal swings.",
     "id": "014",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.574Z"
   },
   {
     "symbol": "BRK-B",
@@ -282,7 +288,8 @@
       "conviction": 3
     },
     "id": "015",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.618Z"
   },
   {
     "parent": "015",
@@ -293,7 +300,8 @@
     "qty": "all",
     "reason": "Stop ~12% below entry (~0.7% of the fund).",
     "id": "016",
-    "placedAt": "2026-12-07T05:35:03.587Z"
+    "placedAt": "2026-12-07T05:35:03.587Z",
+    "cancelledAt": "2026-12-07T05:54:25.662Z"
   },
   {
     "symbol": "NEM",
@@ -368,5 +376,282 @@
     "reason": "Stop ~30% below entry (~1.2% of the fund). Memory is volatile, so the stop has to sit outside normal swings.",
     "id": "020",
     "placedAt": "2026-12-07T05:35:03.587Z"
+  },
+  {
+    "symbol": "V",
+    "side": "buy",
+    "type": "market",
+    "notional": 8000,
+    "reason": "Resized 10%→8% after reading SALP Letter 5 (AI agents could route around card networks long-term). A See's-style pricing-power franchise for an inflationary year.",
+    "thesis": {
+      "summary": "98% gross margin, 64% ROE, beta ~0.3. Visa takes a cut of nominal spending, so 3-4% inflation is a raise for it with no extra capital. It's what the Buffett-alpha paper says compounds: high quality, low beta.",
+      "whyNow": "Near its high while the market hides in 40x staples. At 25x it's cheaper than Walmart or Costco and grows faster.",
+      "target": 500,
+      "horizon": "12 months",
+      "catalysts": [
+        "Holiday spending (Cyber Monday a record $15.6B)",
+        "Fiscal Q1 results late January",
+        "Cross-border travel"
+      ],
+      "risks": [
+        "Interchange regulation under a Democratic Congress",
+        "A consumer recession (payrolls -6k) slows volume",
+        "Stablecoin/real-time payment rails over the long run"
+      ],
+      "conviction": 4
+    },
+    "id": "021",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "parent": "021",
+    "symbol": "V",
+    "side": "sell",
+    "type": "stop",
+    "stop": 380,
+    "qty": "all",
+    "reason": "Stop ~12% below entry (~1.2% of the fund). Visa rarely falls that far without a real regulatory or demand problem.",
+    "id": "022",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "symbol": "LLY",
+    "side": "buy",
+    "type": "market",
+    "notional": 5000,
+    "reason": "Resized 8%→5% after SALP Letter 5 named Lilly among the moats AI erodes; kept as the fund's non-AI diversifier. The biggest non-AI growth story, with a low beta.",
+    "thesis": {
+      "summary": "The leader in GLP-1 obesity drugs: oral orforglipron approved in the US and launched in China Dec 4, positive Phase 3 oral data, retatrutide filing in Q1. ~34%/yr EPS growth forecast and a beta of ~0.3. At 28x it fails Graham's test, but per Brealey-Myers the growth is the kind that earns well above its cost of capital.",
+      "whyNow": "Innovation Day is today. Health care was just upgraded and is leading 2027 EPS growth (+22%). It diversifies the fund away from AI.",
+      "target": 1700,
+      "horizon": "12 months",
+      "catalysts": [
+        "Innovation Day Dec 7",
+        "Oral GLP-1 launch ramp",
+        "Retatrutide filing Q1 2027"
+      ],
+      "risks": [
+        "US drug pricing policy under the new Congress",
+        "Compounders/competition compressing GLP-1 prices (see Novo's decline)",
+        "Priced for success: a stumble hurts at 28x"
+      ],
+      "conviction": 3
+    },
+    "id": "023",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "parent": "023",
+    "symbol": "LLY",
+    "side": "sell",
+    "type": "stop",
+    "stop": 1170,
+    "qty": "all",
+    "reason": "Stop ~18% below entry (~1.4% of the fund). That would mean a clinical or pricing setback, which is the thesis breaking.",
+    "id": "024",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "symbol": "VLO",
+    "side": "buy",
+    "type": "market",
+    "notional": 5000,
+    "reason": "Resized 7%→5% to fund the power position the Situational Awareness essay says we lacked. Rockefeller's business: be the scale refiner, not the driller.",
+    "thesis": {
+      "summary": "The largest independent US refiner at ~7x earnings, ~13% FCF yield and a negative beta. In Chernow's telling the drillers went broke and the scale refiner got rich. Refiners earn the spread, not the oil price, and a war that disrupts flows widens spreads.",
+      "whyNow": "Energy leads 2027 upward earnings revisions. The stock is above its 200-day average with strong momentum but 22% below its high, a real-asset hedge in a war year.",
+      "target": 420,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "Iran war / Hormuz disruptions",
+        "Winter distillate demand",
+        "Q4 results late January"
+      ],
+      "risks": [
+        "A ceasefire collapses crack spreads",
+        "A 2027 oil surplus (ING) and demand weakness",
+        "Cyclical: 7x is a mid-to-high-cycle multiple"
+      ],
+      "conviction": 3
+    },
+    "id": "025",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "parent": "025",
+    "symbol": "VLO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 285,
+    "qty": "all",
+    "reason": "Stop ~20% below entry (~1.4% of the fund). Refiners are volatile, so the stop sits outside normal swings.",
+    "id": "026",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "symbol": "BRK-B",
+    "side": "buy",
+    "type": "market",
+    "notional": 5000,
+    "reason": "Resized 6%→5% to fund power and memory. The original recipe, plus a T-bill pile waiting for the next panic.",
+    "thesis": {
+      "summary": "Berkshire is the Buffett's-alpha recipe in one stock: quality businesses, low beta, insurance float. It also holds a huge cash/T-bill pile earning ~5% while it waits for a panic. Owning it means owning that option without holding the cash ourselves.",
+      "whyNow": "Rates are at the highest in two decades (more income on the pile), and markets are wobbling (more chances to deploy it).",
+      "target": 660,
+      "horizon": "12 months",
+      "catalysts": [
+        "Deploying cash into a selloff",
+        "Insurance earnings",
+        "Buybacks below intrinsic value"
+      ],
+      "risks": [
+        "Succession: the post-Buffett era",
+        "Lagging in a speculative melt-up (as in 1999)",
+        "At 25x earnings it isn't Graham-cheap"
+      ],
+      "conviction": 3
+    },
+    "id": "027",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "parent": "027",
+    "symbol": "BRK-B",
+    "side": "sell",
+    "type": "stop",
+    "stop": 512,
+    "qty": "all",
+    "reason": "Stop ~12% below entry (~0.7% of the fund).",
+    "id": "028",
+    "placedAt": "2026-12-07T05:54:25.747Z"
+  },
+  {
+    "symbol": "TSM",
+    "side": "buy",
+    "type": "market",
+    "notional": 2000,
+    "reason": "Add-on, 10%→12%: the one AI name both Aschenbrenner documents and Titan agree on.",
+    "why": {
+      "headline": "TSMC goes to 12% because it's the only stock both the 2024 essay and the Q3 2026 letter treat as a bottleneck winner, at ~17x forward.",
+      "reasoning": [
+        "The 2024 Situational Awareness essay's trillion-dollar-cluster math runs through leading-edge fabs, and its 2026 predictions for investment (~$500B forecast vs ~$730B actual) and 1 GW clusters arrived on time.",
+        "SALP Letter 5 is bearish on most of semis (high multiples, moats eroded by AI), but makes TSMC its exception: whoever designs the winning chip, TSMC makes it.",
+        "The existing stop at $305 covers the whole position, so a full stop-out now costs ~1.8% of the fund, still inside Kiev's 5% cap."
+      ],
+      "risks": [
+        "Taiwan concentration",
+        "A 2027 capex digestion year",
+        "High beta while below the 200-day average"
+      ],
+      "sources": [
+        {
+          "title": "Situational Awareness (2024)",
+          "url": "https://situational-awareness.ai/"
+        }
+      ]
+    },
+    "id": "029",
+    "placedAt": "2026-12-07T05:54:45.979Z"
+  },
+  {
+    "symbol": "MU",
+    "side": "buy",
+    "type": "market",
+    "notional": 2000,
+    "reason": "Add-on, 4%→6%: the memory cash-payback thesis from SALP Letter 5.",
+    "why": {
+      "headline": "Micron goes to 6%: at ~4x forward earnings with take-or-pay contracts to 2031, it pays back most of its market cap in cash within a few years if the contracts hold.",
+      "reasoning": [
+        "SALP Letter 5's core public conviction is memory. Its rule is to own assets that return their market cap in cash fast, and memory makers trade near 1-2x 2027 earnings on its forecasts.",
+        "The letter also shows the risk: its long memory book fell 55-65% in Q3 with no news. So memory stays at 9% total (MU + SK Hynix), below what the letter would do."
+      ],
+      "risks": [
+        "DRAM contract growth slowing (+10-15% in Q4)",
+        "A negative 1Q27 contract print",
+        "Beta ~3.5"
+      ],
+      "sources": [
+        {
+          "title": "Micron FQ4 2026 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm"
+        }
+      ]
+    },
+    "id": "030",
+    "placedAt": "2026-12-07T05:54:45.979Z"
+  },
+  {
+    "symbol": "SKHY",
+    "side": "buy",
+    "type": "market",
+    "notional": 3000,
+    "reason": "HBM leader at ~3x forward, the memory name SALP Letter 5 actually owns.",
+    "thesis": {
+      "summary": "SK Hynix is the HBM leader (the memory stacked on every AI accelerator), now listed in the US. ~3x forward earnings and 33% off its high, with long-term agreements covering more than half of 2027-28 capacity and management calling a shortage through 2030.",
+      "whyNow": "Memory sold off on fear of a 2027-28 peak that the contracts partly prevent. Micron's Dec 17 earnings are the next read.",
+      "target": 200,
+      "horizon": "6-12 months",
+      "catalysts": [
+        "Micron earnings Dec 17 (read-across)",
+        "1Q27 contract prices",
+        "Hyperscaler 2027 capex guides late January"
+      ],
+      "risks": [
+        "Korea/geopolitical risk",
+        "A memory cycle downturn: 3x peak earnings can become 10x",
+        "New US listing with limited trading history"
+      ],
+      "conviction": 2
+    },
+    "id": "031",
+    "placedAt": "2026-12-07T05:54:45.979Z"
+  },
+  {
+    "parent": "031",
+    "symbol": "SKHY",
+    "side": "sell",
+    "type": "stop",
+    "stop": 93,
+    "qty": "all",
+    "reason": "Stop ~30% below entry (~0.9% of the fund). Memory swings hard, so the stop sits outside normal moves.",
+    "id": "032",
+    "placedAt": "2026-12-07T05:54:45.979Z"
+  },
+  {
+    "symbol": "CEG",
+    "side": "buy",
+    "type": "market",
+    "notional": 4000,
+    "reason": "Power is the bottleneck the 2024 essay got most right, and the book owned none of it.",
+    "thesis": {
+      "summary": "Constellation runs the largest US nuclear fleet: always-on, carbon-free power that can't be built again this decade. Aschenbrenner's 2024 essay said power would be the binding constraint on AI, and that's what happened (turbines sold out to ~2030, grid hookups taking 3-7 years). Owners of existing plants can reprice it. Turbine makers sold their output years ahead at fixed prices.",
+      "whyNow": "It fell 34% from its high on post-midterm data-center moratorium politics even though it beat and raised guidance, so earnings estimates are rising while the price fell.",
+      "target": 320,
+      "horizon": "12 months",
+      "catalysts": [
+        "New hyperscaler power deals",
+        "Q4 results February",
+        "Capacity auction prices"
+      ],
+      "risks": [
+        "Data-center moratoria and local politics (voters rejected ~40 of 41 measures)",
+        "Regulators capping co-location deals",
+        "Below its 200-day average: price momentum is against it, so it's sized small"
+      ],
+      "conviction": 3
+    },
+    "id": "033",
+    "placedAt": "2026-12-07T05:54:45.979Z"
+  },
+  {
+    "parent": "033",
+    "symbol": "CEG",
+    "side": "sell",
+    "type": "stop",
+    "stop": 198,
+    "qty": "all",
+    "reason": "Stop ~20% below entry (~0.8% of the fund). A break there would mean the politics are winning against the economics.",
+    "id": "034",
+    "placedAt": "2026-12-07T05:54:45.979Z"
   }
 ]
