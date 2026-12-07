@@ -601,15 +601,6 @@
       "why": "The listed route to Kioxia's fabs (a joint venture), one of SALP Letter 5's largest positions. ~3x forward, ~80% gross margin, ~$11B free cash flow, no debt, 65% off its high. The first build passed on Kioxia as OTC-only and missed this. Memory in total stays near 10%."
     },
     {
-      "symbol": "SHAZ",
-      "weight": "2%",
-      "insights": [
-        "12",
-        "9"
-      ],
-      "why": "SALP's spot-compute deal. The Sep 30 10-Q shows $1.34B of cash against a ~$888M market cap, ~$1.0B of convertible notes and $3.8B of contracted revenue, mostly Nvidia's guaranteed $4.9B floor. The contracted book covers the price; higher spot compute prices are the upside. First passed on as a cash-burning driller, which the filing doesn't support. 2% with a $14 stop because it's at half its 200-day average with beta ~6.6."
-    },
-    {
       "symbol": "CEG",
       "weight": "4%",
       "insights": [
@@ -620,6 +611,10 @@
     }
   ],
   "passed": [
+    {
+      "symbol": "SHAZ",
+      "why": "SALP Letter 5's spot-compute deal: Nvidia guarantees a $4.9B revenue floor and the letter says the contracted book covers the price. The 10-Q doesn't let me confirm that. Its $1.34B of cash (more than the ~$888M market cap) is earmarked for GPUs: one contract alone carries ~$746M of capex commitments, more were signed after the quarter, the company calls its October $356M GPU loan 'the first in an expected series', and it flags possible new equity. Until the full build cost and its funding are known, the downside isn't covered as far as I can tell. Revisit with the Q4 report (Mar 31)."
+    },
     {
       "symbol": "NVDA",
       "why": "9.6x forward with demand intact, but the integrity problem is at the top. Waits for a clean 10-Q (due Dec 9). It's the first use of the cash if that happens."

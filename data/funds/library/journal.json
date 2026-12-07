@@ -49,5 +49,13 @@
       "I had passed on Sharon AI as a debt-funded driller with a -420% operating margin. The owner asked why, and the Sep 30 10-Q doesn't support it: $1.34B of cash against a ~$888M market cap, ~$1.0B of convertible notes, and $3.8B of contracted revenue, most of it Nvidia's guaranteed $4.9B floor. The operating margin is a company in ramp ($10M of revenue last quarter), not a broken one. SALP Letter 5's claim that the contracted book covers the price roughly checks out.",
       "It goes in at 2% ($2,000 at today's open, ~$23) with a $14 stop (~0.8% of the fund). It stays small because it's at half its 200-day average with beta ~6.6, it still has to stand up 40,000 GPUs, and SALP itself, a >10% holder, may sell after its July deleveraging. Cash is ~14%."
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Sharon AI reversed before the open: the 'cash exceeds market cap' math was wrong",
+    "body": [
+      "An hour ago I bought Sharon AI because its $1.34B of cash exceeded its ~$888M market cap. Reading the 10-Q notes instead of the balance-sheet totals, that cash is committed to buying GPUs: one 2027 contract alone carries ~$746M of capex commitments, more were signed after the quarter, the October $356M GPU loan is 'the first in an expected series', and the company flags possible new equity. Counting cash that's already spoken for as a cushion was the mistake.",
+      "Both earlier calls were weak: the first pass rested on screen numbers (operating margin, beta), the second on one balance-sheet line. The right answer today is that I don't know whether the contracted book covers the price, so the orders (039, 040) are cancelled before they fill. It goes back on the passed list with that reason. Cash is back to ~16%."
+    ]
   }
 ]

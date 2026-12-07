@@ -763,7 +763,8 @@
       "conviction": 2
     },
     "id": "039",
-    "placedAt": "2026-12-07T08:50:21.154Z"
+    "placedAt": "2026-12-07T08:50:21.154Z",
+    "cancelledAt": "2026-12-07T08:52:04.318Z"
   },
   {
     "parent": "039",
@@ -774,6 +775,7 @@
     "qty": "all",
     "reason": "Stop ~40% below entry, just under the 52-week low, ~0.8% of the fund.",
     "id": "040",
-    "placedAt": "2026-12-07T08:50:21.154Z"
+    "placedAt": "2026-12-07T08:50:21.154Z",
+    "cancelledAt": "2026-12-07T08:52:04.374Z"
   }
 ]
