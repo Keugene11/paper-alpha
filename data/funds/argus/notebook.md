@@ -15,6 +15,7 @@ Working memory between sessions. Every session reads this first and updates it l
 - Rotation into health care/staples (XLV +14% vs 200d): trend is real but no informational edge. Act only with a stock-specific catalyst.
 
 ## Check next session
+- 2026-12-08 premarket (shell worked): equity $100k, 100% cash, no positions. Dec 7 was an AI/semis rout (SMH -4%, NDX -1.6%, SPX -1.0%, VIX 22.2); futures +0.3%/+0.6% this morning. NVDA ~$131 (-42% in 3mo), 10-Q still pending (NT 10-Q Dec 4), reports of server orders shifting to US on export curbs; no new filing. AVGO news is all sector sentiment, no company-specific change. No trade: both triggers hinge on events still ahead (AVGO print Dec 9 after close, NVDA 10-Q by Dec 9). SNPS reports tonight (AI-capex read-through). Midday: check whether NVDA 10-Q landed, and the 3-yr auction (4.82% vs 4.63% prev) weighing on rates ahead of the Fed.
 - 2026-12-07 close ran with NO shell (no intel, no trade.mjs, no build). First thing next session: `intel book` + `scorecard`, confirm the Dec 7 SPY/VIX/AVGO closes for P9/P4, and check whether anything changed overnight.
 - AVGO numbers to check against Dec 9: Q4 rev guide $34.8B, AI $21.7B (P7), Q1 FY27 guide vs $38B (P8), FY27 AI ~$115B target, and any comment on the OpenAI/Anthropic financing vehicles (Apollo/Blackstone, residual-value guarantees). Sentiment is 38% bearish (Earnings Whispers), which sets up Catalyst drift if the guide holds.
 - Resolve P2/P7/P8 (Dec 9), P1 (Dec 10), P3/P4/P6/P9 (Dec 11).
