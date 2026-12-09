@@ -430,5 +430,123 @@
       ],
       "by": "Claude Sonnet"
     }
+  },
+  {
+    "type": "market",
+    "symbol": "CTAS",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Closed at $224, above its 5-day average ($221): bounce done, take it (+1.5%).",
+    "id": "017",
+    "placedAt": "2026-12-09T21:30:20.163Z",
+    "why": {
+      "headline": "The rule sold Cintas at $224, above its 5-day average of $221, locking in a +1.5% gain on the short bounce.",
+      "reasoning": [
+        "Cintas rents and services uniforms, floor mats and shop towels to businesses, and also sells first aid and safety services. It has a market cap of about $89B and 10.9% revenue growth.",
+        "The rule exits when a stock closes above its 5-day average. Cintas closed at $224 against a $221 average, so the bounce counted as done and the position was sold at a +1.5% gain.",
+        "The stock is up 12.9% over 3 months and sits above its 200-day average of $194.22, so the uptrend is intact. I did not run a search on Cintas, so I can't say what drove the dip that triggered the original buy."
+      ],
+      "risks": [
+        "The stock is at $224 against a mean analyst target of $218.44, and it trades at 44x trailing earnings. That leaves little valuation cushion if it keeps drifting.",
+        "Cintas is only 4% below its 52-week high of $233.46. Selling on the first close above the 5-day average gave up any further run toward that high.",
+        "The gain of 1.5% is small, so a single bad fill at the next open could erase much of it."
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "WMT",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Closed at $126, above its 5-day average ($126): bounce done, take it (-1.4%).",
+    "id": "018",
+    "placedAt": "2026-12-09T21:30:20.163Z",
+    "why": {
+      "headline": "The rule sold Walmart at about $126, at its 5-day average, for a -1.4% loss, because the exit trigger fired before the stock recovered.",
+      "reasoning": [
+        "Walmart runs Walmart U.S., Walmart International and Sam's Club, with a market cap of about $1T. Its operating margin is 4.07%.",
+        "The rule exits on the first close above the 5-day average. Walmart closed at $126.22, level with an average of about $126, so the sell fired even though the position was still down 1.4%.",
+        "Search results show Walmart had four straight daily losses into December 4, falling 4.47% over five sessions while the S&P 500 gained 3.11%. It closed at $126.76 on December 4, so the dip had mostly flattened out rather than reversed. I found no news explaining the decline."
+      ],
+      "risks": [
+        "The exit rule only checks the price against a short average, not against the entry price, so the trade closes at a loss on a stock that is still above its 200-day average of $119.01.",
+        "Walmart trades at 45.7x trailing earnings and 39x forward earnings. A stock priced that high can keep falling even when the trend is up.",
+        "The stock is up 19.4% in 3 months, so the earlier pullback may have been profit-taking that is not finished."
+      ],
+      "sources": [
+        {
+          "title": "Walmart WMT steadies at 126.76 with 125.52 support in focus",
+          "url": "https://journalarta.com/en/2026/12/07/walmart-wmt-steadies-at-126-76-with-125-52-support-in-focus/"
+        },
+        {
+          "title": "Walmart shares slide to $126.04 as a fourth loss puts support in focus",
+          "url": "https://journalarta.com/en/2026/12/04/walmart-shares-slide-to-126-04-as-a-fourth-loss-puts-support-in-focus/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "AEE",
+    "side": "buy",
+    "notional": 9822,
+    "reason": "2-day RSI 1.2 (deeply oversold) while still above its 200-day average ($109). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "id": "019",
+    "placedAt": "2026-12-09T21:30:20.163Z",
+    "why": {
+      "headline": "The rule bought Ameren because its 2-day RSI fell to 1.2, with the stock only about 1% above its 200-day average.",
+      "reasoning": [
+        "Ameren is a regulated utility serving electricity and natural gas customers in Missouri and Illinois. Its rates are set by regulators, and it has a 2.65% dividend yield.",
+        "The stock fell 3.6% over the past week. That pushed the 2-day RSI to 1.2, the most extreme reading among the 29 uptrending S&P 500 stocks that passed the screen. The price of $111 is just above the 200-day average of $109.",
+        "I couldn't find a news item explaining the drop. Search results suggest a modest pullback from roughly $115 in early December, with no company-specific event. Reported prices in those results conflicted, so I treat them as unconfirmed."
+      ],
+      "risks": [
+        "The stock is only about 1% above its 200-day average of $109.39. A little more weakness would put it out of the uptrend the rule requires.",
+        "Free cash flow is -$2.55B and debt to equity is 157%. If rates rise, a leveraged utility with heavy spending could keep sliding.",
+        "Utilities fell as a group or on rates, if that was the cause, and I couldn't confirm it. If the cause is a sector move, the bounce could take longer than the 10-day limit."
+      ],
+      "sources": [
+        {
+          "title": "Is Ameren Stock Underperforming the Dow?",
+          "url": "https://finance.yahoo.com/news/ameren-stock-underperforming-dow-080116103.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "CSX",
+    "side": "buy",
+    "notional": 9822,
+    "reason": "2-day RSI 2.2 (deeply oversold) while still above its 200-day average ($47.22). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "id": "020",
+    "placedAt": "2026-12-09T21:30:20.163Z",
+    "why": {
+      "headline": "The rule bought CSX because its 2-day RSI hit 2.2 after a 5.5% one-week drop, with the stock still above its 200-day average of $47.22.",
+      "reasoning": [
+        "CSX is a freight railroad in the eastern United States, earning money by hauling chemicals, intermodal containers, agricultural goods and other bulk freight. Revenue is up 12% y/y with a 36.8% operating margin.",
+        "The stock fell 5.5% in a week to $49.70, which pushed the 2-day RSI to 2.2. It remains about 5% above its 200-day average, and it is up 34% over a year.",
+        "My search found no December news explaining the drop. A quote-service headline described rail stocks retreating in a broad risk-off move, but I could not confirm its date. The latest earnings I found, for Q3, beat estimates with revenue of $4.02B, so I see no sign of a company-specific problem."
+      ],
+      "risks": [
+        "If the selloff is a sector move in railroads tied to weaker freight volumes or tariffs, CSX could keep falling instead of bouncing.",
+        "The stock is 5% above its 200-day average of $47.22. One more leg down would end the uptrend that justified the buy.",
+        "Debt to equity is 135% and the stock trades at 25x trailing earnings, so a weaker outlook would hit the price hard."
+      ],
+      "sources": [
+        {
+          "title": "CSX Falls as Rail Stocks Retreat With Broader Market Risk-Off Move",
+          "url": "https://www.quiverquant.com/news/CSX+Falls+as+Rail+Stocks+Retreat+With+Broader+Market+Risk-Off+Move"
+        },
+        {
+          "title": "Why Is CSX (CSX) Down 3.3% Since Last Earnings Report?",
+          "url": "https://nasdaq.com/articles/why-csx-csx-down-33-last-earnings-report"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

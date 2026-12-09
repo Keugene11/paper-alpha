@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-07",
-  "title": "13 uptrending S&P 500 stocks with 2-day RSI under 10",
+  "asOf": "2026-12-09",
+  "title": "29 uptrending S&P 500 stocks with 2-day RSI under 10",
   "columns": [
     "RSI(2)",
     "Price",
@@ -8,102 +8,42 @@
   ],
   "rows": [
     {
-      "symbol": "AMP",
-      "name": "Ameriprise Financial",
+      "symbol": "AEE",
+      "name": "Ameren",
+      "cells": [
+        "1.2",
+        "$111",
+        "$109"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX Corporation",
+      "cells": [
+        "2.2",
+        "$49.7",
+        "$47.22"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "EVRG",
+      "name": "Evergy",
       "cells": [
         "2.4",
-        "$493",
-        "$493"
+        "$85.46",
+        "$83.29"
       ],
       "picked": false
     },
     {
-      "symbol": "PRU",
-      "name": "Prudential Financial",
+      "symbol": "UNP",
+      "name": "Union Pacific Corporation",
       "cells": [
-        "3.1",
-        "$118",
-        "$110"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "BLK",
-      "name": "BlackRock",
-      "cells": [
-        "3.8",
-        "$1,134",
-        "$1,073"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "RL",
-      "name": "Ralph Lauren Corporation",
-      "cells": [
-        "4.2",
-        "$388",
-        "$371"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "BNY",
-      "name": "BNY Mellon",
-      "cells": [
-        "5.2",
-        "$144",
-        "$143"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "DRI",
-      "name": "Darden Restaurants",
-      "cells": [
-        "5.3",
-        "$238",
-        "$209"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "BEN",
-      "name": "Franklin Resources",
-      "cells": [
-        "5.5",
-        "$33.6",
-        "$31.18"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "MET",
-      "name": "MetLife",
-      "cells": [
-        "6.2",
-        "$98.98",
-        "$88.56"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "IVZ",
-      "name": "Invesco",
-      "cells": [
-        "7.9",
-        "$28.61",
-        "$28.12"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "FERG",
-      "name": "Ferguson Enterprises",
-      "cells": [
-        "9.0",
-        "$253",
-        "$237"
+        "3.2",
+        "$293",
+        "$277"
       ],
       "picked": false
     },
@@ -111,29 +51,209 @@
       "symbol": "EG",
       "name": "Everest Group",
       "cells": [
-        "9.5",
-        "$416",
-        "$365"
+        "3.3",
+        "$413",
+        "$366"
       ],
       "picked": false
     },
     {
-      "symbol": "PFG",
-      "name": "Principal Financial Group",
+      "symbol": "SBUX",
+      "name": "Starbucks",
       "cells": [
-        "9.6",
+        "3.5",
+        "$108",
+        "$101"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "D",
+      "name": "Dominion Energy",
+      "cells": [
+        "4.0",
+        "$67.25",
+        "$65.55"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "XEL",
+      "name": "Xcel Energy",
+      "cells": [
+        "4.3",
+        "$79.29",
+        "$78.65"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "KMB",
+      "name": "Kimberly-Clark",
+      "cells": [
+        "5.0",
         "$107",
-        "$106"
+        "$104"
       ],
       "picked": false
     },
     {
-      "symbol": "APH",
-      "name": "Amphenol",
+      "symbol": "GPN",
+      "name": "Global Payments",
       "cells": [
-        "9.6",
-        "$76.15",
-        "$75.92"
+        "5.5",
+        "$92.43",
+        "$79.64"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "JKHY",
+      "name": "Jack Henry & Associates",
+      "cells": [
+        "5.6",
+        "$162",
+        "$155"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "GEHC",
+      "name": "GE HealthCare",
+      "cells": [
+        "7.0",
+        "$80.53",
+        "$70.07"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SO",
+      "name": "Southern Company",
+      "cells": [
+        "7.0",
+        "$94.54",
+        "$92.91"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "APD",
+      "name": "Air Products",
+      "cells": [
+        "7.2",
+        "$309",
+        "$295"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SYY",
+      "name": "Sysco",
+      "cells": [
+        "7.3",
+        "$80.14",
+        "$79.79"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper",
+      "cells": [
+        "7.3",
+        "$34.18",
+        "$30.97"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "KHC",
+      "name": "Kraft Heinz",
+      "cells": [
+        "7.4",
+        "$24.63",
+        "$24.03"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "RVTY",
+      "name": "Revvity",
+      "cells": [
+        "7.4",
+        "$152",
+        "$118"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DUK",
+      "name": "Duke Energy",
+      "cells": [
+        "7.7",
+        "$130",
+        "$125"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "WEC",
+      "name": "WEC Energy Group",
+      "cells": [
+        "8.3",
+        "$118",
+        "$112"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "UPS",
+      "name": "United Parcel Service",
+      "cells": [
+        "8.3",
+        "$114",
+        "$105"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SWK",
+      "name": "Stanley Black & Decker",
+      "cells": [
+        "8.4",
+        "$107",
+        "$88.98"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ACGL",
+      "name": "Arch Capital Group",
+      "cells": [
+        "8.6",
+        "$104",
+        "$98.38"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BALL",
+      "name": "Ball Corporation",
+      "cells": [
+        "8.8",
+        "$65.54",
+        "$61.43"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "DRI",
+      "name": "Darden Restaurants",
+      "cells": [
+        "9.1",
+        "$234",
+        "$209"
       ],
       "picked": false
     }
