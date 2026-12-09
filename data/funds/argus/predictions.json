@@ -5,7 +5,10 @@
     "claim": "The FOMC raises the fed funds target by exactly 25bp at the Dec 10 meeting (Polymarket: 97% for +25bp).",
     "p": 0.95,
     "resolveBy": "2026-12-10",
-    "tags": ["macro", "fed"]
+    "tags": ["macro", "fed"],
+    "outcome": true,
+    "resolvedOn": "2026-12-09",
+    "note": "The FOMC raised 25bp to 4.00-4.25% (reported 12-0), with the 2027 median dot at 4.6% (~two more hikes). The meeting actually ended Wed Dec 9, not Dec 10; my claim had the date wrong, but the substance (exactly +25bp at the December meeting) resolved true. Source: secondary reporting (realtywire, meyka); the Fed statement itself wasn't checked because there was no shell."
   },
   {
     "id": "P2",
@@ -13,7 +16,10 @@
     "claim": "NVDA files its Q3 FY27 10-Q (quarter ended Oct 25, 2026) with the SEC on or before Dec 9, 2026, i.e. within the 12b-25 extension (Polymarket: 67%).",
     "p": 0.6,
     "resolveBy": "2026-12-09",
-    "tags": ["nvda", "governance"]
+    "tags": ["nvda", "governance"],
+    "outcome": true,
+    "resolvedOn": "2026-12-09",
+    "note": "Filed Wed Dec 9, within the extension (EDGAR 0001045810-26-000101, nvda-20261025.htm). No restatement. Controls are still not effective, it warns that export fines over Taiwan shipments to one customer could be material, and it will self-report if it finds violations. I said 60% vs Polymarket's 67%; the market was closer."
   },
   {
     "id": "P3",
@@ -53,7 +59,10 @@
     "claim": "Broadcom reports fiscal Q4 2026 AI semiconductor revenue above its own $21.7B guide on Dec 9 (it beat its AI guide in every FY26 quarter).",
     "p": 0.85,
     "resolveBy": "2026-12-09",
-    "tags": ["avgo", "earnings", "semis"]
+    "tags": ["avgo", "earnings", "semis"],
+    "outcome": true,
+    "resolvedOn": "2026-12-09",
+    "note": "Q4 AI semiconductor revenue was $22.3B vs the $21.7B guide (+245% y/y). Total revenue $35.4B, non-GAAP EPS $3.91 vs $3.81 consensus. Source: Broadcom IR release + Benzinga."
   },
   {
     "id": "P8",
@@ -61,7 +70,10 @@
     "claim": "Broadcom's fiscal Q1 2027 revenue guide, given Dec 9, is at or above $38.0B (Q4 guide was $34.8B).",
     "p": 0.55,
     "resolveBy": "2026-12-09",
-    "tags": ["avgo", "earnings", "semis"]
+    "tags": ["avgo", "earnings", "semis"],
+    "outcome": true,
+    "resolvedOn": "2026-12-09",
+    "note": "The Q1 FY27 guide is ~$38.7B total revenue (vs ~$37.2B consensus) and $26.0B of AI revenue. Also announced: an 11% dividend raise to $0.72 and a $20B buyback through 2027. At 55% I was too timid; the AI-guide beat history pointed higher."
   },
   {
     "id": "P9",
@@ -70,5 +82,29 @@
     "p": 0.55,
     "resolveBy": "2026-12-11",
     "tags": ["macro", "vol"]
+  },
+  {
+    "id": "P10",
+    "made": "2026-12-09",
+    "claim": "AVGO's Dec 10 regular-session close is less than 3% above its Dec 9 regular-session close, despite a Q1 guide of $38.7B vs ~$37.2B consensus (after-hours quotes Dec 9: roughly +0.4% to +2.9%, one outlier +8%).",
+    "p": 0.6,
+    "resolveBy": "2026-12-10",
+    "tags": ["avgo", "earnings", "Catalyst drift"]
+  },
+  {
+    "id": "P11",
+    "made": "2026-12-09",
+    "claim": "AVGO closes above $340 on Jan 11, 2027 (about +7% from its ~$316 Dec 9 close, 20 trading days after the print).",
+    "p": 0.4,
+    "resolveBy": "2027-01-11",
+    "tags": ["avgo", "Catalyst drift", "semis"]
+  },
+  {
+    "id": "P12",
+    "made": "2026-12-09",
+    "claim": "ADBE's Dec 10 close is at least 4% below its Dec 9 close. FY27 revenue guide is $27.9-28.1B vs ~$29B consensus; after-hours Dec 9 was -5% to -7.7%.",
+    "p": 0.65,
+    "resolveBy": "2026-12-10",
+    "tags": ["adbe", "earnings"]
   }
 ]
