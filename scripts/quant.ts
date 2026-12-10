@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { computeBook, type Order, type Position } from "../lib/engine";
 import { FUNDS, type FundMeta } from "../lib/fund-meta";
 import * as M from "./lib/market";
+import { nightly as kullamagiNightly } from "./kullamagi";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry");
@@ -49,7 +50,7 @@ function placeOrders(fund: FundMeta, orders: Partial<Order>[], journal: { title:
 
 function due(fund: FundMeta, st: State) {
   if (FORCE || !st.lastRebalance) return true;
-  if (fund.cadence === "daily") return true;
+  if (fund.cadence === "daily" || fund.cadence === "intraday") return true;
   const [y0, m0] = st.lastRebalance.split("-").map(Number);
   const [y1, m1] = TODAY.split("-").map(Number);
   const months = (y1 - y0) * 12 + (m1 - m0);
@@ -215,6 +216,12 @@ function saveScreen(id: string, s: Screen) {
 
 // ---------- strategies ----------
 const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
+  // entries happen live during the day (scripts/kullamagi.ts scan); after the close it manages exits and builds watchlists
+  async kullamagi() {
+    await kullamagiNightly();
+    return true;
+  },
+
   async momentum(f) {
     const u = await getUniverse(false);
     const scored = u

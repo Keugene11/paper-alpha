@@ -42,6 +42,10 @@ import saJ from "@/data/funds/sa/journal.json";
 import saS from "@/data/funds/sa/screen.json";
 import sacallsO from "@/data/funds/sacalls/orders.json";
 import sacallsJ from "@/data/funds/sacalls/journal.json";
+import kullamagiO from "@/data/funds/kullamagi/orders.json";
+import kullamagiJ from "@/data/funds/kullamagi/journal.json";
+import kullamagiS from "@/data/funds/kullamagi/screen.json";
+import kullamagiN from "@/data/funds/kullamagi/notes.json";
 import consensusO from "@/data/funds/consensus/orders.json";
 import consensusJ from "@/data/funds/consensus/journal.json";
 import consensusS from "@/data/funds/consensus/screen.json";
@@ -70,7 +74,9 @@ export type Research = {
   picks: { symbol: string; weight: string; insights: string[]; why: string }[];
   passed: { symbol: string; why: string }[];
 };
-type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research };
+/** Reading notes behind a fund (data/funds/<id>/notes.json). */
+export type Notes = { source: string; sections: { title: string; points: string[] }[] };
+type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research; notes?: Notes };
 
 const DATA: Record<string, Data> = {
   alpha: { orders: alphaOrders as Order[], journal: alphaJournal as Journal },
@@ -87,6 +93,7 @@ const DATA: Record<string, Data> = {
   insiders: { orders: insidersO as Order[], journal: insidersJ as Journal, screen: insidersS as Screen },
   sa: { orders: saO as Order[], journal: saJ as Journal, screen: saS as Screen },
   sacalls: { orders: sacallsO as Order[], journal: sacallsJ as Journal },
+  kullamagi: { orders: kullamagiO as Order[], journal: kullamagiJ as Journal, screen: kullamagiS as Screen, notes: kullamagiN as Notes },
   consensus: { orders: consensusO as Order[], journal: consensusJ as Journal, screen: consensusS as Screen },
 };
 

@@ -135,6 +135,10 @@ section { margin-top: 40px; }
 .entry time { color: var(--muted); font-size: 13px; }
 .entry p { margin: 0 0 12px; }
 .rules ul { color: var(--muted); padding-left: 18px; font-size: 14px; }
+.notes { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.notes summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.notes ul { padding-left: 18px; margin: 8px 0 4px; font-size: 14px; line-height: 1.55; }
+.notes li { margin: 4px 0; }
 
 @media (max-width: 900px) {
   .grid-main { grid-template-columns: 1fr; gap: 28px; }

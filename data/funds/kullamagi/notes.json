@@ -1,0 +1,162 @@
+{
+  "source": "Jack D. Schwager & George C. Coyle, Market Wizards: The Next Generation (2026), front matter and Chapter 1, 'Kristjan Kullamägi: From Living to Trade to Trading to Live' (PDF pages 1-36). Page numbers below are PDF pages.",
+  "sections": [
+    {
+      "title": "Front matter (pp. 1-16)",
+      "points": [
+        "Nine solo traders; a second volume on hedge-fund managers is planned for late 2027. It's the first Market Wizards book with charts, and the youngest group: six of nine were in their 20s or 30s (p. 7-8).",
+        "New in the series: several traders made their early money shorting small caps, and one made most of his by selling options (p. 8).",
+        "Schwager's thesis: quant funds and their PhDs haven't closed the door on solo traders. These results match or beat the original 1989 cohort (p. 8).",
+        "Kullamägi's one-line summary: a Swedish security guard turned $5,000 into a peak above $100 million, then had a large drawdown (p. 8).",
+        "Epigraphs set the theme. Livermore: take the first small loss so you still have full size when the right idea comes. Darvas: 'any stock can do anything.' Leonard: mastery is in the process, not instant gratification (p. 5).",
+        "Coyle's preface: he got the co-author seat by publishing free research papers (Seykota, Soros, Marcus) and sending one to Schwager. His takeaways: put work out for free, follow curiosity, and success took seven years. He calls himself a capital preserver, not a big-profit trader (pp. 10-16)."
+      ]
+    },
+    {
+      "title": "His story (pp. 17-19)",
+      "points": [
+        "Studied biomedical lab science and dropped out a few months before finishing, after a 2010 security-guard shift at the Nasdaq Stockholm building got him interested in markets. Started trading in spring 2011 (p. 17-18).",
+        "Paper-traded, doubled the account in two weeks, then lost 90% of his live money in two months. Start: about $5,000 from guard wages (p. 18).",
+        "No method at first. He day traded, copied people on social media and went 100% into one position per trade, with no sizing or risk control (p. 18).",
+        "Blew up three accounts. Each time he went back to night and weekend guard shifts (about half of a 12-hour shift spent studying charts), saved about $4,000 and tried again. He measured progress by how long each blow-up took: 2 months, then 5, then almost a year (p. 18-19).",
+        "Profitable after about two years, from many small fixes rather than one breakthrough: quicker losses, only high-probability trades, locking in profits, never moving an intended stop, and a US broker that cut commissions about 90% and let him short (p. 19).",
+        "Belief came from evidence. After four or five good months in year three he knew it worked. He never doubted the path because he always knew which mistakes to fix (p. 19)."
+      ]
+    },
+    {
+      "title": "The day-trading era (p. 19)",
+      "points": [
+        "Bread-and-butter trade: stocks breaking out on news, on 1-minute bars, entering above the opening range or an intraday sideways range. Stop: the low of the day.",
+        "Short side: the parabolic short, which became profitable as soon as a US broker let him short."
+      ]
+    },
+    {
+      "title": "Setup 1: Episodic pivot, his main strategy (pp. 21-23)",
+      "points": [
+        "Learned from Pradeep Bonde (Stockbee), who probably took it from Paul Tudor Jones and other Market Wizards.",
+        "Three ingredients, all required: (1) major news that makes the market completely reassess the stock, such as a surprise earnings report; (2) a big gap up; (3) a huge volume increase, ideally about 10 times the average right from the open. 'If the big volume is not there, I won't be interested.'",
+        "Works best in a bull market.",
+        "Scan: run daily for stocks up at least 10% on high volume. 99% of hits get thrown out for no news or the wrong kind of stock.",
+        "Right kind of stock: one that can make a big move. Best sectors are technology, biotech and small caps in general. 'I'm not going to buy a utility stock.'",
+        "Best case is a neglected stock that has gone sideways for months or years and suddenly trades 10x its average volume. Avoid stocks that already rose a lot in a short time. Breaking out of a consolidation is preferred but not required.",
+        "Sector themes: hot sectors throw off several hits at once, with one or two leaders and laggards that traders chase later. His sector EP was LAES on Dec 11, 2024 (quantum computing).",
+        "Entry: if opening volume is big enough, buy a move above the high of the first 5-minute bar. If he needs more time to confirm volume, buy a move above the first 1-hour bar. 'I always buy into strength.'",
+        "Stop: the low of the day.",
+        "Examples: TEM (Jan 2025, AI healthcare app, 10x volume, more than doubled in weeks), PTON (Aug 2024 earnings, neglected former high-flyer), SMCI (Jan 19 2024, preliminary earnings, opened more than 10% higher on massive volume; he missed it while distracted)."
+      ]
+    },
+    {
+      "title": "Setup 2: Breakout / momentum burst (pp. 24-25, 29)",
+      "points": [
+        "Also from Bonde. Most explosive moves are mostly done in 3 to 5 days, which was the original holding period.",
+        "Purely technical. Trending small and mid caps move in stair-steps: a move, a sideways consolidation (preferably on lower volume), then another move. Buy the breakout out of the consolidation.",
+        "Only leading stocks. Scan for the top 1-2% by price gain over the last 1, 3 and 6 months.",
+        "Consolidation length: usually short, about 1 to 3 weeks.",
+        "Entry: a move above the opening range or above the high of the first 5-, 30- or 60-minute bar. A longer bar gives a worse price but fewer false breakouts.",
+        "Win rate is well below 50%. It works because winners are far bigger than losers.",
+        "Stop: the low of the day, and that distance can't exceed the average daily true range (ADTR). If the day's low is further than one ADTR below the price, skip the trade. He doesn't move the stop up to fit, because that skews the risk/reward.",
+        "Exit: take a partial profit in the first 3 to 5 days, move the stop on the rest to breakeven, then trail with a close below the 10-day or 20-day moving average. Which average depends on how extended the stock is.",
+        "Example: PTON gave an episodic pivot, then a breakout from a consolidation a couple of months later. Both were handled with partial profits plus a moving-average trail."
+      ]
+    },
+    {
+      "title": "Setup 3: Parabolic short (pp. 19-21, 29-30)",
+      "points": [
+        "Short small caps that have run up very hard for several days in a row (several hundred percent), usually pump-and-dumps, once they show weakness.",
+        "Scan for stocks up several hundred percent in the last few days. No filings, no news and no sector theme suggests a pump by Discord groups or X. Hot themes (2020 vaccine stocks, Dec 2024 quantum computing) make these small caps liquid, sometimes billions in daily volume.",
+        "A+ setup: up 3 or 4 days in a row with a total gain of at least 300%. Never short day one, however big the move ('stocks can go up 1,000% on the first day'). Rarely day two. Wait for day 3 or 4, or even 5. Shorting early means several mid-size losses that the eventual winner only pays back.",
+        "Trigger: wait for weakness, such as breaking the opening-range low or, if it keeps rising, breaking below a 5-minute bar.",
+        "Stop: the high of the day, most of the time.",
+        "Market direction doesn't matter for this setup. Focus on the stock.",
+        "LAES (Dec 2024): $2 to $11 in five straight up days. Shorting on day 3 got him stopped out. Shorting on day 5 near $10 caught a multi-day drop to about $5.",
+        "Danger: you get steamrolled if you don't honor stops. It's frustrating, takes several losses before a winner, and he does far fewer now, waiting for A+ setups.",
+        "Worst losses: in year three he added to a losing day-one micro-cap short and lost 40% of the account in hours, against his mental stop. His 'Kodak moment' was a fat-finger short on day two of Kodak's run ($18 to $60), caught in halts, which cost $1.5M."
+      ]
+    },
+    {
+      "title": "Market filter: situational awareness (pp. 25-26)",
+      "points": [
+        "For breakouts and episodic pivots the market's direction is crucial: 'Four out of five stocks move with the market.' Buying them in a downtrend gets you stopped out repeatedly and 'will destroy your account.'",
+        "His filter: the 10-day and 20-day moving averages of the index. Both rising means an uptrend. The 10 crossing below the 20 is a caution sign (consolidating or turning down). It keeps him out of bad markets 80% of the time and in good ones 80% of the time.",
+        "Bonde and others use breadth (counts of stocks up or down X% and new highs vs new lows). He ignores daily breadth and only notes the few extremes a year."
+      ]
+    },
+    {
+      "title": "Position sizing, margin and exposure (pp. 25, 29-30, 32, 34)",
+      "points": [
+        "Risk 0.5% of the account or less per trade, 1% at most.",
+        "Overnight risk is handled by position size: 'Yes, you can; it's called position sizing.'",
+        "Margin: when things go well he's on margin at least half the time, but never jumps from 100% cash to full margin. He builds up over weeks or months.",
+        "Lesson from late 2021: if heavily long and the market stalls (say the index 10-day MA turns down), start sizing down and at least get off margin.",
+        "His big drawdowns come after especially good runs, so he's much less aggressive now.",
+        "Hit rate: 25-30% winners. 'Loss after loss after loss' in his statements: many same-day losing entries and exits, cut fast at the day's low."
+      ]
+    },
+    {
+      "title": "From day trading to holding (pp. 24-25, 29)",
+      "points": [
+        "Moved from day trading to swing trading for less stress and screen time ('I'm naturally lazy'). It made the same money for less work, and holding longer is where the big gains are.",
+        "Early on, he sold the whole position into the first burst. He switched to holding part until a close below the 10- or 20-day MA because stocks kept running after he sold. That came just before his best years, and it also cut his trade count.",
+        "Downside: you never sell near the top. When the whole market tops, every position falls to its stop at once, which is how he gave back about half of the late-2021 loss.",
+        "Still prefers the MA trail to selling into strength."
+      ]
+    },
+    {
+      "title": "2020-2022: the boom and the bust (pp. 26-29)",
+      "points": [
+        "2020: $3.5M to $36M (about +1,000%). Covid themes: mask makers APT and LAKE (EPs in late Feb, up hundreds of percent in a week, then shorted on the way down), small vaccine stocks, and Tesla.",
+        "Then $36M to a $105M peak in Nov 2021, with the last $65M to $105M in about six weeks. He felt detached from reality ('$200 million in six months'), treated trading like a video game, and ran $150M of long exposure on margin.",
+        "Peak to mid-2022 low: about -$60M. About half was open profit given back to stops. The rest came from ignoring his own 10/20 MA filter and buying breakouts and EPs in a bear market. No single big loss, just many small and mid-size ones. Following the rule would have avoided about 90% of the losses.",
+        "Called himself 'an inveterate overtrader'. Livermore: 'it was the sitting' that made the money, meaning waiting for the setup as well as holding.",
+        "2023-24: profitable but moderate, and he grades 2024 a D-minus. He was distracted by a yacht and travel, stopped his monthly review of saved A+ setup charts in Evernote and lost conviction. He saw SMCI and passed.",
+        "Now: 'I used to live to trade, and now I trade to live.' He tries to travel when the market is in a downtrend, but still checks a few times a day."
+      ]
+    },
+    {
+      "title": "Habits and advice (pp. 27, 29-32)",
+      "points": [
+        "Keeps screenshots of good setups only (not failures) and scrolls them monthly to reinforce what A+ looks like.",
+        "Live-streamed 2019-2022 (up to 2,000 viewers) but never called trades live, to avoid people blindly following or front-running. Never charged for content.",
+        "Belief has to rest on substance: verify every setup and know whether it shows up a few times a year or hundreds.",
+        "To aspiring traders: 'Don't do it; you're probably not going to make it.' It takes 60-80 hours a week for years, and an hour or two a day won't cut it.",
+        "Find a mentor. Use setups that have worked for decades (O'Neill's How to Make Money in Stocks has winning-stock charts back to the early 1900s). Study hundreds or thousands of examples to build conviction, or you'll panic on the first move against you. The method has to fit your personality.",
+        "Common mistakes: no setups; setups without knowing when they work; ignoring stops (fix: place the stop order with the entry and never cancel it); positions too big. At 5% risk per trade, five losers put you in a deep hole.",
+        "No daily loss limit. If things go badly he gets fed up and walks away. Nightly walks after the 10pm Stockholm close helped with drawdowns.",
+        "Three setups is enough. Pullback buying works for others, but 'I don't need a fourth setup.' 'I haven't invented anything.'"
+      ]
+    },
+    {
+      "title": "Coyle's take (pp. 32-34)",
+      "points": [
+        "Simple methods: Coyle knows of no great traders who preach complexity. Kullamägi's later problems came from not following his own rules, not from the mechanics.",
+        "His edge was running toward extreme volatility (gap EPs, 300%+ parabolas) where most traders are told not to go. Copying that only works if it fits your temperament.",
+        "Statements showed many small same-day losers. Livermore: the best trades show a profit right away, and losers don't survive long.",
+        "Astounding returns with under 1% risk per trade, focused on stocks that can actually move.",
+        "Wizards keep deep faith through early failure and go all in."
+      ]
+    },
+    {
+      "title": "Schwager's take (pp. 34-36)",
+      "points": [
+        "Two jobs: research a strategy until you've verified its edge, and pick strategies that fit your personality.",
+        "No methodology without exact entry and exit rules. He has three defined setups, a market-state rule and exit rules (with discretion only on which day, 3, 4 or 5, to short a parabola).",
+        "Win rate (25-30%) is meaningless. Expectancy = win% x average win - loss% x average loss.",
+        "Risk control: stop at the day's low for longs or high for shorts, skip if that's more than one ADTR away, then take profits or move to breakeven. Under 1% risk per trade, often under 0.5%.",
+        "Patience: 'Track records depend not only on the trades you take, but also on the trades you don't take.'",
+        "Don't override working rules. The LAES exit on a weak close cost an 800% move, and the 2022 filter violation cost about 90% of that year's loss.",
+        "Lengthening holding periods helps even great day traders (Breitstein too).",
+        "The worst drawdowns follow the best periods, from complacency plus peak exposure. Marty Schwartz cuts size after big wins too: 'My biggest losses have always followed my largest profits.'",
+        "Early failure doesn't predict long-term failure."
+      ]
+    },
+    {
+      "title": "How this fund translates it",
+      "points": [
+        "Copied as written: the three setups and their scans, buying into strength above an opening-range high, the day's low (or high) as the stop, the one-ADTR skip rule, 0.5% risk per trade, the 10/20-day MA market filter on longs only, partial profits in days 3-5 with the rest stopped at breakeven, and the 10/20-day MA trailing exit.",
+        "Where the book leaves gaps, the fund fills them: QQQ is the index for the filter, 'extended' means more than 2 ADTRs above the 20-day average, and parabolic-short exits are a breakeven stop after day one, half covered at 2R, the rest on a close back above the prior day's high.",
+        "Limits of the simulation: the engine runs on daily bars, so a stop can't fill the same day as its entry. If an entry day's later low breaks the stop, the fund sells at the next open, which is worse than his live stop. Scans run three times a day (10:35, 12:30, 15:00 ET) instead of watching every tick. No margin, so long exposure is capped at 100%. Short borrow availability and fees are ignored, which makes paper parabolic shorts easier than real ones.",
+        "His own warnings are built in: one rule set, no overrides (the LAES and 2022 lessons), and risk per trade halves to 0.25% while the fund is near a new high after a hot month (the Schwager/Schwartz rule)."
+      ]
+    }
+  ]
+}

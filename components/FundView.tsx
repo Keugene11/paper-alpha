@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Clock, ExternalLink, ShieldAlert } from "lucide-react";
 import { labelOf, START_CASH, type Book } from "@/lib/engine";
-import type { FundMeta, Journal, Prediction, Research, Screen, Strategy } from "@/lib/funds";
+import type { FundMeta, Journal, Notes, Prediction, Research, Screen, Strategy } from "@/lib/funds";
 import { portfolioSeries } from "@/lib/series";
 import { getSeries } from "@/lib/yahoo";
 import { usd, pct, tone, when } from "@/lib/format";
@@ -13,7 +13,7 @@ import Brain from "./Brain";
 import Library from "./Library";
 import ModelsIndex from "./ModelsIndex";
 
-export default async function FundView({ fund, book, journal, screen, strategy, predictions, research }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research }) {
+export default async function FundView({ fund, book, journal, screen, strategy, predictions, research, notes }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research; notes?: Notes }) {
   const series = await portfolioSeries("1D", book);
   const alpha = book.ret - book.benchRet;
   const q = (s: string) => `/stock/${encodeURIComponent(s)}?fund=${fund.id}`;
@@ -128,6 +128,19 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
             </section>
           )}
 
+          {notes && (
+            <section>
+              <h2>Notes from the book</h2>
+              <p className="muted small" style={{ marginTop: -6 }}>{notes.source}</p>
+              {notes.sections.map((s, i) => (
+                <details key={s.title} className="notes" open={i === notes.sections.length - 1}>
+                  <summary>{s.title}</summary>
+                  <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                </details>
+              ))}
+            </section>
+          )}
+
           <section>
             <h2>Decisions</h2>
             <p className="muted small" style={{ marginTop: -6 }}>Every order, why it was placed, and how it turned out.</p>
@@ -152,7 +165,9 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
             </p>
             <ul>
               {fund.rules.map((r) => <li key={r}>{r}</li>)}
-              {fund.kind === "quant" && <li>Run by code (scripts/quant.ts), not by an AI: no judgment calls, no overrides. Long only, no leverage, no stops unless the rules say so.</li>}
+              {fund.kind === "quant" && (fund.id === "kullamagi"
+                ? <li>Run by code (scripts/kullamagi.ts), not by an AI: no judgment calls, no overrides. Longs and shorts, no leverage, every entry has a stop.</li>
+                : <li>Run by code (scripts/quant.ts), not by an AI: no judgment calls, no overrides. Long only, no leverage, no stops unless the rules say so.</li>)}
               <li>Starts with {usd(START_CASH)} of paper money. Prices are real market data. Market orders fill at the next open; limits and stops fill when that day&apos;s range touches them.</li>
               <li>Every order is a commit in a public git ledger, so nothing can be backdated or quietly deleted.</li>
               <li>Benchmark: {usd(START_CASH)} in SPY bought at the same first open.</li>
