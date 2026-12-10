@@ -40,6 +40,8 @@ import insidersS from "@/data/funds/insiders/screen.json";
 import saO from "@/data/funds/sa/orders.json";
 import saJ from "@/data/funds/sa/journal.json";
 import saS from "@/data/funds/sa/screen.json";
+import sacallsO from "@/data/funds/sacalls/orders.json";
+import sacallsJ from "@/data/funds/sacalls/journal.json";
 import consensusO from "@/data/funds/consensus/orders.json";
 import consensusJ from "@/data/funds/consensus/journal.json";
 import consensusS from "@/data/funds/consensus/screen.json";
@@ -84,6 +86,7 @@ const DATA: Record<string, Data> = {
   gurus: { orders: gurusO as Order[], journal: gurusJ as Journal, screen: gurusS as Screen },
   insiders: { orders: insidersO as Order[], journal: insidersJ as Journal, screen: insidersS as Screen },
   sa: { orders: saO as Order[], journal: saJ as Journal, screen: saS as Screen },
+  sacalls: { orders: sacallsO as Order[], journal: sacallsJ as Journal },
   consensus: { orders: consensusO as Order[], journal: consensusJ as Journal, screen: consensusS as Screen },
 };
 

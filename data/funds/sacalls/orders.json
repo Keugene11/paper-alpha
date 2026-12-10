@@ -1,0 +1,188 @@
+[
+  {
+    "symbol": "ANT270319C00130000",
+    "side": "buy",
+    "type": "market",
+    "notional": 21250,
+    "reason": "Anthropic is SALP's largest position per Letter 5 ('highly bullish at the IPO price'). 25% of premium in the March $130 call, ~10% OTM.",
+    "why": {
+      "headline": "Anthropic is the letter's biggest bet, so it gets the biggest slice: 25% of premium in March $130 calls.",
+      "reasoning": [
+        "Letter 5 calls Anthropic the fund's largest position, bought privately at ~$60B, and says it is 'highly bullish at the IPO price'. It argues Anthropic trades at ~9x revenue vs Palantir at 31x and could out-earn Amazon's gross profit by end of 2027.",
+        "$130 is ~10% above the $118 pre-market spot and the strike with the most open interest near the money, so fills are realistic."
+      ],
+      "risks": [
+        "Freshly IPO'd stock: lockup expiries and supply can pressure it into March.",
+        "A call loses its whole premium if ANT is below $130 on Mar 19, 2027."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "001",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "SKHY270319C00150000",
+    "side": "buy",
+    "type": "market",
+    "notional": 12750,
+    "reason": "SK Hynix, 'the Nvidia of memory' in Letter 5 (SALP anchored the US ADR IPO). 15% of premium in the March $150 call.",
+    "why": {
+      "headline": "The letter's core memory bet: SK Hynix ADR March $150 calls, 15% of premium.",
+      "reasoning": [
+        "Letter 5 calls SK Hynix 'the Nvidia of memory', entered at ~$100B, with a bull case of ~$1T in 2027 at ~2x 2027 EPS today. SALP was a cornerstone investor in the US ADR IPO.",
+        "$150 is ~12% OTM from $134 and has by far the most open interest (8,783) on the chain."
+      ],
+      "risks": [
+        "Memory is cyclical; the letter itself describes an ~80% drawdown in Kioxia and a broken MU hedge.",
+        "ADR liquidity is thinner than the Korean listing."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "002",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "SNDK270319C00100000",
+    "side": "buy",
+    "type": "market",
+    "notional": 10200,
+    "reason": "Sandisk calls were 11.6% of SALP's 9/30 13F; the letter's NAND-for-KV-cache thesis. 12% of premium in the March $100 call.",
+    "why": {
+      "headline": "Copy SALP's actual instrument: Sandisk calls, March $100, 12% of premium.",
+      "reasoning": [
+        "SALP held Sandisk via call options on its 9/30 13F ($183M). The letter says it sized up in Jan 2026 on NAND for KV-cache, and the stock fell from $292 in June to below $80 in November.",
+        "$100 is ~7% OTM from $93 with 6,737 open interest."
+      ],
+      "risks": [
+        "IV is ~91%, so the premium is expensive; the stock needs a big move to pay.",
+        "Still in a downtrend after a 70% drawdown."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "003",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "NBIS270319C00110000",
+    "side": "buy",
+    "type": "market",
+    "notional": 10200,
+    "reason": "Nebius calls were 21.1% of SALP's 9/30 13F; spot compute + the Meta deal. 12% of premium in the March $110 call.",
+    "why": {
+      "headline": "Nebius March $110 calls, 12% of premium, the same instrument SALP held.",
+      "reasoning": [
+        "SALP held Nebius via calls ($333M, 21% of the 13F). The letter met management in June, after which Nebius launched spot compute at $40-50M/MW-yr and signed Meta for $12B committed plus $15B callable.",
+        "$110 is ~10% OTM from $100."
+      ],
+      "risks": [
+        "Neocloud capex is debt- and equity-funded; any financing wobble hits the stock hard.",
+        "GPU rental prices could fall faster than the letter assumes."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "004",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "SHAZ270319C00024000",
+    "side": "buy",
+    "type": "market",
+    "notional": 8500,
+    "reason": "SharonAI, SALP's largest 13F line (27.9%); the letter led an equity investment. 10% of premium in the March $24 call (at the money, thin market).",
+    "why": {
+      "headline": "SharonAI March $24 calls, 10% of premium: SALP's largest 13F line, sized down because the options barely trade.",
+      "reasoning": [
+        "SharonAI was 27.9% of SALP's 9/30 13F and the letter says SALP led an equity investment, citing an Nvidia floor of $4.9B over 6 years on 40k GPUs: ~2x on guidance, 10-50x if spot GPU prices hold.",
+        "The chain is thin (the $24 strike traded 9 of the last 20 days), so this order may take a session or two to fill and it gets less weight than the 13F would suggest."
+      ],
+      "risks": [
+        "Beta ~6, ongoing share and convertible issuance, heavy operating losses.",
+        "Illiquid options: the paper fill uses the day's real open, which may be a wide print."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "005",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "BE270319C00220000",
+    "side": "buy",
+    "type": "market",
+    "notional": 6800,
+    "reason": "Bloom Energy calls were 24.7% of SALP's 9/30 13F, though Letter 5 says it cut the position from May. 8% of premium in the March $220 call.",
+    "why": {
+      "headline": "Bloom March $220 calls at 8%: SALP held Bloom via calls on the 13F, but the letter says it has been trimming, so it's sized down.",
+      "reasoning": [
+        "Bloom calls were $389M on the 9/30 13F. Oracle signed for up to 2.8GW and Brookfield raised its Bloom financing commitment to $25B, per the letter.",
+        "Letter 5 also says SALP cut Bloom from May, so this gets a smaller slice. $220 is ~14% OTM from $194 with 2,622 open interest."
+      ],
+      "risks": [
+        "The letter's own owner is reducing it.",
+        "42x forward earnings and very high volatility."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "006",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "CRWV270319C00050000",
+    "side": "buy",
+    "type": "market",
+    "notional": 5950,
+    "reason": "CoreWeave, named in Letter 5 at ~1.0-1.2x live + signed capacity. 7% of premium in the March $50 call.",
+    "why": {
+      "headline": "CoreWeave March $50 calls, 7%: the letter values it at ~1x its live plus signed capacity.",
+      "reasoning": [
+        "Letter 5 groups CoreWeave with IREN as neoclouds trading at ~1.0-1.2x live plus signed capacity on SALP's estimates, following the spot-compute shift.",
+        "$50 is ~6.5% OTM from $47 and is the most liquid strike (6,655 OI)."
+      ],
+      "risks": [
+        "Heavy debt load; not an actual SALP 13F position, just named in the letter."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "007",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "IREN270319C00015000",
+    "side": "buy",
+    "type": "market",
+    "notional": 4250,
+    "reason": "IREN, a 13F position and named in Letter 5 at ~1.0-1.2x signed capacity. 5% of premium in the March $15 call.",
+    "why": {
+      "headline": "IREN March $15 calls, 5%: a small 13F line the letter also prices at ~1x signed capacity.",
+      "reasoning": [
+        "IREN was 1.4% of the 9/30 13F (shares). The letter groups it with CoreWeave at ~1.0-1.2x signed capacity.",
+        "$15 is ~5% OTM from $14.29 with 3,633 OI."
+      ],
+      "risks": [
+        "Ex-bitcoin miner; results still swing with BTC and power costs."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "008",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  },
+  {
+    "symbol": "DRAM270319C00046000",
+    "side": "buy",
+    "type": "market",
+    "notional": 5100,
+    "reason": "Roundhill memory ETF calls were 8.9% of SALP's 13F; the listed stand-in for Kioxia and Samsung, which have no US options. 6% of premium in the March $46 call.",
+    "why": {
+      "headline": "DRAM ETF March $46 calls, 6%: SALP's own memory-basket instrument and the only way to get Kioxia/Samsung-style exposure with US options.",
+      "reasoning": [
+        "SALP held DRAM calls ($140M, 8.9% of the 13F). Letter 5 names Kioxia as 'one of our largest positions' and Samsung alongside it; neither has US-listed options, so the ETF stands in.",
+        "$46 is ~9% OTM from $42 with 10,335 OI."
+      ],
+      "risks": [
+        "Overlaps the SK Hynix and Sandisk bets, so the book is heavily memory-concentrated."
+      ],
+      "by": "Claude Opus"
+    },
+    "id": "009",
+    "placedAt": "2026-12-10T13:00:46.248Z"
+  }
+]

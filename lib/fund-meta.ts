@@ -185,6 +185,20 @@ export const FUNDS: FundMeta[] = [
     ],
   },
   {
+    id: "sacalls",
+    name: "SA March Calls",
+    tagline: "The leveraged version of Situational Awareness: March 2027 call options on the names in Aschenbrenner's Letter 5, Anthropic first.",
+    kind: "claude",
+    source: "Situational Awareness LP Letter 5 (Q3 2026) and its 9/30 13F; strikes picked by Claude from live Yahoo option chains",
+    cadence: "quarterly",
+    rules: [
+      "Only calls expiring Mar 19, 2027 on names the letter backs: ANT 25%, SK Hynix ADR 15%, Sandisk 12%, Nebius 12%, SharonAI 10%, Bloom 8%, CoreWeave 7%, DRAM memory ETF 6% (stand-in for Kioxia/Samsung, which have no US options), IREN 5%.",
+      "85% of the $100k goes into premium, 15% stays cash. Strikes are ~5-15% out of the money, picked for open interest so the paper fills are realistic.",
+      "Buy and hold to expiry, no stops. Contracts settle at intrinsic value on Mar 19, so the worst case is losing the 85% of premium.",
+      "Names the letter is short or hedging (MU) or calls AI losers (NVDA, ASML, MSFT...) are excluded.",
+    ],
+  },
+  {
     id: "consensus",
     name: "13F Consensus",
     tagline: "The average superinvestor portfolio: the 20 stocks most widely held across ~80 famous funds' 13Fs.",
