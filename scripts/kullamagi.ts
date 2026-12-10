@@ -19,11 +19,13 @@ import { computeBook, type Order, type Book } from "../lib/engine";
 import * as M from "./lib/market";
 
 const ROOT = process.cwd();
-const DIR = join(ROOT, "data", "funds", "kullamagi");
+// KULLA_DIR points the fund at a throwaway copy (tests): every read and write goes there, and test dates work without --dry
+const SANDBOX = process.env.KULLA_DIR;
+const DIR = SANDBOX ?? join(ROOT, "data", "funds", "kullamagi");
 const DRY = process.argv.includes("--dry");
 const nyDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 // KULLA_TEST_DATE (dry runs only) replays the last session: before the open Yahoo's 1-day intraday chart is still yesterday's
-const TEST = DRY ? process.env.KULLA_TEST_DATE : undefined;
+const TEST = DRY || SANDBOX ? process.env.KULLA_TEST_DATE : undefined;
 const TODAY = TEST ?? nyDate(Date.now());
 const pctf = (x: number, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
 const usd = (x: number) => "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -146,7 +148,7 @@ async function liveGainers(minPct: number, minCap: number): Promise<Row[]> {
 
 /** Last night's closes for every stock (nightly writes them). Nasdaq's pctchange can still be measured from two days
  *  ago in the first part of the session, so the scan computes today's move itself and takes the larger of the two. */
-const CLOSES = join(ROOT, "scripts", ".cache", "kulla-closes.json");
+const CLOSES = SANDBOX ? join(SANDBOX, "closes.json") : join(ROOT, "scripts", ".cache", "kulla-closes.json");
 function todaysMove(rows: Row[]): Row[] {
   const c = readJson<{ date: string; closes: Record<string, number> }>(CLOSES, { date: "", closes: {} });
   if (!c.date || c.date >= TODAY) return rows;
@@ -174,7 +176,7 @@ async function intraday(sym: string) {
   const start = b.t[0];
   const minutes = (Date.now() - start) / 60e3;
   const fh = b.t.map((t, i) => i).filter((i) => b.t[i] < start + 60 * 60e3);
-  const firstHour = TEST || minutes >= 60;
+  const firstHour = minutes >= 60 || Boolean(TEST && TEST !== nyDate(Date.now())); // replays of past days see the whole first hour
   return {
     orHigh: firstHour ? Math.max(...fh.map((i) => b.h[i])) : b.h[0],
     orLow: firstHour ? Math.min(...fh.map((i) => b.l[i])) : b.l[0],
@@ -185,6 +187,7 @@ async function intraday(sym: string) {
     lod: Math.min(...b.l, b.price),
     volume: b.v.reduce((a, x) => a + x, 0),
     minutes,
+    staleMin: (Date.now() - b.t.at(-1)!) / 60e3, // minutes since the last 5-minute bar started
   };
 }
 
@@ -242,6 +245,7 @@ export async function scan() {
   pruneCache();
   const qi = await intraday(R.index);
   if (!qi) return void console.log("no session today (holiday?)");
+  if (!TEST && qi.staleMin > 15) return void console.log(`market closed (last ${R.index} bar ${qi.staleMin.toFixed(0)} min old; early close?)`);
   const qd = await dailyCached(R.index, "6mo");
   if (!qd) throw new Error("no index data");
   const reg = regime(completed(qd, true));
@@ -363,7 +367,8 @@ export async function scan() {
   for (const s of skip) console.log("  skip " + s);
   cands.sort((a, b) => b.rank - a.rank);
   const eq = book.equity;
-  let cash = book.cash, shortEx = book.shortExposure, slots = R.maxPositions - book.positions.length;
+  // longs are paid from cash, but cash includes short-sale proceeds: also cap total longs at equity (no margin)
+  let cash = Math.min(book.cash, eq - book.longExposure), shortEx = book.shortExposure, slots = R.maxPositions - book.positions.length;
   const orders: Partial<Order>[] = [];
   for (const c of cands) {
     if (orders.length / 2 >= R.maxNewPerRun || slots <= 0) break;
@@ -460,7 +465,7 @@ export async function nightly(watchOnly = false) {
 
   // Tomorrow's watchlists
   const rows = await nasdaq();
-  if (!watchOnly && !DRY) { mkdirSync(join(ROOT, "scripts", ".cache"), { recursive: true }); writeFileSync(CLOSES, JSON.stringify({ date: TODAY, closes: Object.fromEntries(rows.map((r) => [r.symbol, r.price])) })); }
+  if (!watchOnly && !DRY) { mkdirSync(join(CLOSES, ".."), { recursive: true }); writeFileSync(CLOSES, JSON.stringify({ date: TODAY, closes: Object.fromEntries(rows.map((r) => [r.symbol, r.price])) })); }
   const prevWatch = readJson<Watch>(P.watch, { asOf: "", breakouts: [], parabolics: [] });
   const watch: Watch = { asOf, breakouts: [], parabolics: [] };
 
