@@ -141,7 +141,8 @@ section { margin-top: 40px; }
 .notes li { margin: 4px 0; }
 
 @media (max-width: 900px) {
-  .grid-main { grid-template-columns: 1fr; gap: 28px; }
+  .grid-main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .top { flex-wrap: wrap; }
   .side { position: static; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .pc-value { font-size: 32px; }

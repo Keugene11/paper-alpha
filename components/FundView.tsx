@@ -171,7 +171,6 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
               <li>Starts with {usd(START_CASH)} of paper money. Prices are real market data. Market orders fill at the next open; limits and stops fill when that day&apos;s range touches them.</li>
               <li>Every order is a commit in a public git ledger, so nothing can be backdated or quietly deleted.</li>
               <li>Benchmark: {usd(START_CASH)} in SPY bought at the same first open.</li>
-              {fund.kind === "claude" && <li>Claude is made by Anthropic, so it won&apos;t trade Anthropic stock (ANT).</li>}
               <li>Not investment advice.</li>
             </ul>
           </section>

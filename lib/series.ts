@@ -100,7 +100,12 @@ export async function portfolioSeries(range: Range, book?: Book): Promise<ChartD
 
 export async function symbolSeries(symbol: string, range: Range, book?: Book): Promise<ChartData & { name: string; last: number; prevClose: number }> {
   const { interval, range: r } = CFG[range];
-  const s = await getSeries(symbol, interval, r);
+  let s = await getSeries(symbol, interval, r);
+  // Thinly traded contracts (most options) have no intraday bars: fall back to daily bars for 1W/1M.
+  if (s.t.length < 2 && range !== "1D" && interval !== "1d") {
+    const daily = await getSeries(symbol, "1d", r).catch(() => null);
+    if (daily && daily.t.length > s.t.length) s = daily;
+  }
   book ??= await computeBook();
   const t0 = s.t[0] ?? 0;
   const markers = book.fills
@@ -108,6 +113,8 @@ export async function symbolSeries(symbol: string, range: Range, book?: Book): P
     .map((f) => ({ t: f.at, side: f.side, price: f.price, label: `${f.side} ${f.qty.toFixed(f.qty % 1 ? 2 : 0)} @ $${f.price.toFixed(2)}` }));
   const points = s.t.map((t, i) => ({ t, v: s.c[i] }));
   if (points.length && s.lastTime > points[points.length - 1].t + 60e3 && range !== "1D") points.push({ t: s.lastTime, v: s.last });
+  // Most option contracts have no 5m bars on Yahoo: without this the 1D header shows yesterday's close.
+  if (!points.length && s.last && s.lastTime) points.push({ t: s.lastTime, v: s.last });
   return {
     points,
     baseline: range === "1D" ? s.prevClose : (points[0]?.v ?? s.prevClose),
