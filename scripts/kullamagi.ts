@@ -2,18 +2,18 @@
 // Generation (Schwager & Coyle, 2026, ch. 1). Notes from the book: data/funds/kullamagi/notes.json.
 // Pure rules, no LLM.
 //
-//   npx tsx scripts/kullamagi.ts scan      intraday (10:35 / 12:30 / 15:00 ET): enter setups that trigger now, at the live price
+//   npx tsx scripts/kullamagi.ts scan      every 5 min, 9:40-15:55 ET: entry-day stops, then enter setups that trigger now, at the live price
 //   npx tsx scripts/kullamagi.ts nightly   after the close (quant.ts calls this): exits, stop moves, tomorrow's watchlists
 //   add --dry to print instead of writing
 //
 // Setups (all three from the book):
-//   episodic pivot   news + gap >= 10% + huge volume, ideally a neglected stock; buy above the first 1-hour high, stop = day's low
+//   episodic pivot   news + gap >= 10% + huge volume, ideally a neglected stock; buy above the opening range high, stop = day's low
 //   breakout         top-2% 1/3/6-month leader, 1-3 week tight base; buy above the base high and the first 1-hour high, stop = day's low
 //   parabolic short  small cap up 3+ straight days and 300%+; on day 3-5 short below the opening-range low, stop = day's high
 // Longs only when QQQ's 10-day MA is above its 20-day and both are rising. Skip any long whose stop is more than 1 ADTR away.
 // Risk 0.5% of the fund per trade (0.25% after a hot month near the equity high). Exits: 1/3 off in days 3-5, rest at
 // breakeven, then out on a close below the 10-day (extended) or 20-day MA.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { computeBook, type Order, type Book } from "../lib/engine";
 import * as M from "./lib/market";
@@ -74,6 +74,20 @@ async function chart(sym: string, range: string, interval = "1d"): Promise<OHLCV
   }
   return null;
 }
+/** Daily bars, cached for the day: the 5-minute scan only uses completed sessions, which don't change intraday. */
+const CACHE = join(ROOT, "scripts", ".cache", "kulla");
+async function dailyCached(sym: string, range: string): Promise<OHLCV | null> {
+  if (TEST) return chart(sym, range);
+  const f = join(CACHE, `${TODAY}_${sym}_${range}.json`);
+  if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
+  const b = await chart(sym, range);
+  if (b) { mkdirSync(CACHE, { recursive: true }); writeFileSync(f, JSON.stringify(b)); }
+  return b;
+}
+function pruneCache() {
+  if (!existsSync(CACHE)) return;
+  for (const f of readdirSync(CACHE)) if (!f.startsWith(TODAY)) rmSync(join(CACHE, f), { force: true });
+}
 /** Daily bars of completed sessions only (drops today's bar while the market is open). */
 const completed = (b: OHLCV, live: boolean): OHLCV => {
   if (!live || b.date.at(-1) !== TODAY) return b;
@@ -101,6 +115,44 @@ async function nasdaq(): Promise<Row[]> {
     .filter((x: Row) => /^[A-Z]{1,5}$/.test(x.symbol) && !/warrant|\bunits?\b|\brights?\b|preferred|notes due|acquisition corp/i.test(x.name));
 }
 
+/** Today's US gainers, live, from Yahoo's screener. The Nasdaq screener can lag by a session early in the day. */
+async function liveGainers(minPct: number, minCap: number): Promise<Row[]> {
+  try {
+    const c = await fetch("https://fc.yahoo.com", { headers: M.UA, redirect: "manual" });
+    const cookie = c.headers.getSetCookie().map((x) => x.split(";")[0]).join("; ");
+    const crumb = await (await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: { ...M.UA, cookie } })).text();
+    if (!crumb || crumb.length > 40) throw new Error("no crumb");
+    const out: Row[] = [];
+    for (let offset = 0; offset < 1000; offset += 250) {
+      const body = {
+        offset, size: 250, sortField: "percentchange", sortType: "DESC", quoteType: "EQUITY", userId: "", userIdType: "guid",
+        query: { operator: "AND", operands: [{ operator: "GT", operands: ["percentchange", minPct * 100] }, { operator: "EQ", operands: ["region", "us"] }, { operator: "GT", operands: ["intradaymarketcap", minCap] }] },
+      };
+      const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/screener?crumb=${encodeURIComponent(crumb)}&lang=en-US&region=US`, { method: "POST", headers: { ...M.UA, cookie, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const res = (await r.json())?.finance?.result?.[0];
+      const quotes = res?.quotes ?? [];
+      for (const q of quotes) {
+        if (!/^(NMS|NGM|NCM|NYQ|ASE|PCX|BTS)$/.test(q.exchange ?? "")) continue; // listed stocks only, no OTC
+        out.push({ symbol: q.symbol, name: M.cleanName(q.longName ?? q.shortName ?? q.symbol), price: q.regularMarketPrice, pct: (q.regularMarketChangePercent ?? 0) / 100, volume: q.regularMarketVolume ?? 0, cap: q.marketCap ?? 0, sector: "", industry: "" });
+      }
+      if (quotes.length < 250 || offset + 250 >= (res?.total ?? 0)) break;
+    }
+    return out.filter((x) => /^[A-Z]{1,5}$/.test(x.symbol) && !/warrant|\bunits?\b|\brights?\b|preferred|acquisition corp/i.test(x.name));
+  } catch (e) {
+    console.log(`Yahoo screener failed (${e}); using the Nasdaq screener only`);
+    return [];
+  }
+}
+
+/** Last night's closes for every stock (nightly writes them). Nasdaq's pctchange can still be measured from two days
+ *  ago in the first part of the session, so the scan computes today's move itself and takes the larger of the two. */
+const CLOSES = join(ROOT, "scripts", ".cache", "kulla-closes.json");
+function todaysMove(rows: Row[]): Row[] {
+  const c = readJson<{ date: string; closes: Record<string, number> }>(CLOSES, { date: "", closes: {} });
+  if (!c.date || c.date >= TODAY) return rows;
+  return rows.map((r) => (c.closes[r.symbol] > 0 ? { ...r, pct: Math.max(r.pct, r.price / c.closes[r.symbol] - 1) } : r));
+}
+
 /** A news item about this ticker in the last `hours` (the EP's catalyst, p. 21). */
 async function news(sym: string, hours = 36): Promise<{ title: string; url: string; ageH: number } | null> {
   try {
@@ -114,21 +166,25 @@ async function news(sym: string, hours = 36): Promise<{ title: string; url: stri
   return null;
 }
 
-/** Today's intraday picture from 5-minute bars: open, first-hour range, day high/low, volume so far. */
+/** Today's intraday picture from 5-minute bars: open, opening range, day high/low, volume so far.
+ *  Opening range (p. 21): the first 5-minute bar until 10:30, the first hour after that. */
 async function intraday(sym: string) {
   const b = await chart(sym, "1d", "5m");
   if (!b || !b.t.length || b.date[0] !== TODAY) return null;
   const start = b.t[0];
+  const minutes = (Date.now() - start) / 60e3;
   const fh = b.t.map((t, i) => i).filter((i) => b.t[i] < start + 60 * 60e3);
+  const firstHour = TEST || minutes >= 60;
   return {
+    orHigh: firstHour ? Math.max(...fh.map((i) => b.h[i])) : b.h[0],
+    orLow: firstHour ? Math.min(...fh.map((i) => b.l[i])) : b.l[0],
+    orName: firstHour ? "first 1-hour" : "first 5-minute",
     open: b.o[0],
     price: b.price,
     hod: Math.max(...b.h, b.price),
     lod: Math.min(...b.l, b.price),
-    fhHigh: Math.max(...fh.map((i) => b.h[i])),
-    fhLow: Math.min(...fh.map((i) => b.l[i])),
     volume: b.v.reduce((a, x) => a + x, 0),
-    minutes: (Date.now() - start) / 60e3,
+    minutes,
   };
 }
 
@@ -182,16 +238,47 @@ type Cand = { symbol: string; setup: "episodic-pivot" | "breakout" | "parabolic-
 export async function scan() {
   const nowNY = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
   const mins = nowNY.getHours() * 60 + nowNY.getMinutes();
-  if (!TEST && (nowNY.getDay() === 0 || nowNY.getDay() === 6 || mins < 10 * 60 + 31 || mins > 15 * 60 + 55)) return void console.log("outside the scan window (10:31-15:55 ET, weekdays)");
+  if (!TEST && (nowNY.getDay() === 0 || nowNY.getDay() === 6 || mins < 9 * 60 + 40 || mins > 15 * 60 + 55)) return void console.log("outside the scan window (9:40-15:55 ET, weekdays)");
+  pruneCache();
   const qi = await intraday(R.index);
   if (!qi) return void console.log("no session today (holiday?)");
-  const qd = await chart(R.index, "6mo");
+  const qd = await dailyCached(R.index, "6mo");
   if (!qd) throw new Error("no index data");
   const reg = regime(completed(qd, true));
   console.log(reg.text);
 
   const ledger = readJson<Order[]>(P.orders, []);
-  const book = await computeBook(ledger);
+  const now = new Date().toISOString();
+  const hhmm = nowNY.toTimeString().slice(0, 5);
+
+  // Entry-day stops, live. The engine only activates a stop the session after it's placed, so for positions opened
+  // today this scan is the stop: if today's low (high, for a short) went through it, exit at the stop price.
+  const book0 = await computeBook(ledger);
+  const exits: Partial<Order>[] = [];
+  for (const p of book0.positions) {
+    const entry = [...book0.orders].reverse().find((s) => s.symbol === p.symbol && s.status === "filled" && (s.side === "buy" || s.side === "short"));
+    if (!entry?.fill || nyDate(entry.fill.at) !== TODAY) continue;
+    const stopOrd = book0.orders.find((s) => s.parent === entry.id && s.type === "stop" && s.status === "pending");
+    if (!stopOrd?.stop) continue;
+    const id = await intraday(p.symbol);
+    if (!id) continue;
+    const long = p.qty > 0;
+    if (long ? !(id.lod < stopOrd.stop) : !(id.hod > stopOrd.stop)) continue;
+    exits.push({
+      symbol: p.symbol, side: long ? "sell" : "cover", type: "market", qty: "all", fillPrice: stopOrd.stop, filledAt: now, tags: [...(entry.tags ?? []), "stopped"],
+      reason: `Stopped out on the entry day: the ${long ? "low" : "high"} (${usd(long ? id.lod : id.hod)}) went through the stop at ${usd(stopOrd.stop)} (the day's ${long ? "low" : "high"} at entry). Out at the stop, as he would be.`,
+    });
+    const o = ledger.find((x) => x.id === stopOrd.id);
+    if (o && !o.cancelledAt) o.cancelledAt = now;
+  }
+  if (exits.length) {
+    append(ledger, exits, now);
+    writeJson(P.orders, ledger);
+    journal(`${hhmm} stopped out: ${exits.map((o) => o.symbol).join(", ")}`, exits.map((o) => `${o.symbol}: ${o.reason}`));
+    for (const o of exits) console.log(`  stopped out ${o.symbol}`);
+  }
+
+  const book = exits.length ? await computeBook(ledger) : book0;
   const risk = riskPct(book);
   const held = new Set(book.positions.map((p) => p.symbol));
   const touchedToday = new Set(ledger.filter((o) => nyDate(Date.parse(o.placedAt)) === TODAY).map((o) => o.symbol));
@@ -199,17 +286,23 @@ export async function scan() {
   const cands: Cand[] = [];
   const skip: string[] = [];
   const longsOk = reg.state === "uptrend" || Boolean(TEST && process.env.KULLA_FORCE_LONGS); // test hook: dry replays only
-  const volNeed = (m: number) => (m <= 90 ? 1 : m <= 210 ? 2 : 3); // x the 50-day average, by time of day
+  const volNeed = (m: number) => (m <= 30 ? 0.5 : m <= 90 ? 1 : m <= 210 ? 2 : 3); // x the 50-day average, by time of day
 
   // Setup 1: episodic pivots
   if (longsOk) {
-    const rows = (await nasdaq()).filter(
+    const nq = todaysMove(await nasdaq());
+    const bySym = new Map(nq.map((r) => [r.symbol, r]));
+    const live = await liveGainers(R.ep.minUp, R.ep.minCap);
+    // live Yahoo rows win (current price and volume); Nasdaq supplies the sector, and catches anything Yahoo missed
+    const merged = new Map(nq.map((r) => [r.symbol, r]));
+    for (const y of live) { const n = bySym.get(y.symbol); merged.set(y.symbol, { ...y, sector: n?.sector ?? "", industry: n?.industry ?? "", name: n?.name || y.name }); }
+    const rows = [...merged.values()].filter(
       (r) => r.pct >= R.ep.minUp && r.price >= R.ep.minPrice && r.cap >= R.ep.minCap && r.price * r.volume >= R.ep.minDollarVol && !/utilit|real estate/i.test(r.sector + " " + r.industry) && !held.has(r.symbol) && !touchedToday.has(r.symbol)
     );
     rows.sort((a, b) => b.pct - a.pct);
-    console.log(`EP scan: ${rows.length} stocks up 10%+ with size and liquidity`);
+    console.log(`EP scan: ${rows.length} stocks up 10%+ with size and liquidity (${live.length} live from Yahoo)`);
     await M.pool(rows.slice(0, 80), 6, async (r) => {
-      const [d0, id] = await Promise.all([chart(r.symbol, "1y"), intraday(r.symbol)]);
+      const [d0, id] = await Promise.all([dailyCached(r.symbol, "1y"), intraday(r.symbol)]);
       if (!d0 || !id) return;
       const d = completed(d0, true);
       const n = d.c.length;
@@ -220,14 +313,14 @@ export async function scan() {
       if (gap < R.ep.minGap) return fail(`gap ${pctf(gap)} < 10%`);
       if (rvol < volNeed(id.minutes)) return fail(`volume ${rvol.toFixed(1)}x average, needs ${volNeed(id.minutes)}x by now`);
       if (month > R.ep.maxPriorMonth) return fail(`already up ${pctf(month)} in the month before (not neglected)`);
-      if (!(id.price > id.fhHigh)) return fail(`not above the first-hour high ${usd(id.fhHigh)} (at ${usd(id.price)})`);
+      if (!(id.price > id.orHigh)) return fail(`not above the ${id.orName} high ${usd(id.orHigh)} (at ${usd(id.price)})`);
       if (id.price - id.lod > atr) return fail(`day's low is ${((id.price - id.lod) / atr).toFixed(1)} ADTR away (max 1)`);
       const nw = await news(r.symbol);
       if (!nw) return fail("no news in the last 36h");
       const range6 = Math.max(...d.h.slice(-126)) / Math.min(...d.l.slice(-126)) - 1;
       cands.push({
         symbol: r.symbol, setup: "episodic-pivot", price: id.price, stop: id.lod, rank: rvol * (month < 0.1 ? 1.5 : 1),
-        why: `Episodic pivot. ${r.name} gapped ${pctf(gap)} at the open on news ("${nw.title}", ${nw.ageH.toFixed(0)}h ago) and has traded ${rvol.toFixed(1)}x its 50-day average volume so far. It was ${pctf(month)} in the month before the gap (6-month range ${pctf(range6, 0)}). Bought into strength above the first 1-hour high (${usd(id.fhHigh)}) at ${usd(id.price)}; stop at the day's low ${usd(id.lod)}, ${((id.price - id.lod) / atr).toFixed(2)} ADTR away.`,
+        why: `Episodic pivot. ${r.name} gapped ${pctf(gap)} at the open on news ("${nw.title}", ${nw.ageH.toFixed(0)}h ago) and has traded ${rvol.toFixed(1)}x its 50-day average volume so far. It was ${pctf(month)} in the month before the gap (6-month range ${pctf(range6, 0)}). Bought into strength above the ${id.orName} high (${usd(id.orHigh)}) at ${usd(id.price)}; stop at the day's low ${usd(id.lod)}, ${((id.price - id.lod) / atr).toFixed(2)} ADTR away.`,
       });
     });
   }
@@ -239,12 +332,12 @@ export async function scan() {
       if (!id) return;
       const fail = (why: string) => void skip.push(`${w.symbol} breakout: ${why}`);
       if (!(id.price > w.pivot)) return;
-      if (!(id.price > id.fhHigh)) return fail(`above the base high ${usd(w.pivot)} but not the first-hour high ${usd(id.fhHigh)}`);
+      if (!(id.price > id.orHigh)) return fail(`above the base high ${usd(w.pivot)} but not the ${id.orName} high ${usd(id.orHigh)}`);
       const atr = (w.pivot - w.base) / w.rangeAdtr;
       if (id.price - id.lod > atr) return fail(`day's low is ${((id.price - id.lod) / atr).toFixed(1)} ADTR away (max 1)`);
       cands.push({
         symbol: w.symbol, setup: "breakout", price: id.price, stop: id.lod, rank: 1 / Math.max(0.2, w.volRatio),
-        why: `Breakout. ${w.name} is a leader (1M ${pctf(w.r21, 0)}, 3M ${pctf(w.r63, 0)}, 6M ${pctf(w.r126, 0)}, top 2% of US stocks) that spent ${w.days} days in a tight base (${w.rangeAdtr.toFixed(1)} ADTR high-to-low, volume ${(w.volRatio * 100).toFixed(0)}% of its 50-day average). Bought above the base high ${usd(w.pivot)} and the first 1-hour high ${usd(id.fhHigh)} at ${usd(id.price)}; stop at the day's low ${usd(id.lod)}.`,
+        why: `Breakout. ${w.name} is a leader (1M ${pctf(w.r21, 0)}, 3M ${pctf(w.r63, 0)}, 6M ${pctf(w.r126, 0)}, top 2% of US stocks) that spent ${w.days} days in a tight base (${w.rangeAdtr.toFixed(1)} ADTR high-to-low, volume ${(w.volRatio * 100).toFixed(0)}% of its 50-day average). Bought above the base high ${usd(w.pivot)} and the ${id.orName} high ${usd(id.orHigh)} at ${usd(id.price)}; stop at the day's low ${usd(id.lod)}.`,
       });
     });
   }
@@ -258,10 +351,12 @@ export async function scan() {
     const fail = (why: string) => void skip.push(`${w.symbol} parabolic: ${why}`);
     if (day > R.parabolic.maxDay) return fail(`day ${day} of the run (max 5)`);
     if (run < R.parabolic.minRun) return fail(`run is ${pctf(run, 0)}, needs +300%`);
-    if (!(id.price < id.fhLow)) return fail(`no weakness yet: ${usd(id.price)} is above the opening-range low ${usd(id.fhLow)}`);
+    const top = Math.max(w.runHigh, id.hod);
+    if (id.price < 0.6 * top) return fail(`already ${pctf(id.price / top - 1, 0)} off the high ${usd(top)}: the collapse happened without us (or the high was a bad print)`);
+    if (!(id.price < id.orLow)) return fail(`no weakness yet: ${usd(id.price)} is above the ${id.orName} low ${usd(id.orLow)}`);
     cands.push({
       symbol: w.symbol, setup: "parabolic-short", price: id.price, stop: id.hod, rank: run,
-      why: `Parabolic short. ${w.name} went up ${w.streak} straight days and ${pctf(run, 0)} from ${usd(w.baseClose)} to ${usd(Math.max(w.runHigh, id.hod))}. Today is day ${day}, and it broke below the opening-range (first-hour) low ${usd(id.fhLow)}. Shorted at ${usd(id.price)}; stop at the day's high ${usd(id.hod)}.`,
+      why: `Parabolic short. ${w.name} went up ${w.streak} straight days and ${pctf(run, 0)} from ${usd(w.baseClose)} to ${usd(Math.max(w.runHigh, id.hod))}. Today is day ${day}, and it broke below the ${id.orName} low ${usd(id.orLow)}. Shorted at ${usd(id.price)}; stop at the day's high ${usd(id.hod)}.`,
     });
   });
 
@@ -270,7 +365,6 @@ export async function scan() {
   const eq = book.equity;
   let cash = book.cash, shortEx = book.shortExposure, slots = R.maxPositions - book.positions.length;
   const orders: Partial<Order>[] = [];
-  const now = new Date().toISOString();
   for (const c of cands) {
     if (orders.length / 2 >= R.maxNewPerRun || slots <= 0) break;
     const per = Math.abs(c.price - c.stop);
@@ -298,7 +392,6 @@ export async function scan() {
   if (!orders.length) return void console.log(`no entries (${cands.length} candidates)`);
   append(ledger, orders, now);
   writeJson(P.orders, ledger);
-  const hhmm = nowNY.toTimeString().slice(0, 5);
   const entries = orders.filter((o) => o.side === "buy" || o.side === "short");
   journal(`${hhmm} scan: ${entries.map((o) => `${o.side === "short" ? "short" : "bought"} ${o.symbol}`).join(", ")}`, [reg.text, ...entries.map((o) => `${o.symbol}: ${o.reason}`)]);
   for (const o of entries) console.log(`  ${o.side} ${o.symbol} ${k$(o.notional!)}`);
@@ -367,6 +460,7 @@ export async function nightly(watchOnly = false) {
 
   // Tomorrow's watchlists
   const rows = await nasdaq();
+  if (!watchOnly && !DRY) { mkdirSync(join(ROOT, "scripts", ".cache"), { recursive: true }); writeFileSync(CLOSES, JSON.stringify({ date: TODAY, closes: Object.fromEntries(rows.map((r) => [r.symbol, r.price])) })); }
   const prevWatch = readJson<Watch>(P.watch, { asOf: "", breakouts: [], parabolics: [] });
   const watch: Watch = { asOf, breakouts: [], parabolics: [] };
 

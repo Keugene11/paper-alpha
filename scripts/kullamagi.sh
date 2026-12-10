@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kullamägi fund intraday scan (Windows task "KullamagiScan": weekdays 10:35, 12:30, 15:00 ET). Pure rules, no LLM.
+# Kullamägi fund intraday scan (Windows task "KullamagiScan" via kullamagi-hidden.vbs: every 5 min, weekdays 9:40-15:55 ET). Pure rules, no LLM.
 # Writes only data/funds/kullamagi/, then commits and pushes that folder. If another pipeline run holds the lock,
 # it leaves the commit to daily.sh at 4:30pm (the ledger test allows up to 12h between placing and committing).
 # Deploys happen in daily.sh. Run by hand: bash scripts/kullamagi.sh
