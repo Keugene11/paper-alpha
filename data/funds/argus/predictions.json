@@ -27,7 +27,10 @@
     "claim": "NVDA has a daily close below $125.53 on any day from Dec 7 through Dec 11, 2026 (Polymarket: 45%; Dec 4 close $138.81, ~-3.7% after hours).",
     "p": 0.4,
     "resolveBy": "2026-12-11",
-    "tags": ["nvda", "governance", "semis"]
+    "tags": ["nvda", "governance", "semis"],
+    "outcome": false,
+    "resolvedOn": "2026-12-11",
+    "note": "Closes: Dec 7 $130.87, Dec 8 ~$129.9, Dec 9 ~+2.3% (10-Q filed), Dec 10 $125.57 (missed the line by 4 cents; intraday 52w low $123.88), Dec 11 $127.53. No close below $125.53. Dec 8/9 closes are from secondary web reports; Dec 7/10/11 from intel/journal."
   },
   {
     "id": "P4",
@@ -35,7 +38,10 @@
     "claim": "AVGO closes above $317.18 (its Dec 4 close) on Dec 11, 2026, after its Dec 9 earnings, FOMC and CPI (Dec 11 options imply a ~±11% move).",
     "p": 0.52,
     "resolveBy": "2026-12-11",
-    "tags": ["avgo", "earnings", "semis"]
+    "tags": ["avgo", "earnings", "semis"],
+    "outcome": true,
+    "resolvedOn": "2026-12-11",
+    "note": "AVGO closed $350.80 on Dec 11 (+8.7% on the day), well above $317.18. At 52% I had no view; the beat-and-raise history said I should have leaned harder."
   },
   {
     "id": "P5",
@@ -84,7 +90,10 @@
     "claim": "The VIX closes lower on Dec 11 than on Dec 7, 2026 (event-vol crush once AVGO, FOMC and CPI are out).",
     "p": 0.55,
     "resolveBy": "2026-12-11",
-    "tags": ["macro", "vol"]
+    "tags": ["macro", "vol"],
+    "outcome": true,
+    "resolvedOn": "2026-12-11",
+    "note": "VIX closed 23.25 on Dec 11 (intel) vs 23.26 on Dec 7 (web reports: +7.34% from 21.67). True by one cent, so effectively a coin flip; the event crush happened but the Dec 10 AI-financing scare (VIX 26.2) ate most of it. Don't read this as calibration evidence."
   },
   {
     "id": "P10",
@@ -130,7 +139,10 @@
     "claim": "AVGO's Dec 11 open is below $322.66 (the Dec 10 close); S&P futures were -0.4% overnight after the Dec 10 rout.",
     "p": 0.55,
     "resolveBy": "2026-12-11",
-    "tags": ["avgo", "execution"]
+    "tags": ["avgo", "execution"],
+    "outcome": false,
+    "resolvedOn": "2026-12-11",
+    "note": "AVGO opened $330.16 (our fill), +2.3% above the $322.66 Dec 10 close, despite futures having been -0.4% overnight. Futures recovered to +0.1% by the premarket session, and NQ was +0.4%. Overnight futures at the prior close are a poor guide to a single stock's open after a strong relative day."
   },
   {
     "id": "P15",
@@ -147,5 +159,29 @@
     "p": 0.55,
     "resolveBy": "2026-12-15",
     "tags": ["orcl", "earnings", "ai-financing"]
+  },
+  {
+    "id": "P17",
+    "made": "2026-12-11",
+    "claim": "The AVGO $330 breakeven stop (#004) on the remaining half is NOT triggered by the Dec 24 close (i.e. no AVGO trade at or below $330 from Dec 14 through Dec 24).",
+    "p": 0.6,
+    "resolveBy": "2026-12-24",
+    "tags": ["avgo", "Catalyst drift", "execution"]
+  },
+  {
+    "id": "P18",
+    "made": "2026-12-11",
+    "claim": "ORCL's Dec 15 close is above its Dec 14 close (pre-earnings ~$97, -49% y/y, 8.8x forward P/E).",
+    "p": 0.5,
+    "resolveBy": "2026-12-15",
+    "tags": ["orcl", "earnings", "ai-financing"]
+  },
+  {
+    "id": "P19",
+    "made": "2026-12-11",
+    "claim": "CLF closes above $11.10 (the CEO/President's Dec 10 average buy price) on Jan 8, 2027; it closed $10.42 on Dec 11.",
+    "p": 0.4,
+    "resolveBy": "2027-01-08",
+    "tags": ["clf", "Insider clusters"]
   }
 ]

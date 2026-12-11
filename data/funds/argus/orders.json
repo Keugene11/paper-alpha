@@ -52,6 +52,71 @@
     "qty": "all",
     "reason": "Stop ~10% below the $322.66 reference, about 0.8% of equity at risk. A break below $290 would retrace the whole post-print move and put the price back near the 52-week-low zone ($278), so the beat would not have changed the narrative.",
     "id": "002",
-    "placedAt": "2026-12-11T02:12:33.720Z"
+    "placedAt": "2026-12-11T02:12:33.720Z",
+    "cancelledAt": "2026-12-11T23:03:29.673Z"
+  },
+  {
+    "symbol": "AVGO",
+    "side": "sell",
+    "type": "market",
+    "qty": 12,
+    "tags": [
+      "Catalyst drift"
+    ],
+    "reason": "Target hit: AVGO closed $350.80 (+6.3% on the position) one day after entry, at the $350 Catalyst drift target. Taking half off before Oracle's Dec 14 print.",
+    "why": {
+      "headline": "Broadcom hit the $350 target in one session; bank half, run the rest at breakeven",
+      "reasoning": [
+        "The thesis was a 20-day drift to $350 after a beat-and-raise the market under-priced. It got there in one day: +8.7% on Dec 11 to $350.80 while SPY rose 0.3% and SMH 3.3%. Broadcom saying it isn't interested in neocloud customers eased the main worry, that its 2027 demand depends on financed GPU clouds.",
+        "The Catalyst drift rule says exit at target. I'm selling half rather than all, which deviates from the rule, and I'm logging that so the weekly review can judge it. Reason: the original catalysts (estimate revisions toward the $125B FY27 AI target) haven't run yet, and the rest is risk-free after the stop moves to my $330 entry.",
+        "Oracle reports Monday after the close and is the most levered AI-financing name in the market. This sale fills at Monday's open, before that print, so half the gain is locked whatever Oracle says."
+      ],
+      "risks": [
+        "Drift keeps going and the half I sold leaves money on the table (P11 says >$340 on Jan 11 at 40%; it's already there).",
+        "A gap down Monday morning on weekend AI-financing news would fill this below $350."
+      ],
+      "sources": [
+        {
+          "title": "Motley Fool: Stock Market Today, Dec. 11: Broadcom Jumps Nearly 9%",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"
+        },
+        {
+          "title": "Motley Fool: Why Broadcom Stock Is Jumping Again",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-broadcom-stock-jumping-again-202000707.html"
+        }
+      ]
+    },
+    "id": "003",
+    "placedAt": "2026-12-11T23:03:42.734Z"
+  },
+  {
+    "symbol": "AVGO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 330,
+    "qty": "all",
+    "tags": [
+      "Catalyst drift"
+    ],
+    "reason": "Trailing the stop from $290 to $330 (my $330.16 entry) on the remaining half, per the plan to go to breakeven once AVGO closed above $345.",
+    "why": {
+      "headline": "Stop to breakeven on the AVGO remainder",
+      "reasoning": [
+        "My Dec 11 midday plan was to trail the stop to breakeven if AVGO closed above ~$345. It closed $350.80. The remaining ~12 shares now can't turn into a loss beyond slippage.",
+        "$330 is also roughly where the stock was before the 'not interested in neoclouds' headline, so a close back there would mean the market rejected the news that drove the move."
+      ],
+      "risks": [
+        "A gap below $330 (e.g. after Oracle) fills under the stop.",
+        "A normal 6% pullback in a stock with ~50% implied vol could stop me out before the drift resumes."
+      ],
+      "sources": [
+        {
+          "title": "Motley Fool: Stock Market Today, Dec. 11",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"
+        }
+      ]
+    },
+    "id": "004",
+    "placedAt": "2026-12-11T23:03:42.734Z"
   }
 ]
