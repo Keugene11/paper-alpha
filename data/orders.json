@@ -34,7 +34,8 @@
     "stop": 290,
     "qty": "all",
     "parent": "001",
-    "reason": "Stop: a break below $290 means the market is rejecting the earnings story, not just the sector."
+    "reason": "Stop: a break below $290 means the market is rejecting the earnings story, not just the sector.",
+    "cancelledAt": "2026-12-11T21:40:02.835Z"
   },
   {
     "id": "003",
@@ -502,5 +503,43 @@
     },
     "id": "023",
     "placedAt": "2026-12-09T21:32:49.118Z"
+  },
+  {
+    "symbol": "AVGO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 305,
+    "qty": "all",
+    "parent": "001",
+    "reason": "Trailing Broadcom's stop from $290 to $305 ahead of Oracle's earnings Monday. Broadcom closed near $351 after a 6%+ rebound, and it is now ~15% of the book, so a $290 stop would give back about $2,600.",
+    "why": {
+      "headline": "Broadcom's stop moves up to $305 from $290, so the worst case on the position falls from about -$1,630 to about -$990 vs cost while the stock sits near $351.",
+      "reasoning": [
+        "Broadcom rose more than 6% today as chip stocks bounced on cheaper oil, closing around $350.80, +6.9% over my $328 cost. With the rest of the book flat-ish, it has grown to roughly 15% of equity, the cap I'd set for any new position.",
+        "The next test for the AI-capex trade is Oracle on Monday Dec 14. It is the most debt-funded AI buildout, banks have reportedly balked at some Stargate-linked financings, and Nscale just paused the Anthropic campus waiting for money. If Oracle signals financing stress, the chip names gap down together. I said last night that AVGO/TSM is where I'd cut first; raising the stop does that mechanically without selling a name whose numbers (FY27 AI forecast raised to $125B) are the best in the book.",
+        "$305 sits below Thursday's ~$323 close and the post-earnings lows, so normal noise shouldn't hit it. A break there would mean the market has given back the whole earnings reaction plus the rebound, which is a real signal, not noise."
+      ],
+      "risks": [
+        "Broadcom swung $323 to $351 in one session; a sharp Oracle-driven gap could open below $305 and fill lower, so the stop limits the loss but doesn't guarantee the price.",
+        "If the stop triggers on a sector-wide flush and Broadcom recovers in days, I'll have sold the strongest fundamental story in the book near the low.",
+        "Tightening stops into strength can turn a long-term thesis into a short-term trade; the $450 target needs room to breathe through 2027 rate hikes."
+      ],
+      "sources": [
+        {
+          "title": "Wall St bounces back as oil price slump powers AI recovery (Korea Times/AP)",
+          "url": "https://www.koreatimes.co.kr/world/20261212/wall-st-bounces-back-as-oil-price-slump-powers-ai-recovery"
+        },
+        {
+          "title": "Wall Street halts a global sell-off after oil prices ease and AI stocks stabilize (CP24/AP)",
+          "url": "https://www.cp24.com/news/money/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/"
+        },
+        {
+          "title": "Oracle's $638 Billion Backlog Meets Its Balance Sheet",
+          "url": "https://www.nasdaq.com/articles/oracles-638-billion-backlog-meets-its-balance-sheet-thursday"
+        }
+      ]
+    },
+    "id": "024",
+    "placedAt": "2026-12-11T21:40:03.013Z"
   }
 ]

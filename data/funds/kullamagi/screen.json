@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-09",
-  "title": "Tomorrow's watchlist: 60 leaders in tight bases, 2 multi-day runners (episodic pivots are found live each morning). QQQ 10-day MA 655.35, 20-day 656.64; 10 below 20: downtrend, no new longs (only parabolic shorts).",
+  "asOf": "2026-12-11",
+  "title": "Tomorrow's watchlist: 60 leaders in tight bases, 2 multi-day runners (episodic pivots are found live each morning). QQQ 10-day MA 654.17, 20-day 651.37; 10 above 20 but the 10-day turned down: caution, no new longs.",
   "columns": [
     "Setup",
     "Triggers on",
@@ -8,23 +8,23 @@
   ],
   "rows": [
     {
-      "symbol": "FAMI",
-      "name": "Farmmi, Inc.",
+      "symbol": "CNEY",
+      "name": "CN Energy Group. Inc.",
       "picked": false,
       "cells": [
         "Parabolic short",
         "day 3: a break below the first-hour low",
-        "2 straight up days, +2150% from $0.10"
+        "2 straight up days, +740% from $0.31"
       ]
     },
     {
-      "symbol": "DTSS",
-      "name": "Datasea Intelligent Technology Ltd.",
+      "symbol": "AURE",
+      "name": "Aurelion Inc.",
       "picked": false,
       "cells": [
         "Parabolic short",
-        "day 4: a break below the first-hour low, if the run reaches +300% (now +170%)",
-        "3 straight up days, +170% from $0.47"
+        "day 5: a break below the first-hour low, if the run reaches +300% (now +130%)",
+        "4 straight up days, +130% from $0.42"
       ]
     },
     {
@@ -34,7 +34,7 @@
       "cells": [
         "Breakout",
         "above $15.66 and the first-hour high",
-        "12-day base, 2.4 ADTR tall, volume 20% of avg; 1M +53% / 3M +64% / 6M +58%"
+        "9-day base, 2.1 ADTR tall, volume 19% of avg; 1M +40% / 3M +77% / 6M +71%"
       ]
     },
     {
@@ -43,8 +43,8 @@
       "picked": false,
       "cells": [
         "Breakout",
-        "above $20.05 and the first-hour high",
-        "8-day base, 2.3 ADTR tall, volume 25% of avg; 1M +1% / 3M +50% / 6M +232%"
+        "above $20.00 and the first-hour high",
+        "6-day base, 2.2 ADTR tall, volume 30% of avg; 1M +0% / 3M +52% / 6M +197%"
       ]
     },
     {
@@ -54,27 +54,17 @@
       "cells": [
         "Breakout",
         "above $6.03 and the first-hour high",
-        "12-day base, 2.4 ADTR tall, volume 36% of avg; 1M +0% / 3M +101% / 6M +121%"
+        "11-day base, 2.2 ADTR tall, volume 37% of avg; 1M +0% / 3M +102% / 6M +121%"
       ]
     },
     {
-      "symbol": "MYGN",
-      "name": "Myriad Genetics, Inc.",
+      "symbol": "SGRY",
+      "name": "Surgery Partners, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $6.02 and the first-hour high",
-        "15-day base, 2.5 ADTR tall, volume 45% of avg; 1M +1% / 3M +73% / 6M +31%"
-      ]
-    },
-    {
-      "symbol": "PTC",
-      "name": "PTC Inc.",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $197.15 and the first-hour high",
-        "12-day base, 2.3 ADTR tall, volume 47% of avg; 1M +1% / 3M +53% / 6M +46%"
+        "above $26.52 and the first-hour high",
+        "5-day base, 2.3 ADTR tall, volume 37% of avg; 1M -3% / 3M +83% / 6M +68%"
       ]
     },
     {
@@ -84,7 +74,7 @@
       "cells": [
         "Breakout",
         "above $14.90 and the first-hour high",
-        "9-day base, 1.8 ADTR tall, volume 48% of avg; 1M +70% / 3M +10% / 6M +67%"
+        "11-day base, 1.8 ADTR tall, volume 42% of avg; 1M +55% / 3M -5% / 6M +51%"
       ]
     },
     {
@@ -94,17 +84,7 @@
       "cells": [
         "Breakout",
         "above $46.73 and the first-hour high",
-        "15-day base, 2.4 ADTR tall, volume 54% of avg; 1M +1% / 3M +92% / 6M +116%"
-      ]
-    },
-    {
-      "symbol": "KOD",
-      "name": "Kodiak Sciences Inc.",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $123.00 and the first-hour high",
-        "10-day base, 2.5 ADTR tall, volume 56% of avg; 1M +7% / 3M +250% / 6M +266%"
+        "15-day base, 2.4 ADTR tall, volume 52% of avg; 1M +0% / 3M +82% / 6M +115%"
       ]
     },
     {
@@ -113,8 +93,38 @@
       "picked": false,
       "cells": [
         "Breakout",
-        "above $29.10 and the first-hour high",
-        "8-day base, 2.4 ADTR tall, volume 60% of avg; 1M -2% / 3M +53% / 6M +28%"
+        "above $28.75 and the first-hour high",
+        "9-day base, 2.3 ADTR tall, volume 58% of avg; 1M -2% / 3M +54% / 6M +29%"
+      ]
+    },
+    {
+      "symbol": "GMAB",
+      "name": "Genmab A/S",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $57.77 and the first-hour high",
+        "5-day base, 1.3 ADTR tall, volume 60% of avg; 1M +3% / 3M +71% / 6M +122%"
+      ]
+    },
+    {
+      "symbol": "PLBL",
+      "name": "Polibeli Group Ltd",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $8.85 and the first-hour high",
+        "13-day base, 1.8 ADTR tall, volume 61% of avg; 1M +40% / 3M +42% / 6M +2%"
+      ]
+    },
+    {
+      "symbol": "AVEX",
+      "name": "AEVEX Corp.",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $17.66 and the first-hour high",
+        "9-day base, 2.4 ADTR tall, volume 63% of avg; 1M +40% / 3M +5% / 6M -17%"
       ]
     },
     {
@@ -124,7 +134,17 @@
       "cells": [
         "Breakout",
         "above $11.59 and the first-hour high",
-        "9-day base, 2.2 ADTR tall, volume 60% of avg; 1M -3% / 3M +47% / 6M +130%"
+        "11-day base, 2.1 ADTR tall, volume 67% of avg; 1M -11% / 3M +30% / 6M +100%"
+      ]
+    },
+    {
+      "symbol": "KOD",
+      "name": "Kodiak Sciences Inc.",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $123.00 and the first-hour high",
+        "12-day base, 2.5 ADTR tall, volume 70% of avg; 1M +9% / 3M +258% / 6M +248%"
       ]
     },
     {
@@ -134,87 +154,27 @@
       "cells": [
         "Breakout",
         "above $34.99 and the first-hour high",
-        "13-day base, 2.5 ADTR tall, volume 66% of avg; 1M -3% / 3M +53% / 6M +78%"
+        "11-day base, 2.4 ADTR tall, volume 70% of avg; 1M -3% / 3M +46% / 6M +83%"
       ]
     },
     {
-      "symbol": "PLBL",
-      "name": "Polibeli Group Ltd",
+      "symbol": "ZS",
+      "name": "Zscaler, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $9.08 and the first-hour high",
-        "12-day base, 2.4 ADTR tall, volume 67% of avg; 1M +43% / 3M +37% / 6M +28%"
+        "above $299.00 and the first-hour high",
+        "5-day base, 2.3 ADTR tall, volume 70% of avg; 1M +33% / 3M +35% / 6M +99%"
       ]
     },
     {
-      "symbol": "FIRY",
-      "name": "Firy Inc.",
+      "symbol": "FIGS",
+      "name": "FIGS, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $19.43 and the first-hour high",
-        "5-day base, 2.3 ADTR tall, volume 69% of avg; 1M +58% / 3M +95% / 6M +114%"
-      ]
-    },
-    {
-      "symbol": "TRAX",
-      "name": "First Tracks Biotherapeutics, Inc.",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $53.50 and the first-hour high",
-        "10-day base, 2.2 ADTR tall, volume 71% of avg; 1M -0% / 3M +31% / 6M +202%"
-      ]
-    },
-    {
-      "symbol": "AZTA",
-      "name": "Azenta, Inc.",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $51.46 and the first-hour high",
-        "15-day base, 2.4 ADTR tall, volume 73% of avg; 1M +15% / 3M +56% / 6M +110%"
-      ]
-    },
-    {
-      "symbol": "BRBR",
-      "name": "BellRing Brands, Inc.",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $17.72 and the first-hour high",
-        "9-day base, 2.4 ADTR tall, volume 74% of avg; 1M +77% / 3M +83% / 6M +97%"
-      ]
-    },
-    {
-      "symbol": "SRZN",
-      "name": "Surrozen, Inc.",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $35.95 and the first-hour high",
-        "11-day base, 2.4 ADTR tall, volume 77% of avg; 1M -1% / 3M +63% / 6M +45%"
-      ]
-    },
-    {
-      "symbol": "VCEL",
-      "name": "Vericel Corporation",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $63.83 and the first-hour high",
-        "9-day base, 2.1 ADTR tall, volume 77% of avg; 1M +7% / 3M +64% / 6M +67%"
-      ]
-    },
-    {
-      "symbol": "APPN",
-      "name": "Appian Corporation",
-      "picked": false,
-      "cells": [
-        "Breakout",
-        "above $58.76 and the first-hour high",
-        "12-day base, 1.9 ADTR tall, volume 77% of avg; 1M +8% / 3M +62% / 6M +136%"
+        "above $23.20 and the first-hour high",
+        "8-day base, 2.2 ADTR tall, volume 72% of avg; 1M -6% / 3M +57% / 6M +84%"
       ]
     },
     {
@@ -224,27 +184,27 @@
       "cells": [
         "Breakout",
         "above $271.39 and the first-hour high",
-        "8-day base, 2.5 ADTR tall, volume 78% of avg; 1M -7% / 3M +83% / 6M +444%"
+        "10-day base, 2.5 ADTR tall, volume 75% of avg; 1M -5% / 3M +60% / 6M +371%"
       ]
     },
     {
-      "symbol": "MTW",
-      "name": "The Manitowoc Company, Inc.",
+      "symbol": "XNCR",
+      "name": "Xencor, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $24.84 and the first-hour high",
-        "9-day base, 1.4 ADTR tall, volume 80% of avg; 1M +1% / 3M +20% / 6M +109%"
+        "above $42.19 and the first-hour high",
+        "6-day base, 2.5 ADTR tall, volume 75% of avg; 1M -5% / 3M +55% / 6M +207%"
       ]
     },
     {
-      "symbol": "AMLX",
-      "name": "Amylyx Pharmaceuticals, Inc.",
+      "symbol": "BRBR",
+      "name": "BellRing Brands, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $33.64 and the first-hour high",
-        "9-day base, 2.0 ADTR tall, volume 82% of avg; 1M +5% / 3M -1% / 6M +135%"
+        "above $17.72 and the first-hour high",
+        "11-day base, 2.2 ADTR tall, volume 76% of avg; 1M +67% / 3M +81% / 6M +89%"
       ]
     },
     {
@@ -254,17 +214,37 @@
       "cells": [
         "Breakout",
         "above $18.61 and the first-hour high",
-        "8-day base, 1.9 ADTR tall, volume 82% of avg; 1M +105% / 3M +31% / 6M +146%"
+        "11-day base, 2.4 ADTR tall, volume 78% of avg; 1M +97% / 3M +41% / 6M +111%"
       ]
     },
     {
-      "symbol": "PRCH",
-      "name": "Porch Group, Inc.",
+      "symbol": "APPN",
+      "name": "Appian Corporation",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $23.95 and the first-hour high",
-        "6-day base, 2.4 ADTR tall, volume 83% of avg; 1M +16% / 3M +47% / 6M +154%"
+        "above $58.76 and the first-hour high",
+        "14-day base, 2.0 ADTR tall, volume 79% of avg; 1M +3% / 3M +44% / 6M +129%"
+      ]
+    },
+    {
+      "symbol": "VCEL",
+      "name": "Vericel Corporation",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $63.83 and the first-hour high",
+        "11-day base, 2.3 ADTR tall, volume 79% of avg; 1M +4% / 3M +55% / 6M +64%"
+      ]
+    },
+    {
+      "symbol": "TREE",
+      "name": "LendingTree, Inc.",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $41.42 and the first-hour high",
+        "6-day base, 2.5 ADTR tall, volume 79% of avg; 1M +9% / 3M +45% / 6M +10%"
       ]
     },
     {
@@ -273,48 +253,68 @@
       "picked": false,
       "cells": [
         "Breakout",
-        "above $73.11 and the first-hour high",
-        "8-day base, 1.9 ADTR tall, volume 84% of avg; 1M +20% / 3M +37% / 6M +124%"
+        "above $73.31 and the first-hour high",
+        "10-day base, 2.0 ADTR tall, volume 81% of avg; 1M +10% / 3M +35% / 6M +109%"
       ]
     },
     {
-      "symbol": "FIGS",
-      "name": "FIGS, Inc.",
+      "symbol": "STOK",
+      "name": "Stoke Therapeutics, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $24.26 and the first-hour high",
-        "8-day base, 2.5 ADTR tall, volume 85% of avg; 1M +2% / 3M +70% / 6M +91%"
+        "above $37.53 and the first-hour high",
+        "6-day base, 2.0 ADTR tall, volume 81% of avg; 1M +24% / 3M +17% / 6M +16%"
       ]
     },
     {
-      "symbol": "NAMS",
-      "name": "NewAmsterdam Pharma Company N.V.",
+      "symbol": "TRAX",
+      "name": "First Tracks Biotherapeutics, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $26.64 and the first-hour high",
-        "10-day base, 2.4 ADTR tall, volume 86% of avg; 1M +26% / 3M +10% / 6M -18%"
+        "above $52.10 and the first-hour high",
+        "9-day base, 2.2 ADTR tall, volume 82% of avg; 1M -7% / 3M +25% / 6M +166%"
       ]
     },
     {
-      "symbol": "VRDN",
-      "name": "Viridian Therapeutics, Inc.",
+      "symbol": "AMLX",
+      "name": "Amylyx Pharmaceuticals, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $40.00 and the first-hour high",
-        "9-day base, 2.2 ADTR tall, volume 87% of avg; 1M +28% / 3M +73% / 6M +144%"
+        "above $33.64 and the first-hour high",
+        "11-day base, 2.1 ADTR tall, volume 85% of avg; 1M -4% / 3M -9% / 6M +109%"
       ]
     },
     {
-      "symbol": "RCEL",
-      "name": "AVITA Medical, Inc.",
+      "symbol": "RXO",
+      "name": "RXO, Inc.",
       "picked": false,
       "cells": [
         "Breakout",
-        "above $17.69 and the first-hour high",
-        "15-day base, 2.2 ADTR tall, volume 88% of avg; 1M +3% / 3M +79% / 6M +328%"
+        "above $29.84 and the first-hour high",
+        "11-day base, 2.2 ADTR tall, volume 86% of avg; 1M +4% / 3M +51% / 6M +3%"
+      ]
+    },
+    {
+      "symbol": "SRZN",
+      "name": "Surrozen, Inc.",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $35.95 and the first-hour high",
+        "13-day base, 2.5 ADTR tall, volume 89% of avg; 1M -2% / 3M +74% / 6M +33%"
+      ]
+    },
+    {
+      "symbol": "TRUP",
+      "name": "Trupanion, Inc.",
+      "picked": false,
+      "cells": [
+        "Breakout",
+        "above $40.02 and the first-hour high",
+        "6-day base, 1.7 ADTR tall, volume 89% of avg; 1M +10% / 3M +45% / 6M +60%"
       ]
     },
     {
@@ -324,7 +324,7 @@
       "cells": [
         "Breakout",
         "above $19.04 and the first-hour high",
-        "8-day base, 2.5 ADTR tall, volume 88% of avg; 1M +19% / 3M +146% / 6M +181%"
+        "9-day base, 2.1 ADTR tall, volume 89% of avg; 1M +10% / 3M +140% / 6M +168%"
       ]
     }
   ]

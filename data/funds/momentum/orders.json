@@ -350,5 +350,765 @@
       ],
       "by": "Claude Sonnet"
     }
+  },
+  {
+    "type": "market",
+    "symbol": "HPE",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Fell out of the top 20 (now #10 on 12-1m return, and below its 200-day average).",
+    "id": "011",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Sold HPE in full because it dropped to #10 on 12-1m return (+102.5%) and closed below its 200-day average (42.14 vs 44.31).",
+      "reasoning": [
+        "Hewlett Packard Enterprise sells servers, networking gear, hybrid cloud and financing services to businesses. The rule held it for its +102.5% twelve-minus-one-month return. It sold because HPE fell out of the top 20 and now trades below its 200-day average.",
+        "The break came mostly from one day. HPE fell 16.3% on Nov 24 to $40.19 after fiscal Q4 results. It beat on earnings and raised its fiscal 2027 revenue growth forecast to 27%-35% from 13%-17%. Investors focused on a roughly 14% Cloud and AI margin forecast, which they read as thin profit on AI servers. The CEO also described a supply-constrained environment. The stock is down 16.1% in a month and 23.9% in three months.",
+        "The valuation looks cheap on paper, at a forward P/E of 7.05 and a mean analyst target of 64.39. The rule ignores that and sells on trend alone."
+      ],
+      "risks": [
+        "HPE's forward P/E is 7.05 and revenue growth is 50.3%. If the AI server margin fears prove overdone, selling at 42.14 locks in the loss from the 73.56 high.",
+        "Component shortages that reportedly could run into 2028 may cap AI server revenue and margins for years. That would make the sell correct, but it is the main unknown.",
+        "The sell happened during a sector-wide AI hardware drawdown. A fast rebound would leave the fund out of the move until the stock regains its 200-day average."
+      ],
+      "sources": [
+        {
+          "title": "What Is Dragging HPE Stock Down? (Trefis)",
+          "url": "https://www.trefis.com/stock/hpe/articles/628967/what-is-dragging-hpe-stock-down/2026-11-25"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "AMD",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Fell out of the top 20 (now #5 on 12-1m return, and below its 200-day average).",
+    "id": "012",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Sold AMD in full after it fell below its 200-day average (420.28 vs 445.81) despite a +149.7% 12-1m return.",
+      "reasoning": [
+        "AMD designs CPUs, GPUs and AI accelerators for data centers, PCs, gaming and embedded devices. The rule bought it as the #5 name by 12-1m return at +149.7%. The trend filter now fails because the price is under the 200-day average, so the rule sold.",
+        "AMD is down 24.0% in a month. Coverage points to AI-sector sentiment, not AMD news. On Dec 4 it fell about 8-9% after a Wall Street Journal report that OpenAI, an AMD AI chip partner, was well short of an internal revenue target. On Dec 7 it fell about 5% in a broad AI chip selloff. I could not verify the Nvidia filing delay behind that second move from a primary source.",
+        "Fundamentals have not broken. Revenue is up 44.7% and the forward P/E is 23.83, against a trailing P/E of 89.8. The stock is still up 99.4% over a year."
+      ],
+      "risks": [
+        "AMD's AI story relies on large customers such as OpenAI. If OpenAI's revenue shortfall holds, the AI chip orders could slow, and the stock could fall further.",
+        "The 52-week high is 658.52 and the stock is at 420.28. The rule sold well below the peak and would miss a quick recovery.",
+        "With a beta of 2.57, AMD can move sharply either way. A whipsaw back above the 200-day average would leave the fund out of the stock."
+      ],
+      "sources": [
+        {
+          "title": "What Sent AMD Stock Lower On Friday? (Trefis)",
+          "url": "https://www.trefis.com/stock/amd/articles/631845/what-sent-amd-stock-lower-on-friday/2026-12-07"
+        },
+        {
+          "title": "Why Advanced Micro Devices Stock Was Falling Today (Motley Fool)",
+          "url": "https://fool.com/investing/2026/12/07/why-advanced-micro-devices-stock-was-falling-today"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "DELL",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Fell out of the top 20 (now #4 on 12-1m return, and below its 200-day average).",
+    "id": "013",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Sold DELL in full after a 43.7% three-month slide put it below its 200-day average (300.80 vs 363.17).",
+      "reasoning": [
+        "Dell makes servers, storage and PCs. Its AI server business pushed the stock to +168.5% on 12-1m return, rank #4. The rule sold because it is now below the 200-day average.",
+        "Dell fell 11.8% on Nov 24 to $295.28 before its fiscal Q3 report. That report showed record revenue of $54.9 billion and a raised outlook. The stock still fell, with the Motley Fool attributing it to rising memory costs and thinner margins as AI servers take more of sales. It fell about 7% again on Dec 4. Reports tie part of the slide to HPE warning that AI server component shortages could last into 2028.",
+        "Dell is over 46% below its September high. Revenue growth is 103.4% and the forward P/E is 8.6, so the weakness is about margins and sentiment, not sales."
+      ],
+      "risks": [
+        "Dell's gross margin is 20.1%. If memory costs keep rising faster than Dell can raise prices, AI server profit may stay thin, and the sell will look right.",
+        "Dell is cheap on forward earnings, at 8.6, and analysts' mean target is 477.24. A rebound toward that target would run without the fund.",
+        "The sell came after most of the damage. The stock fell from a 595.51 high to 300.80, so the rule exited late."
+      ],
+      "sources": [
+        {
+          "title": "Dell stock down 46%: why it's a buy before 2027 (Motley Fool)",
+          "url": "https://fool.com/investing/2026/12/01/dell-stock-down-46-why-it-s-a-buy-before-2027"
+        },
+        {
+          "title": "What's Behind Dell Stock's Fall? (Trefis)",
+          "url": "https://www.trefis.com/stock/dell/articles/628977/what-s-behind-dell-stock-s-fall/2026-11-25"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "BE",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Fell out of the top 20 (now #8 on 12-1m return, and below its 200-day average).",
+    "id": "014",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Sold Bloom Energy in full after it dropped below its 200-day average (175.94 vs 226.40), 18.4% down in a week.",
+      "reasoning": [
+        "Bloom Energy makes solid oxide fuel cell systems that generate on-site power. The rule bought it on a +106.8% 12-1m return, rank #8. The stock failed the 200-day filter and was sold.",
+        "The stock is down 31.6% in three months and 18.4% in a week. Coverage in early December cited reports on OpenAI revenue that revived AI fears. A Dec 7 article said Bloom slid on doubts about a SpaceX tie-up, with no signed contract confirmed. Morningstar called the stock priced to perfection. I did not find one clear cause for the full decline.",
+        "Revenue is up 138.1%, but the trailing P/E is 106.6 and free cash flow is about -1.7 million."
+      ],
+      "risks": [
+        "Bloom's valuation depends on AI data center power demand. If AI spending slows, an EV/EBITDA of 89 leaves little cushion.",
+        "Beta is 3.62, so a quick snapback above 226 is plausible. The rule would then buy back at a higher price.",
+        "The SpaceX link is unconfirmed. News on a real contract could lift the stock sharply."
+      ],
+      "sources": [
+        {
+          "title": "Bloom Energy stock slides on SpaceX doubts, valuation call",
+          "url": "https://journalarta.com/en/2026/12/07/bloom-energy-stock-slides-spacex-doubts-valuation-call/"
+        },
+        {
+          "title": "Bloom Energy Falls 5% as OpenAI Revenue Report Revives AI Fears (TIKR)",
+          "url": "https://www.tikr.com/blog/bloom-energy-falls-5-as-openai-revenue-report-revives-ai-fears"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "MRNA",
+    "side": "sell",
+    "qty": 21.327,
+    "reason": "Trim back to 5% (grew to 10.5%).",
+    "id": "015",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Trimmed Moderna from 10.5% back to 5% of the fund after a +756.7% 12-1m return inflated the position.",
+      "reasoning": [
+        "Moderna develops mRNA vaccines and medicines, with respiratory vaccines in the market and a pipeline that includes cancer vaccines. It ranks at the top of the momentum screen with +756.7% and is above its 200-day average of 114.02. The position grew to 10.5%, so the rule sold 21.327 shares to cut it to 5%.",
+        "The rally is tied to cancer vaccine data. Reports say it began in August with late-stage melanoma trial results for intismeran, made with Merck. Moderna also cut costs, with R&D spending down 31% in Q4. Analyst targets lag the price. Citi's was $60 and BofA's $170, and the mean target is 166.37 against a price of 235.11.",
+        "The business itself is still losing money. Operating margin is -80.8%, free cash flow is -584.5M and revenue growth is 29.2%. The stock is down 7.2% in a week and 5.5% in a month."
+      ],
+      "risks": [
+        "The price is far above the mean analyst target of 166.37. A disappointing follow-up trial result or a regulatory setback could erase much of the gain.",
+        "Moderna is losing about 585M in free cash flow. The price depends on the cancer vaccine succeeding, not on current sales.",
+        "This is only a trim. The remaining 5% still carries the risk of a sharp reversal after a 698% yearly gain."
+      ],
+      "sources": [
+        {
+          "title": "Moderna Shares Are Up 350% in 2026 (Morningstar)",
+          "url": "https://global.morningstar.com/en-gb/stocks/moderna-shares-are-up-350-2026-is-stock-buy-now"
+        },
+        {
+          "title": "Moderna's 650% Surge Gives Bespoke Vaccine Little Room for Error (Bloomberg Government)",
+          "url": "https://news.bgov.com/pharma-and-life-sciences/modernas-650-surge-gives-bespoke-vaccine-little-room-for-error"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "MPC",
+    "side": "sell",
+    "qty": 13.6006,
+    "reason": "Trim back to 5% (grew to 10.2%).",
+    "id": "016",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Trimmed Marathon Petroleum from 10.2% back to 5% after a +113.0% 12-1m return inflated it.",
+      "reasoning": [
+        "Marathon Petroleum refines crude oil into fuels at U.S. refineries and also runs midstream and renewable diesel operations. It stays in the portfolio because it is above its 200-day average (347.71 vs 318.19). The position grew to 10.2%, so the rule sold 13.6006 shares to return to 5%.",
+        "The refiner rally came from high refining margins. A Benzinga piece said the crack spread fell from $65.16 to $53.43 a barrel after the stocks hit record highs on Oct 14. Marathon, Valero and Phillips 66 fell together on Oct 27, with Marathon down 7.4%. Marathon is down 13.7% in a month and 7.6% in a week. I found no December-specific news.",
+        "Marathon has a trailing P/E of 6.9 and free cash flow of 16.24 billion. A low multiple on peak-looking earnings is a common sign that the market expects profits to fall."
+      ],
+      "risks": [
+        "Refining margins are extraordinary and already falling. If crack spreads normalize further, earnings could fall faster than the low P/E of 6.9 suggests.",
+        "The fund holds three refiners that move together, so one margin drop hits all of them.",
+        "The remaining stake is still near the top of the screen. The stock is 30% below its 493.98 high and could keep falling."
+      ],
+      "sources": [
+        {
+          "title": "Marathon Petroleum Sinks 7%, Valero Down 8%, Phillips 66 Down 7% as Refiners Slide Together (TIKR)",
+          "url": "https://tikr.com/blog/marathon-petroleum-sinks-7-valero-down-8-phillips-66-down-7-as-refiners-slide-together?.tsrc=rss"
+        },
+        {
+          "title": "Refiner Stocks Just Had Their Worst Day Since the Tariff Shock (24/7 Wall St)",
+          "url": "https://247wallst.com/investing/2026/10/28/refiner-stocks-just-had-their-worst-day-since-the-tariff-shock/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "VLO",
+    "side": "sell",
+    "qty": 14.407,
+    "reason": "Trim back to 5% (grew to 10.3%).",
+    "id": "017",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Trimmed Valero from 10.3% back to 5% after its +109.7% 12-1m return inflated the position.",
+      "reasoning": [
+        "Valero refines petroleum into gasoline and diesel and also runs renewable diesel and ethanol businesses. It still passes the trend filter, with a price of 332.46 above the 200-day average of 308.73. The position grew to 10.3%, so the rule sold 14.407 shares to return to 5%.",
+        "Valero rose with refining margins and then fell with them. It dropped about 8% on Oct 27 as crack spreads fell. Benzinga said Valero was down 14.7% from Nov 13 over a losing streak. I found no December-specific cause.",
+        "Trailing P/E is 7.56 and free cash flow is 12.58 billion. The stock is down 8.6% in a month and 13.2% in three months."
+      ],
+      "risks": [
+        "If refining margins keep falling toward normal levels, current earnings are a poor guide, and the stock could fall further.",
+        "The refiners are highly correlated. Valero, Marathon and Phillips 66 together make a large share of the fund.",
+        "The price is still above its 200-day average by only about 8%. A further drop would trigger a full exit."
+      ],
+      "sources": [
+        {
+          "title": "Marathon Petroleum Sinks 7%, Valero Down 8%, Phillips 66 Down 7% as Refiners Slide Together (TIKR)",
+          "url": "https://tikr.com/blog/marathon-petroleum-sinks-7-valero-down-8-phillips-66-down-7-as-refiners-slide-together?.tsrc=rss"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "OKTA",
+    "side": "sell",
+    "qty": 20.112,
+    "reason": "Trim back to 5% (grew to 9.3%).",
+    "id": "018",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Trimmed Okta from 9.3% back to 5% after a +102.9% 12-1m return inflated the position.",
+      "reasoning": [
+        "Okta sells cloud identity software, including single sign-on and multi-factor authentication. It remains above its 200-day average (195.50 vs 140.71). The position grew to 9.3%, so the rule sold 20.112 shares to return to 5%.",
+        "Okta reported fiscal Q3 on Dec 1. Revenue was $834 million, up 12%, and adjusted EPS of $1.04 beat the $0.93 expected. It raised full-year guidance, but its Q4 EPS guide of $0.97-$0.99 was below the $1.03 expected. Guided cRPO growth of 12%-13% slowed from 15%. The stock fell as much as 8% after hours. It is down 14.4% in a week, though up 7.3% in a month.",
+        "The valuation is high for 12% growth, at a trailing P/E of 106 and a forward P/E of 43.9. Free cash flow is 1.04 billion."
+      ],
+      "risks": [
+        "Growth is slowing. If cRPO growth keeps falling from 15% toward 12%, a forward P/E of 43.9 is hard to defend.",
+        "Okta has already fallen 14.4% in a week. A further earnings or guidance miss could push it toward the 200-day average of 140.71.",
+        "Analysts rate it strong buy-ish at 1.67 with a 226.61 target. Strong crowd optimism makes the stock sensitive to any disappointment."
+      ],
+      "sources": [
+        {
+          "title": "Okta's Record Deals Highlight Accelerating Growth (Motley Fool)",
+          "url": "https://fool.com/investing/2026/12/02/okta-s-record-deals-highlight-accelerating-growth"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "PSX",
+    "side": "sell",
+    "qty": 20.6295,
+    "reason": "Trim back to 5% (grew to 10.4%).",
+    "id": "019",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Trimmed Phillips 66 from 10.4% back to 5% after a +83.6% 12-1m return inflated the position.",
+      "reasoning": [
+        "Phillips 66 runs refining, midstream pipelines, chemicals, marketing and renewable fuels businesses. It stays in the portfolio, with a price of 236.42 above the 200-day average of 213.55. The position grew to 10.4%, so the rule sold 20.6295 shares to return to 5%.",
+        "Phillips 66 rose with refining margins and fell with its peers. It dropped about 7% on Oct 27 as the crack spread narrowed. Benzinga said it was down 10.8% from Nov 13 over a losing streak. I found no December-specific cause.",
+        "Trailing P/E is 7.58, the dividend yield is 2.16% and free cash flow is 9.52 billion. The stock is down 8.6% in a month. It has the lowest 12-1m return of the trimmed names, at +83.6%."
+      ],
+      "risks": [
+        "Falling crack spreads would cut refining earnings, and a low P/E would not protect the price.",
+        "Phillips 66 has a forward P/E of 7.98, higher than its trailing 7.58. That suggests analysts expect earnings to slip.",
+        "It is correlated with Marathon and Valero. If refiners keep falling together, the rule could exit all three once they cross below their 200-day averages."
+      ],
+      "sources": [
+        {
+          "title": "Marathon Petroleum Sinks 7%, Valero Down 8%, Phillips 66 Down 7% as Refiners Slide Together (TIKR)",
+          "url": "https://tikr.com/blog/marathon-petroleum-sinks-7-valero-down-8-phillips-66-down-7-as-refiners-slide-together?.tsrc=rss"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "CRL",
+    "side": "sell",
+    "qty": 14.2412,
+    "reason": "Trim back to 5% (grew to 10.1%).",
+    "id": "020",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Trimmed Charles River from 10.1% back to 5% after a +75.9% 12-1m return inflated the position.",
+      "reasoning": [
+        "Charles River sells research animal models and outsourced drug discovery and safety-testing services to drug developers. It stays in the portfolio, with a price of 326.71 above the 200-day average of 243.06. The position grew to 10.1%, so the rule sold 14.2412 shares to return to 5%.",
+        "Search coverage suggests the stock rebounded in 2026 after a weak start. Reported drivers include reaffirmed guidance, portfolio pruning, a May CLSA upgrade and buybacks of $200 million in Q1. Zacks said guidance was raised to $11.15-$11.45 non-GAAP EPS. I found nothing dated after Oct 21, so I cannot explain the 10.1% weekly drop.",
+        "Revenue is down 2.2% y/y and the trailing P/E is 355, with a forward P/E of 25.2. The stock is up 19.6% in three months."
+      ],
+      "risks": [
+        "Revenue is shrinking by 2.2%, so the rally depends on a recovery in drug-developer spending that has not shown in sales yet.",
+        "The 10.1% weekly decline has no cause I could find. If it reflects bad news, the remaining stake could keep falling.",
+        "Price is 326.71 against a mean target of 355.27, so limited upside remains."
+      ],
+      "sources": [
+        {
+          "title": "Charles River Laboratories International Stock Surges 27% (Trefis)",
+          "url": "https://www.trefis.com/stock/crl/articles/605882/charles-river-laboratories-international-stock-surges-27-with-a-9-day-winning-spree/2026-07-07"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "SN",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +100.3%, #11 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "021",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought SharkNinja because it returned +100.3% from 12 months ago to 1 month ago (#11 of 500) and sits above its 200-day average of 158.41.",
+      "reasoning": [
+        "SharkNinja designs and sells Shark and Ninja home appliances: vacuums, air fryers, blenders, fans and frozen-drink makers.",
+        "The rule bought it on price strength alone: +100.3% over the scored window, price 241.23 versus a 200-day average of 158.41. The stock is up 42.2% in 3 months, but it fell 8.2% last week.",
+        "Behind the move are repeated guidance raises. Q3 2026 net sales rose 21.2% to $1,976.4M and net income rose 79.3% to $338.4M. Full-year sales growth guidance went to 18-19% and adjusted EPS to $6.65-6.75.",
+        "Part of the profit jump came from tariff refunds. About $247.1M of refund claims were accepted by US Customs and are booked as lower cost of sales. One analysis says this flatters margins and implies much slower Q4 profit growth."
+      ],
+      "risks": [
+        "Tariff refunds are a one-time boost to profit. Once they fade, earnings growth could drop sharply, and the stock trades at 30.5x forward earnings.",
+        "The price of 241.23 is just below the mean analyst target of 252.08, so analysts see little upside left after a doubling.",
+        "Revenue growth of 21% depends on consumer spending on discretionary appliances. A weak holiday quarter could break the momentum quickly."
+      ],
+      "sources": [
+        {
+          "title": "SharkNinja Reports Third Quarter 2026 Results",
+          "url": "https://www.morningstar.com/news/business-wire/20261104916217/sharkninja-reports-third-quarter-2026-results"
+        },
+        {
+          "title": "SharkNinja crushes estimates and raises again but tariff refunds flatter the margin story",
+          "url": "https://finviz.com/news/415692/sharkninja-crushes-estimates-and-raises-again-but-tariff-refunds-flatter-the-margin-story-and-q4-profit-growth-slows-sharply"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "VTRS",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +85.8%, #12 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "022",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Viatris because it returned +85.8% over the scoring window (#12 of 500) and trades above its 200-day average of 16.69.",
+      "reasoning": [
+        "Viatris makes generic, brand and complex generic drugs and biosimilars, sold in developed and emerging markets. It was formed by merging Mylan and Pfizer's Upjohn.",
+        "The rule bought it for its +85.8% score and a price of 19.20 above the 200-day average. It is down 8.8% over the past month and 6.2% over the past week, so the screen is buying after a pullback.",
+        "The rally reflects a turnaround story. Q1 2026 results beat expectations and the stock gained about 16% in five days in early May. Q2 adjusted EPS of $0.69 beat the $0.60 consensus and guidance was raised. UBS upgraded to Buy in February. Commentary also cites a strategic review, cost savings and new product launches.",
+        "The stock is cheap at 6.7x forward earnings and 7.7x EV/EBITDA, with free cash flow of 3.16B. Revenue is flat at -0.3% y/y."
+      ],
+      "risks": [
+        "Revenue is not growing (-0.3% y/y). The rally rests on cost cuts and re-rating, which can stall once the cheap valuation is priced in.",
+        "Debt/equity is 99% and ROE is negative (-4.2%), so any slip in cash flow would hit equity hard.",
+        "The price is already 9% from its 52-week high of 21.20 and recent weakness suggests momentum may be fading."
+      ],
+      "sources": [
+        {
+          "title": "Viatris Stock Rockets 16% With 5-Day Winning Streak",
+          "url": "https://www.trefis.com/stock/vtrs/articles/598746/viatris-stock-rockets-16-with-5-day-winning-streak/2026-05-08"
+        },
+        {
+          "title": "Viatris' Turnaround Story Is Paying Off in the Stock",
+          "url": "https://finimize.com/content/vtrs-asset-snapshot"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "CNC",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +82.3%, #17 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "023",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Centene because it returned +82.3% over the scoring window (#17 of 500) and is above its 200-day average, even though it has fallen 13.6% in the last month.",
+      "reasoning": [
+        "Centene is a managed care company that runs Medicaid, Medicare and ACA marketplace health plans, earning premiums and paying medical claims.",
+        "The score of +82.3% reflects a rebound from the 2025 collapse, when it pulled guidance over a $1.8B ACA risk-adjustment shortfall. The 52-week low is 31.63 and the price is 60.89, only 3.4% above the 200-day average of 58.88.",
+        "The recent slide (-13.6% in 1 month, -12.3% in 3 months) is not explained by the sources I found. My search turned up 2026 coverage only through about May: the company reaffirmed guidance for roughly 40% adjusted EPS growth, and management said ACA membership would shrink. I could not find the cause of the recent drop.",
+        "Margins are thin: operating margin is 1.92% and revenue growth is 0.2%."
+      ],
+      "risks": [
+        "The stock is barely above its 200-day average, so a further 3% drop would put it below the trend filter the rule requires.",
+        "Margins of 1.9% leave little room. A small rise in Medicaid or ACA medical costs could erase earnings, as happened in 2025.",
+        "The rule is buying a stock whose last-month trend is sharply negative, and I could not identify why it is falling."
+      ],
+      "sources": [
+        {
+          "title": "Centene shares drop as leadership predicts drop in ACA membership",
+          "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/centene-shares-drop-as-leadership-predicts-drop-in-aca-membership-99873796"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "TGT",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +77.9%, #18 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "024",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Target because it returned +77.9% over the scoring window (#18 of 500) and trades at 164.30, above its 200-day average of 142.06.",
+      "reasoning": [
+        "Target is a US general-merchandise retailer selling apparel, home goods, beauty, food and electronics in stores and online.",
+        "The rule picked it on a +77.9% score from a low base: the 52-week low is 93.77 and the price is 164.30. It fell 7.1% last week.",
+        "The turnaround under CEO Michael Fiddelke is the story. Q3 2026 net sales were $27.1B, up 7.1%, and Target got $301M in tariff refunds that added about 50 cents per share. Reports say it would have beaten estimates even without that. Morgan Stanley calls it a more credible turnaround story.",
+        "Management had guided for only about 2% net sales growth for fiscal 2026, after sales fell 1.7% in 2025. At 16.8x forward earnings, it is priced above its trailing 15.4x."
+      ],
+      "risks": [
+        "Tariff refunds helped the recent quarter and will not repeat, so underlying earnings may look weaker next year (forward P/E is above trailing).",
+        "Debt/equity is 104% and operating margin is 5.2%, so a weak holiday season could hurt earnings quickly.",
+        "I found no December coverage explaining last week's 7.1% drop, so the turnaround may already be priced in at 164.30 against a mean target of 172.11."
+      ],
+      "sources": [
+        {
+          "title": "Target Stock Surged After Announcing Earnings, but Is It Really Turning a Corner?",
+          "url": "https://www.aol.com/finance/target-stock-surged-announcing-earnings-093500324.html"
+        },
+        {
+          "title": "Target's 2026 turnaround: analysts bullish, growth returns",
+          "url": "https://www.nasdaq.com/articles/targets-2026-turnaround-analysts-bullish-growth-returns"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "CRWD",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +76.4%, #20 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "025",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought CrowdStrike because it returned +76.4% over the scoring window (#20 of 500), despite a 13.4% drop last week and a trailing P/E near 1,928.",
+      "reasoning": [
+        "CrowdStrike sells cloud-delivered cybersecurity (its Falcon platform) on a subscription basis, protecting endpoints, cloud workloads, identity and data.",
+        "The rule bought on price alone: +76.4% score, price 231.40 against a 200-day average of 185.78. Revenue grew 28.3% and free cash flow is 2.08B, but operating margin is -1.26%.",
+        "Cybersecurity stocks have swung hard in 2026 on AI-related fears and earnings reactions. For example, CrowdStrike fell 9% in June after an earnings beat fell short of high expectations, and about 10% on Nov 5 in a broad tech decline. A Nov 5 report had it up 93% year to date. I found no December news explaining last week's 13.4% drop.",
+        "Valuation is extreme: 139x forward earnings and a market cap of 238.5B."
+      ],
+      "risks": [
+        "At 139x forward earnings, any growth miss could cause a large drop, as the 9% fall after a June beat showed.",
+        "The sector has repeatedly sold off on AI-disruption fears, and the cause of last week's 13.4% fall is unknown to me.",
+        "Palo Alto Networks (also bought in this batch) is highly correlated, so the two positions add up to a concentrated bet on one theme."
+      ],
+      "sources": [
+        {
+          "title": "Why CrowdStrike and cybersecurity stocks got crunched in Thursday's rout",
+          "url": "https://www.morningstar.com/news/marketwatch/20261105219/why-crowdstrike-and-cybersecurity-stocks-got-crunched-in-thursdays-rout"
+        },
+        {
+          "title": "CrowdStrike Sinks 9% as Earnings Beat Falls Short of Lofty Expectations",
+          "url": "https://247wallst.com/investing/2026/06/04/crowdstrike-sinks-9-as-earnings-beat-falls-short-of-lofty-expectations-weighing-on-palo-alto-networks/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "HUM",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +76.2%, #21 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "026",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Humana because it returned +76.2% over the scoring window (#21 of 500) and trades at 414.77, above its 200-day average of 339.11.",
+      "reasoning": [
+        "Humana is a health insurer, mostly selling Medicare Advantage plans, and also runs CenterWell care services.",
+        "The rule bought on a +76.2% score from a depressed base (52-week low 163.11, price 414.77). Revenue grew 26.1% y/y, but operating margin is only 1.82%.",
+        "The key driver I found is the 2027 Medicare Advantage Star Ratings: about 95% of members are in plans rated four stars or better and 42% are at 4.5 stars. Shares rose roughly 12-13% on the news, with higher quality bonus payments expected for 2028.",
+        "The stock is down 7.1% over the past month and trades at 20x forward earnings against a trailing 40.6x. The mean target is 520.44."
+      ],
+      "risks": [
+        "Margins are very thin at 1.8%, so a small rise in Medicare utilization costs can wipe out profit.",
+        "Much of the rerating rests on star-rating bonuses that only pay in 2028, and the stock has already risen 154% from its low.",
+        "Government payment rates for Medicare Advantage are set by policy and can change, which could hit the whole sector, including recent weakness in peers such as Centene."
+      ],
+      "sources": [
+        {
+          "title": "Humana hits 95% four-star coverage: what it means for HUM",
+          "url": "https://www.zacks.com/stock/news/3005164/humana-hits-95-four-star-coverage-what-it-means-for-hum"
+        },
+        {
+          "title": "Medicare Advantage stars 2027 winners and losers",
+          "url": "https://healthcaredive.com/news/medicare-advantage-stars-2027-winners-losers/832582"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "TXN",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +74.2%, #23 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "027",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Texas Instruments because it returned +74.2% over the scoring window (#23 of 500) and trades at 275.85, only 2% above its 200-day average of 270.57.",
+      "reasoning": [
+        "Texas Instruments makes analog and embedded processing chips used in industrial, auto and consumer electronics. It makes most of them in its own fabs.",
+        "The rule bought on a +74.2% score. Revenue grew 27.7% y/y with a 41.1% operating margin. The stock is down 11% in the past month and 17% below its 52-week high of 334.03.",
+        "The move reflects a cyclical analog recovery. Trefis reports analog revenue up 32% y/y in Q3 2026 and sales growing in every end market. The stock was up about 64-87% year to date depending on the source and date. An undated report says shares remain below key resistance levels, and ties sector weakness to a sharp fall in Analog Devices on Nov 24.",
+        "At 23.4x forward earnings and 35.8x trailing, valuation is above its historical average according to a July analysis."
+      ],
+      "risks": [
+        "The price sits just 2% above the 200-day average, so a small further decline would fail the trend filter.",
+        "Analog recoveries are cyclical. The 27.7% growth reflects a rebound from a trough, and it could fade once inventories normalize.",
+        "Free cash flow is 4.78B but capex on new fabs is large, so the dividend and returns depend on the recovery continuing."
+      ],
+      "sources": [
+        {
+          "title": "What Did Texas Instruments Say Before Its Stock Took Off?",
+          "url": "https://www.trefis.com/articles/623991/what-did-texas-instruments-say-before-its-stock-took-off/2026-11-10"
+        },
+        {
+          "title": "Why is Texas Instruments stock climbing today",
+          "url": "https://finviz.com/news/427576/why-is-texas-instruments-stock-climbing-today"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "PANW",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +73.3%, #24 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "028",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Palo Alto Networks because it returned +73.3% over the scoring window (#24 of 500) and is 47% above its 200-day average after a 31.5% jump in the last month.",
+      "reasoning": [
+        "Palo Alto Networks sells network, cloud and AI-security software, mostly through subscriptions, including Prisma Access and Prisma AIRS.",
+        "The rule bought on a +73.3% score. The price is 439.82 versus a 200-day average of 299.60, and revenue grew 39.2% y/y. Operating margin is only 4.95% and the trailing P/E is 772.",
+        "The stock rose 31.5% in the last month but fell 5.7% last week. I did not find the specific catalyst for the late-year jump. Coverage shows a volatile year: it was down 19% year to date in March on AI-model fears, was around 355 in August, and was reported up 77% year to date on Nov 5.",
+        "The price is above the mean analyst target of 418.88, which is unusual for a momentum pick."
+      ],
+      "risks": [
+        "The stock is 47% above its 200-day average and 31.5% up in a month, so a sharp pullback to the trend is plausible.",
+        "At 89x forward earnings and a price above the mean analyst target, there is little valuation cushion.",
+        "The sector has repeatedly sold off on AI-disruption fears, and it moves together with CrowdStrike, which this fund also bought."
+      ],
+      "sources": [
+        {
+          "title": "Why CrowdStrike and cybersecurity stocks got crunched in Thursday's rout",
+          "url": "https://www.morningstar.com/news/marketwatch/20261105219/why-crowdstrike-and-cybersecurity-stocks-got-crunched-in-thursdays-rout"
+        },
+        {
+          "title": "Cyber stocks sink on report Anthropic model poses security risks",
+          "url": "https://www.bloomberg.com/news/articles/2026-03-27/cyber-stocks-sink-on-report-anthropic-model-poses-security-risks"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "BEN",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +63.4%, #27 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "029",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Franklin Templeton because it returned +63.4% over the scoring window (#27 of 500), but at 31.72 it is only 1.3% above its 200-day average of 31.30.",
+      "reasoning": [
+        "Franklin Templeton is an asset manager that earns fees on mutual funds, ETFs and alternatives it runs for individuals and institutions. Its fees rise and fall with markets and fund flows.",
+        "The rule bought it on a +63.4% score, which the 1-year gain of 35.1% and the 52-week low of 22.58 are consistent with. The price is down 12.6% in the past month and 7.1% in the past week.",
+        "I did not search for this name, so I cannot say what drove the rise or the recent drop. The fact sheet shows revenue growth of 3.9%, a forward P/E of 8.7 and a 4.08% dividend yield.",
+        "Free cash flow is -3.66B, and I have no explanation for that figure from my sources."
+      ],
+      "risks": [
+        "The price is only 1.3% above the 200-day average, so a small decline would fail the trend filter.",
+        "With a beta of 1.55, fees and earnings are tied to market levels, so a market drop would hit the stock harder than the average name.",
+        "I could not verify the cause of the rally or the 12.6% monthly drop, so the momentum signal may already be reversing."
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "TRGP",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +62.0%, #29 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "030",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "Bought Targa Resources because it returned +62.0% over the scoring window (#29 of 500) and trades at 290.82, above its 200-day average of 271.58.",
+      "reasoning": [
+        "Targa is a midstream company that gathers, processes and transports natural gas and natural gas liquids, mainly in the Permian Basin, and earns fees on volumes.",
+        "The rule bought it on a +62.0% score. Revenue grew 34.9% y/y and the operating margin is 22.5%. The price is about 8% below its 52-week high of 316.71.",
+        "The story is record Permian volumes. Q3 2026 earnings were $3.04 per share against a $2.81 consensus, revenue was $5.6B, and Targa raised its outlook for the fourth time in 2026. A review noted the stock was about 10% below its Oct 30 high of $316.60. GAAP earnings also included a $63.1M unrealized hedge gain.",
+        "Debt/equity is 501% and free cash flow is only 162M, because heavy capex goes to new Permian capacity."
+      ],
+      "risks": [
+        "Heavy leverage (debt/equity 501%) and high capex leave little margin if Permian volumes or fees disappoint.",
+        "Part of the recent beat came from marketing gains that analysts say are fading, plus higher capex.",
+        "Volume growth depends on Permian producers and new pipelines such as Blackcomb. A drop in oil and gas prices could slow drilling and the stock."
+      ],
+      "sources": [
+        {
+          "title": "Targa beats as record Permian volumes drive fourth 2026 outlook upgrade",
+          "url": "https://finviz.com/news/417919/targa-beats-as-record-permian-volumes-drive-fourth-2026-outlook-upgrade-but-fading-marketing-gains-and-higher-capex-temper-the-quarter"
+        },
+        {
+          "title": "TRGP Q3 earnings beat on Permian growth and higher fees",
+          "url": "https://zacks.com/stock/news/3027847/trgp-q3-earnings-beat-on-permian-growth-and-higher-fees"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "NUE",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +60.9%, #30 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "031",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "The rule bought Nucor because it returned +60.9% from 12 months to 1 month ago, ranking #30 of 500, with the price (251.41) above its 200-day average (234.93).",
+      "reasoning": [
+        "Nucor is a large US steel producer. It makes sheet, plate, beam and bar steel in mills and sells steel products and raw materials.",
+        "The rule bought on rank alone: #30 of 500 on 12-1m return, plus a price above the 200-day average. The stock is 12% below its 52-week high of 287.70 and fell 8.3% in the past week.",
+        "Search results show steel pricing recovering from a Q3 2025 low. They report hot-rolled coil above $1,300 per short ton and Nucor guiding Q3 2026 EPS to $5.55-$5.65, up from $5.04 in Q2. The fact sheet shows revenue up 32% y/y and a forward P/E of 10.39. I found no explanation for the recent 8% weekly drop."
+      ],
+      "risks": [
+        "Earnings track steel prices. A forward P/E of 10.4 reflects peak-like margins, and if hot-rolled coil prices fall back, the 12-month rise could reverse.",
+        "The stock fell 8.3% in a week and is about 13% off its high with a beta of 1.82. That may signal momentum fading, and I found no cause for it.",
+        "Nucor's Q4 guidance is normally issued in mid-December. A weak outlook could hit the stock soon after purchase."
+      ],
+      "sources": [
+        {
+          "title": "Nucor Announces Guidance for the Third Quarter of 2026 Earnings",
+          "url": "https://s202.q4cdn.com/531038915/files/doc_news/Nucor-Announces-Guidance-for-the-Third-Quarter-of-2026-Earnings-2026.pdf"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "ILMN",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +57.8%, #31 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "032",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "The rule bought Illumina on a +57.8% 12-1m return, ranked #31 of 500, with the price (198.65) above its 200-day average (187.34).",
+      "reasoning": [
+        "Illumina makes DNA sequencing instruments and sells the consumables, such as reagents and flow cells, that run on them. Most revenue comes from repeat consumables sales.",
+        "The rule bought on the trailing return and the trend filter. The stock is 36% below its 52-week high of 309.35 and has fallen 6.7% over the past month. The 12-month gain starts from a low base, since the 52-week low is 112.65.",
+        "Search results show Q3 2026 revenue of $1.13B, up 4.2%, and full-year revenue guidance raised to $4.64-$4.66B. China remains a headwind: Beijing lifted the sequencer export ban, but Illumina is still on its Unreliable Entities List. I did not find the reason for the 12-month rally or the recent decline."
+      ],
+      "risks": [
+        "Revenue growth is only 4.2% against a forward P/E of 32. The valuation needs growth to speed up, and China restrictions could keep it from doing so.",
+        "The price is only 6% above its 200-day average and has fallen 5.7% in the past week. A little more weakness would break the trend filter.",
+        "A 36% drop from the high suggests the stock has already sold off hard, and the rule has no view on why."
+      ],
+      "sources": [
+        {
+          "title": "Illumina Reports Financial Results for Fourth Quarter and Fiscal Year 2025",
+          "url": "https://investor.illumina.com/news/press-release-details/2026/Illumina-Reports-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2025/default.aspx"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "SWK",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +57.1%, #32 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "033",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "The rule bought Stanley Black & Decker on a +57.1% 12-1m return, ranked #32 of 500, even though the stock has fallen 12.0% in the past month.",
+      "reasoning": [
+        "Stanley Black & Decker makes power tools, hand tools and outdoor equipment, selling under brands such as DeWalt, Craftsman and Stanley. It sells through retailers and professional channels.",
+        "The 12-1m return of 57.1% runs from the April 2025 lows, and the price (101.71) is 14% above its 200-day average (89.12). The latest month is excluded from the score. In that month the stock fell 12.0%, and 7.2% of that came in the last week.",
+        "Search results show Q2 2026 results that raised EPS and free cash flow guidance, with a benefit from tariff refunds. The company also cut debt by $1.7B. Revenue is down 0.7% y/y. I found no cause for the November-December drop."
+      ],
+      "risks": [
+        "Part of the earnings improvement comes from tariff refunds, which are one-time. Underlying revenue is flat to down 0.7%, and operating margin is 7.65%.",
+        "The stock has dropped 12% in a month and 7.2% in a week, so momentum may already be turning. The rule's skip-month design hides this.",
+        "Tariff policy is unsettled. The company's guidance assumes new Section 301 tariffs similar to earlier ones, and a different outcome could hurt margins."
+      ],
+      "sources": [
+        {
+          "title": "Stanley Black & Decker Reports Solid 2Q 2026 Results",
+          "url": "https://www.barchart.com/story/news/3519969/stanley-black-decker-reports-solid-2q-2026-results"
+        },
+        {
+          "title": "Stanley Black & Decker Does Not Expect Recent Section 232 Tariff Changes To Impact 2026 Guidance Materially",
+          "url": "https://ir.stanleyblackanddecker.com/news-events/press-releases/news-details/2026/Stanley-Black--Decker-Does-Not-Expect-Recent-Section-232-Tariff-Changes-To-Impact-2026-Guidance-Materially/default.aspx"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "FTNT",
+    "side": "buy",
+    "notional": 4480,
+    "reason": "12-1m return +57.0%, #33 of 500 in the S&P 500, and above its 200-day average.",
+    "id": "034",
+    "placedAt": "2026-12-11T21:36:00.269Z",
+    "why": {
+      "headline": "The rule bought Fortinet on a +57.0% 12-1m return, ranked #33 of 500, with the stock up 110.5% over one year and trading at 44 times forward earnings.",
+      "reasoning": [
+        "Fortinet sells cybersecurity products. It makes firewall appliances running its FortiOS software, and it also sells cloud security and subscription services.",
+        "The rule bought on rank #33 and a price (173.11) 26% above its 200-day average (137.12). The stock rose 35.1% in the past month, which the score skips, and is 12% below its 52-week high of 197.13.",
+        "Search results show Q1 2026 results sent the stock up more than 15% after hours. Revenue grew 20% to $1.85B and product revenue rose 41%, which Fortinet credited to a firewall refresh cycle. Q3 revenue was $2.08B, up 20%, with guidance raised again. I did not find the cause of the 35% jump in the last month."
+      ],
+      "risks": [
+        "At a trailing P/E of 56.6 and EV/EBITDA of 44, the stock is priced for sustained growth. The mean analyst target of 149.14 is 14% below the current price.",
+        "The firewall refresh cycle is a replacement wave and will not last. If product revenue growth, now 37%, slows, the multiple could compress sharply.",
+        "A 35% gain in one month followed by a 2.9% weekly drop could mean a short-term spike that mean-reverts, which is the effect the skip-month rule is meant to avoid."
+      ],
+      "sources": [
+        {
+          "title": "Fortinet shares surge after first quarter earnings beat, raised outlook",
+          "url": "https://siliconangle.com/2026/05/06/fortinet-shares-surge-first-quarter-earnings-beat-raised-outlook/"
+        },
+        {
+          "title": "Fortinet Reports Strong Third Quarter 2026 Financial Results",
+          "url": "https://finviz.com/news/410526/fortinet-reports-strong-third-quarter-2026-financial-results"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

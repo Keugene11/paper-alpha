@@ -24,5 +24,36 @@
       "Change (v2): we now hold the top 20 at 5% each instead of the top 10 at 10%. Ten names left us 31% in three refiners, and the fund lost 7.8% in four sessions vs SPY's 4.2%. Four days is noise and not a reason on its own, but the academic portfolios hold ~50 S&P names, and a 10-name book's swings are mostly stock-specific. Tonight's rebalance sells DELL, AMD and Bloom Energy, which have fallen below their 200-day averages since we bought them. It trims the other seven holdings to 5% and adds 13 new winners (SharkNinja, Viatris, Target, Centene, CrowdStrike, APA, Illumina, Palo Alto, Stanley Black & Decker, Humana, Texas Instruments, Franklin Resources, Revvity). The rule itself is unchanged: 12-1 month return, above the 200-day average, monthly rebalance.",
       "Checked the two biggest holdings. Phillips 66's Q3 EPS of $14.08 (vs $0.32) is real refining margin with only $1M of disposal gains, not a one-off (https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm). Moderna beat on revenue ($1.31B vs ~$885M expected) and raised guidance, and its president sold $220M of stock in December (https://www.cnbc.com/2026/11/06/moderna-mrna-earnings-q3-2026.html). Neither breaks the price signal. What we'd add if we could: volatility-scaled exposure and a sector cap."
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Rebalance: 14 buys, 10 sells",
+    "body": [
+      "Equity $90,048 (-10.0% since inception vs SPY -3.9%). Scheduled monthly rebalance.",
+      "Sell HPE: Fell out of the top 20 (now #10 on 12-1m return, and below its 200-day average).",
+      "Sell AMD: Fell out of the top 20 (now #5 on 12-1m return, and below its 200-day average).",
+      "Sell DELL: Fell out of the top 20 (now #4 on 12-1m return, and below its 200-day average).",
+      "Sell BE: Fell out of the top 20 (now #8 on 12-1m return, and below its 200-day average).",
+      "Sell MRNA: Trim back to 5% (grew to 10.5%).",
+      "Sell MPC: Trim back to 5% (grew to 10.2%).",
+      "Sell VLO: Trim back to 5% (grew to 10.3%).",
+      "Sell OKTA: Trim back to 5% (grew to 9.3%).",
+      "Sell PSX: Trim back to 5% (grew to 10.4%).",
+      "Sell CRL: Trim back to 5% (grew to 10.1%).",
+      "Buy SN: 12-1m return +100.3%, #11 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy VTRS: 12-1m return +85.8%, #12 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy CNC: 12-1m return +82.3%, #17 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy TGT: 12-1m return +77.9%, #18 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy CRWD: 12-1m return +76.4%, #20 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy HUM: 12-1m return +76.2%, #21 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy TXN: 12-1m return +74.2%, #23 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy PANW: 12-1m return +73.3%, #24 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy BEN: 12-1m return +63.4%, #27 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy TRGP: 12-1m return +62.0%, #29 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy NUE: 12-1m return +60.9%, #30 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy ILMN: 12-1m return +57.8%, #31 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy SWK: 12-1m return +57.1%, #32 of 500 in the S&P 500, and above its 200-day average.",
+      "Buy FTNT: 12-1m return +57.0%, #33 of 500 in the S&P 500, and above its 200-day average."
+    ]
   }
 ]

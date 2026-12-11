@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-11",
   "title": "Top of the momentum screen",
   "columns": [
     "12-1m return",
@@ -10,7 +10,7 @@
       "symbol": "MRNA",
       "name": "Moderna",
       "cells": [
-        "+849.5%",
+        "+756.7%",
         "yes"
       ],
       "picked": true
@@ -19,7 +19,7 @@
       "symbol": "SNDK",
       "name": "Sandisk",
       "cells": [
-        "+462.7%",
+        "+319.9%",
         "no"
       ],
       "picked": false
@@ -28,7 +28,7 @@
       "symbol": "MU",
       "name": "Micron Technology",
       "cells": [
-        "+257.5%",
+        "+208.0%",
         "no"
       ],
       "picked": false
@@ -37,34 +37,7 @@
       "symbol": "DELL",
       "name": "Dell Technologies",
       "cells": [
-        "+203.6%",
-        "yes"
-      ],
-      "picked": true
-    },
-    {
-      "symbol": "HPE",
-      "name": "Hewlett Packard Enterprise",
-      "cells": [
-        "+146.6%",
-        "yes"
-      ],
-      "picked": true
-    },
-    {
-      "symbol": "OKTA",
-      "name": "Okta, Inc.",
-      "cells": [
-        "+131.7%",
-        "yes"
-      ],
-      "picked": true
-    },
-    {
-      "symbol": "STX",
-      "name": "Seagate Technology",
-      "cells": [
-        "+128.6%",
+        "+168.5%",
         "no"
       ],
       "picked": false
@@ -73,16 +46,7 @@
       "symbol": "AMD",
       "name": "Advanced Micro Devices",
       "cells": [
-        "+124.8%",
-        "yes"
-      ],
-      "picked": true
-    },
-    {
-      "symbol": "LITE",
-      "name": "Lumentum",
-      "cells": [
-        "+124.6%",
+        "+149.7%",
         "no"
       ],
       "picked": false
@@ -91,7 +55,7 @@
       "symbol": "MPC",
       "name": "Marathon Petroleum",
       "cells": [
-        "+124.3%",
+        "+113.0%",
         "yes"
       ],
       "picked": true
@@ -100,34 +64,133 @@
       "symbol": "VLO",
       "name": "Valero Energy",
       "cells": [
-        "+120.3%",
+        "+109.7%",
         "yes"
       ],
       "picked": true
-    },
-    {
-      "symbol": "WDC",
-      "name": "Western Digital",
-      "cells": [
-        "+117.5%",
-        "no"
-      ],
-      "picked": false
     },
     {
       "symbol": "BE",
       "name": "Bloom Energy",
       "cells": [
-        "+103.8%",
+        "+106.8%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "OKTA",
+      "name": "Okta, Inc.",
+      "cells": [
+        "+102.9%",
         "yes"
       ],
       "picked": true
     },
     {
+      "symbol": "HPE",
+      "name": "Hewlett Packard Enterprise",
+      "cells": [
+        "+102.5%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SN",
+      "name": "SharkNinja",
+      "cells": [
+        "+100.3%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "VTRS",
+      "name": "Viatris",
+      "cells": [
+        "+85.8%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology",
+      "cells": [
+        "+85.7%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
       "symbol": "PSX",
       "name": "Phillips 66",
       "cells": [
-        "+101.8%",
+        "+83.6%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology",
+      "cells": [
+        "+82.9%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation",
+      "cells": [
+        "+82.7%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CNC",
+      "name": "Centene Corporation",
+      "cells": [
+        "+82.3%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "TGT",
+      "name": "Target Corporation",
+      "cells": [
+        "+77.9%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum",
+      "cells": [
+        "+77.1%",
+        "no"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike",
+      "cells": [
+        "+76.4%",
+        "yes"
+      ],
+      "picked": true
+    },
+    {
+      "symbol": "HUM",
+      "name": "Humana",
+      "cells": [
+        "+76.2%",
         "yes"
       ],
       "picked": true
@@ -136,98 +199,35 @@
       "symbol": "CRL",
       "name": "Charles River Laboratories",
       "cells": [
-        "+101.3%",
+        "+75.9%",
         "yes"
       ],
       "picked": true
     },
     {
-      "symbol": "APA",
-      "name": "APA Corporation",
+      "symbol": "TXN",
+      "name": "Texas Instruments",
       "cells": [
-        "+93.1%",
+        "+74.2%",
         "yes"
       ],
-      "picked": false
-    },
-    {
-      "symbol": "CRWD",
-      "name": "CrowdStrike",
-      "cells": [
-        "+89.5%",
-        "yes"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "ILMN",
-      "name": "Illumina, Inc.",
-      "cells": [
-        "+86.8%",
-        "yes"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "MRVL",
-      "name": "Marvell Technology",
-      "cells": [
-        "+85.4%",
-        "no"
-      ],
-      "picked": false
+      "picked": true
     },
     {
       "symbol": "PANW",
       "name": "Palo Alto Networks",
       "cells": [
-        "+84.4%",
+        "+73.3%",
         "yes"
       ],
-      "picked": false
+      "picked": true
     },
     {
-      "symbol": "TXN",
-      "name": "Texas Instruments",
+      "symbol": "WDC",
+      "name": "Western Digital",
       "cells": [
-        "+82.2%",
-        "yes"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "VTRS",
-      "name": "Viatris",
-      "cells": [
-        "+80.8%",
-        "yes"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "TRGP",
-      "name": "Targa Resources",
-      "cells": [
-        "+77.1%",
-        "yes"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "TGT",
-      "name": "Target Corporation",
-      "cells": [
-        "+75.4%",
-        "yes"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "HUM",
-      "name": "Humana",
-      "cells": [
-        "+75.0%",
-        "yes"
+        "+72.4%",
+        "no"
       ],
       "picked": false
     }

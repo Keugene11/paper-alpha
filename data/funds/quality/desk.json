@@ -1,7 +1,8 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-11",
+  "view": "Quality has been the weakest major factor this cycle: Morningstar ranked it last globally in Q1 2026, and Cambridge Associates blames AI-linked winners (Micron, Broadcom, Palantir) sitting outside quality indexes plus crowded quality valuations entering 2025. MSCI finds profitability does best when growth and yields fall together, which is not the regime yet (10y near 4.9%). The real weakness in this book is that it screens on trailing ratios only, so it has bought two cyclicals at the top of their cycles: Micron (gross margin 87% vs 45% a year ago, reports Dec 17) and APA (an oil producer, with WTI 36% off its high). AppLovin and the software/consumer names are genuine compounders on the numbers. No rule change: the trailing numbers are real, not accounting one-offs, and the fix (stability of profitability, as in Quality Minus Junk) can't be expressed with the current params, so it's a tooling wish. Three weeks of returns (+2.1% vs SPY) are noise.",
   "params": {
     "minRoe": 0.15,
     "minGrossMargin": 0.4,
@@ -10,8 +11,53 @@
     "perSector": 3
   },
   "exclude": [],
-  "reading": [],
-  "experiments": [],
+  "reading": [
+    {
+      "date": "2026-12-11",
+      "title": "Asness, Frazzini & Pedersen, Quality Minus Junk (Review of Accounting Studies 2019)",
+      "url": "https://papers.ssrn.com/abstract=2312432",
+      "takeaway": "Quality = profitability + 5-year growth in profitability + safety (low beta, low leverage, low volatility of profitability). Our screen has profitability and leverage but no stability or multi-year measure, so it can't tell a compounder from a cyclical at peak margins."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Cambridge Associates, Has Quality Lost Its Edge?",
+      "url": "https://www.cambridgeassociates.com/insight/has-quality-lost-its-edge/",
+      "takeaway": "Quality's recent shortfall is mostly cyclical: AI winners outside quality indexes and an underweight to financials. They recommend keeping the exposure and expect quality to out-grow the index in 2027."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "MSCI, Repositioning for Slower Growth: The Case for Quality",
+      "url": "https://www.msci.com/research-and-insights/blog-post/repositioning-for-slower-growth-the-case-for-quality",
+      "takeaway": "Profitability's best regimes are when growth and yields both fall. 2025 weakness was style-driven (profitability), not weaker fundamentals."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Morningstar, Why quality stocks aren't doing better this year",
+      "url": "https://indexes.morningstar.com/insights/perspective/bltdb8e8f3b5e6c5bbf/why-quality-stocks-arent-doing-better-this-year",
+      "takeaway": "Quality ranked last globally in Q1 2026 after sliding to the bottom half in 2025; value led. The factor is out of favour, not obviously broken."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "AppLovin Q3 2026 earnings release (8-K exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001751008/000175100826000068/exhibit991-3q26earningspre.htm",
+      "takeaway": "Revenue $2.19B (+55%), adjusted EBITDA $1.84B (84% margin), free cash flow ~$1.4B. Cash-backed, not flattered. The 210% ROE is inflated by buybacks shrinking book equity (debt/equity 107%), so the ROE rank overstates it, but gross margin and FCF hold up."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Micron FQ4 2026 results and prepared remarks",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf",
+      "takeaway": "Revenue $54.2B (+379%), gross margin ~87% vs 44.7% a year earlier, FQ1 guide $61.5B at ~86% GM. Real numbers, not one-offs, but peak-cycle memory pricing: a textbook case of trailing quality ratios rewarding a cyclical at its high."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "quality-cyclicals",
+      "hypothesis": "The two peak-cycle picks the trailing screen let in (MU, APA) will underperform the other eight holdings over the quarter, which would support adding a profitability-stability measure.",
+      "started": "2026-12-11",
+      "measure": "Average return of MU+APA vs the average of the other 8 holdings from 2026-12-11 to the next quarterly rebalance (~2027-03-04).",
+      "status": "running"
+    }
+  ],
   "changelog": [
     {
       "date": "2026-12-10",

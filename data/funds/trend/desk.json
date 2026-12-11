@@ -1,12 +1,38 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-11",
+  "view": "Broad downtrend across everything: as of Dec 11 all 10 assets are below their 210-day average. Equities are in a correction (S&P -10%, Nasdaq -16% off the highs), long bonds are down with the 10y near 4.9%, and gold is -33% and crude -36% off their highs, so there's nowhere to hide except T-bills at ~4.25%. The book is already 70% T-bills and will likely go to 100% at the January check. That's the rule doing its job, which is why it is -0.8% vs SPY -3.9%. The risk I'm watching is whipsaw: several assets sit within a few percent of their averages, and trend rules lose money at turning points (Harvey et al.). The fix with better evidence is blending lookbacks, not re-tuning the one we have, so no change.",
   "params": {
     "maDays": 210
   },
   "exclude": [],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-11",
+      "title": "Faber, A Quantitative Approach to Tactical Asset Allocation (2007, updated 2013)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=962461",
+      "takeaway": "Monthly 10-month SMA timing gave equity-like returns with bond-like volatility (secondary source: 1973-2011 max drawdown about -10% vs -46% buy-and-hold). The 2013 update says drawdowns grew in 2008-12 and that daily data and longer lookbacks only increase them. Keep the monthly check."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Harvey et al., Breaking Bad Trends",
+      "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P167_Breaking_bad_trends.pdf",
+      "takeaway": "Trend profits fall as turning points (months where fast and slow signals disagree) become more frequent; blending speeds at turning points helps. Now is such a period."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Revisiting the Structure of Trend Premia (arXiv 2510.23150)",
+      "url": "https://arxiv.org/html/2510.23150v2",
+      "takeaway": "Intermediate lookbacks have had the best Sharpe (Winton 1984-2013: 1.12 vs 0.87 short, 0.81 long), short signals have decayed, and diversification comes from distinct horizons, not more overlapping ones. Our 10-month is on the slow end but within the robust zone."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Top Traders Unplugged, trend following performance reports 2026",
+      "url": "https://www.toptradersunplugged.com/trend-following-performance-report-april-2026/",
+      "takeaway": "The SG Trend Index had a strong start to 2026 (Jan +4.7%, Feb +3.9%, Apr +2.9%); figures for later in the year conflict across sources. Trend as a style is working this year, not decaying."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {

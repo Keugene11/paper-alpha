@@ -15,5 +15,14 @@
       "Buy AXON: 19 analysts, average rating 1.71 (1 = Strong Buy), mean target $541 vs $361: +50.1% upside, #21 of 205.",
       "Buy NRG: 17 analysts, average rating 1.41 (1 = Strong Buy), mean target $154 vs $103: +50.0% upside, #22 of 205."
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Desk: the 'most upside' ranking is the weak link, and no param fixes it",
+    "body": [
+      "First deep review. Following analysts isn't worthless: stocks with the best consensus ratings have historically beaten the worst-rated ones, though 2000-01, a market top and unwind like now, was a disaster for top picks (https://rpc.cfainstitute.org/research/financial-analysts-journal/2003/reassessing-the-returns-to-analysts-stock-recommendations). The problem is the way this fund ranks. Engelberg, McLean and Pontiff find that analysts' price-target-implied returns are about 11% higher for stocks that 125 known anomalies say to short than for those they say to buy (https://ideas.repec.org/a/eee/jaecon/v69y2020i1s0165410119300448.html), and a study of 466k firm-months finds implied returns turn strongly negative when analysts' targets are widely dispersed (https://hkubs.hku.hk/event/the-effect-of-dispersion-on-the-informativeness-of-consensus-analyst-target-prices).",
+      "You can see it in today's dry run. If the fund rebalanced now, its #1 pick would be SanDisk at +176% 'upside', because the stock fell 56% in three months while the targets haven't caught up. That's happening as TrendForce forecasts NAND prices falling in 2027. Micron, our largest holding after Axon, has real numbers behind its targets (FQ4 revenue +379%, ~87% gross margin, https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf), but its upside is a bet that peak memory pricing lasts.",
+      "No change. Tightening the rating cutoff or holding more names wouldn't fix a ranking that points the wrong way (SanDisk is rated 1.48 and would pass any cutoff), and swapping the sort for something else would make this a different fund. I'm saying it plainly here instead: the core signal looks weak. I've asked for a target-dispersion filter and target-revision data as tooling wishes, and I'm tracking whether top picks with stale targets lag the rest of the book. The fund is +0.2% vs SPY so far, which is noise."
+    ]
   }
 ]

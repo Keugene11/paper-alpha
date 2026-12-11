@@ -1,7 +1,8 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-11",
+  "view": "The evidence is mixed on following analysts and negative on this fund's ranking signal. Consensus rating levels have historically added some value (Barber et al. 2001, 2003), but the 'most upside to the mean target' sort is the weak part: Engelberg, McLean & Pontiff find analysts' target-implied returns are 11% higher for anomaly-shorts than anomaly-longs, and implied returns predict negatively when target dispersion is high. In this market (S&P -10% off its high, semis -36%) the biggest 'upside' comes from stale targets on stocks that just crashed: SanDisk ranks #1 at +176% after falling 56% in three months while NAND pricing is forecast to roll over. I'm not changing params, because none of them fix the sign problem (tighter ratings still let SNDK in) and changing the sort would turn this into a different strategy. I'm recording that the core signal looks weak and asking for a dispersion/staleness filter. Returns so far (+0.2% vs SPY) say nothing.",
   "params": {
     "minAnalysts": 15,
     "maxRecMean": 2,
@@ -9,8 +10,47 @@
     "topN": 10
   },
   "exclude": [],
-  "reading": [],
-  "experiments": [],
+  "reading": [
+    {
+      "date": "2026-12-11",
+      "title": "Engelberg, McLean & Pontiff, Analysts and Anomalies (Journal of Accounting and Economics 2020)",
+      "url": "https://ideas.repec.org/a/eee/jaecon/v69y2020i1s0165410119300448.html",
+      "takeaway": "Across 125 anomalies, analysts' price-target-implied returns are ~11% higher for stocks the anomalies say to short than for those they say to buy. Ranking on target upside leans into mispricing, not away from it."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "HKU, The Effect of Dispersion on the Informativeness of Consensus Analyst Target Prices",
+      "url": "https://hkubs.hku.hk/event/the-effect-of-dispersion-on-the-informativeness-of-consensus-analyst-target-prices",
+      "takeaway": "On ~466k firm-months, consensus implied returns are uninformative on their own: positively related to future returns when target dispersion is low, strongly negative when it is high. Suggests a dispersion filter is the right fix."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Jegadeesh, Kim, Krische & Lee, Analyzing the Analysts: When Do Recommendations Add Value? (JF 2004)",
+      "url": "https://typeset.io/pdf/analyzing-the-analysts-when-do-recommendations-add-value-13mhvbyj2y.pdf",
+      "takeaway": "Analysts favour glamour stocks; recommendation levels add value mainly alongside good quantitative signals, and changes (upgrades) carry more information than levels."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Barber, Lehavy, McNichols & Trueman, Reassessing the Returns to Analysts' Stock Recommendations (FAJ 2003)",
+      "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2003/reassessing-the-returns-to-analysts-stock-recommendations",
+      "takeaway": "Most-favoured consensus picks beat the least-favoured over the full sample, but 2000-01, a market top and unwind like now, was a disaster for top picks. Rating level has some value; it is regime-dependent."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Micron FQ4 2026 prepared remarks (largest holding after AXON)",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf",
+      "takeaway": "Revenue $54.2B (+379%), ~87% gross margin, FQ1 guide $61.5B. Fundamentals behind the targets are real; the +97% upside at entry is a bet that peak memory pricing lasts. Reports Dec 17."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "street-stale-upside",
+      "hypothesis": "Names that rank top-3 on upside mainly because their price fell >30% in the prior 3 months (stale targets) underperform the rest of the book.",
+      "started": "2026-12-11",
+      "measure": "At each monthly rebalance, log top-3 picks with a >30% 3-month drawdown (SNDK qualifies for January) and compare their next-month return with the rest of the book. Resolve after 3 rebalances.",
+      "status": "running"
+    }
+  ],
   "changelog": [
     {
       "date": "2026-12-10",

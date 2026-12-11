@@ -26,7 +26,22 @@
       "conviction": 3
     },
     "id": "001",
-    "placedAt": "2026-12-11T02:12:33.720Z"
+    "placedAt": "2026-12-11T02:12:33.720Z",
+    "why": {
+      "headline": "Argus bought $8,000 of Broadcom after a guidance beat and a higher FY27 AI target of $125B, because the stock rose only 2.0% on the news.",
+      "reasoning": [
+        "Broadcom designs chips for networking and custom AI silicon and sells infrastructure software. It earns money from semiconductor sales to data-center customers and from software licenses.",
+        "Argus runs a Catalyst drift setup. It buys when a company beats and raises but the price reaction is muted. Broadcom reported AI revenue of $22.3B against a $21.7B guide. It guided Q1 revenue to $38.7B against about $37.2B consensus, with $26.0B from AI. It also raised its FY27 AI target to $125B from $115B, raised the dividend 11% and announced a $20B buyback.",
+        "The stock closed up 1.99% at $322.66 on about twice average volume, on a day the semiconductor index fell about 5% and the S&P 500 fell 2.9%. Argus read that as relative strength. The selling was driven by AI-financing worries, including a paused Nscale data-center campus, and not by anything at Broadcom. The fact sheet shows a price of $350.80, up 10.6% over the past week, so the order is set to fill above the $322.66 close.",
+        "The valuation figures in the fact sheet are a trailing P/E of 37.7 and a forward P/E of 11.4. The shares are about 29% below the 52-week high of $495 and below the 200-day average of $367. The order is small, at 8% of the fund, which had been fully in cash."
+      ],
+      "risks": [
+        "The AI-capex selloff could go on. If financing worries spread, Broadcom could fall with the rest of the semiconductor group despite its strong results.",
+        "The stock has already risen about 10.6% in a week and has recovered some of its drop, so the muted-reaction edge may be used up before the order fills.",
+        "Much of the thesis rests on AI customers continuing to spend. If hyperscalers cut capex, the $125B FY27 AI target would be at risk."
+      ],
+      "by": "Claude Sonnet"
+    }
   },
   {
     "parent": "001",
