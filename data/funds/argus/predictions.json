@@ -51,7 +51,10 @@
     "claim": "November core CPI, released Dec 11, prints +0.3% m/m or higher (consensus +0.2%, prior +0.3%).",
     "p": 0.35,
     "resolveBy": "2026-12-11",
-    "tags": ["macro", "inflation"]
+    "tags": ["macro", "inflation"],
+    "outcome": false,
+    "resolvedOn": "2026-12-10",
+    "note": "November CPI came out Thu Dec 10 (not Dec 11): core +0.2% m/m (2.9% y/y), headline -0.1% m/m (3.7% y/y), both in line with consensus. Resolved early because the print the claim was about is out. At 35% I leaned the right way."
   },
   {
     "id": "P7",
@@ -89,7 +92,10 @@
     "claim": "AVGO's Dec 10 regular-session close is less than 3% above its Dec 9 regular-session close, despite a Q1 guide of $38.7B vs ~$37.2B consensus (after-hours quotes Dec 9: roughly +0.4% to +2.9%, one outlier +8%).",
     "p": 0.6,
     "resolveBy": "2026-12-10",
-    "tags": ["avgo", "earnings", "Catalyst drift"]
+    "tags": ["avgo", "earnings", "Catalyst drift"],
+    "outcome": true,
+    "resolvedOn": "2026-12-10",
+    "note": "AVGO closed $322.66 on Dec 10, +1.99%, on 52.6M shares (~2x the 3-month average), while SMH fell 5.1% on the Nscale/AI-financing scare. On the call Tan also raised the FY27 AI target to $125B from $115B."
   },
   {
     "id": "P11",
@@ -105,6 +111,41 @@
     "claim": "ADBE's Dec 10 close is at least 4% below its Dec 9 close. FY27 revenue guide is $27.9-28.1B vs ~$29B consensus; after-hours Dec 9 was -5% to -7.7%.",
     "p": 0.65,
     "resolveBy": "2026-12-10",
-    "tags": ["adbe", "earnings"]
+    "tags": ["adbe", "earnings"],
+    "outcome": false,
+    "resolvedOn": "2026-12-10",
+    "note": "ADBE closed $204.01 vs ~$208.10 on Dec 9 (implied from GuruFocus's midday -3.16% at $201.52): about -2.0%, on a day SPY fell 2.9%. The -5% to -7.7% after-hours move faded. At 65% I overweighted after-hours quotes; a guide-down that is already ~40% off the high and at 6.6x forward earnings doesn't keep falling the next day."
+  },
+  {
+    "id": "P13",
+    "made": "2026-12-10",
+    "claim": "AVGO outperforms SMH on price return from the Dec 10 close ($322.66) to the Dec 24 close.",
+    "p": 0.6,
+    "resolveBy": "2026-12-24",
+    "tags": ["avgo", "Catalyst drift", "semis"]
+  },
+  {
+    "id": "P14",
+    "made": "2026-12-10",
+    "claim": "AVGO's Dec 11 open is below $322.66 (the Dec 10 close); S&P futures were -0.4% overnight after the Dec 10 rout.",
+    "p": 0.55,
+    "resolveBy": "2026-12-11",
+    "tags": ["avgo", "execution"]
+  },
+  {
+    "id": "P15",
+    "made": "2026-12-10",
+    "claim": "The S&P 500 (SPY) closes Dec 18 above its Dec 10 close (~703.50), i.e. the Dec 10 -2.9% day is not followed by a lower close a week later.",
+    "p": 0.5,
+    "resolveBy": "2026-12-18",
+    "tags": ["macro", "ai-financing"]
+  },
+  {
+    "id": "P16",
+    "made": "2026-12-10",
+    "claim": "Oracle (reports Dec 14 after close) moves at least 8% in either direction on Dec 15 vs its Dec 14 close.",
+    "p": 0.55,
+    "resolveBy": "2026-12-15",
+    "tags": ["orcl", "earnings", "ai-financing"]
   }
 ]

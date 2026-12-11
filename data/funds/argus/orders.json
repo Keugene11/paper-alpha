@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "symbol": "AVGO",
+    "side": "buy",
+    "type": "market",
+    "notional": 8000,
+    "reason": "Catalyst drift: Broadcom beat, raised Q1 above consensus and lifted its FY27 AI target to $125B, yet closed only +2.0% the next day.",
+    "tags": [
+      "Catalyst drift"
+    ],
+    "thesis": {
+      "summary": "Broadcom's fiscal Q4 AI semiconductor revenue was $22.3B vs its own $21.7B guide (+245% y/y). Q1 FY27 guide is $38.7B (consensus ~$37.2B) with $26.0B AI, and on the call Hock Tan raised the FY27 AI revenue target to $125B from $115B (+9%). Plus a $20B buyback and +11% dividend. The Dec 10 reaction was +1.99% to $322.66 on ~2x average volume, which is an under-reaction to a guide raise of that size. It also rose on a day SMH fell 5.1% and SPY fell 2.9%: 7 points of relative strength on an AI-financing panic day says buyers are separating contracted ASIC demand from financed neocloud capacity.",
+      "whyNow": "Day 2 after the print, inside the Catalyst drift window. The close was +1.99%, below the +3% trigger (P10 resolved true). Fills at the Dec 11 open.",
+      "target": 350,
+      "horizon": "20 trading days (exit by ~Jan 11, 2027, Catalyst drift rule)",
+      "catalysts": [
+        "Estimate revisions toward the $125B FY27 AI target",
+        "Oracle earnings Dec 14 (AI capacity financing read-through)",
+        "Micron earnings mid-Dec (AI memory demand)"
+      ],
+      "risks": [
+        "AI financing stress is spreading: Nscale paused the Anthropic-linked Monarch campus on Dec 10, and Tan has said Anthropic will be Broadcom's largest XPU customer in 2027. If Anthropic's or OpenAI's capacity financing stalls, the FY27 number is at risk",
+        "Sector beta: SMH is -38% off its high and still falling. Drift can be swamped by a continued semis rout",
+        "Rates: the Fed hiked Dec 9 with two more dotted for 2027, and the 10y is ~4.9%"
+      ],
+      "conviction": 3
+    },
+    "id": "001",
+    "placedAt": "2026-12-11T02:12:33.720Z"
+  },
+  {
+    "parent": "001",
+    "symbol": "AVGO",
+    "side": "sell",
+    "type": "stop",
+    "stop": 290,
+    "qty": "all",
+    "reason": "Stop ~10% below the $322.66 reference, about 0.8% of equity at risk. A break below $290 would retrace the whole post-print move and put the price back near the 52-week-low zone ($278), so the beat would not have changed the narrative.",
+    "id": "002",
+    "placedAt": "2026-12-11T02:12:33.720Z"
+  }
+]
