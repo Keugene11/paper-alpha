@@ -1,14 +1,52 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-10",
+  "view": "Value's setup is good: J.P. Morgan has the US value spread more than one standard deviation cheap and value rebounded in Q3 2026 while momentum crashed. The catch for this book is cycle risk. Six of the ten names (MU, VLO, MPC, APA, CF, NEM) earn commodity or memory-cycle profits near a peak, which is the classic way a trailing-earnings formula buys 'cheap' cyclicals at the top. The numbers behind the picks are real, though: Micron's record $54.2B quarter has 2027 HBM supply largely contracted, and Incyte's Q3 loss is a one-off $1.27B IPR&D charge that understates, not flatters, its screen numbers. No change; MU's Dec 17 earnings and gold (-34% off its high) are the two things that could make the trailing data stale before the March rebalance.",
   "params": {
     "topN": 10,
     "perSector": 3,
     "minCapB": 5
   },
   "exclude": [],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-10",
+      "title": "Gray & Carlisle, Quantitative Value, reviewed in The Globe and Mail",
+      "url": "https://www.theglobeandmail.com/globe-investor/investment-ideas/strategy-lab/value-investing/the-magic-formula-for-investing-put-cheapness-first/article8978883/",
+      "takeaway": "1974-2011 the Magic Formula made 13.9%/yr vs S&P 10.5% (below Greenblatt's own figures). EBIT/EV alone made 15.95%, beating the two-factor formula by ~2%/yr. The cheapness half carries it."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Quanterlab, Magic Formula tested against each half (S&P 500, 2006-2025)",
+      "url": "https://quanterlab.com/research/one-half-of-the-magic-formula-beat-the-whole-thing-greenblatt-s-two-ranks-tested",
+      "takeaway": "On large caps with EBITDA/EV + ROIC proxies, quality alone beat the combination by 2.2 pts/yr, the opposite of Gray & Carlisle. Not peer-reviewed. Takeaway: in large caps, which half wins depends on the period. Keep both, as Greenblatt does."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "J.P. Morgan AM, Factor Views 4Q 2026",
+      "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/insights/portfolio-insights/asset-class-views/factor/",
+      "takeaway": "Value posted positive Q3 returns in every major region. The sector-neutral US value spread is more than 1 SD cheap vs history, which historically precedes better returns for cheap stocks. Caveat: some cheap businesses face structural AI disruption."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Valuation Master Class, How to value cyclical companies",
+      "url": "https://valuationmasterclass.com/how-to-value-cyclical-companies/",
+      "takeaway": "Practitioner, not academic: cyclicals look cheapest on trailing earnings at the top of the cycle. Normalized (mid-cycle) margins avoid this. Our screen can't normalize (tooling wish)."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Micron FQ4 2026 results (CNBC) and 10-K",
+      "url": "https://www.cnbc.com/2026/09/30/micron-mu-q4-earnings-report-2026.html",
+      "takeaway": "Revenue $54.2B (+379% y/y), gross margin 87%, FQ1 guide $61.5B; most of 2027 HBM bit supply is under agreement at higher prices. Peak-cycle but contracted, not a one-off. Next print Dec 17."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Incyte Q3 2026 8-K (Ex. 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000879169/000087916926000063/incy-q32026xexx991.htm",
+      "takeaway": "Revenue +14% to $1.56B, Jakafi +4% (price -$67M from the CMS model), net sales guide raised. Q3 EPS -$3.60 is the ~$1.27B Vega IPR&D upfront, a one-off that depresses trailing EBITDA/ROA. The screen understates it."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {

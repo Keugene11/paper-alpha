@@ -1,22 +1,80 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-10",
+  "view": "Momentum just came through one of its worst stretches on record: Goldman's momentum factor fell 22% in five weeks from the June 22 peak and Morgan Stanley's TMT momentum factor was reported 62% off its high by late October, as the crowded AI/semis trade unwound. The 12-1 winners list has rotated away from AI hardware toward refiners, Moderna, cyber and healthcare, and three of our December buys (DELL, AMD, BE) have already broken their 200-day averages. With the market about 10% off its high and VIX at 26, idiosyncratic and factor volatility are high, so I'm holding 20 names instead of 10 (closer to the decile portfolios in the literature) rather than abandoning the factor. Daniel-Moskowitz crash conditions (a bear market followed by a sharp rebound) are not in place yet: the S&P is in a correction, not a 2-year bear. I'm watching whether the S&P falls past -20%, which would make a snap-back rally the main crash risk for this book.",
   "params": {
     "lookbackMonths": 12,
     "skipMonths": 1,
-    "topN": 10,
+    "topN": 20,
     "trendMaDays": 200
   },
   "exclude": [],
-  "reading": [],
-  "experiments": [],
+  "reading": [
+    {
+      "date": "2026-12-10",
+      "title": "Daniel & Moskowitz, Momentum Crashes (JFE 2016)",
+      "url": "https://www.nber.org/papers/w20439",
+      "takeaway": "Crashes are partly forecastable: they cluster in rebounds after bear markets with high volatility (losers act like cheap calls). A dynamic version roughly doubles Sharpe. The trigger is a past bear market, which we don't have yet."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Barroso & Santa-Clara, Momentum Has Its Moments (JFE 2015)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2041429",
+      "takeaway": "Scaling momentum by its trailing 6-month realized vol lifts Sharpe from 0.53 to 0.97 (1927-2011). A replication found 0.17 unmanaged vs 0.36 scaled over 2012-2025, so the benefit is smaller but still there. We can't scale exposure yet (tooling wish)."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "J.P. Morgan AM, Factor Views 4Q 2026",
+      "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/insights/portfolio-insights/asset-class-views/factor/",
+      "takeaway": "Momentum went into Q3 crowded with elevated vol, then had its second-worst quarter globally in their data. Their call is to cut momentum overweights but keep the factor as a diversifier to value and quality."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Momentum crash coverage, July-Oct 2026 (Artificial Finance; Morgan Stanley TMT figure via X)",
+      "url": "https://artificialfinance.org/2026/08/the-ai-momentum-unwind/",
+      "takeaway": "GS momentum fell 22% from the June 22 peak; the high-beta momentum basket fell 37% in July. The unwind was concentrated in crowded AI winners. The 62% MS TMT figure is second-hand (social media)."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Manigault, adapting long-short factor strategies to long-only (portfolio size)",
+      "url": "https://www.vernimmen.net/ftp/Research_Paper_Paul_MANIGAULT.pdf",
+      "takeaway": "On the S&P 500, decile momentum legs (~50 names) diversify away idiosyncratic risk. With very few names, portfolio vol is dominated by stock-specific noise. Supports going from 10 toward 20 names."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Phillips 66 10-Q, Q3 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm",
+      "takeaway": "EPS $14.08 vs $0.32 a year earlier on $7.1B pretax; gains on dispositions were only $1M, so the result is not one-off flattered (the prior-year base had a $948M WRB impairment). It is peak refining margin, real but cyclical."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Moderna Q3 2026 results (CNBC)",
+      "url": "https://www.cnbc.com/2026/11/06/moderna-mrna-earnings-q3-2026.html",
+      "takeaway": "Revenue of $1.31B vs ~$885M expected, a first profit ($0.38 EPS), and 2026 growth guidance raised to 15-25%. The 7x run was mostly the phase III cancer-vaccine data. The president sold $220M of stock in December. The price trend is intact, so it stays."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "mom-top20",
+      "hypothesis": "Holding 20 names instead of 10 cuts the book's realized volatility and drawdown without giving up the momentum premium.",
+      "started": "2026-12-10",
+      "measure": "By 2027-03-10: compare the fund's realized daily vol and max drawdown under v2 with v1's first week (-7.8% drawdown in 4 sessions), and its return vs SPY and MTUM.",
+      "status": "running"
+    }
+  ],
   "changelog": [
     {
       "date": "2026-12-10",
       "version": 1,
       "change": "Desk opened with the source rules exactly as published.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-10",
+      "version": 2,
+      "change": "topN 10 -> 20 (5% per name instead of 10%).",
+      "why": "Within 4 sessions the 10-name book fell 7.8% vs SPY -4.2%, with 31% in three refiners, and DELL/AMD/BE have already lost their 200-day averages. The academic portfolios (J&T deciles, ~50 S&P names) diversify away stock-specific risk, and with momentum vol at record levels after the Jul-Oct 2026 crash (GS momentum -22% in 5 weeks), spreading the bet is the vol-management lever we have. Preview: sells DELL, AMD, BE (trend breaks), trims 7 to 5%, adds 13."
     }
   ]
 }

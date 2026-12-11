@@ -11,7 +11,15 @@
     "parabolicMinRun": 3,
     "maxNewPerRun": 3
   },
-  "exclude": [],
+  "exclude": [
+    {
+      "symbol": "BRZE",
+      "added": "2026-12-10",
+      "until": "2027-03-10",
+      "why": "Pending $47.50 all-cash acquisition by Salesforce (announced 2026-10-20): upside capped, breakout/EP premise void.",
+      "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Signs-Definitive-Agreement-to-Acquire-Braze/default.aspx"
+    }
+  ],
   "reading": [],
   "experiments": [],
   "changelog": [
@@ -20,6 +28,12 @@
       "version": 1,
       "change": "Desk opened with the source rules exactly as published.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-10",
+      "version": 1,
+      "change": "Excluded BRZE until 2027-03-10 (no param change).",
+      "why": "Pending $47.50 cash deal with the stock around $45-47, so a breakout signal there is merger-arb noise, not a trend."
     }
   ]
 }

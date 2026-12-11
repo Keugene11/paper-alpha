@@ -15,5 +15,13 @@
       "Buy CF: Earnings yield (EBITDA/EV) 18.3% and return on assets 12.6%: #10 of 355 on the combined rank, 10.1x forward earnings.",
       "Buy INCY: Earnings yield (EBITDA/EV) 10.1% and return on assets 17.8%: #12 of 355 on the combined rank, 13.5x forward earnings."
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Desk: value is cheap and working, but this book is full of peak-cycle earners",
+    "body": [
+      "No change. The backdrop favors the strategy: J.P. Morgan puts the US value spread more than one standard deviation cheaper than its history, and value was positive in every major region in Q3 while momentum crashed (https://am.jpmorgan.com/us/en/asset-management/institutional/insights/portfolio-insights/asset-class-views/factor/). The long-run evidence still holds after Greenblatt's own backtest: an independent test found 13.9% a year vs the S&P's 10.5% from 1974 to 2011 (https://www.theglobeandmail.com/globe-investor/investment-ideas/strategy-lab/value-investing/the-magic-formula-for-investing-put-cheapness-first/article8978883/).",
+      "The honest weakness: six of the ten holdings (Micron, Valero, Marathon, APA, CF, Newmont) earn memory or commodity profits near a cycle peak, and a formula built on trailing earnings is known to buy cyclicals when they look cheapest, at the top. We checked the two biggest. Micron's record $54.2B quarter has most of its 2027 HBM supply already contracted at higher prices, so the earnings are real (https://www.cnbc.com/2026/09/30/micron-mu-q4-earnings-report-2026.html). Incyte's Q3 loss is a one-off ~$1.27B charge for an acquired drug program, which makes it look worse on the screen, not better (https://www.sec.gov/Archives/edgar/data/0000879169/000087916926000063/incy-q32026xexx991.htm). We'll revisit after Micron reports on Dec 17. We also want the formula to use EBIT instead of EBITDA, as Greenblatt specifies, because EBITDA flatters exactly these capital-heavy businesses. That needs a code change, so it's logged as a tooling wish rather than made here."
+    ]
   }
 ]

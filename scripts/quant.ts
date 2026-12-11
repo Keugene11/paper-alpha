@@ -62,7 +62,7 @@ function placeOrders(fund: FundMeta, orders: Partial<Order>[], journal: { title:
 
 function due(fund: FundMeta, st: State) {
   if (FORCE || !st.lastRebalance) return true;
-  if (desk && desk.version !== (st.deskVersion ?? 1) && st.deskVersion !== undefined) return true; // the desk changed the rules: rebalance now
+  if (desk && desk.version !== (st.deskVersion ?? 1)) return true; // every desk started at v1 // the desk changed the rules: rebalance now
   if (fund.cadence === "daily" || fund.cadence === "intraday") return true;
   const [y0, m0] = st.lastRebalance.split("-").map(Number);
   const [y1, m1] = TODAY.split("-").map(Number);
@@ -533,7 +533,6 @@ const STRATS: Record<string, (f: FundMeta) => Promise<unknown>> = {
     curState = st;
     stateExtra = {};
     const dk = loadDesk(fund.id);
-    if (st.deskVersion === undefined && dk) st.deskVersion = dk.version; // first run with a desk: adopt it without a rebalance
     // an exclusion hit a holding: run now, whatever the calendar says
     const hit = excl.size > 0 && (await computeBook(readJson<Order[]>(join(dir(fund.id), "orders.json"), []))).positions.some((p) => excl.has(p.symbol));
     if (!hit && !due(fund, st)) {

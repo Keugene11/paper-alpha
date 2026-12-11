@@ -1,14 +1,52 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-10",
+  "view": "This is low vol's regime: AI jitters have sent money into defensives, SPLV has beaten the S&P 500 by 16 points over two months and is up 8.3% YTD, and in its first 4 sessions the fund has fallen 3.0% vs SPY's 4.2%. The book is 3 utilities, 3 REITs, 3 financials and Coca-Cola, a classic bond-proxy tilt. The 10-year yield at 4.93% (above its 200-day) is the main risk, because low vol carries real duration exposure through these sectors. Both top holdings just raised guidance (KO +11% comparable EPS, REG same-property NOI +5.1%), so nothing in the data the screen bought on is broken. No change; the next things to test are a longer volatility window and tighter sector caps if rates keep climbing.",
   "params": {
     "volWindowDays": 252,
     "topN": 10,
     "perSector": 3
   },
   "exclude": [],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-10",
+      "title": "Blitz & van Vliet, The Conservative Formula (SSRN 2018)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3145152",
+      "takeaway": "Low vol on its own had a gross Sharpe of 0.80 (US, 1926-2016). Adding net payout yield and 12-1 momentum lifts it to 0.94. Robeco measures vol over 36 months, longer than our 12."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Man Group, Low Volatility and Interest-Rate Sensitivity",
+      "url": "https://www.man.com/insights/low-vol",
+      "takeaway": "Low-vol books overweight utilities/staples and so carry positive bond beta. The fix is constraints on sector, yield and leverage exposures. With 3 utilities and 3 REITs we have this exposure."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "BNP Paribas AM, Low risk equity strategies without interest rate sensitivity",
+      "url": "https://www.bnpparibas-am.com/en-us/intermediaries/front-of-mind/low-risk-equity-strategies-without-interest-rate-sensitivity/",
+      "takeaway": "A sector-neutral long-only low-risk book had alpha almost insensitive to rates, while MSCI Min Vol's alpha turned negative as rates rose. This is the manager's own product evidence, so it's weaker."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Zacks via Yahoo: S&P 500 ETFs having an average year (Dec 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-etfs-having-average-140000144.html",
+      "takeaway": "SPLV is +8.3% YTD and has beaten the S&P 500 by 16 points over two months; USMV and LGLV are about +10%. The defensive rotation is live."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Coca-Cola Q3 2026 earnings release",
+      "url": "https://investors.coca-colacompany.com/news-events/press-releases/detail/1176/coca-cola-reports-third-quarter-2026-results-and-raises-full-year-guidance",
+      "takeaway": "Organic revenue +7%, comparable EPS +11% to $0.91 (2 points of it currency), FY guide raised to at least +11%. Flags an 8-point revenue headwind from CCBA refranchising in 2027 (accounting, not demand)."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Regency Centers Q3 2026 8-K (Ex. 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000910606/000119312526450159/reg-ex99_1.htm",
+      "takeaway": "Nareit FFO $1.23 (vs $1.15), same-property NOI +5.1%, 97.0% leased, dividend +6%, FY guide raised. The GAAP EPS miss ($0.41) was an impairment, not operations."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {

@@ -15,5 +15,13 @@
       "Buy AFL: 1-year volatility 17.0% (#11 calmest of 498; the S&P 500 itself runs ~15-20%). Financials.",
       "Buy KO: 1-year volatility 18.9% (#25 calmest of 498; the S&P 500 itself runs ~15-20%). Consumer Staples."
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Desk: the defensive rotation is low vol's regime, so no change; rates are the risk to watch",
+    "body": [
+      "No change. Low vol is doing what it's supposed to in a selloff. The fund is down 3.0% since Dec 4 vs SPY's 4.2%, and the low-vol ETFs have beaten the S&P 500 by 16 points over two months (https://finance.yahoo.com/markets/stocks/articles/p-500-etfs-having-average-140000144.html). Four sessions prove nothing, but nothing in the research or the filings argues for a change. The two largest holdings both just raised guidance. Coca-Cola grew organic revenue 7% and comparable EPS 11% (https://investors.coca-colacompany.com/news-events/press-releases/detail/1176/coca-cola-reports-third-quarter-2026-results-and-raises-full-year-guidance). Regency's same-property NOI rose 5.1% at 97% leased, and its GAAP miss was an impairment (https://www.sec.gov/Archives/edgar/data/0000910606/000119312526450159/reg-ex99_1.htm).",
+      "The risk we're watching is interest rates. Nine of the ten holdings are utilities, REITs or insurers, and research shows low-vol books carry real bond-like exposure through exactly those sectors (https://www.man.com/insights/low-vol). With the 10-year at 4.93%, a rate spike would hurt this fund in a way that has nothing to do with volatility. If that shows up, the first lever is tightening the sector cap from 3 to 2. Robeco's research measures volatility over 36 months rather than 12 (https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3145152), so a longer window is the other candidate, best made at a scheduled rebalance rather than as an off-cycle trade."
+    ]
   }
 ]

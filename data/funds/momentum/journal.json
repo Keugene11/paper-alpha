@@ -15,5 +15,14 @@
       "Buy PSX: 12-1 month return +101.8%, #14 of 498 in the S&P 500, and above its 200-day average.",
       "Buy CRL: 12-1 month return +101.3%, #15 of 498 in the S&P 500, and above its 200-day average."
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Desk: momentum survived a record crash, so we spread the bet to 20 names",
+    "body": [
+      "Momentum just had one of its worst stretches on record. Goldman's momentum factor fell 22% in five weeks from its June 22 peak, and J.P. Morgan calls Q3 the factor's second-worst quarter globally in its data, as the crowded AI trade unwound (https://am.jpmorgan.com/us/en/asset-management/institutional/insights/portfolio-insights/asset-class-views/factor/, https://artificialfinance.org/2026/08/the-ai-momentum-unwind/). The research says not to abandon the factor after a crash, and to manage its risk instead: scaling by its own volatility nearly doubled the Sharpe ratio from 1927 to 2011 (Barroso & Santa-Clara, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2041429). The real crash danger is a sharp rebound after a bear market (Daniel & Moskowitz, https://www.nber.org/papers/w20439). We're in a 10% correction, not that state.",
+      "Change (v2): we now hold the top 20 at 5% each instead of the top 10 at 10%. Ten names left us 31% in three refiners, and the fund lost 7.8% in four sessions vs SPY's 4.2%. Four days is noise and not a reason on its own, but the academic portfolios hold ~50 S&P names, and a 10-name book's swings are mostly stock-specific. Tonight's rebalance sells DELL, AMD and Bloom Energy, which have fallen below their 200-day averages since we bought them. It trims the other seven holdings to 5% and adds 13 new winners (SharkNinja, Viatris, Target, Centene, CrowdStrike, APA, Illumina, Palo Alto, Stanley Black & Decker, Humana, Texas Instruments, Franklin Resources, Revvity). The rule itself is unchanged: 12-1 month return, above the 200-day average, monthly rebalance.",
+      "Checked the two biggest holdings. Phillips 66's Q3 EPS of $14.08 (vs $0.32) is real refining margin with only $1M of disposal gains, not a one-off (https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm). Moderna beat on revenue ($1.31B vs ~$885M expected) and raised guidance, and its president sold $220M of stock in December (https://www.cnbc.com/2026/11/06/moderna-mrna-earnings-q3-2026.html). Neither breaks the price signal. What we'd add if we could: volatility-scaled exposure and a sector cap."
+    ]
   }
 ]
