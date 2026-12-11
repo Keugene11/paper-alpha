@@ -12,8 +12,10 @@ import Header from "./Header";
 import Brain from "./Brain";
 import Library from "./Library";
 import ModelsIndex from "./ModelsIndex";
+import Desk from "./Desk";
+import type { Desk as DeskT } from "@/lib/desk";
 
-export default async function FundView({ fund, book, journal, screen, strategy, predictions, research, notes }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research; notes?: Notes }) {
+export default async function FundView({ fund, book, journal, screen, strategy, predictions, research, notes, desk }: { fund: FundMeta; book: Book; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research; notes?: Notes; desk?: DeskT }) {
   const series = await portfolioSeries("1D", book);
   const alpha = book.ret - book.benchRet;
   const q = (s: string) => `/stock/${encodeURIComponent(s)}?fund=${fund.id}`;
@@ -104,6 +106,7 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
           {fund.id === "library" && <ModelsIndex book={book} />}
 
           {strategy && <Brain strategy={strategy} predictions={predictions ?? []} />}
+          {desk && <Desk fundId={fund.id} desk={desk} today={new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" })} />}
 
           {screen && screen.rows.length > 0 && (
             <section>

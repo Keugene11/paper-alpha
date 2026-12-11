@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updated": "2026-12-10",
+  "view": "",
+  "params": {
+    "topN": 10
+  },
+  "exclude": [],
+  "reading": [],
+  "experiments": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "version": 1,
+      "change": "Desk opened with the source rules exactly as published.",
+      "why": "Starting point. Changes from here need evidence."
+    }
+  ]
+}

@@ -23,7 +23,7 @@ Thirteen paper portfolios, $100,000 each, all opened at the same bell and benchm
 - Quant funds: `npx tsx scripts/quant.ts [--dry] [--force] [--only id,id]`. Pure rules, no LLM. Each fund writes its raw screen to `data/funds/<id>/screen.json`.
 - Claude's Book: `node scripts/trade.mjs <orders.json>` (`--fund <id>` for other ledgers, `--cancel <id>` to cancel).
 - Every trade carries a written justification (`why` on the order: reasoning, risks, sources). Quant trades get theirs from `npx tsx scripts/justify.ts` (Sonnet via the Claude Code CLI, WebSearch only); Claude's Book writes its own.
-- `scripts/daily.sh` (weekdays 4:30pm ET): quant rebalance, justifications, then Claude's after-close session.
+- `scripts/daily.sh` (weekdays 4:30pm ET): research desk, quant rebalance, justifications, then Claude's after-close session.
 
 ## Argus
 
@@ -32,5 +32,12 @@ Thirteen paper portfolios, $100,000 each, all opened at the same bell and benchm
 - Memory and learning, all in `data/funds/argus/`: `strategy.json` (versioned playbook, risk rules, experiments, changelog; only the weekly review edits it), `predictions.json` (forecasts scored by Brier once resolved), `notebook.md` (watchlist and ideas between sessions).
 - Orders carry `tags` naming the playbook entry, so `intel scorecard` attributes P&L to each strategy.
 - `scripts/.cache/pipeline.lock` keeps Argus and the daily run from committing/deploying at the same time.
+
+## Research desk
+
+Every fund except Claude's Book and Argus (which research themselves) has a living strategy file, `data/funds/<id>/desk.json`, plus a `notebook.md`. `scripts/desk.sh` runs inside `daily.sh` before the rebalance:
+- `news` (Sonnet): `intel sweep` lists every name a fund holds or is about to buy that has fresh headlines, 8-Ks/10-Qs or a 5%+ move. Thesis-breaking facts (fraud, pending cash deal, guidance collapse...) become sourced, expiring exclusions. Funds sell excluded holdings that night and skip them as buys.
+- `review` (Opus): a deep review of the 3 funds reviewed longest ago (`scripts/desk-pick.ts`), so each fund gets one about once a week. It reads the research on the strategy and the top holdings' filings, then may retune up to 2 params. A version bump triggers an off-cycle rebalance. It can trade library/sacalls under their own rules.
+- Bounds live in code (`lib/desk.ts` PARAM_SPECS): the runtime clamps params and `test/desk.test.ts` fails the build on any out-of-range or malformed edit. `quant.ts` and `kullamagi.ts` read the params; `intel desk <id>` shows them.
 
 Not investment advice.

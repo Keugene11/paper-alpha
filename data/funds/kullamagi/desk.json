@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "updated": "2026-12-10",
+  "view": "",
+  "params": {
+    "risk": 0.005,
+    "regime": 2,
+    "epMinGap": 0.1,
+    "breakoutMaxRangeAdtr": 2.5,
+    "breakoutTopPct": 0.02,
+    "parabolicMinRun": 3,
+    "maxNewPerRun": 3
+  },
+  "exclude": [],
+  "reading": [],
+  "experiments": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "version": 1,
+      "change": "Desk opened with the source rules exactly as published.",
+      "why": "Starting point. Changes from here need evidence."
+    }
+  ]
+}

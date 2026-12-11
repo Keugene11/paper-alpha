@@ -11,12 +11,15 @@
 //   npx tsx scripts/intel.ts odds "query"         Polymarket probabilities (Fed, recession, elections, ...)
 //   npx tsx scripts/intel.ts funds                every fund's return vs SPY, holdings and latest screen picks
 //   npx tsx scripts/intel.ts scorecard            Argus's trade attribution (by playbook tag) and forecast calibration
+//   npx tsx scripts/intel.ts desk FUND            research desk: one fund's rules, tunable params (with bounds), exclusions, performance, trades
+//   npx tsx scripts/intel.ts sweep                research desk: every desk fund's holdings + next buys, with last-48h headlines and 8-Ks
 import { readFileSync, existsSync } from "node:fs";
 import { computeBook, parseOption, type Order, type Book } from "../lib/engine";
 import { FUNDS } from "../lib/fund-meta";
 import { calibration, validatePredictions } from "../lib/calibration";
 import type { Prediction } from "../lib/funds";
 import * as M from "./lib/market";
+import { PARAM_SPECS, DESK_FUNDS, resolveParams, activeExclusions, type Desk } from "../lib/desk";
 
 const [cmd, ...rest] = process.argv.slice(2);
 const FUND = "argus";
@@ -331,8 +334,93 @@ async function scorecard() {
   if (due.length) console.log(`${due.length} forecasts past their resolve date and still open: ${due.map((p) => p.id).join(", ")}`);
 }
 
+// ---------- research desk ----------
+const readDesk = (id: string): Desk | null => (existsSync(`data/funds/${id}/desk.json`) ? JSON.parse(readFileSync(`data/funds/${id}/desk.json`, "utf8")) : null);
+async function desk(id: string) {
+  const f = FUNDS.find((x) => x.id === id);
+  if (!f || !DESK_FUNDS.includes(id)) throw new Error(`not a desk fund: ${id} (${DESK_FUNDS.join(", ")})`);
+  const d = readDesk(id);
+  section(`${f.name} (${f.id}), ${f.kind}, ${f.cadence}`);
+  console.log(`${f.tagline}
+Source: ${f.source}${f.sourceUrl ? ` ${f.sourceUrl}` : ""}`);
+  for (const r of f.rules) console.log(`- ${r}`);
+  section(`Desk v${d?.version ?? "-"} (updated ${d?.updated ?? "-"})`);
+  console.log(`view: ${d?.view || "(none yet)"}`);
+  const p = resolveParams(id, d);
+  for (const s of PARAM_SPECS[id] ?? []) console.log(`param ${s.key} = ${p[s.key]}  (default ${s.def}, allowed ${s.min}..${s.max}${s.int ? ", integer" : ""})  ${s.label}`);
+  if (!(PARAM_SPECS[id] ?? []).length) console.log(f.kind === "claude" ? "(no params: a Claude-run fund. Trade it under its own rules with trade.mjs --fund " + id + ")" : "(no tunable params: exclusions only)");
+  for (const e of activeExclusions(d, TODAY)) console.log(`excluded ${e.symbol} until ${e.until}: ${e.why}`);
+  for (const x of d?.experiments ?? []) console.log(`experiment ${x.id} [${x.status}] ${x.hypothesis} | measure: ${x.measure}${x.result ? ` | result: ${x.result}` : ""}`);
+  for (const c of (d?.changelog ?? []).slice(-5)) console.log(`changelog v${c.version} ${c.date}: ${c.change} (why: ${c.why})`);
+  const st = existsSync(`data/funds/${id}/state.json`) ? JSON.parse(readFileSync(`data/funds/${id}/state.json`, "utf8")) : {};
+  if (st.lastRebalance) console.log(`last rebalance ${st.lastRebalance}, last run ${st.lastRun}`);
+  const o = ledger(id);
+  if (!o.length) return void console.log("(no orders yet)");
+  const b = await computeBook(o);
+  section("Performance");
+  let peak = -Infinity, dd = 0;
+  for (const c of b.curve) { peak = Math.max(peak, c.equity); dd = Math.min(dd, c.equity / peak - 1); }
+  console.log(`equity ${money(b.equity)}  return ${pc(b.ret, 2)}  SPY ${pc(b.benchRet, 2)}  alpha ${pc(b.ret - b.benchRet, 2)}  max drawdown ${pc(dd)}  realized ${money(b.realized)}  cash ${money(b.cash)}  since ${b.curve[0] ? new Date(b.curve[0].t).toISOString().slice(0, 10) : "-"}`);
+  section("Positions");
+  for (const x of [...b.positions].sort((a, c) => c.weight - a.weight))
+    console.log(`${x.label.padEnd(26)} weight ${pc(x.weight)}  P&L ${pc(x.pnlPct)} (${money(x.pnl)})  day ${pc(x.dayPct)}  held since ${new Date(x.openedAt).toISOString().slice(0, 10)}`);
+  section("Closed trades");
+  const closed = b.fills.filter((x) => x.realized);
+  if (!closed.length) console.log("(none)");
+  for (const x of closed.slice(-15)) console.log(`${new Date(x.at).toISOString().slice(0, 10)} ${x.side} ${x.symbol} realized ${money(x.realized!)}`);
+  const jp = `data/funds/${id}/journal.json`;
+  const j = existsSync(jp) ? JSON.parse(readFileSync(jp, "utf8")) : [];
+  section("Recent journal");
+  for (const e of j.slice(-4)) console.log(`${e.date} ${e.title}`);
+  const sp = `data/funds/${id}/screen.json`;
+  if (existsSync(sp)) {
+    const sc = JSON.parse(readFileSync(sp, "utf8"));
+    section(`Screen (${sc.asOf}): ${sc.title}`);
+    for (const r of sc.rows.slice(0, 15)) console.log(`${r.picked ? "*" : " "} ${r.symbol.padEnd(6)} ${r.cells.join(" | ")}`);
+  }
+}
+
+async function sweep() {
+  const by = new Map<string, Set<string>>();
+  const add = (sym: string, why: string) => { if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(sym) || sym === "BIL") return; (by.get(sym) ?? by.set(sym, new Set()).get(sym)!).add(why); };
+  for (const id of DESK_FUNDS) {
+    const o = ledger(id);
+    if (o.length) for (const p of (await computeBook(o)).positions) add(parseOption(p.symbol)?.underlying ?? p.symbol, `${id} holds ${pc(p.weight, 0)}`);
+    const sp = `data/funds/${id}/screen.json`;
+    if (existsSync(sp)) for (const r of JSON.parse(readFileSync(sp, "utf8")).rows.filter((r: any) => r.picked).slice(0, 20)) add(r.symbol, `${id} screen pick`);
+    const wp = `data/funds/${id}/watch.json`;
+    if (existsSync(wp)) for (const w of JSON.parse(readFileSync(wp, "utf8")).breakouts?.slice(0, 15) ?? []) add(w.symbol, `${id} watchlist`);
+  }
+  const syms = [...by.keys()].sort();
+  section(`Sweep ${TODAY}: ${syms.length} names held or about to be bought (headlines from the last 48h, 8-Ks from the last 5 days)`);
+  cikMap ??= await getJSON("https://www.sec.gov/files/company_tickers.json", M.SEC_UA).then((j) => Object.fromEntries(Object.values(j as Record<string, { ticker: string; cik_str: number }>).map((x) => [x.ticker.replace(".", "-"), x.cik_str]))).catch(() => ({}));
+  const since = Date.now() - 48 * 3600e3, since8k = new Date(Date.now() - 5 * 86400e3).toISOString().slice(0, 10);
+  const out = await M.pool(syms, 6, async (sym) => {
+    const lines: string[] = [];
+    await getJSON(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(sym)}&newsCount=6&quotesCount=0`)
+      .then((j) => { for (const a of j.news ?? []) if (a.providerPublishTime * 1000 >= since && (a.relatedTickers ?? [sym]).includes(sym)) lines.push(`  news ${new Date(a.providerPublishTime * 1000).toISOString().slice(5, 16).replace("T", " ")} ${a.publisher}: ${clean(a.title)}  ${a.link}`); })
+      .catch(() => lines.push("  (news unavailable)"));
+    const cik = cikMap![sym];
+    if (cik) await getJSON(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, "0")}.json`, M.SEC_UA)
+      .then((j) => { const r = j.filings.recent; for (let i = 0; i < Math.min(20, r.form.length); i++) if (r.filingDate[i] >= since8k && /^(8-K|SC 13D|SC TO|DEFM14A|10-Q|10-K|NT )/.test(r.form[i])) lines.push(`  ${r.form[i]} ${r.filingDate[i]} ${clean(r.items?.[i] ? "items " + r.items[i] : "")} https://www.sec.gov/Archives/edgar/data/${cik}/${r.accessionNumber[i].replace(/-/g, "")}/${r.primaryDocument[i]}`); })
+      .catch(() => {});
+    return { sym, lines };
+  });
+  const q = await rawQuotes(syms).catch(() => ({} as Record<string, Q>));
+  let quiet = 0;
+  for (const { sym, lines } of out) {
+    const x = q[sym];
+    const move = x?.regularMarketChangePercent;
+    if (!lines.length && !(Math.abs(move ?? 0) >= 5)) { quiet++; continue; }
+    console.log(`${sym} ${x?.shortName ?? ""} ${move === undefined ? "" : `today ${move >= 0 ? "+" : ""}${move.toFixed(1)}%`} [${[...by.get(sym)!].join("; ")}]`);
+    for (const l of lines) console.log(l);
+  }
+  console.log(`(${quiet} names had no headlines, no 8-K and moved less than 5%)`);
+}
+
 const run: Record<string, () => Promise<void>> = {
-  book, market, macro, calendar, flows, funds, scorecard,
+  book, market, macro, calendar, flows, funds, scorecard, sweep,
+  desk: () => desk(need(rest[0]).toLowerCase()),
   stock: () => stock(need(rest[0]).toUpperCase()),
   news: () => news(need(rest.join(" "))),
   filings: () => filings(need(rest[0]).toUpperCase(), Number(rest[1] ?? 12)),
@@ -343,7 +431,7 @@ function need(x?: string) {
   return x;
 }
 if (!run[cmd]) {
-  console.log("usage: npx tsx scripts/intel.ts book|market|macro|calendar [days]|stock SYM|news Q|filings SYM [n]|flows|odds Q|funds|scorecard");
+  console.log("usage: npx tsx scripts/intel.ts book|market|macro|calendar [days]|stock SYM|news Q|filings SYM [n]|flows|odds Q|funds|scorecard|desk FUND|sweep");
   process.exit(1);
 }
 run[cmd]().catch((e) => { console.error(e); process.exit(1); });

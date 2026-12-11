@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updated": "2026-12-10",
+  "view": "",
+  "params": {},
+  "exclude": [],
+  "reading": [],
+  "experiments": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "version": 1,
+      "change": "Desk opened: news vetoes and reviews only.",
+      "why": "Starting point. Changes from here need evidence."
+    }
+  ]
+}

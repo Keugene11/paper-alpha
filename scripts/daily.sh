@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Paper Alpha daily session (weekdays 4:30pm ET), scheduled by Windows Task Scheduler (task "PaperAlphaDaily").
-#   1. quant funds rebalance by pure rules (scripts/quant.ts, no LLM)
+#   0. the research desk (scripts/desk.sh): Sonnet news sweep -> exclusions; Opus deep review of 3 funds -> retuned params
+#   1. quant funds rebalance by pure rules (scripts/quant.ts, no LLM), using the desk's params and exclusions
 #   2. scripts/justify.ts writes the public "why" for new quant trades (Sonnet, WebSearch only)
 #   3. Opus runs Claude's Book (prompt: scripts/daily.md) with a tight tool allowlist: it reads the web,
 #      so it can only touch data/ and scripts/.cache/ and run the trading scripts. No git, no deploy.
@@ -25,6 +26,13 @@ TOKEN_FILE="$HOME/.config/paper-alpha/claude-token"
 if [ -f "$TOKEN_FILE" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(tr -d '\r\n' <"$TOKEN_FILE")"; else log "WARN no $TOKEN_FILE; using interactive login (expires)"; fi
 
 git pull --rebase --autostash -q || log "WARN git pull failed"
+# Research desk first, so tonight's rebalances use what it learned (exclusions, retuned params). See scripts/desk.md.
+if "$HOME/.local/bin/claude.exe" auth status 2>/dev/null | grep -q '"loggedIn": true'; then
+  bash scripts/desk.sh news || log "WARN desk news failed"
+  bash scripts/desk.sh review || log "WARN desk review failed"
+  npx tsx scripts/desk-pick.ts validate >>"$LOG" 2>&1 \
+    || { log "ERROR desk left an invalid desk.json; reverting desk files"; git checkout -- 'data/funds/*/desk.json'; }
+fi
 npx tsx scripts/quant.ts >"$QLOG" 2>&1 || log "WARN quant.ts exited non-zero (see $QLOG)"
 npx tsx scripts/justify.ts >>"$QLOG" 2>&1 || log "WARN justify.ts exited non-zero"
 

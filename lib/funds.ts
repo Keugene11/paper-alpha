@@ -49,6 +49,21 @@ import kullamagiN from "@/data/funds/kullamagi/notes.json";
 import consensusO from "@/data/funds/consensus/orders.json";
 import consensusJ from "@/data/funds/consensus/journal.json";
 import consensusS from "@/data/funds/consensus/screen.json";
+import momentumD from "@/data/funds/momentum/desk.json";
+import lowvolD from "@/data/funds/lowvol/desk.json";
+import valueD from "@/data/funds/value/desk.json";
+import qualityD from "@/data/funds/quality/desk.json";
+import streetD from "@/data/funds/street/desk.json";
+import trendD from "@/data/funds/trend/desk.json";
+import dipD from "@/data/funds/dip/desk.json";
+import gurusD from "@/data/funds/gurus/desk.json";
+import consensusD from "@/data/funds/consensus/desk.json";
+import insidersD from "@/data/funds/insiders/desk.json";
+import saD from "@/data/funds/sa/desk.json";
+import kullamagiD from "@/data/funds/kullamagi/desk.json";
+import libraryD from "@/data/funds/library/desk.json";
+import sacallsD from "@/data/funds/sacalls/desk.json";
+import type { Desk } from "./desk";
 
 export type Journal = { date: string; title: string; body: string[] }[];
 export type Screen = { asOf: string; title: string; columns: string[]; rows: { symbol: string; name: string; cells: string[]; picked: boolean }[] };
@@ -76,7 +91,7 @@ export type Research = {
 };
 /** Reading notes behind a fund (data/funds/<id>/notes.json). */
 export type Notes = { source: string; sections: { title: string; points: string[] }[] };
-type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research; notes?: Notes };
+type Data = { orders: Order[]; journal: Journal; screen?: Screen; strategy?: Strategy; predictions?: Prediction[]; research?: Research; notes?: Notes; desk?: Desk };
 
 const DATA: Record<string, Data> = {
   alpha: { orders: alphaOrders as Order[], journal: alphaJournal as Journal },
@@ -96,6 +111,9 @@ const DATA: Record<string, Data> = {
   kullamagi: { orders: kullamagiO as Order[], journal: kullamagiJ as Journal, screen: kullamagiS as Screen, notes: kullamagiN as Notes },
   consensus: { orders: consensusO as Order[], journal: consensusJ as Journal, screen: consensusS as Screen },
 };
+
+const DESKS: Record<string, Desk> = { momentum: momentumD, lowvol: lowvolD, value: valueD, quality: qualityD, street: streetD, trend: trendD, dip: dipD, gurus: gurusD, consensus: consensusD, insiders: insidersD, sa: saD, kullamagi: kullamagiD, library: libraryD, sacalls: sacallsD } as unknown as Record<string, Desk>;
+for (const [id, d] of Object.entries(DESKS)) DATA[id].desk = d;
 
 export { FUNDS, type FundMeta };
 export const fundData = (id: string): Data | undefined => (Object.hasOwn(DATA, id) ? DATA[id] : undefined);

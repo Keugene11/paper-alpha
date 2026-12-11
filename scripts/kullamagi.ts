@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 import { join } from "node:path";
 import { computeBook, type Order, type Book } from "../lib/engine";
 import * as M from "./lib/market";
+import { resolveParams, activeExclusions, type Desk } from "../lib/desk";
 
 const ROOT = process.cwd();
 // KULLA_DIR points the fund at a throwaway copy (tests): every read and write goes there, and test dates work without --dry
@@ -45,7 +46,20 @@ export const R = {
   breakout: { topPct: 0.02, minBase: 5, maxBase: 15, maxRangeAdtr: 2.5, minPrice: 5, minCap: 3e8, keep: 60 },
   parabolic: { minRun: 3.0, watchRun: 1.0, minStreak: 2, maxDay: 5, minDollarVol: 5e6 },
   extendedAdtr: 2, // > 2 ADTRs above the 20-day = extended, trail on the 10-day
+  regime: 2, // market filter for longs: 2 = 10d > 20d and both rising (the book), 1 = 10d > 20d, 0 = off
 };
+
+// The research desk (data/funds/kullamagi/desk.json, lib/desk.ts) can retune these within bounds, and veto names on news.
+const DESK: Desk | null = existsSync(join(DIR, "desk.json")) ? JSON.parse(readFileSync(join(DIR, "desk.json"), "utf8")) : null;
+{
+  const p = resolveParams("kullamagi", DESK);
+  Object.assign(R, { risk: p.risk, riskHot: p.risk / 2, regime: p.regime, maxNewPerRun: p.maxNewPerRun });
+  R.ep.minGap = p.epMinGap;
+  R.breakout.maxRangeAdtr = p.breakoutMaxRangeAdtr;
+  R.breakout.topPct = p.breakoutTopPct;
+  R.parabolic.minRun = p.parabolicMinRun;
+}
+const EXCL = new Map(activeExclusions(DESK, TODAY).map((e) => [e.symbol, e.why]));
 
 // ---------- data ----------
 type OHLCV = { date: string[]; t: number[]; o: number[]; h: number[]; l: number[]; c: number[]; v: number[]; price: number; name: string };
@@ -289,7 +303,8 @@ export async function scan() {
   const watch = readJson<Watch>(P.watch, { asOf: "", breakouts: [], parabolics: [] });
   const cands: Cand[] = [];
   const skip: string[] = [];
-  const longsOk = reg.state === "uptrend" || Boolean(TEST && process.env.KULLA_FORCE_LONGS); // test hook: dry replays only
+  const longsOk = R.regime === 0 || reg.state === "uptrend" || (R.regime === 1 && reg.state === "caution") || Boolean(TEST && process.env.KULLA_FORCE_LONGS); // test hook: dry replays only
+  if (longsOk && reg.state !== "uptrend") console.log(`  desk market filter = ${R.regime}: longs allowed anyway`);
   const volNeed = (m: number) => (m <= 30 ? 0.5 : m <= 90 ? 1 : m <= 210 ? 2 : 3); // x the 50-day average, by time of day
 
   // Setup 1: episodic pivots
@@ -314,7 +329,7 @@ export async function scan() {
       const prev = d.c[n - 1], gap = id.open / prev - 1, adv = sma(d.v, 50), atr = adtr(d), month = prev / d.c[n - 22] - 1;
       const rvol = id.volume / adv;
       const fail = (why: string) => void skip.push(`${r.symbol} EP: ${why}`);
-      if (gap < R.ep.minGap) return fail(`gap ${pctf(gap)} < 10%`);
+      if (gap < R.ep.minGap) return fail(`gap ${pctf(gap)} < ${pctf(R.ep.minGap, 0)}`);
       if (rvol < volNeed(id.minutes)) return fail(`volume ${rvol.toFixed(1)}x average, needs ${volNeed(id.minutes)}x by now`);
       if (month > R.ep.maxPriorMonth) return fail(`already up ${pctf(month)} in the month before (not neglected)`);
       if (!(id.price > id.orHigh)) return fail(`not above the ${id.orName} high ${usd(id.orHigh)} (at ${usd(id.price)})`);
@@ -354,7 +369,7 @@ export async function scan() {
     const run = Math.max(w.runHigh, id.hod) / w.baseClose - 1;
     const fail = (why: string) => void skip.push(`${w.symbol} parabolic: ${why}`);
     if (day > R.parabolic.maxDay) return fail(`day ${day} of the run (max 5)`);
-    if (run < R.parabolic.minRun) return fail(`run is ${pctf(run, 0)}, needs +300%`);
+    if (run < R.parabolic.minRun) return fail(`run is ${pctf(run, 0)}, needs ${pctf(R.parabolic.minRun, 0)}`);
     const top = Math.max(w.runHigh, id.hod);
     if (id.price < 0.6 * top) return fail(`already ${pctf(id.price / top - 1, 0)} off the high ${usd(top)}: the collapse happened without us (or the high was a bad print)`);
     if (!(id.price < id.orLow)) return fail(`no weakness yet: ${usd(id.price)} is above the ${id.orName} low ${usd(id.orLow)}`);
@@ -365,6 +380,8 @@ export async function scan() {
   });
 
   for (const s of skip) console.log("  skip " + s);
+  for (const c of cands.filter((c) => EXCL.has(c.symbol))) console.log(`  skip ${c.symbol}: research desk exclusion (${EXCL.get(c.symbol)})`);
+  cands.splice(0, cands.length, ...cands.filter((c) => !EXCL.has(c.symbol)));
   cands.sort((a, b) => b.rank - a.rank);
   const eq = book.equity;
   // longs are paid from cash, but cash includes short-sale proceeds: also cap total longs at equity (no margin)
