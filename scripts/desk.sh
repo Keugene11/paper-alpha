@@ -35,6 +35,6 @@ done
 
 CLAUDE="$HOME/.local/bin/claude.exe"
 log "start ($MODEL): $FUNDS"
-"$CLAUDE" -p "Today is $D ($(date +%A), $(TZ=America/New_York date +%H:%M) ET). $PROMPT" --model "$MODEL" \
+"$CLAUDE" -p "Today is $D ($(date +%A), $(node -e "process.stdout.write(new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit'}))") ET). $PROMPT" --model "$MODEL" \
   --permission-mode dontAsk --allowedTools "${ALLOW[@]}" >>"$LOG" 2>&1 || log "WARN claude exited non-zero"
 log "done"

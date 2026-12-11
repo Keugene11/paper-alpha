@@ -40,7 +40,7 @@ if ! "$CLAUDE" auth status 2>/dev/null | grep -q '"loggedIn": true'; then
   exit 1
 fi
 log "start ($MODEL)"
-"$CLAUDE" -p "Today is $D ($(date +%A), $(TZ=America/New_York date +%H:%M) ET). $PROMPT" --model "$MODEL" \
+"$CLAUDE" -p "Today is $D ($(date +%A), $(node -e "process.stdout.write(new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit'}))") ET). $PROMPT" --model "$MODEL" \
   --permission-mode dontAsk --allowedTools "${ALLOW[@]}" >>"$LOG" 2>&1 || log "WARN claude exited non-zero"
 grep -qiE "invalid api key|please run /login|oauth token (has )?expired|authentication_error" "$LOG" && log "ERROR Claude auth failed: run 'claude setup-token' and save it to $TOKEN_FILE"
 
