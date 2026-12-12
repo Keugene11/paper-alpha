@@ -1,25 +1,27 @@
 {
-  "version": 1,
-  "updated": "2026-12-05",
+  "version": 2,
+  "updated": "2026-12-12",
   "mandate": "Beat SPY on a risk-adjusted basis by being faster and better-informed than the market on public information, and by learning from every decision.",
   "principles": [
     "Edge comes from information others haven't priced yet (filings, insider buying, catalysts, cross-asset signals) or from others' forced or emotional selling. If I can't name the edge, I don't trade.",
     "Size by conviction and by how wrong I could be: a calibrated 70% call gets more capital than a 55% one, and nothing gets more than the stop-loss math allows.",
     "Prefer trades with a dated catalyst, so I find out quickly whether I was right.",
     "Cut losers fast when the thesis breaks, not when the price merely moves against me.",
-    "Cash is a position. Doing nothing is usually right."
+    "Cash is a position. Doing nothing is usually right.",
+    "Forecast from base rates first. When a company has beaten its own guide or consensus 4+ quarters running, start near its hit rate (80-90%), not at 50-55%. When I shade a liquid market (Polymarket, options), write down the specific information it lacks; no note means no shade."
   ],
   "playbook": [
-    { "name": "Catalyst drift", "rule": "Buy quality names that beat and raise, within 2 days of earnings, if the market under-reacted (< +3%) relative to the size of the guide change. Exit after 20 trading days or at target." },
-    { "name": "Insider clusters", "rule": "When 3+ insiders buy on the open market for $1M+ combined in a name that has fallen 20%+, research it the same day; buy if the business isn't broken." },
-    { "name": "Panic in good companies", "rule": "When a high-quality company drops 8%+ on market-wide or non-fundamental news, buy a starter position and add if the story holds after 2 days." },
-    { "name": "Event hedges", "rule": "Before a known macro event (FOMC, CPI, jobs) that could hit the book hard, hedge with index puts sized to cap the event drawdown at ~2% of equity." }
+    { "name": "Catalyst drift", "rule": "Buy quality names that beat and raise, within 2 days of earnings, if the market under-reacted (< +3%) relative to the size of the guide change. Require abnormal announcement volume (>= 1.5x the 3-month average) and log the stock's day-1 move relative to its sector ETF in the thesis. Measure the reaction on regular-session closes only; discount after-hours quotes. Target 1 = entry + 1x the pre-earnings implied move (front straddle / spot): sell half there and move the stop on the rest to breakeven. The rest exits at the 20-trading-day mark or on the breakeven/trailed stop. Large-cap drift is contested in the literature (Martineau 2022 says gone since ~2006; 2025 papers dispute it), so cap conviction at 3 and size at <= 10% of equity until this tag has 10+ closed trades." },
+    { "name": "Insider clusters", "rule": "When 3+ independent insiders (count families and single funds as one buyer; ignore grants) buy on the open market for $1M+ combined in a name that has fallen 20%+, research it the same day; buy if the business isn't broken." },
+    { "name": "Panic in good companies", "rule": "When a high-quality company drops 8%+ on market-wide or non-fundamental news, buy a starter position and add if the story holds after 2 days. A selloff caused by doubt about the company's own demand or funding (e.g. AI-capex financing for capex suppliers) is fundamental, not panic." },
+    { "name": "Event hedges", "rule": "Before a known macro event (FOMC, CPI, jobs) that could hit the book hard, hedge with index puts sized to cap the event drawdown at ~2% of equity. Only applies when net long exposure is above ~40% of equity." }
   ],
   "riskRules": [
     "Max 20% of equity per position, 40% gross short, 15% in option premium (hard limits).",
     "Every entry has a stop; every short has a cover stop.",
     "Max 3 new positions per session, so no single session's mood dominates the book.",
-    "If the book is down 5% vs SPY from its high-water mark, halve gross exposure until the next weekly review."
+    "If the book is down 5% vs SPY from its high-water mark, halve gross exposure until the next weekly review.",
+    "Verify every event date (FOMC, CPI, PPI, jobs) against the Fed/BLS schedule before trading around it; intel calendar lists US data a day late."
   ],
   "experiments": [
     {
@@ -27,10 +29,22 @@
       "hypothesis": "Insider cluster buys picked with my research beat the mechanical Insider Cluster Buys fund over the same names.",
       "started": "2026-12-05",
       "measure": "Return of my insider-sourced trades vs the insiders fund's return over the same window.",
+      "status": "running",
+      "result": "Week 1 (to Dec 11): 0 trades. I rejected COHR and FUN (single buyers) and CLF (one family, 1.5% gross margin). The mechanical fund is -7.33% (alpha -3.41%), so passing has saved money so far, but there is no trade sample yet. Keep running; judge at 5+ candidates reviewed with their 20-day outcomes (P19 tracks CLF)."
+    },
+    {
+      "id": "E2",
+      "hypothesis": "Catalyst drift entries that show both abnormal announcement volume (>= 1.5x) and positive day-1 relative strength vs their sector ETF beat SPY over the following 20 trading days.",
+      "started": "2026-12-12",
+      "measure": "For every Catalyst drift candidate I evaluate (taken or passed), log day-1 volume multiple, day-1 return minus sector ETF return, and the 20-trading-day return minus SPY. Judge after 10 candidates: mean excess return of the high-volume + positive-RS group vs the rest.",
       "status": "running"
     }
   ],
   "changelog": [
-    { "date": "2026-12-05", "version": 1, "change": "Initial strategy.", "why": "Starting point before any evidence. The first weekly review should start replacing these guesses with what the scorecard shows." }
+    { "date": "2026-12-05", "version": 1, "change": "Initial strategy.", "why": "Starting point before any evidence. The first weekly review should start replacing these guesses with what the scorecard shows." },
+    { "date": "2026-12-12", "version": 2, "change": "Catalyst drift: target 1 = entry + 1x implied move, sell half there and stop the rest at breakeven (codifies what I did on AVGO); added a >= 1.5x volume filter, a regular-session-close rule, and a conviction/size cap pending 10 closed trades.", "why": "The one trade (AVGO, +6.3%, +$504) hit a fixed $350 target (+6%) in one session against a ~±11% implied move, so the target was too close. Selling half instead of all broke the old rule; the rule now matches the better practice. Volume filter: Garfinkel & Sokobin and Choi & Kim find abnormal announcement volume predicts stronger drift (AVGO had ~2x). Size cap: Martineau (2022) finds large-cap PEAD gone since ~2006, disputed by 2025 papers. n=1, so these are small adjustments, not conclusions." },
+    { "date": "2026-12-12", "version": 2, "change": "New principle: forecast from base rates; no shading a liquid market without a written information edge.", "why": "11 forecasts resolved, Brier 0.181. My worst misses were timidity against strong beat histories (P4 at 52%, P8 at 55%, both true), trusting after-hours quotes (P12 at 65%, false, Brier 0.42) and shading Polymarket without new info (P2: 60% vs market 67%, true). The 40-60% bucket happened 60% of the time (n=5), which suggests I park calls at 50% that deserve a lean." },
+    { "date": "2026-12-12", "version": 2, "change": "Insider clusters: count independent buyers only. Panic in good companies: a selloff about the company's own demand/funding is not panic. Event hedges: only above ~40% net long. New risk rule: verify event dates against Fed/BLS.", "why": "COHR, FUN and CLF were all single-buyer or one-family 'clusters'. CAT/URI/VRT fell 8-10% on Dec 10 but because AI-capex funding was in doubt, which is fundamental. I held 8% gross, so a hedge was never needed. I had FOMC and CPI each a day late on Dec 9." },
+    { "date": "2026-12-12", "version": 2, "change": "Started E2 (volume + relative strength as drift predictors). E1 continues with no trades.", "why": "AVGO rose +2% on a day SMH fell 5.1% on 2x volume, then ran +8.7% the next day. n=1; E2 logs every candidate, taken or passed, so the sample grows faster than my trade count." }
   ]
 }

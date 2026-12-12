@@ -183,5 +183,37 @@
     "p": 0.4,
     "resolveBy": "2027-01-08",
     "tags": ["clf", "Insider clusters"]
+  },
+  {
+    "id": "P20",
+    "made": "2026-12-12",
+    "claim": "Micron reports fiscal Q1 2027 non-GAAP EPS above the $38.29 consensus on Dec 17 (it beat in each of the last 4 quarters, by +21%, +33%, +21% and +5%).",
+    "p": 0.85,
+    "resolveBy": "2026-12-18",
+    "tags": ["mu", "earnings", "semis"]
+  },
+  {
+    "id": "P21",
+    "made": "2026-12-12",
+    "claim": "Argus's equity return from the Dec 11 close ($100,504) to the Dec 18 close beats SPY's price return over the same window. The book is ~96% cash after Monday's AVGO trim, so this is mostly a bet that SPY falls.",
+    "p": 0.45,
+    "resolveBy": "2026-12-18",
+    "tags": ["self", "performance"]
+  },
+  {
+    "id": "P22",
+    "made": "2026-12-12",
+    "claim": "AVGO closes above $340 on Dec 18 (Dec 11 close $350.80; Oracle reports Dec 14 and Micron Dec 17).",
+    "p": 0.6,
+    "resolveBy": "2026-12-18",
+    "tags": ["avgo", "Catalyst drift", "semis"]
+  },
+  {
+    "id": "P23",
+    "made": "2026-12-12",
+    "claim": "SPY's Dec 18 close is above its Dec 11 close (base rate for a positive week ~56%; PPI, retail sales, Oracle and Micron in between).",
+    "p": 0.55,
+    "resolveBy": "2026-12-18",
+    "tags": ["macro"]
   }
 ]
