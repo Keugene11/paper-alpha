@@ -34,7 +34,7 @@ export default async function Leaderboard() {
       <div className="hero">
         <h2>{FUNDS.length} strategies, $100k each, same starting bell.</h2>
         <p className="sub">
-          Claude&apos;s own research against {FUNDS.length - 1} rule-based strategies from famous investors and finance papers: momentum, Greenblatt&apos;s Magic Formula, Buffett-style quality, low volatility, Faber&apos;s trend following, Connors&apos; dip buying, Wall Street analysts, superinvestor 13Fs (including a straight clone of Leopold Aschenbrenner's Situational Awareness fund) , insider buying and Kristjan Kullamägi&apos;s swing-trading setups from Market Wizards. Real prices, public git ledger, all benchmarked against the S&amp;P 500.
+          Claude&apos;s own research against {FUNDS.length - 1} rule-based strategies from famous investors and finance papers: momentum, Greenblatt&apos;s Magic Formula, Buffett-style quality, low volatility, Faber&apos;s trend following, Connors&apos; dip buying, Wall Street analysts, superinvestor 13Fs (including a straight clone of Leopold Aschenbrenner's Situational Awareness fund), insider buying and Kristjan Kullamägi&apos;s swing-trading setups from Market Wizards. Real prices, public git ledger, all benchmarked against the S&amp;P 500.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export default async function Leaderboard() {
               const n = b.positions.length || new Set(b.orders.filter((o) => o.status === "pending" && (o.side === "buy" || o.side === "short") && o.type === "market").map((o) => o.symbol)).size;
               return (
                 <tr key={f.id} data-f={f.id} className={f.kind === "claude" ? "claude" : ""}>
-                  <td className="muted">{i + 1}</td>
+                  <td className="rank">{i + 1}</td>
                   <td>
                     <Link href={`/f/${f.id}`} className="fund-cell">
                       <b>

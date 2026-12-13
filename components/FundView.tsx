@@ -38,7 +38,7 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
             <h2>{fund.name}</h2>
             <p>{fund.tagline}</p>
           </div>
-          <PriceChart initial={series} title="Portfolio value" compare height={320} fund={fund.id} />
+          <PriceChart initial={series} title="Portfolio value" compare height={240} fund={fund.id} />
 
           <div className="kpis">
             <div><label>Total return</label><b className={tone(book.ret)}>{pct(book.ret)}</b></div>
@@ -72,9 +72,9 @@ export default async function FundView({ fund, book, journal, screen, strategy, 
                       <div>
                         <b className="tick">{labelOf(o.symbol)}</b>
                         <div className="meta">
-                          <span className={`pill ${o.side === "short" ? "short" : status === "open" ? "buy" : ""}`}>{o.side === "short" ? "short · " : ""}{status}</span>
+                          <span className={`pill ${o.side === "short" ? "short" : status === "open" ? "buy" : status === "closed" ? "closed" : ""}`}>{o.side === "short" ? `Short · ${status}` : status.charAt(0).toUpperCase() + status.slice(1)}</span>
                           <span>{usd(o.notional ?? 0)}</span>
-                          {t && <span title="conviction">{"●".repeat(t.conviction)}{"○".repeat(5 - t.conviction)}</span>}
+                          {t && <span className="conv" title={`Conviction ${t.conviction}/5`} aria-label={`Conviction ${t.conviction} of 5`}>{[1, 2, 3, 4, 5].map((k) => <i key={k} className={k <= t.conviction ? "on" : ""} />)}</span>}
                         </div>
                       </div>
                       <div className="bet-nums">

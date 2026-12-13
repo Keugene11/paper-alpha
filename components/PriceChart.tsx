@@ -85,7 +85,7 @@ export default function PriceChart({
   const bBase = data.benchBaseline ?? pts[0]?.b ?? 1;
 
   const H = height;
-  const PAD = { l: 8, r: 58, t: 28, b: 22 };
+  const PAD = { l: 0, r: 56, t: 28, b: 24 };
   const geo = useMemo(() => {
     const n = pts.length;
     const slots = range === "1D" ? Math.max(n - 1, 77) : Math.max(n - 1, 1);
@@ -174,7 +174,7 @@ export default function PriceChart({
           <svg width={w} height={H}>
             <defs>
               <linearGradient id={`g-${symbol ?? "p"}`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={color} stopOpacity={0.18} />
+                <stop offset="0%" stopColor={color} stopOpacity={0.08} />
                 <stop offset="100%" stopColor={color} stopOpacity={0} />
               </linearGradient>
             </defs>
@@ -197,27 +197,26 @@ export default function PriceChart({
             {!showBench && (
               <path d={`${geo.main}L${geo.x(last).toFixed(1)},${H - PAD.b}L${geo.x(0).toFixed(1)},${H - PAD.b}Z`} fill={`url(#g-${symbol ?? "p"})`} />
             )}
-            {showBench && <path d={geo.bench} fill="none" stroke="var(--bench)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />}
-            <path d={geo.main} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+            {showBench && <path d={geo.bench} fill="none" stroke="var(--bench)" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />}
+            <path d={geo.main} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
             {!showBench &&
               data.markers?.map((m) => {
                 const k = markerIdx(m.t);
                 const isBuy = m.side === "buy" || m.side === "cover";
                 return (
                   <g key={m.t + m.side}>
-                    <circle cx={geo.x(k)} cy={geo.y(pts[k].v)} r={9} fill="var(--surface)" stroke={isBuy ? "var(--up)" : "var(--down)"} strokeWidth={2} />
+                    <circle cx={geo.x(k)} cy={geo.y(pts[k].v)} r={8} fill="var(--surface)" stroke="var(--text)" strokeWidth={1.5} />
                     <text x={geo.x(k)} y={geo.y(pts[k].v) + 4} textAnchor="middle" className="pc-marker-text">{isBuy ? "B" : "S"}</text>
                     <title>{m.label}</title>
                   </g>
                 );
               })}
-            {hover === null && <circle cx={geo.x(last)} cy={geo.y(geo.val(last))} r={4} fill={color} className="pc-pulse" />}
             {hover !== null && cur && (
               <g>
                 <line x1={geo.x(i)} x2={geo.x(i)} y1={PAD.t - 6} y2={H - PAD.b} className="pc-cross" />
                 <text x={Math.min(Math.max(geo.x(i), 60), w - PAD.r - 60)} y={PAD.t - 12} textAnchor="middle" className="pc-axis">{fmtTime(cur.t, range)}</text>
-                {showBench && <circle cx={geo.x(i)} cy={geo.y(geo.bval(i))} r={4.5} fill="var(--bench)" stroke="var(--surface)" strokeWidth={2} />}
-                <circle cx={geo.x(i)} cy={geo.y(geo.val(i))} r={5} fill={color} stroke="var(--surface)" strokeWidth={2} />
+                {showBench && <circle cx={geo.x(i)} cy={geo.y(geo.bval(i))} r={3} fill="var(--bench)" stroke="var(--bg)" strokeWidth={2} />}
+                <circle cx={geo.x(i)} cy={geo.y(geo.val(i))} r={3} fill={color} stroke="var(--bg)" strokeWidth={2} />
               </g>
             )}
           </svg>
@@ -233,7 +232,7 @@ export default function PriceChart({
       <div className="pc-controls">
         <div className="pc-ranges" role="tablist">
           {RANGES.map((r) => (
-            <button key={r} role="tab" aria-selected={r === range} className={r === range ? "on" : ""} style={r === range ? { color } : undefined} onClick={() => pick(r)}>
+            <button key={r} role="tab" aria-selected={r === range} className={r === range ? "on" : ""} onClick={() => pick(r)}>
               {r}
             </button>
           ))}

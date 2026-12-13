@@ -47,7 +47,7 @@ export default async function StockPage({ params, searchParams }: { params: Prom
             symbol={symbol}
             title={`${labelOf(symbol)} · ${series.name}`}
             levels={levels}
-            height={340}
+            height={240}
             fund={fund.id}
           />
           <p className="muted small">Dashed lines: your average cost, stop-loss and price target. B/S dots mark fills; hover them for details.</p>
