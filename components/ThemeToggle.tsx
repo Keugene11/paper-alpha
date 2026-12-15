@@ -22,4 +22,5 @@ export default function ThemeToggle() {
 }
 
 // Runs before paint so there's no flash of the wrong theme.
-export const themeScript = `(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}})()`;
+// ?theme=dark|light in the URL is saved like a toggle (keugenelee.com embeds the app with ?theme=dark).
+export const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light')localStorage.setItem('theme',q);var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}})()`;
