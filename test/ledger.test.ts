@@ -14,6 +14,10 @@ const hasGit = (() => { try { git("rev-parse", "HEAD"); return true; } catch { r
 const MUTABLE = new Set(["cancelledAt", "why"]);
 // The run that writes orders commits them minutes later; allow slack for a slow daily session.
 const MAX_COMMIT_LAG_H = 12;
+// Orders placed live but committed late, each with its evidence. Never add one without a log proving the real-time placement.
+// kullamagi 001-003: placed by KullamagiScan on Dec 15 at live prices (scripts/logs/2026-12-15-kullamagi.log, 09:50/09:55 ET);
+// a killed Dec 14 daily run orphaned the pipeline lock, so nothing could commit until Dec 16 22:07 ET.
+const LATE_COMMIT_OK = new Set(["kullamagi/001", "kullamagi/002", "kullamagi/003"]);
 
 describe.each(FUNDS.map((f) => [f.id]))("ledger %s", (id) => {
   const path = file(id);
@@ -63,7 +67,7 @@ describe.each(FUNDS.map((f) => [f.id]))("ledger %s", (id) => {
     for (const o of prev) {
       const committed = firstSeen.get(o.id)!;
       const lagH = (committed - Date.parse(o.placedAt)) / 3600e3;
-      expect(lagH, `order ${o.id} committed ${lagH.toFixed(1)}h after its placedAt`).toBeLessThan(MAX_COMMIT_LAG_H);
+      if (!LATE_COMMIT_OK.has(`${id}/${o.id}`)) expect(lagH, `order ${o.id} committed ${lagH.toFixed(1)}h after its placedAt`).toBeLessThan(MAX_COMMIT_LAG_H);
       expect(lagH, `order ${o.id} committed before it was placed`).toBeGreaterThan(-0.1);
       if (o.cancelledAt) expect(Date.parse(o.cancelledAt)).toBeGreaterThanOrEqual(Date.parse(o.placedAt));
     }
