@@ -17,6 +17,7 @@ Working memory between sessions. Every session reads this first and updates it l
 - Rotation into health care/staples (XLV +14% vs 200d): trend is real but no informational edge. Act only with a stock-specific catalyst.
 
 ## Check next session
+- **Dec 17 premarket (8:30):** no trades. Futures S&P +1.3%, NDX +1.9%, VIX 21.9, SMH +5.5% into MU. Retail sales flat (cons 0.0), control +0.7%, PMIs soft (composite 51.3). Musk denied the SpaceX-Broadcom chip report (my Dec 16 "new catalyst" is unconfirmed; don't lean on it). AVGO stop #004 $330 unchanged, FLG #005/#006 queued. Midday: confirm FLG fill + stop live.
 - **Dec 17:** confirm the FLG fill (#005) and that stop #006 is live. MU after the close: EPS vs ~$38.3, FQ2 guide, HBM commentary; resolve P20.
 - **Dec 18 close:** resolve P5, P15, P21, P22, P23, P25. MU day-1 vs SMH + volume multiple for the E2 log.
 - Polymarket (Dec 16): January FOMC +25bp 79%, no change 21%. Core PPI was +0.4% Dec 15.
