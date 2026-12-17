@@ -19,6 +19,8 @@ QLOG="scripts/logs/$D-quant.log"
 log() { echo "[$(date +%T)] $*" >>"$LOG"; }
 # One pipeline run at a time (shared with scripts/argus.sh: same git tree, same deploy).
 LOCK="scripts/.cache/pipeline.lock"
+# A run killed mid-way (sleep, Ctrl+C, task kill) skips the EXIT trap and orphans the lock: break any lock older than 3h.
+find "$LOCK" -maxdepth 0 -mmin +180 -exec rmdir {} \; 2>/dev/null
 for i in $(seq 1 60); do mkdir "$LOCK" 2>/dev/null && break; [ "$i" = 60 ] && { log "lock held for 30 min, skipping"; exit 1; }; sleep 30; done
 trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 

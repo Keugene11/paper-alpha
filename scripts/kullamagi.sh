@@ -13,6 +13,8 @@ npx tsx scripts/kullamagi.ts scan >>"$LOG" 2>&1 || { log "scan FAILED"; exit 1; 
 git diff --quiet -- data/funds/kullamagi && [ -z "$(git ls-files --others --exclude-standard data/funds/kullamagi)" ] && { log "no changes"; exit 0; }
 
 LOCK="scripts/.cache/pipeline.lock"
+# A run killed mid-way (sleep, Ctrl+C, task kill) skips the EXIT trap and orphans the lock: break any lock older than 3h.
+find "$LOCK" -maxdepth 0 -mmin +180 -exec rmdir {} \; 2>/dev/null
 for i in $(seq 1 8); do mkdir "$LOCK" 2>/dev/null && break; [ "$i" = 8 ] && { log "pipeline lock busy; daily.sh will commit"; exit 0; }; sleep 15; done
 trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 if ! npx vitest run test/ledger.test.ts >>"$LOG" 2>&1; then log "ledger test FAILED; not committing"; exit 1; fi
