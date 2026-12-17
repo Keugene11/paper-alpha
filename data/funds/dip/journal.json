@@ -39,5 +39,22 @@
       "Buy AEE: 2-day RSI 1.2 (deeply oversold) while still above its 200-day average ($109). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
       "Buy CSX: 2-day RSI 2.2 (deeply oversold) while still above its 200-day average ($47.22). Buying the pullback; out on the first close above the 5-day average or after 10 days."
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Desk: a VIX-25 selloff is when dip-buying should pay, so the rules stay",
+    "body": [
+      "First deep review. The book is full and every position is red: -7.5% vs SPY -5.0% since Dec 4. Seven sessions is noise, and the cause is visible. 82 S&P 500 stocks still above their 200-day average have a 2-day RSI under 10, which means a broad liquidity selloff (S&P 11% off its high, VIX 25), not a stock-picking failure. Nagel's 'Evaporating Liquidity' (RFS 2012, https://www.nber.org/papers/w17653) shows short-term reversal returns and Sharpe ratios rise sharply when VIX is high, so this is the regime to stay in. Lowering the RSI threshold from 10 to 5 would change nothing today, because we already buy the most oversold first. No param change.",
+      "Two flaws I can't fix with the current params, logged as tooling wishes. The 200-day filter is only checked at entry and lags: Fiserv was bought barely above its 200-day ($54.34), is now 10% below it at $48.45, and is down 30% over the past year. And the oversold ranking clusters, so 6 of 10 positions are financials and insurers, which makes it one bet, not ten. The two largest holdings check out: CSX beat Q3 with revenue +12% and is still above its 200-day (10-Q: https://www.sec.gov/Archives/edgar/data/277948/000027794826000040/csx-20260930.htm), and Assurant beat by 31%, probably a light catastrophe quarter. I started an experiment to test Nagel directly: do our trades entered at VIX > 20 beat those entered at VIX < 20?"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "1 new position, 1 closed",
+    "body": [
+      "Equity $91,030 (-9.0% since inception vs SPY -5.2%). 10 of 10 slots in use after these orders.",
+      "Sell BLK: Closed at $1,083, above its 5-day average ($1,079): bounce done, take it (-4.2%).",
+      "Buy ERIE: 2-day RSI 0.2 (deeply oversold) while still above its 200-day average ($244). Buying the pullback; out on the first close above the 5-day average or after 10 days."
+    ]
   }
 ]

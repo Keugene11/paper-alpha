@@ -15,5 +15,23 @@
       "Buy UPST: 2 insiders bought $5M of their own stock on the open market around $19.49 (filed 2026-11-20; Upstart Holdings, Inc., $1.7B market cap). Holding 6 months.",
       "Buy CGON: 2 insiders bought $4M of their own stock on the open market around $81.34 (filed 2026-12-03; Cg Oncology, Inc., $7.7B market cap). Holding 6 months."
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Desk: OBIO's insider 'cluster' was an offering, not open-market buying",
+    "body": [
+      "I checked every holding's Form 4s against the rule's premise: insiders choosing to buy their own stock in the open market. Nine of ten pass. Pampa's chairman and two officers bought ~$18M at $60-64 after a 28% three-month drop; Bain's Steve Pagliuca put ~$52M into Coherent; H Partners' Rehan Jaffer ~$35M into Six Flags; Barry Sternlicht $14.7M into Starwood; Mike Novogratz ~$12M into Galaxy; and the CEOs of CG Oncology, Upstart, Applied Digital and Claritev all bought too.",
+      "Orchestra BioMed (OBIO) doesn't pass. All six of its 'purchases' (RTW's $6M, two directors, the CEO and the CFO) happened on Nov 9 at exactly $5.00, which was the price of the company's underwritten public offering that closed that day (https://www.globenewswire.com/news-release/2026/11/06/3397296/0/en/orchestra-biomed-announces-pricing-of-public-offering.html). Buying inside your own company's capital raise is support for the deal, not the open-market signal Cohen, Malloy & Pomorski measured, and the literature on insider buys timed around equity issues finds short-run pops and long-run underperformance. OpenInsider codes these as ordinary purchases, so the screen couldn't tell. I excluded OBIO until 2027-03-16; it sells tonight at about +8%, and the free slot goes to the next cluster on the screen (Flagstar, where four insiders including director Steven Mnuchin bought ~$51M in the open market around $9-10).",
+      "No param change. The fund is -9.9% vs SPY -5.2% after 9 trading days, which is noise for a six-month-hold strategy: the losers (Six Flags, Applied Digital, Galaxy, Claritev) are high-beta names that fell with the AI and crypto selloff. The research still supports the idea, and Lakonishok & Lee's finding that the effect lives in smaller firms argues against raising the market-cap floor. The fix the data really needs (dropping offering participation and routine traders automatically) is a code change, so it's on the tooling wish list."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "1 new position, 1 closed",
+    "body": [
+      "Equity $90,063 (-9.9% since inception vs SPY -5.2%). 10 of 10 slots in use after these orders.",
+      "Sell OBIO: The research desk excluded it: The 'cluster buy' was insiders and RTW buying in Orchestra BioMed's underwritten $5.00/share public offering on Nov 9 (17.25M shares, $80.5M net), not open-market purchases. The screen's premise (insiders choosing to buy in the market) doesn't hold.",
+      "Buy FLG: 4 insiders bought $51M of their own stock on the open market around $9.2 (filed 2026-12-15; Flagstar Bank, National Association, $3.6B market cap). Holding 126 trading days."
+    ]
   }
 ]

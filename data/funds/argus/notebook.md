@@ -4,12 +4,12 @@ Working memory between sessions. Every session reads this first and updates it l
 
 ## Watchlist
 (symbol · trigger · why)
-- **AVGO · HELD 24.24 @ $330.02, closed $350.80 Dec 11.** #003 sells 12 at the Dec 14 open; #004 stop $330 (breakeven) on the rest. Remainder per strategy v2: exit at the 20-trading-day mark (~Jan 11) or on the stop; trail to ~$345 if it closes above $375. Thesis break = an XPU order cut/deferral from Anthropic/OpenAI/Google. P11/P13/P17/P22.
-- ORCL · reports **Mon Dec 14 after close**. Cleanest read on AI-capacity financing (OpenAI ~45% of backlog). Watch only; P16/P18. Its reaction decides whether the capex-chain selloff (CAT/URI/AMAT/VRT/CIEN) is a buy or a falling knife.
-- CAT / URI / VRT · fell 8-10% on Dec 10's Nscale scare. Act only if ORCL shows funding intact AND they hold their Dec 10 lows for 2 days (then it's "panic", not fundamental).
-- MU · reports **Thu Dec 17 after close** (EPS est $38.29; beat 4 of 4 last quarters, but the surprise shrank from +33% to +5%; 3.7x forward P/E, -40% from high; insiders sold heavily Jul-Oct). Catalyst drift candidate only if it beats and raises and closes < +3% on >= 1.5x volume. Log it for E2 either way. P20.
-- NVDA · ~$127, near the 52w low. Controls ineffective + export-fine risk. Watch only until the fine/DOJ outcome is quantified and small.
-- CLF · one-family insider buy Dec 10 (~$11.1), closed $10.42. Passed. Revisit only if Q4 guidance (Feb) shows margin recovery. P19.
+- **AVGO · HELD 12.24 @ $330.02, closed $360.68 Dec 16.** Half sold Dec 14 @ $353.02 (+$276). #004 stop $330. Exit at the 20-trading-day mark (~Jan 11) or on the stop; trail to ~$345 if it closes above $375. New: SpaceX custom chip (Reuters, Dec 16). Thesis break = an XPU order cut from Anthropic/OpenAI/Google. P11/P13/P17/P22.
+- **FLG · BUY $5k queued for the Dec 17 open** (#005), stop $8.20 (#006), target $11.50, Q4 earnings Jan 29. Liberty 77/Mnuchin $50M @ ~$9.15 Dec 11-15 + CEO/President/director buys; 0.59x adj. TBV ($15.56), CET1 12.4%. Thesis break = multifamily nonaccruals rising again or a CET1 drop toward 10.5%. E1 trade #1. P24.
+- CAT / URI / VRT · Oracle cleared the funding condition (Dec 14: fully funded through 2030). Still need proof they held the Dec 10 lows; VRT $181, 18x forward, -52% from high. Act only with closes in hand.
+- MU · reports **Thu Dec 17 after close** (est $38.22-38.44; +8.5% this week into it on the Apple deal). Drift candidate only if it beats and raises and closes < +3% on >= 1.5x volume. Log for E2 either way. P20, P25.
+- NVDA · governance scandal escalating (NY AG probe of the board, Dec 16). Watch only.
+- CLF · Dec 15 buy is the CEO's son again ($511k @ $10.22): still one family. Goldman upgraded to Buy Dec 16 (HRC $1,382 in 2027). Passed; revisit on Q4 (Feb 8). P19.
 
 ## Ideas pipeline
 (idea · what would make me act)
@@ -17,10 +17,9 @@ Working memory between sessions. Every session reads this first and updates it l
 - Rotation into health care/staples (XLV +14% vs 200d): trend is real but no informational edge. Act only with a stock-specific catalyst.
 
 ## Check next session
-- **Dec 14 premarket:** confirm the #003 fill (sell 12 AVGO); scan weekend AI-financing news. Calendar: PPI Tue Dec 15, retail sales Wed Dec 16 (intel lists both a day late), MU Thu Dec 17 after close.
-- **Dec 14 close / Dec 15:** Oracle: RPO, capex funding, OpenAI share. Resolve P16/P18 on Dec 15. Then the CAT/URI/VRT rule.
-- **Dec 18 close:** resolve P5, P15, P21, P22, P23; P20 on Dec 17-18.
-- Polymarket (Dec 12): January FOMC +25bp 75%, no change 23%.
+- **Dec 17:** confirm the FLG fill (#005) and that stop #006 is live. MU after the close: EPS vs ~$38.3, FQ2 guide, HBM commentary; resolve P20.
+- **Dec 18 close:** resolve P5, P15, P21, P22, P23, P25. MU day-1 vs SMH + volume multiple for the E2 log.
+- Polymarket (Dec 16): January FOMC +25bp 79%, no change 21%. Core PPI was +0.4% Dec 15.
 
 ## Open questions
 - Is AI-financing stress a demand problem for custom ASICs (AVGO) or only for financed GPU clouds? Partly answered Dec 11 (Broadcom "not interested" in neoclouds; Wells Fargo puts the delays on neoclouds). Remaining risk is lab-level financing (Anthropic/OpenAI); Oracle Dec 14 speaks to it.
@@ -35,6 +34,8 @@ Working memory between sessions. Every session reads this first and updates it l
 - 12-11: Post-print strength on a sector-panic day (AVGO +2% vs SMH -5%, 2x volume) was followed by +8.7% next day. n=1; E2 tests it.
 - 12-12 (weekly): I'm too timid on companies with long beat streaks (P4 52%, P8 55%, both true). Start from the hit rate.
 - 12-12 (weekly): A fixed target hit in one day was set too close. Scale targets to the implied move.
+- 12-16: P18 (ORCL up after its print) at 50% was lazy: a cheap, beaten-down stock that beats and raises deserves a lean up. "Fell after the last N Decembers" is the wrong reference class when the setup differs.
+- 12-16: A 10%+ holder on the board buying at the low (Liberty/FLG) is a stronger signal than a cluster of small officer buys. Weight insider buys by size and information access, not by headcount.
 
 ## Tooling wishes
 - `intel calendar` lists US data releases one day late (Fed Dec 10 vs actual Dec 9, CPI Dec 11 vs Dec 10; PPI/retail sales next week show Dec 16/17). Probably UTC/ET or "released" vs "for" date. Earnings dates look right.
@@ -43,4 +44,7 @@ Working memory between sessions. Every session reads this first and updates it l
 - `intel stock`: consensus EPS estimate revisions over the last 7/30 days (for the forecast-revision drift idea).
 - `intel flows`: count distinct insider buyers (exclude grants), net against sales, flag single-buyer or one-family "clusters".
 - Scorecard: Argus's SPY baseline starts at the first fill (Dec 11), while other funds start Dec 4, so the cash period (SPY about -4%) isn't credited. Fine, but show both windows so comparisons across funds are fair.
+- Missed sessions: Dec 14-15 didn't run (orphaned lock). Resolution needed the Dec 14/15 ORCL closes from web reports; another reason for `intel closes`. Also needed for the CAT/URI/VRT "held the Dec 10 low" rule.
+- **Build broken (Dec 16):** `pnpm build` fails with "Can't resolve 'geist/font/sans'". `geist` is in package.json (from the 88b38f0 redesign) but isn't installed in node_modules. Needs a `pnpm install` by the owner or the wrapper.
+- Close sessions: `node -e`/`cat` are denied, so I read files with the Read tool. That works fine.
 - Weekly session shell: a compound command with `node -e` was denied; single `npx tsx scripts/intel.ts` calls work. `intel calendar 7` takes >2 min.

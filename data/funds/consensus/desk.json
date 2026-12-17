@@ -1,12 +1,44 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
-  "view": "",
+  "updated": "2026-12-14",
+  "lastReview": "2026-12-14",
+  "view": "The superinvestor consensus is a megacap-quality book: GOOGL, AMZN, BRK-B, MSFT and META are 70% of it, because weights are owners times average position size. It's up +1.0% vs SPY in 7 sessions (noise), helped by avoiding most of the semis drawdown (NVDA/TSM are only ~6%). The research supports skilled-investor holdings as a source of quality and persistence, but consensus, crowded positions are where 13F alpha is thinnest (Best Ideas), so I expect this fund to behave like a concentrated quality-megacap index rather than a source of big alpha. Its biggest risk is single-name concentration (GOOGL 19%), and both GOOGL's and AMZN's 2026 EPS are inflated by huge unrealized gains on Anthropic/SpaceX stakes. That doesn't touch the screen's premise, which is ownership, not earnings. No change: topN 20 vs 30 only adds more small tail positions (most of #12-20 already weigh under 2%), and nothing new arrives until the Q4 13Fs in mid-February.",
   "params": {
     "topN": 20
   },
   "exclude": [],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-14",
+      "title": "Cohen, Polk & Silli / Anton, Cohen & Polk, Best Ideas",
+      "url": "https://personal.lse.ac.uk/polk/research/BestIdeas.pdf",
+      "takeaway": "Managers' top-conviction positions beat the market by ~2.8-4.5%/yr, concentrated in unpopular, illiquid names. Weighting by owners x average weight captures conviction a little, but the names that come out on top are the most popular stocks in the market."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Schroeder & Posch, 13F clone portfolios 2013-2023 (CXO Advisory summary)",
+      "url": "https://www.cxoadvisory.com/miscellaneous/form-13f-clone-portfolio-performance/",
+      "takeaway": "Clones track their source funds once the 45-day lag is respected, and top-quartile fund clones beat the S&P risk-adjusted. A cross-manager consensus averages away much of that manager-specific edge."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Goldman / Hazeltree hedge fund crowding, 2025-2026",
+      "url": "https://www.thewealthadvisor.com/article/hedge-fund-bets-us-stocks-are-most-crowded-ever-goldman-says",
+      "takeaway": "Goldman's crowding index hit a record, and its VIP list is anchored by MSFT, AMZN and META, which are also our top weights. A crowding unwind would hit this book with little offset."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Alphabet Q2 2026: $98B gain on equity securities (Fortune / release)",
+      "url": "https://fortune.com/2026/07/23/alphabet-q2-earnings-spacex-gain-ai-investment/",
+      "takeaway": "$6.26 of Q2's $9.11 EPS came from mostly unrealized gains on SpaceX (IPO'd June 12) and Anthropic stakes. The 13.9x trailing P/E is fake-cheap. Forward P/E is 17.3x, and FCF is slightly negative on capex. The position stays: the screen is ownership-based."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Amazon Q2 2026 results",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx",
+      "takeaway": "$5.75 EPS includes $53.4B of non-operating gains, mostly Anthropic. The clean read is operating income of $27.5B (+43% y/y). TTM FCF is -$34.7B on ~$220B capex, a real cash drain that the gains mask."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {
@@ -14,6 +46,12 @@
       "version": 1,
       "change": "Desk opened with the source rules exactly as published.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-14",
+      "version": 1,
+      "change": "First deep review: no param change, no exclusions.",
+      "why": "+1.0% vs SPY over 7 sessions is noise. Positions 12-20 mostly weigh under 2% each (max MCO 1.9%), so raising topN only adds small tails. GOOGL/AMZN EPS one-offs ($6.26 and ~$4 per share of investment gains) don't break an ownership-based screen. The input is static until mid-Feb 13Fs."
     }
   ]
 }

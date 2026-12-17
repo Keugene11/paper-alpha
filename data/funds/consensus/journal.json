@@ -25,5 +25,13 @@
       "Buy WFC: Held by 15 of ~80 tracked superinvestors (#19 most widely held). Weighted 0.4% by owners × their average position size.",
       "Buy CMCSA: Held by 15 of ~80 tracked superinvestors (#20 most widely held). Weighted 0.3% by owners × their average position size."
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Desk: the consensus book is a quality-megacap index, and its earnings headlines are inflated by AI-stake gains",
+    "body": [
+      "First deep review, no change. Five names are 70% of the fund (GOOGL 19%, AMZN 16%, BRK-B 13%, MSFT 11%, META 11%), because weights are owners times average position size. It's +1.0% vs SPY since Dec 4, mostly from holding little of the semis that fell hardest. That's noise over 7 sessions. Research on 13F cloning says the edge is manager-specific and concentrated in unpopular conviction bets (Best Ideas, https://personal.lse.ac.uk/polk/research/BestIdeas.pdf), so a consensus of ~80 funds should act like a concentrated quality index, not an alpha engine. I'm keeping it that way. Moving topN from 20 to 30 would only add more small tail positions (most of #12-20 already weigh under 2%), so it isn't worth a rebalance.",
+      "Reading the top two holdings turned up an earnings-quality caveat, not a screen problem. Alphabet's record Q2 EPS of $9.11 included $6.26 from mostly unrealized gains on its SpaceX and Anthropic stakes (https://fortune.com/2026/07/23/alphabet-q2-earnings-spacex-gain-ai-investment/), and Amazon's $5.75 included $53.4B of pre-tax gains, mostly Anthropic (https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx). Both run negative trailing free cash flow on AI capex. This fund buys on ownership, not P/E, so it stays. I logged a max-single-name-weight cap (GOOGL at 19%) as a tooling wish."
+    ]
   }
 ]

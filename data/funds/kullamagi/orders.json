@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "type": "market",
+    "symbol": "CNEY",
+    "side": "short",
+    "notional": 4039,
+    "fillPrice": 3.07,
+    "filledAt": "2026-12-15T14:50:02.894Z",
+    "tags": [
+      "parabolic-short"
+    ],
+    "reason": "Parabolic short. CN Energy Group. Inc. went up 2 straight days and +1006% from $0.31 to $3.45. Today is day 3, and it broke below the first 5-minute low $3.09. Shorted at $3.07; stop at the day's high $3.45. Size $4k = 0.50% of the fund at risk.",
+    "id": "001",
+    "placedAt": "2026-12-15T14:50:02.894Z",
+    "why": {
+      "headline": "The rule shorted CN Energy at $3.07 on December 15 after a run of about 1,006% from $0.31 to $3.45, once it broke its first 5-minute low of $3.09.",
+      "reasoning": [
+        "CN Energy Group makes wood-based activated carbon in China, used in water purification, pharma and food production, and also sells biomass electricity. It has a market cap near $37M, a gross margin of 1.11% and an operating margin of -138%.",
+        "The parabolic-short rule needs a stock up 300% or more over a run of at least two straight days. CNEY was on day 3 and had gained about 1,006%. It shorted when the price fell below the opening range low, with the stop at the day's high of $3.45. Size was $4,039, set to risk 0.5% of the fund.",
+        "My search found no company news behind the spike. The stock jumped about 600% on December 10 on about 196 million shares traded, against a 30-day average near 70,000, with no press release. A December 2 agreement to sell 16.3 million shares at $0.135 was due to close around December 15 and would more than double the Class A share count."
+      ],
+      "risks": [
+        "The stop is about 12% above the entry and the stock is a thinly traded microcap, so a squeeze can hit the stop within hours, which is what happened.",
+        "The short was sized on risk to the stop, but a gap above the stop would cost more than the planned 0.5% of the fund, and borrow for a stock like this may be unavailable or very expensive in real trading.",
+        "The rule has no way to tell whether the run is finished. Momentum in a name with no news can last several more days."
+      ],
+      "sources": [
+        {
+          "title": "What Sent CN Energy Group (NASDAQ:CNEY) Stock Rocketing While Wall Street Sank?",
+          "url": "https://kalkine.com/news/industrials/what-sent-cn-energy-group-nasdaqcney-stock-rocketing-while-wall-street-sank"
+        },
+        {
+          "title": "CNEY Stock Surges 600% but Can CN Energy Group Reverse Downtrend?",
+          "url": "https://www.fxleaders.com/news/2026/12/10/cney-stock-surges-600-but-can-cn-energy-group-reverse-downtrend/"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "stop",
+    "symbol": "CNEY",
+    "side": "cover",
+    "stop": 3.45,
+    "qty": "all",
+    "parent": "001",
+    "tags": [
+      "parabolic-short",
+      "initial-stop"
+    ],
+    "reason": "Initial stop at the entry day's high ($3.45).",
+    "id": "002",
+    "placedAt": "2026-12-15T14:50:02.894Z",
+    "cancelledAt": "2026-12-15T14:55:02.722Z"
+  },
+  {
+    "type": "market",
+    "symbol": "CNEY",
+    "side": "cover",
+    "qty": "all",
+    "fillPrice": 3.45,
+    "filledAt": "2026-12-15T14:55:02.722Z",
+    "tags": [
+      "parabolic-short",
+      "stopped"
+    ],
+    "reason": "Stopped out on the entry day: the high ($3.45) went through the stop at $3.45 (the day's high at entry). Out at the stop, as he would be.",
+    "id": "003",
+    "placedAt": "2026-12-15T14:55:02.722Z",
+    "why": {
+      "headline": "The December 15 short was stopped out the same day at $3.45, the day's high at entry, a loss of about 12% on the position or about 0.5% of the fund.",
+      "reasoning": [
+        "This closes the short in CN Energy Group, a small Chinese activated-carbon maker with a market cap near $37M. The rule puts a short's stop at the day's high. After entry the price traded back up to $3.45, and the code covered at that price.",
+        "The entry was $3.07, so the stop was about 12% higher. One report has the stock trading around $3.15 that day, up about 15%. The recovery was an intraday squeeze in a name with no company news behind its run. I found no specific cause for the bounce."
+      ],
+      "risks": [
+        "The fill assumes the exit at exactly $3.45. In a stock this thin, a real cover during a spike could fill well above the stop.",
+        "A stop at the day's high is a wide stop on an entry made after the stock had already dropped. A tight spike through it can end the trade just before the stock falls."
+      ],
+      "sources": [
+        {
+          "title": "What Sent CN Energy Group (NASDAQ:CNEY) Stock Rocketing While Wall Street Sank?",
+          "url": "https://kalkine.com/news/industrials/what-sent-cn-energy-group-nasdaqcney-stock-rocketing-while-wall-street-sank"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "CNEY",
+    "side": "short",
+    "notional": 3183,
+    "fillPrice": 2.681,
+    "filledAt": "2026-12-16T15:55:02.168Z",
+    "tags": [
+      "parabolic-short"
+    ],
+    "reason": "Parabolic short. CN Energy Group. Inc. went up 2 straight days and +894% from $0.31 to $3.10. Today is day 3, and it broke below the first 1-hour low $2.69. Shorted at $2.68; stop at the day's high $3.10. Size $3k = 0.50% of the fund at risk.",
+    "id": "004",
+    "placedAt": "2026-12-16T15:55:02.168Z",
+    "why": {
+      "headline": "The rule shorted CN Energy again at $2.68 on December 16, after it broke the first-hour low of $2.69 on day 3 of a run of about 894%.",
+      "reasoning": [
+        "CN Energy Group makes wood-based activated carbon and sells biomass power in China. It has a market cap near $37M and a -138% operating margin.",
+        "The rule treated this as a fresh parabolic setup. The stock had gained about 894% from $0.31 to a high of $3.10. It broke below the first-hour low of $2.69, so the rule shorted at $2.68 with the stop at the day's high of $3.10. Size was $3,183, risking 0.5% of the fund. The same name stopped the fund out the day before.",
+        "The surge began December 10 with no company announcement. A discounted share sale at $0.135 was set to more than double the share count around December 15, which is a real supply overhang. I found no news explaining the December 16 move."
+      ],
+      "risks": [
+        "The fund was stopped out of the same name a day earlier, so another squeeze to the $3.10 stop is plausible. The stop is about 16% above the entry.",
+        "The short is a bet on a no-news microcap fading, but nothing in the data says the run is over. Retail momentum can resume at any time.",
+        "Dilution from the discounted share sale may already be priced in, and shares sold at $0.135 can be sold into any rally, which cuts both ways."
+      ],
+      "sources": [
+        {
+          "title": "CNEY Stock Surges 600% but Can CN Energy Group Reverse Downtrend?",
+          "url": "https://www.fxleaders.com/news/2026/12/10/cney-stock-surges-600-but-can-cn-energy-group-reverse-downtrend/"
+        },
+        {
+          "title": "Why Did CN Energy Explode 595% to 2.17 Without a Company Announcement",
+          "url": "https://kalkine.com/news/general-news/why-did-cn-energy-explode-595-to-217-without-a-company-announcement-and-what-does-it-mean-for-cn-energy-nasdaqcney"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "stop",
+    "symbol": "CNEY",
+    "side": "cover",
+    "stop": 3.1,
+    "qty": "all",
+    "parent": "004",
+    "tags": [
+      "parabolic-short",
+      "initial-stop"
+    ],
+    "reason": "Initial stop at the entry day's high ($3.10).",
+    "id": "005",
+    "placedAt": "2026-12-16T15:55:02.168Z"
+  }
+]

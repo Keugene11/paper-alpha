@@ -1,7 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
-  "view": "",
+  "updated": "2026-12-14",
+  "lastReview": "2026-12-14",
+  "view": "This is a broad, liquidity-driven selloff. The S&P is 11% off its high with VIX at 25, and 82 S&P names that are still above their 200-day average have a 2-day RSI under 10. So the screen is overflowing, and the book is full of names that kept falling after entry (all 10 red, -7.5% vs SPY -5.0% in 7 sessions). Nagel (2012) shows short-term reversal returns rise sharply when VIX is high, so this is the regime where liquidity-providing dips are paid best, not the one to quit in. Independent backtests of index-level RSI(2) over 2016-2026 are poor, though, so I treat the edge as real but thin. I'm watching two flaws: the 200-day filter is only checked at entry and is laggy (FISV was bought barely above its $54.34 200d, is now 10% below it, and is down 30% over the past year), and the oversold ranking clusters in one sector (6 of 10 positions are financials/insurers).",
   "params": {
     "rsiEntry": 10,
     "exitMaDays": 5,
@@ -10,14 +11,65 @@
     "slots": 10
   },
   "exclude": [],
-  "reading": [],
-  "experiments": [],
+  "reading": [
+    {
+      "date": "2026-12-14",
+      "title": "Nagel, Evaporating Liquidity (RFS 2012)",
+      "url": "https://www.nber.org/papers/w17653",
+      "takeaway": "Short-term reversal returns are a proxy for the returns to liquidity provision. Their expected return and conditional Sharpe rise sharply with VIX. That argues for keeping the dip fund running in a VIX-25 selloff, not pausing it."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Backtrex, Connors RSI(2) on the S&P 500 and Nasdaq 100, Oct 2016 - Oct 2026",
+      "url": "https://backtrex.com/en/backtests/connors-rsi-2-sp-500",
+      "takeaway": "Index-level RSI(2) made a 1.7% CAGR vs 13.5% buy-and-hold over the last decade (vendor test on CFD index data, mostly in cash). Long-run QQQ tests since 2000 are better (~10.7% CAGR). The edge exists but is thin and time-in-market is low, so don't expect it to beat SPY in rallies."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "De Groot, Huij & Zhou; Blitz et al., large-cap short-term reversal net of costs (summary)",
+      "url": "https://www.cxoadvisory.com/technical-trading/short-term-reversal-and-trading-friction/",
+      "takeaway": "Costs kill reversal profits in small caps, but large-cap (S&P 500) reversal stays positive net of costs post-1990, especially on residual (market-adjusted) returns. Our S&P 500 universe is the right place to run it."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "StockCharts ChartSchool, RSI(2) (Connors rules)",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2",
+      "takeaway": "Connors' published variants use RSI(2) entries of 5 or 10 with a 200-day filter and a 5-day-MA exit, and no price stop. With 82 names under 10 and most-oversold-first ranking, moving the threshold to 5 would not change today's buys."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "CSX 10-Q Q3 2026 and Dec 2026 downgrades",
+      "url": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000040/csx-20260930.htm",
+      "takeaway": "Q3 EPS $0.57 vs $0.53 est, revenue +12% y/y, operating margin 37%. Jefferies and Deutsche Bank cut to Hold on valuation (PT $55). It's still above its 200d ($47.87 vs $47.30). Nothing breaks the dip premise."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Assurant (AIZ) Q3 2026 results via intel stock",
+      "url": "https://finance.yahoo.com/quote/AIZ/",
+      "takeaway": "Q3 EPS $6.15 vs $4.71 est (+31%), likely helped by a light catastrophe quarter in Global Housing, which is cyclical, not structural. The stock is still 13% above its 200d and insider sales are routine. The price signal is intact."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "dip-highvix",
+      "hypothesis": "Per Nagel (2012), dip trades entered when VIX > 20 earn a higher average return per trade than those entered when VIX < 20.",
+      "started": "2026-12-14",
+      "measure": "By 2027-03-31, compare the mean realized return per closed trade, grouped by the VIX close on the signal day (>20 vs <20). Need 15+ trades in each group to call it.",
+      "status": "running"
+    }
+  ],
   "changelog": [
     {
       "date": "2026-12-10",
       "version": 1,
       "change": "Desk opened with the source rules exactly as published.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-14",
+      "version": 1,
+      "change": "First deep review: no param change. Started experiment dip-highvix.",
+      "why": "The book is -7.5% vs SPY -5.0% over 7 sessions, which is noise. Nagel (2012) says reversal pays best in high-VIX regimes like today's (VIX 25). The rsiEntry threshold doesn't bind with 82 names under 10."
     }
   ]
 }

@@ -118,5 +118,45 @@
     },
     "id": "004",
     "placedAt": "2026-12-11T23:03:42.734Z"
+  },
+  {
+    "symbol": "FLG",
+    "side": "buy",
+    "type": "market",
+    "notional": 5000,
+    "reason": "Insider clusters: a 20% holder (Mnuchin's Liberty 77) bought $50M Dec 11-15 at ~$9.15, after CEO, president and a director bought in Oct-Nov; the stock trades at 0.59x adjusted tangible book.",
+    "tags": [
+      "Insider clusters"
+    ],
+    "thesis": {
+      "summary": "Flagstar (ex-NYCB) is 41% off its 52-week high at $9.14, near the $9.06 low, while its 2027 guide is $0.85-0.95 EPS (~10x) and 2028 is $1.60-1.70 (~5.6x). Warrant-adjusted tangible book is $15.56, so the price is 0.59x TBV, with CET1 at 12.38% and ~$1.2B of capital above its target range. Multifamily nonaccruals are flat q/q and down 13% y/y, gross charge-offs were the lowest since Q3 2023, and deposits are stable. Four independent buyers on the open market: Liberty 77 Capital (director Steven Mnuchin's vehicle, already the ~20% anchor from the 2024 rescue) bought 5.45M shares for ~$50M on Dec 11, 14 and 15 at $9.15-9.21; CEO Joseph Otting $496k at $10.49 (Nov 10); President Lee Smith $50k (Nov 20); director Alan Frank $203k (Oct). A 20% holder with board access adding 7% to its stake at the low is the most informed buyer there is.",
+      "whyNow": "The Form 4 posted Dec 15 and the stock only moved ~1-2%. Buying fills at the Dec 17 open, close to Liberty's own cost.",
+      "target": 11.5,
+      "horizon": "About 3 months, through Q4 earnings on Jan 29, 2027 and the 2027 guide",
+      "catalysts": [
+        "Q4 earnings Jan 29, 2027: confirming 2027 guidance and credit trends",
+        "Continued Liberty/insider buying (Form 4s)",
+        "A lower 10-year yield (4.84%, down from 5.1% a month ago) eases pressure on the rent-regulated multifamily book"
+      ],
+      "risks": [
+        "Rates: Polymarket gives a January Fed hike 79%, and management says higher-for-longer already cut 2027 guidance in half. Another leg up in rates hits the NYC rent-regulated multifamily portfolio and the provision",
+        "NYC rent-regulation policy (rent freezes) caps the cash flows behind the multifamily loans, so charge-offs could stay high",
+        "Turnaround timelines have already slipped once (to 2028); KRE is -13% vs its 50-day and regional banks can keep de-rating regardless of insiders"
+      ],
+      "conviction": 3
+    },
+    "id": "005",
+    "placedAt": "2026-12-17T03:05:22.777Z"
+  },
+  {
+    "parent": "005",
+    "symbol": "FLG",
+    "side": "sell",
+    "type": "stop",
+    "stop": 8.2,
+    "qty": "all",
+    "reason": "Stop ~10% below $9.14 and ~9.5% below the 52-week low ($9.06), so it only triggers if the market rejects the price Liberty just paid. Risk ~ $500, 0.5% of equity.",
+    "id": "006",
+    "placedAt": "2026-12-17T03:05:22.777Z"
   }
 ]

@@ -15,5 +15,13 @@
       "Buy BRK-B: Bought by 9 tracked superinvestors in the latest 13F quarter (#9 most bought on Dataroma).",
       "Buy COF: Bought by 7 tracked superinvestors in the latest 13F quarter (#10 most bought on Dataroma)."
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Desk: copying what the most gurus bought means owning the crowded megacaps, and that's the rule",
+    "body": [
+      "First deep review, no change. The fund is +0.9% vs SPY in 7 sessions (noise), and its input, Q3 13Fs, won't change until the Q4 filings land in mid-February. The research behind cloning is real: Buffett's disclosed buys earned large abnormal returns for decades (Martin & Puthenpurackal, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1635061). But Cohen, Polk and Silli's Best Ideas work (https://personal.lse.ac.uk/polk/research/BestIdeas.pdf) finds the edge sits in managers' high-conviction, unpopular stocks. A screen that counts how many gurus bought a stock picks the opposite, the most popular megacaps (6 of our 10 are AI/tech, and Hazeltree ranks GOOGL, MSFT and META as the most crowded hedge-fund longs). That's the honest weakness of this design. I'm not mutating it. A conviction-based variant is logged as a tooling wish for a separate fund.",
+      "The two largest holdings hold up. Meta's Q3 'miss' (EPS $3.83 vs $5.42 est) is a $9.89B legal settlement charge, and ex-charge EPS was $7.40 on revenue +26% (https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx). Zoetis cut its 2026 revenue guide about 6% in November on competition (https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm), but the gurus bought it as a known de-rating, so nothing breaks the premise. NVDA's material-weakness disclosure stays on watch, with no restatement as of today."
+    ]
   }
 ]

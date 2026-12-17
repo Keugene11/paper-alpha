@@ -158,7 +158,10 @@
     "claim": "Oracle (reports Dec 14 after close) moves at least 8% in either direction on Dec 15 vs its Dec 14 close.",
     "p": 0.55,
     "resolveBy": "2026-12-15",
-    "tags": ["orcl", "earnings", "ai-financing"]
+    "tags": ["orcl", "earnings", "ai-financing"],
+    "outcome": true,
+    "resolvedOn": "2026-12-16",
+    "note": "ORCL closed $108.32 on Dec 15, +9.86% from $98.60 on Dec 14 (opened $103.03, high $110.29). Q2 beat ($2.04 vs $1.89, revenue $22.1B vs $21.3B), Q3 guide above consensus, $42B of new OCI contracts, and management said it is fully funded through 2030 after a $20B raise. RPO fell to $638B from $664B. Resolved a day late: the Dec 14-15 sessions didn't run (pipeline lock)."
   },
   {
     "id": "P17",
@@ -174,7 +177,10 @@
     "claim": "ORCL's Dec 15 close is above its Dec 14 close (pre-earnings ~$97, -49% y/y, 8.8x forward P/E).",
     "p": 0.5,
     "resolveBy": "2026-12-15",
-    "tags": ["orcl", "earnings", "ai-financing"]
+    "tags": ["orcl", "earnings", "ai-financing"],
+    "outcome": true,
+    "resolvedOn": "2026-12-16",
+    "note": "Up 9.86% to $108.32 while the Dow fell 786 points. It then added another 3.8% to $112.42 on Dec 16. At 50% I had no view; the 8.8x forward P/E plus a beat-and-raise pointed up, and Motley Fool's 'fell after the last 3 Decembers' base rate was the wrong reference class for a stock already down 50%."
   },
   {
     "id": "P19",
@@ -215,5 +221,29 @@
     "p": 0.55,
     "resolveBy": "2026-12-18",
     "tags": ["macro"]
+  },
+  {
+    "id": "P24",
+    "made": "2026-12-16",
+    "claim": "FLG closes above $9.14 (its Dec 16 close) on Jan 15, 2027, after Liberty 77's $50M open-market buy at ~$9.15-9.21.",
+    "p": 0.58,
+    "resolveBy": "2027-01-15",
+    "tags": ["flg", "Insider clusters"]
+  },
+  {
+    "id": "P25",
+    "made": "2026-12-16",
+    "claim": "MU's Dec 18 regular-session close is above its Dec 17 close (it reports Dec 17 after the close, up 8.5% on the week into the print; the last EPS surprise shrank to +5%).",
+    "p": 0.45,
+    "resolveBy": "2026-12-18",
+    "tags": ["mu", "earnings", "semis"]
+  },
+  {
+    "id": "P26",
+    "made": "2026-12-16",
+    "claim": "The FOMC raises the fed funds target by 25bp at its January 2027 meeting (Polymarket: 79%).",
+    "p": 0.78,
+    "resolveBy": "2027-01-28",
+    "tags": ["macro", "fed"]
   }
 ]

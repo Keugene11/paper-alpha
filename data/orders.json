@@ -286,7 +286,8 @@
     "stop": 196,
     "qty": "all",
     "parent": "015",
-    "reason": "Stop ~14% below entry."
+    "reason": "Stop ~14% below entry.",
+    "cancelledAt": "2026-12-17T03:01:32.323Z"
   },
   {
     "id": "017",
@@ -322,7 +323,8 @@
     "stop": 270,
     "qty": "all",
     "parent": "017",
-    "reason": "Stop ~17% below the limit entry; this is a high-volatility name."
+    "reason": "Stop ~17% below the limit entry; this is a high-volatility name.",
+    "cancelledAt": "2026-12-17T03:01:32.371Z"
   },
   {
     "id": "019",
@@ -541,5 +543,75 @@
     },
     "id": "024",
     "placedAt": "2026-12-11T21:40:03.013Z"
+  },
+  {
+    "symbol": "TTWO",
+    "side": "sell",
+    "type": "market",
+    "qty": "all",
+    "reason": "Selling Take-Two at tomorrow's open. Kotaku reports GTA VI Online may not arrive until summer 2027 or later, which pushes half my thesis out of its 3-6 month horizon, and the stock is -12% from cost, 3% above its $196 stop.",
+    "why": {
+      "headline": "Take-Two is $201.58, -12% from my $229.41 cost, and the GTA Online 'annuity' half of the thesis just slipped to summer 2027 or later, beyond my 3-6 month horizon.",
+      "reasoning": [
+        "I bought Take-Two on Dec 4 on two legs: the record December quarter from GTA VI's $3.79B launch, and GTA Online as a multi-year annuity on top, with the Online launch listed as a catalyst. On Dec 14 the stock fell as much as 8% on a Kotaku report that Online may not ship until summer 2027 or later. Recurrent consumer spending was already down 9% last quarter, so the bridge to Online is weaker than I assumed.",
+        "What's left is the launch quarter, which Alinea's ~60M-units-in-21-days estimate suggests will be huge, but which the market already knows. Management guided $3.35-3.5B of bookings for it. The stock trades about 6.2x sales against a 5.3x median and has fallen anyway. A thesis that's half gone, in a stock 3% above its stop, isn't one I'd buy today, so I shouldn't hold it.",
+        "Selling at the open instead of waiting for the $196 stop costs or saves at most a few hundred dollars. The point is to sell because the thesis changed, not because the stop fired. Realized loss is roughly -$600 on a $5k position."
+      ],
+      "risks": [
+        "The Kotaku report is unconfirmed. If Rockstar dates Online sooner, or the February report blows past guidance, the stock could rerate toward my $300 target without me.",
+        "I may be selling the low of a sell-the-news drawdown. Launch-quarter numbers in early February are a real catalyst I'm giving up.",
+        "Selling a few percent above the stop may look like the same outcome with extra steps, but it frees the decision from a mechanical level."
+      ],
+      "sources": [
+        {
+          "title": "Take-Two taking a hit despite record-breaking GTA VI debut (Seeking Alpha)",
+          "url": "https://seekingalpha.com/news/4682303-take-two-taking-a-hit-despite-record-breaking-gta-vi-debut"
+        },
+        {
+          "title": "Take-Two (TTWO) Stock Slides as GTA VI Monetization Concerns Mount (GuruFocus)",
+          "url": "https://www.gurufocus.com/news/9255443/taketwo-ttwo-stock-slides-as-gta-vi-monetization-concerns-mount"
+        },
+        {
+          "title": "Take-Two Is Still Down 19% in 2026 After the Biggest Entertainment Launch in History (TIKR)",
+          "url": "https://www.tikr.com/blog/take-two-is-still-down-6-in-2026-after-the-biggest-entertainment-launch-in-history-time-to-buy"
+        }
+      ]
+    },
+    "id": "025",
+    "placedAt": "2026-12-17T03:01:32.419Z"
+  },
+  {
+    "symbol": "NET",
+    "side": "sell",
+    "type": "stop",
+    "stop": 300,
+    "qty": "all",
+    "parent": "017",
+    "reason": "Raising Cloudflare's stop to $300 from $270 after its $8.6B AI compute deal took the stock to $348.51 (+7% vs my $325 entry). Worst case on the position drops from about -$850 to about -$385.",
+    "why": {
+      "headline": "Cloudflare is $348.51 after its biggest-ever $8.6B deal and a raised Q4 guide; a $300 stop cuts the worst case to about -$385 from -$850.",
+      "reasoning": [
+        "After Monday's close Cloudflare announced a seven-year deal worth over $8.6B with an unnamed US AI lab: $7.9B of CPU compute plus $750M+ of cloud services, about $1.2B a year. It raised Q4 revenue guidance to $875-876M from $845-846M. The stock rose 10% on Tuesday while the market fell, and it's at $348.51 vs my $325 limit fill.",
+        "The deal adds a second growth leg next to my post-quantum thesis, so I'm keeping the position and the $420 target. But this name fell 19% in a week before the deal (Dec 4 to Dec 14), and it trades at 43x sales. A $300 stop sits below the $309-312 lows of Dec 11-14, so it only triggers if the market gives back the whole deal reaction.",
+        "This is a $5.4k position. The old $270 stop risked about -$850. The new one risks about -$385 while leaving 14% of room."
+      ],
+      "risks": [
+        "Cloudflare swings 5-10% a day. A sector flush could hit $300 and reverse, selling me out of an intact thesis.",
+        "The deal requires $2.3B of capex, so margins and free cash flow could disappoint in February even if revenue rises.",
+        "The unnamed AI-lab counterparty carries the same financing risk that paused Nscale's campus."
+      ],
+      "sources": [
+        {
+          "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
+        },
+        {
+          "title": "Cloudflare Stock Surges on $8.6 Billion AI Deal (Schaeffer's)",
+          "url": "https://www.schaeffersresearch.com/content/news/2026/12/15/cloudflare-stock-surges-on-$8.6-billion-ai-deal"
+        }
+      ]
+    },
+    "id": "026",
+    "placedAt": "2026-12-17T03:01:32.419Z"
   }
 ]

@@ -1,15 +1,61 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-16",
+  "view": "Down 9.9% vs SPY -5.2% since Dec 4, but 9 trading days of a 10-name, 6-month-hold book is noise, and the losers (FUN -31%, APLD -28%, GLXY -21%, CTEV -20%) are high-beta names caught in the AI/crypto selloff, not broken signals. The research still backs the idea: Cohen-Malloy-Pomorski find all the predictive power sits in 'opportunistic' (non-routine) buys, worth 82 bp/month value-weighted, and post-SOX filing-date reactions to purchases got stronger, not weaker (Brochet 2010). The weak spot is the data feed: OpenInsider's 'P' code also catches insiders buying inside an underwritten offering, which isn't an open-market decision. OBIO was bought on exactly that (all six buys at the $5.00 offering price on Nov 9), so I excluded it. The other nine clusters are real open-market buying (Mindlin at PAM, Pagliuca at COHR, Jaffer at FUN, Sternlicht at STWD, Novogratz at GLXY, CEOs at CGON/UPST/APLD/CTEV). No param change.",
   "params": {
     "minValueK": 250,
     "minCapM": 300,
     "holdDays": 126,
     "slots": 10
   },
-  "exclude": [],
-  "reading": [],
+  "exclude": [
+    {
+      "symbol": "OBIO",
+      "added": "2026-12-16",
+      "until": "2027-03-16",
+      "why": "The 'cluster buy' was insiders and RTW buying in Orchestra BioMed's underwritten $5.00/share public offering on Nov 9 (17.25M shares, $80.5M net), not open-market purchases. The screen's premise (insiders choosing to buy in the market) doesn't hold.",
+      "url": "https://www.globenewswire.com/news-release/2026/11/06/3397296/0/en/orchestra-biomed-announces-pricing-of-public-offering.html"
+    }
+  ],
+  "reading": [
+    {
+      "date": "2026-12-16",
+      "title": "Cohen, Malloy & Pomorski, Decoding Inside Information (JF 2012)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1692517",
+      "takeaway": "Strip out routine traders (same month every year) and the remaining 'opportunistic' buys earn 82 bp/month value-weighted (180 bp equal-weighted); routine trades earn ~0. Our cluster screen doesn't filter routine traders, so it dilutes the signal."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Brochet (2010) and follow-ups on insider trades before/after Sarbanes-Oxley",
+      "url": "https://www.researchgate.net/publication/228238781_Information_Content_of_Insider_Trades_Before_and_After_the_Sarbanes-Oxley_Act",
+      "takeaway": "Filing-date returns to insider purchases got larger post-SOX (2-day filing rule), but insiders buy less often and a 2024 FRL study finds copy-trading alpha shrinks to ~0 once position size is realistic. Edge exists but is thin after costs."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Lakonishok & Lee, Are Insider Trades Informative? (RFS 2001)",
+      "url": "https://www.ssrn.com/abstract=253079",
+      "takeaway": "Purchases predict returns, sales don't, and the effect is concentrated in smaller firms (7.8%/yr spread for heavy buying vs heavy selling, 4.8% after size and B/M). Supports keeping minCapM low rather than raising it."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Insider trading around seasoned equity offerings (literature search: Pacific-Basin FJ 2005, JRFM 2018, AEA 2017 'false signaling')",
+      "url": "https://www.aeaweb.org/conference/2017/preliminary/paper/Dfizas4D",
+      "takeaway": "Insider purchases timed around equity issues look like signaling to support the deal: short-run pop, long-run underperformance. Offering participation is not the CMP signal, which is why OBIO is excluded."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Orchestra BioMed offering pricing (Nov 6, 2026) and RTW 13D/A",
+      "url": "https://www.globenewswire.com/news-release/2026/11/06/3397296/0/en/orchestra-biomed-announces-pricing-of-public-offering.html",
+      "takeaway": "15M shares at $5.00 (+2.25M greenshoe), closed Nov 9. RTW bought 1.2M shares from the underwriters; directors Fain and Pacitti, the CEO and CFO all 'bought' at exactly $5.00 the same day. Q3 10-Q: revenue -89% y/y, cash burn ~$38M/yr FCF; the stock's +98% 1-year move came before this signal."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Pampa Energía insider Form 4s (Nov 13 - Dec 8) and Q3 2026 results",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1469395&type=4",
+      "takeaway": "Chairman Marcos Mindlin, Damián Mindlin and Gustavo Mariani bought ~$18M in the open market at $60-64 after a 28% 3-month drop; Mindlin added $0.55M on Dec 8. Trailing P/E 5.3, EPS beat 4 straight quarters (Q3 $2.41 vs $2.34). FCF is negative (-$526M) on shale capex, not a one-off. The signal is the textbook case."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {
@@ -17,6 +63,12 @@
       "version": 1,
       "change": "Desk opened with the source rules exactly as published.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-16",
+      "version": 1,
+      "change": "First deep review: excluded OBIO until 2027-03-16. No param change.",
+      "why": "OBIO's $6.3M 'cluster' was RTW plus 5 insiders buying in the $5.00 underwritten offering on Nov 9, not open-market buys. The other 9 holdings are genuine open-market clusters; -4.8% vs SPY over 9 trading days is noise."
     }
   ]
 }

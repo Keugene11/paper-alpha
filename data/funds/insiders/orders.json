@@ -311,5 +311,73 @@
       ],
       "by": "Claude Sonnet"
     }
+  },
+  {
+    "type": "market",
+    "symbol": "OBIO",
+    "side": "sell",
+    "qty": "all",
+    "reason": "The research desk excluded it: The 'cluster buy' was insiders and RTW buying in Orchestra BioMed's underwritten $5.00/share public offering on Nov 9 (17.25M shares, $80.5M net), not open-market purchases. The screen's premise (insiders choosing to buy in the market) doesn't hold.",
+    "id": "011",
+    "placedAt": "2026-12-17T02:59:15.163Z",
+    "why": {
+      "headline": "Sell OBIO in full because its 'insider cluster' was participation in a $5.00 underwritten offering, not open-market buying; the stock is now $8.54, up about 71% from that price.",
+      "reasoning": [
+        "Orchestra BioMed is a clinical-stage medical device company. Its lead candidates are AVIM therapy, which aims to lower blood pressure, and the Virtue sirolimus balloon for artery disease. Revenue is small (down 89.4% y/y) and the operating margin is -195%.",
+        "The rule bought OBIO because Form 4 filings looked like several insiders buying. The research desk later found that the filings were purchases in the company's $5.00 per share public offering on Nov 9, which raised about $80.5M net. Insiders and RTW bought in that deal. Buying in an underwritten offering is not the discretionary open-market buying the strategy is built on, so the desk excluded it and the order sells the whole position.",
+        "My search confirmed the offering. It priced Nov 5 at $5.00 for 15M shares, with the underwriters' option for 2.25M more exercised in full, and it closed Nov 9. The proceeds are meant to fund the AVIM and Virtue programs. The search did not show RTW's role in this deal, so that part rests on the desk's note.",
+        "Since the offering the stock has risen from $5.00 to $8.54, with a 52-week high of $9.24. It gained 19.9% in the last month and 47.8% over 3 months. I did not find what drove the rise. The sale locks in that gain."
+      ],
+      "risks": [
+        "The stock is up 19.9% in a month and sits close to its $9.24 high. The analyst mean target is $13.50 on 6 analysts. Selling now gives up any further move toward that target.",
+        "The exit is a market order placed on a thinly profitable biotech with beta 0.5 but large swings. Execution could be worse than $8.54 if the price gaps.",
+        "The desk's reading of the filings could be incomplete. If some insiders also bought in the open market, the sale would drop a position that did meet the rule's premise."
+      ],
+      "sources": [
+        {
+          "title": "Orchestra BioMed Announces Pricing of Public Offering",
+          "url": "https://www.globenewswire.com/news-release/2026/11/06/3397296/0/en/orchestra-biomed-announces-pricing-of-public-offering.html"
+        },
+        {
+          "title": "Orchestra BioMed Completes $86.3 Million Public Offering - TipRanks",
+          "url": "https://www.tipranks.com/news/company-announcements/orchestra-biomed-completes-86-3-million-public-offering"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "FLG",
+    "side": "buy",
+    "notional": 8961,
+    "reason": "4 insiders bought $51M of their own stock on the open market around $9.2 (filed 2026-12-15; Flagstar Bank, National Association, $3.6B market cap). Holding 126 trading days.",
+    "id": "012",
+    "placedAt": "2026-12-17T02:59:15.163Z",
+    "why": {
+      "headline": "Buy $8,961 of Flagstar Bank because 4 insiders bought $51M of stock near $9.2, almost all from one director's fund.",
+      "reasoning": [
+        "Flagstar Bank (FLG) is a regional bank, formerly New York Community Bancorp. It takes deposits and lends mainly through multi-family and commercial real estate loans. Its market cap is $3.6B.",
+        "The rule fired because 4 insiders filed open-market buys totaling $51M on Dec 15, well above the $250k minimum. That ranked it near the top of the 58 clusters passing the filters.",
+        "The dollar total is dominated by Liberty 77 Capital, an entity tied to director Steven Mnuchin. It bought 5.45M shares for about $50.1M between Dec 11 and Dec 15 at $9.15 to $9.21. The other buys were small: CEO Joseph Otting bought about $496K at $10.49 on Nov 10, the CFO about $50K, and a director about $101K. So this is less a broad cluster of executives than one large holder adding to a position, which now stands at about 80.4M shares.",
+        "The stock is near its 52-week low of $9.06, down 27.8% in 3 months, and under its 200-day average of $12.91. One report says management had just pushed its profit targets back a year. Forward P/E is 12.65, and the mean analyst target is $13.18."
+      ],
+      "risks": [
+        "The cluster is mostly one buyer. If Liberty 77's purchases reflect its own large position rather than a view on the business, the signal is weaker than 4 separate insiders would imply.",
+        "Management just delayed its profit targets by a year. Trailing P/E is 60.9, ROE is 1.2% and revenue is down 5.6% y/y, so earnings could keep missing and the stock could fall below $9.",
+        "The stock is in a steady downtrend, down 12.1% in a month. The rule holds for 126 trading days with no stop, so further losses would be absorbed in full."
+      ],
+      "sources": [
+        {
+          "title": "Liberty 77 Capital buys Flagstar Bank shares for $50.1 million - Investing.com",
+          "url": "https://www.investing.com/news/insider-trading-news/liberty-77-capital-buys-flagstar-bank-shares-for-501-million-93CH-5088649"
+        },
+        {
+          "title": "Former Treasury Secretary Mnuchin Is Buying Flagstar Bank Stock Under $10 - AOL",
+          "url": "https://www.aol.com/articles/former-treasury-secretary-mnuchin-buying-191023000.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]

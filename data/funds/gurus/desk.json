@@ -1,12 +1,50 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
-  "view": "",
+  "updated": "2026-12-14",
+  "lastReview": "2026-12-14",
+  "view": "The Q3 2026 most-bought list is mostly megacap AI (META, AMZN, NVDA, MSFT, GOOG, TSM) plus a few contrarian value buys (ZTS, DIS, BRK-B, COF), so this book is a crowded-tech bet in a tape where semis are 38% off their highs. It's up +0.9% vs SPY in 7 sessions, which is noise. The academic case for copying 13Fs is real but narrow: Buffett clones earned large abnormal returns (Martin & Puthenpurackal), and top-quartile fund clones tracked their funds (Schroeder & Posch 2024). But Cohen-Polk-Silli find the alpha sits in managers' high-conviction, less-popular names, while 'most bought by many gurus' tilts toward the popular megacaps where that edge is weakest. I'm not changing the rule. It stays true to its source, and nothing new arrives until the Q4 13Fs in mid-February. Watching NVDA's material-weakness disclosure and ZTS's guidance cut (2026 revenue guide down from ~$9.9B to ~$9.27B).",
   "params": {
     "topN": 10
   },
   "exclude": [],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-14",
+      "title": "Martin & Puthenpurackal, Imitation Is the Sincerest Form of Flattery: Warren Buffett and Berkshire Hathaway (2008)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1635061",
+      "takeaway": "Copying Berkshire's 13F buys the month after disclosure earned large positive risk-adjusted returns (~10.75%/yr over the S&P, 1976-2006 per secondary write-ups). A 2014-2017 replication found no abnormal return, so the effect may have faded."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Schroeder & Posch, 13F clone portfolios 2013-2023 (CXO Advisory summary)",
+      "url": "https://www.cxoadvisory.com/miscellaneous/form-13f-clone-portfolio-performance/",
+      "takeaway": "Clones built on the filing date track the underlying funds, and top-quartile clones beat the S&P on a risk-adjusted basis. But picking which funds stay top quartile is the hard part (Wharton 2022 slides agree)."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Cohen, Polk & Silli / Anton, Cohen & Polk, Best Ideas",
+      "url": "https://personal.lse.ac.uk/polk/research/BestIdeas.pdf",
+      "takeaway": "Managers' highest-conviction positions beat the market by ~2.8-4.5%/yr, and the outperformance concentrates in illiquid and unpopular stocks. A most-bought-by-many screen picks the opposite: popular megacaps."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Hazeltree / Goldman crowding reports, 2025-2026",
+      "url": "https://www.hedgeweek.com/hedge-funds-maintained-crowded-tech-positions-through-2025-says-hazeltree/",
+      "takeaway": "Alphabet, Microsoft and Meta stayed the most crowded hedge-fund longs through 2025, and NVDA, AVGO, AMAT and LRCX in H1 2026. Our top 10 overlaps that list heavily, so the book carries crowding-unwind risk."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Meta Q3 2026 results",
+      "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "takeaway": "Revenue +26% to $64.6B. Reported EPS of $3.83 includes a $9.89B legal charge (teen-safety AG settlement). Ex-charge EPS was $7.40, so the business is fine and the trailing P/E is distorted upward by a one-off."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Zoetis Q3 2026 8-K / earnings call",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm",
+      "takeaway": "2026 revenue guide cut to $9.22-9.32B (from $9.825-10.025B in Feb) on competition and weak consumer vet spending, and management is cautious on 2027. Adj. EPS guide was raised to $6.25-6.35. Gurus bought a known de-rating, so there's no hidden fact the screen missed."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {
@@ -14,6 +52,12 @@
       "version": 1,
       "change": "Desk opened with the source rules exactly as published.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-14",
+      "version": 1,
+      "change": "First deep review: no param change, no exclusions.",
+      "why": "+0.9% vs SPY over 7 sessions is noise. The input data (Q3 13Fs) doesn't change until mid-Feb. META's -29% EPS miss is a $9.89B one-off legal charge (ex-charge EPS $7.40), and ZTS's guide cut was public before the 13F buying."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-16",
   "title": "58 cluster buys pass the filters (last ~30 days of filings)",
   "columns": [
     "Insiders",
@@ -14,7 +14,7 @@
       "cells": [
         "3",
         "$68M",
-        "$3.4B",
+        "$3.5B",
         "2026-11-23"
       ],
       "picked": false
@@ -25,8 +25,19 @@
       "cells": [
         "3",
         "$53M",
-        "$50.4B",
+        "$51.0B",
         "2026-11-30"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "FLG",
+      "name": "Flagstar Bank, National Association",
+      "cells": [
+        "4",
+        "$51M",
+        "$3.6B",
+        "2026-12-15"
       ],
       "picked": false
     },
@@ -36,7 +47,7 @@
       "cells": [
         "3",
         "$41M",
-        "$1.0B",
+        "$872M",
         "2026-12-04"
       ],
       "picked": false
@@ -58,7 +69,7 @@
       "cells": [
         "3",
         "$19M",
-        "$4.0B",
+        "$3.9B",
         "2026-11-18"
       ],
       "picked": false
@@ -69,7 +80,7 @@
       "cells": [
         "2",
         "$18M",
-        "$383M",
+        "$319M",
         "2026-12-04"
       ],
       "picked": false
@@ -80,7 +91,7 @@
       "cells": [
         "2",
         "$7M",
-        "$3.2B",
+        "$3.3B",
         "2026-12-01"
       ],
       "picked": false
@@ -100,10 +111,10 @@
       "symbol": "UPST",
       "name": "Upstart Holdings, Inc.",
       "cells": [
-        "2",
+        "3",
         "$4M",
         "$1.6B",
-        "2026-11-20"
+        "2026-12-14"
       ],
       "picked": false
     },
@@ -113,8 +124,19 @@
       "cells": [
         "3",
         "$4M",
-        "$6.3B",
+        "$5.8B",
         "2026-11-17"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "LOGC",
+      "name": "Contextlogic Holdings Inc.",
+      "cells": [
+        "2",
+        "$3M",
+        "$685M",
+        "2026-12-16"
       ],
       "picked": false
     },
@@ -130,24 +152,24 @@
       "picked": false
     },
     {
+      "symbol": "CLF",
+      "name": "Cleveland-Cliffs Inc.",
+      "cells": [
+        "4",
+        "$3M",
+        "$6.1B",
+        "2026-12-16"
+      ],
+      "picked": false
+    },
+    {
       "symbol": "TTMI",
       "name": "Ttm Technologies Inc",
       "cells": [
         "3",
         "$3M",
-        "$6.5B",
+        "$7.0B",
         "2026-11-20"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "CLF",
-      "name": "Cleveland-Cliffs Inc.",
-      "cells": [
-        "4",
-        "$2M",
-        "$5.9B",
-        "2026-12-10"
       ],
       "picked": false
     },
@@ -157,7 +179,7 @@
       "cells": [
         "10",
         "$2M",
-        "$1.9B",
+        "$1.8B",
         "2026-11-20"
       ],
       "picked": false
@@ -190,7 +212,7 @@
       "cells": [
         "5",
         "$2M",
-        "$467M",
+        "$455M",
         "2026-12-03"
       ],
       "picked": false
@@ -212,7 +234,7 @@
       "cells": [
         "4",
         "$2M",
-        "$508M",
+        "$546M",
         "2026-12-07"
       ],
       "picked": false
@@ -223,7 +245,7 @@
       "cells": [
         "3",
         "$1M",
-        "$8.2B",
+        "$7.8B",
         "2026-11-17"
       ],
       "picked": false
@@ -232,10 +254,10 @@
       "symbol": "GAM",
       "name": "General American Investors Co Inc",
       "cells": [
-        "5",
+        "6",
         "$1M",
         "$1.3B",
-        "2026-12-07"
+        "2026-12-16"
       ],
       "picked": false
     },
@@ -245,7 +267,7 @@
       "cells": [
         "2",
         "$1M",
-        "$5.4B",
+        "$5.3B",
         "2026-12-04"
       ],
       "picked": false
@@ -256,30 +278,8 @@
       "cells": [
         "4",
         "$1M",
-        "$1716.6B",
+        "$1729.2B",
         "2026-11-20"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "ITG",
-      "name": "Itg, Inc./De/",
-      "cells": [
-        "4",
-        "$1M",
-        "$1.3B",
-        "2026-11-17"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "FBRT",
-      "name": "Franklin Bsp Realty Trust, Inc.",
-      "cells": [
-        "2",
-        "$1M",
-        "$457M",
-        "2026-11-18"
       ],
       "picked": false
     }

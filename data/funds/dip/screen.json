@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-11",
-  "title": "82 uptrending S&P 500 stocks with 2-day RSI under 10",
+  "asOf": "2026-12-16",
+  "title": "56 uptrending S&P 500 stocks with 2-day RSI under 10",
   "columns": [
     "RSI(2)",
     "Price",
@@ -8,42 +8,12 @@
   ],
   "rows": [
     {
-      "symbol": "EG",
-      "name": "Everest Group",
-      "cells": [
-        "0.1",
-        "$388",
-        "$366"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "SBUX",
-      "name": "Starbucks",
+      "symbol": "ERIE",
+      "name": "Erie Indemnity",
       "cells": [
         "0.2",
-        "$103",
-        "$102"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "HPQ",
-      "name": "HP Inc.",
-      "cells": [
-        "0.6",
-        "$28.39",
-        "$26.03"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "WEC",
-      "name": "WEC Energy Group",
-      "cells": [
-        "0.7",
-        "$115",
-        "$112"
+        "$250",
+        "$244"
       ],
       "picked": false
     },
@@ -51,159 +21,19 @@
       "symbol": "WRB",
       "name": "W. R. Berkley Corporation",
       "cells": [
-        "1.0",
-        "$73.28",
+        "0.2",
+        "$71.65",
         "$70.3"
       ],
       "picked": false
     },
     {
-      "symbol": "CPAY",
-      "name": "Corpay",
+      "symbol": "EG",
+      "name": "Everest Group",
       "cells": [
-        "1.0",
-        "$436",
-        "$373"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "DUK",
-      "name": "Duke Energy",
-      "cells": [
-        "1.1",
-        "$127",
-        "$125"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "ACGL",
-      "name": "Arch Capital Group",
-      "cells": [
-        "1.1",
-        "$100",
-        "$98.4"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "PAYX",
-      "name": "Paychex",
-      "cells": [
-        "1.3",
-        "$111",
-        "$106"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "AIZ",
-      "name": "Assurant",
-      "cells": [
-        "1.3",
-        "$300",
-        "$267"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "KDP",
-      "name": "Keurig Dr Pepper",
-      "cells": [
-        "1.4",
-        "$32.94",
-        "$30.99"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "COP",
-      "name": "ConocoPhillips",
-      "cells": [
-        "1.4",
-        "$128",
-        "$126"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "CINF",
-      "name": "Cincinnati Financial",
-      "cells": [
-        "1.4",
-        "$176",
-        "$172"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "TRV",
-      "name": "Travelers Companies (The)",
-      "cells": [
-        "1.5",
-        "$380",
-        "$346"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "ALL",
-      "name": "Allstate",
-      "cells": [
-        "1.7",
-        "$251",
-        "$237"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "COST",
-      "name": "Costco",
-      "cells": [
-        "1.7",
-        "$1,049",
-        "$985"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "BBY",
-      "name": "Best Buy",
-      "cells": [
-        "1.8",
-        "$97.54",
-        "$80.35"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "CB",
-      "name": "Chubb Limited",
-      "cells": [
-        "1.8",
-        "$356",
-        "$342"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "GRMN",
-      "name": "Garmin",
-      "cells": [
-        "2.0",
-        "$275",
-        "$264"
-      ],
-      "picked": false
-    },
-    {
-      "symbol": "GILD",
-      "name": "Gilead Sciences",
-      "cells": [
-        "2.1",
-        "$166",
-        "$144"
+        "0.3",
+        "$385",
+        "$367"
       ],
       "picked": false
     },
@@ -211,9 +41,9 @@
       "symbol": "ROP",
       "name": "Roper Technologies",
       "cells": [
-        "2.3",
-        "$467",
-        "$382"
+        "0.3",
+        "$445",
+        "$383"
       ],
       "picked": false
     },
@@ -221,39 +51,209 @@
       "symbol": "ED",
       "name": "Consolidated Edison",
       "cells": [
-        "2.4",
-        "$117",
+        "0.4",
+        "$114",
         "$111"
       ],
       "picked": false
     },
     {
-      "symbol": "AJG",
-      "name": "Arthur J. Gallagher & Co.",
+      "symbol": "CINF",
+      "name": "Cincinnati Financial",
       "cells": [
-        "2.5",
-        "$276",
-        "$239"
+        "0.4",
+        "$173",
+        "$172"
       ],
       "picked": false
     },
     {
-      "symbol": "CDW",
-      "name": "CDW Corporation",
+      "symbol": "KIM",
+      "name": "Kimco Realty",
       "cells": [
-        "2.5",
-        "$168",
-        "$139"
+        "0.4",
+        "$24.33",
+        "$24.08"
       ],
       "picked": false
     },
     {
-      "symbol": "NSC",
-      "name": "Norfolk Southern",
+      "symbol": "WMT",
+      "name": "Walmart",
       "cells": [
-        "2.7",
-        "$321",
-        "$319"
+        "0.5",
+        "$119",
+        "$119"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ALL",
+      "name": "Allstate",
+      "cells": [
+        "0.5",
+        "$245",
+        "$238"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "OMC",
+      "name": "Omnicom Group",
+      "cells": [
+        "0.5",
+        "$85.09",
+        "$80.21"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CTSH",
+      "name": "Cognizant",
+      "cells": [
+        "0.5",
+        "$57.7",
+        "$57.13"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HST",
+      "name": "Host Hotels & Resorts",
+      "cells": [
+        "0.6",
+        "$23.67",
+        "$22.88"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CB",
+      "name": "Chubb Limited",
+      "cells": [
+        "0.6",
+        "$348",
+        "$342"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MRK",
+      "name": "Merck & Co.",
+      "cells": [
+        "0.6",
+        "$134",
+        "$131"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "LMT",
+      "name": "Lockheed Martin",
+      "cells": [
+        "0.6",
+        "$578",
+        "$564"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "TRV",
+      "name": "Travelers Companies (The)",
+      "cells": [
+        "0.7",
+        "$372",
+        "$347"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "SJM",
+      "name": "J.M. Smucker Company (The)",
+      "cells": [
+        "0.7",
+        "$124",
+        "$115"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "WM",
+      "name": "Waste Management",
+      "cells": [
+        "0.7",
+        "$234",
+        "$227"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BF-B",
+      "name": "BrownForman",
+      "cells": [
+        "0.8",
+        "$27.61",
+        "$27.21"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "BRO",
+      "name": "Brown & Brown",
+      "cells": [
+        "1.0",
+        "$71.61",
+        "$66.79"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "ACN",
+      "name": "Accenture",
+      "cells": [
+        "1.0",
+        "$221",
+        "$192"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International",
+      "cells": [
+        "1.1",
+        "$396",
+        "$370"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "HLT",
+      "name": "Hilton Worldwide",
+      "cells": [
+        "1.1",
+        "$350",
+        "$331"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "CL",
+      "name": "Colgate-Palmolive",
+      "cells": [
+        "1.5",
+        "$94.25",
+        "$90.63"
+      ],
+      "picked": false
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "cells": [
+        "1.6",
+        "$327",
+        "$310"
       ],
       "picked": false
     }

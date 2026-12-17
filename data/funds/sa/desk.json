@@ -1,10 +1,42 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-16",
+  "view": "A concentrated AI-infrastructure book (SharonAI, Bloom, Nebius, SanDisk, memory ETF) plus the pinned Anthropic stake, in a tape where AI infra just sold off hard and is bouncing (BE +7.8%, NBIS +9.2%, SHAZ +16.5% today). It's +1.8% vs SPY after 9 trading days, which is noise. The copy is faithful in direction this quarter (the Q3 13F has $0 of puts), but it's a small, stale slice of the real fund: the Q3 letter says the book flipped to ~70% private by August, mostly Anthropic, so our 25% ANT pin likely understates the fund's biggest bet. No change: no news breaks a holding, and the pin can only be changed in code. Watching the mid-February 13F for Q4, and whether Anthropic starts appearing on it now that it's public, which would double-count against the pin.",
   "params": {},
   "exclude": [],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-16",
+      "title": "Angelini, Iqbal & Jivraj, Systematic 13F Hedge Fund Alpha (2019)",
+      "url": "http://wp.lancs.ac.uk/fofi2020/files/2020/04/FoFI-2020-090-Farouk-Jivraj.pdf",
+      "takeaway": "Conviction + consensus clones of selected managers beat the S&P by 3.8%/yr (Sharpe 0.75, 2004-2019) despite the 45-day lag, but only after dropping high-turnover managers. SALP turned over most of its book in Q3, which is exactly the kind of manager the paper drops."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Summitward, The AI Hedge Fund Everyone Was Copying Last Filed a Book That Was 62% Puts",
+      "url": "https://summitward.com/learn/copying-hedge-fund-13f-filings",
+      "takeaway": "SALP's Q1 2026 13F was 61.85% puts ($8.46B of $13.68B: SMH, NVDA, ORCL, AVGO...). A long-only copy of that filing would have been long the names the fund was short. Q3 reports $0 puts, so the problem doesn't apply this quarter but can come back any quarter."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "SALP Q3 2026 13F trackers (InsiderFinance, AIStockWire)",
+      "url": "https://www.insiderfinance.io/institutions/funds/situational-awareness-lp-2045724",
+      "takeaway": "Q3 13F: $1.58B total (down 92% from $20.2B in Q2), $1.04B of it call notional (BE, NBIS, SNDK, DRAM), $533M shares (SHAZ 8.07M shares, CLSK, IREN -94%, BTDR, FRMI new), $0 puts. Matches our screen."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "SALP Q3 2026 investor letter summary (ValueAdd VC)",
+      "url": "https://valueaddvc.com/blog/situational-awareness-lp-q3-2026-letter-aschenbrenner-fund-lost-65-percent",
+      "takeaway": "Q3 -67% gross / -65% net, still +88.5% net YTD. July 29-30 block trade covered all shorts and sold ~half the public longs; book went ~70/30 public/private to the inverse by August, Anthropic the large majority of the private book; now fully paid, no shorts, no prime-broker leverage. No exact Anthropic weight given."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "SharonAI 8-K (Nov 24, 2026), Item 1.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226054065/form8-k.htm",
+      "takeaway": "First supplemental indenture on the 4.75% 2032 converts: removes the covenant restricting debt repayment, conforms to the 6% 2031 notes. No new equity. Q3: revenue +1,860% y/y but operating margin -422%; beta 6.6. Nothing that breaks the copy."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {
@@ -12,6 +44,12 @@
       "version": 1,
       "change": "Desk opened: news vetoes and reviews only.",
       "why": "Starting point. Changes from here need evidence."
+    },
+    {
+      "date": "2026-12-16",
+      "version": 1,
+      "change": "First deep review: no change, no exclusions.",
+      "why": "+1.8% vs SPY in 9 trading days is noise; no holding has a pending deal, restatement or delisting; Q3 13F has $0 puts so the long-only copy is directionally faithful. The ANT pin (25%) looks low vs the letter's ~70% private book, but it's not a desk lever."
     }
   ]
 }

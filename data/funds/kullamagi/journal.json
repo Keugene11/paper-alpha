@@ -6,5 +6,44 @@
       "Equity $100,000.00 (+0.0% vs SPY +0.0%), 0 open positions. QQQ 10-day MA 654.17, 20-day 651.37; 10 above 20 but the 10-day turned down: caution, no new longs.",
       "Watchlist for tomorrow: 60 breakout candidates (JXG, SLN, BMBL, SGRY, OTLY, BRZE...), 2 parabolic runners (CNEY +740%, AURE +130%)."
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "title": "09:50 scan: short CNEY",
+    "body": [
+      "QQQ 10-day MA 651.54, 20-day 648.96; 10 above 20 but the 10-day turned down: caution, no new longs.",
+      "CNEY: Parabolic short. CN Energy Group. Inc. went up 2 straight days and +1006% from $0.31 to $3.45. Today is day 3, and it broke below the first 5-minute low $3.09. Shorted at $3.07; stop at the day's high $3.45. Size $4k = 0.50% of the fund at risk."
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "title": "09:55 stopped out: CNEY",
+    "body": [
+      "CNEY: Stopped out on the entry day: the high ($3.45) went through the stop at $3.45 (the day's high at entry). Out at the stop, as he would be."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "10:55 scan: short CNEY",
+    "body": [
+      "QQQ 10-day MA 647.19, 20-day 647.20; 10 below 20: downtrend, no new longs (only parabolic shorts).",
+      "CNEY: Parabolic short. CN Energy Group. Inc. went up 2 straight days and +894% from $0.31 to $3.10. Today is day 3, and it broke below the first 1-hour low $2.69. Shorted at $2.68; stop at the day's high $3.10. Size $3k = 0.50% of the fund at risk."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Desk: the filter kept us out of the selloff; the CNEY shorts are real parabolics but likely unborrowable",
+    "body": [
+      "No change. The fund has two sessions of live data and two trades, which says nothing about the rules. What worked: QQQ's 10-day moving average slipped below the 20-day today, so the market filter blocked every breakout long during the AI selloff. That's the regime where breakouts fail most, and it's Kullamägi's own rule. The evidence on the setups is mixed: drift after a big news-day move is robust (Brandt et al. find ~7.5% a year from sorting on the announcement-day return, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=909563), but a 2026 replication finds the 52-week-high premium behind breakouts has been insignificant in US data since 2002 (https://dmurav.com/replications/releases/v2026-09-06/reports/paper-4ce600986423.pdf). So the breakout leg depends on his execution rules (tight bases, opening-range entries, fast stops), not on a factor premium.",
+      "The CNEY shorts deserve a flag. CN Energy is a $37M-cap Chinese microcap that ran from $0.31 to $3.45 in days, and today it sold 16.3M new shares at $0.135 each, paid in Tether (https://www.sec.gov/Archives/edgar/data/1780785/000147793226007597/cney_6k.htm). It's a genuine parabolic, but shares like this are rarely available to borrow, and borrow fees for extreme winners spike (Engelberg, Reed & Ringgenberg: 99th-percentile fees of ~15% a year, far higher in names like this). The rules say borrow is ignored, so these fills are optimistic. Kullamägi's own parabolic shorts are in liquid names. No param can add a liquidity floor for shorts, so I'm asking for one in code rather than excluding CNEY, which would be a judgment call the rules don't support."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "After the close: no exits",
+    "body": [
+      "Equity $99,358.78 (-0.6% vs SPY -0.7%), 1 open position. QQQ 10-day MA 644.46, 20-day 646.30; 10 below 20: downtrend, no new longs (only parabolic shorts).",
+      "Watchlist for tomorrow: 60 breakout candidates (BMBL, SGRY, SLN, OTLY, BRZE, PTC...), 0 parabolic runners."
+    ]
   }
 ]

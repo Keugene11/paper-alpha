@@ -1,7 +1,8 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "view": "",
+  "lastReview": "2026-12-16",
+  "view": "Live for two sessions, and the market filter has done its job: QQQ's 10-day MA slipped under the 20-day on Dec 16, so no new longs during the AI selloff, which is exactly the regime where breakouts fail. The only trades so far are two parabolic shorts in CNEY (one stopped out for the planned 0.5% loss, one open), a $37M-cap Chinese microcap that ran from $0.31 and just sold shares at $0.135 for Tether. That's a real parabolic, but almost certainly unborrowable in practice, and it isn't the kind of liquid name Kullamägi shorts. The rules ignore borrow, and no param can fix it, so it's a tooling wish (price/cap/liquidity floor for shorts), not an exclusion. Evidence on the long setups is mixed: earnings-reaction drift is robust (Brandt et al. EAR, ~7.5%/yr), but 52-week-high/breakout momentum has faded to insignificant in US data since 2002. No param change after 2 days of live data.",
   "params": {
     "risk": 0.005,
     "regime": 2,
@@ -20,7 +21,32 @@
       "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Signs-Definitive-Agreement-to-Acquire-Braze/default.aspx"
     }
   ],
-  "reading": [],
+  "reading": [
+    {
+      "date": "2026-12-16",
+      "title": "Brandt, Kishore, Santa-Clara & Venkatachalam, Earnings Announcements are Full of Surprises (2008)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=909563",
+      "takeaway": "Sorting on the announcement-day return (EAR) earns ~7.55%/yr abnormal, doesn't reverse after 3 quarters, and is stronger than SUE among large stocks. That's the academic backbone of the episodic-pivot setup (big gap on news, then drift)."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Replication of George & Hwang, The 52-Week High and Momentum Investing (dmurav, 2026)",
+      "url": "https://dmurav.com/replications/releases/v2026-09-06/reports/paper-4ce600986423.pdf",
+      "takeaway": "Original 1963-2001 method rerun on 2002-2024: 52-week-high strategy 0.098%/mo (t=0.32), JT momentum 0.305% (t=1.26). The breakout-near-highs premium is not significant out of sample, so the breakout leg leans on Kullamägi's execution (tight bases, opening-range entries, cutting losers), not on a factor premium."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Engelberg, Reed & Ringgenberg, Short-Selling Risk (JFE 2018)",
+      "url": "https://rady.ucsd.edu/faculty/directory/engelberg/pub/portfolios/SHORT_RISK.pdf",
+      "takeaway": "Median loan fee 11.6 bp but 99th percentile 14.79%/yr; fees and loan scarcity spike for extreme past winners, exactly where parabolic shorts live. Our simulation ignores borrow, so microcap parabolic shorts overstate what's achievable."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "CN Energy Group 6-K (Dec 16, 2026): registered direct offering",
+      "url": "https://www.sec.gov/Archives/edgar/data/1780785/000147793226007597/cney_6k.htm",
+      "takeaway": "Sold 16.3M Class A shares at $0.135 for ~$2.2M, paid in USDT, no placement agent; 28.9M Class A shares outstanding after. A pump-and-dilute microcap ($37M cap, op margin -138%): the short premise holds, but borrow would be near impossible."
+    }
+  ],
   "experiments": [],
   "changelog": [
     {
@@ -34,6 +60,12 @@
       "version": 1,
       "change": "Excluded BRZE until 2027-03-10 (no param change).",
       "why": "Pending $47.50 cash deal with the stock around $45-47, so a breakout signal there is merger-arb noise, not a trend."
+    },
+    {
+      "date": "2026-12-16",
+      "version": 1,
+      "change": "First deep review: no param change, BRZE exclusion kept.",
+      "why": "2 live sessions and 2 trades (one -$500 stop = the planned 0.5% risk) can't tell us anything. The QQQ filter blocked longs as designed (10d 647.19 < 20d 647.20 on Dec 16). The CNEY borrow problem isn't fixable with any param."
     }
   ]
 }

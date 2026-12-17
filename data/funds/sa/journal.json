@@ -26,5 +26,13 @@
       "Buy ANT: SALP's largest position per its Q3 2026 investor letter (Letter 5): bought privately at ~$60B, 'highly bullish at the IPO price'. Private shares never show up on a 13F, so it's pinned at 25% (the letter gives no exact size). Copied at 25% of this fund.",
       "Buy SNDK: 11.6% of Situational Awareness's 2026-09-30 13F ($183M, via call options). Copied at 8.7% of this fund (13F names share the 75% left after pinned private stakes)."
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Desk: the 13F is now a small slice of the real fund, and Anthropic is probably underweighted",
+    "body": [
+      "No change. This fund has no tunable params, and nothing in the news breaks a holding: no pending acquisition, restatement or delisting among SHAZ, BE, NBIS, SNDK, DRAM, CLSK, IREN, BTDR or FRMI. SharonAI's Nov 24 8-K only loosened a covenant on its 2032 convertible notes. The Q3 13F reported $0 of puts, so ignoring puts (our long-only rule) doesn't distort this quarter's copy the way it would have in Q1, when 62% of the reported book was puts (https://summitward.com/learn/copying-hedge-fund-13f-filings). We're +1.8% vs SPY after 9 trading days, which is noise.",
+      "The bigger issue is how much of the real fund the 13F shows. The Q3 letter says the fund lost 65% net in Q3 after the late-July block trade that covered every short and sold about half the public longs, and that the book swung from roughly 70% public / 30% private to the reverse by August, with Anthropic 'the large majority' of the private book (https://valueaddvc.com/blog/situational-awareness-lp-q3-2026-letter-aschenbrenner-fund-lost-65-percent). The 13F's $1.58B of long notional, most of it calls, is a fraction of a fund reported at over $10B. If those numbers hold, Anthropic is closer to half the fund than the 25% we pin. I can't change the pin from the desk (it's in code), so it's a tooling wish. The research on 13F cloning (Angelini, Iqbal & Jivraj 2019; Cohen-Polk-Silli best ideas) says copying works for low-turnover, high-conviction managers. SALP turned over its whole book in one quarter, so this clone will always lag; the next 13F (quarter ending Dec 31) lands mid-February."
+    ]
   }
 ]

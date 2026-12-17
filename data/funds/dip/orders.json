@@ -548,5 +548,71 @@
       ],
       "by": "Claude Sonnet"
     }
+  },
+  {
+    "type": "market",
+    "symbol": "BLK",
+    "side": "sell",
+    "qty": "all",
+    "reason": "Closed at $1,083, above its 5-day average ($1,079): bounce done, take it (-4.2%).",
+    "id": "021",
+    "placedAt": "2026-12-17T02:58:43.792Z",
+    "why": {
+      "headline": "Sold BlackRock at $1,083 because it closed above its 5-day average of $1,079, ending a bounce trade that lost 4.2%.",
+      "reasoning": [
+        "BlackRock is the world's largest asset manager. It earns fees on money it manages for institutions and individuals, including its iShares ETFs.",
+        "The rule sells when a stock closes above its 5-day average. BLK closed at $1,082.60 against a 5-day average of $1,079, so the exit triggered. The position was bought lower on the dip and is closed at a 4.2% loss, so the bounce did not recover the entry price.",
+        "The stock fell from about $1,168 on Dec 2 to about $1,091 on Dec 10, including a 4.2% one-day drop, and is down 9.6% over a month. I searched and found no specific news explaining the drop. Fundamentals look intact: revenue growth is 19.1% y/y, forward P/E is 16.75, and the analyst mean target is $1,380. The price is barely above its 200-day average of $1,073."
+      ],
+      "risks": [
+        "The price is only about 1% above its 200-day average of $1,073. A slip below it would break the uptrend filter that justified buying.",
+        "The 5-day average exit fired after a small bounce, before the loss was recovered. If the selloff was a one-off overshoot, selling here locks in a loss and gives up the rest of the rebound.",
+        "The cause of the 10% monthly drop is unknown. If it reflects a real shift, such as fee pressure or fund outflows, the stock may keep falling."
+      ],
+      "sources": [
+        {
+          "title": "BlackRock Inc (BLK) Shares Fall 4.2% -- GuruFocus",
+          "url": "https://www.gurufocus.com/news/9251263/blackrock-inc-blk-shares-fall-42-what-gf-score-of-92-tells-investors"
+        },
+        {
+          "title": "Here's Why BlackRock (BLK) Is a Great 'Buy the Bottom' Stock Now - Zacks",
+          "url": "https://www.zacks.com/stock/news/3042916/heres-why-blackrock-blk-is-a-great-buy-the-bottom-stock-now"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
+  },
+  {
+    "type": "market",
+    "symbol": "ERIE",
+    "side": "buy",
+    "notional": 9057,
+    "reason": "2-day RSI 0.2 (deeply oversold) while still above its 200-day average ($244). Buying the pullback; out on the first close above the 5-day average or after 10 days.",
+    "id": "022",
+    "placedAt": "2026-12-17T02:58:43.792Z",
+    "why": {
+      "headline": "Bought Erie Indemnity because its 2-day RSI hit 0.2, among the most oversold readings in the S&P 500, while the price of $250 stayed above its 200-day average of $244.",
+      "reasoning": [
+        "Erie Indemnity manages the Erie Insurance Exchange for its policyholders. It earns a management fee, currently 25% of premiums, plus fees for underwriting and policy services. It does not bear most of the insurance risk itself.",
+        "The rule bought because the 2-day RSI was 0.2, far below the 10 threshold, with the price at $250 above the 200-day average of $244. The stock is down 8.9% in a week and 9.4% in a month. It was one of 56 uptrending stocks under 10, and an RSI this low ranks it first in line.",
+        "I found no specific cause for the selloff. The stock fell 4.1% on Dec 15 and was about $277.70 on Dec 4, a drop of roughly 9%. On Dec 10 the board held the management fee rate at 25% for 2027 and raised the dividend 7.2%, and the stock barely reacted. Reports mention a weak insurance sector and short interest near 10.5% of the float."
+      ],
+      "risks": [
+        "The price is only about 2.6% above its 200-day average of $244. A further drop of that size would put it below the uptrend line the rule requires.",
+        "The reason for the slide is unknown. Revenue growth is only 0.3% y/y and the stock is down 13.5% over a year, so this may be a weakening trend rather than a brief overshoot.",
+        "Erie has a thin tradable float and about 10.5% short interest, so moves can be exaggerated in either direction. A bounce could be short-lived, as an earlier upgrade-driven 3.6% gain faded within days."
+      ],
+      "sources": [
+        {
+          "title": "A Look at Erie Indemnity Co (ERIE) After 4.1% Decline - GuruFocus",
+          "url": "https://www.gurufocus.com/news/9258204/a-look-at-erie-indemnity-co-erie-after-41-decline-gf-value-34975-vs-price-25185"
+        },
+        {
+          "title": "Erie Indemnity Raises Quarterly Dividend by 7.2% - StockTitan",
+          "url": "https://www.stocktitan.net/news/ERIE/erie-indemnity-approves-management-fee-rate-and-dividend-increase-gd7v38btle4d.html"
+        }
+      ],
+      "by": "Claude Sonnet"
+    }
   }
 ]
