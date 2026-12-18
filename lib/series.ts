@@ -1,7 +1,7 @@
 // Chart series for the portfolio and single symbols at Robinhood-style ranges.
 // The portfolio curve is rebuilt from the fill list: at each timestamp,
 // equity = cash + sum(qty * price * multiplier) using that symbol's price series.
-import { computeBook, multiplier, BENCHMARK, START_CASH, type Book } from "./engine";
+import { computeBook, multiplier, parseOption, BENCHMARK, START_CASH, type Book } from "./engine";
 import { getSeries, type Series } from "./yahoo";
 
 export const RANGES = ["1D", "1W", "1M", "3M", "YTD", "1Y", "ALL"] as const;
@@ -17,7 +17,7 @@ const CFG: Record<Range, { interval: string; range: string }> = {
 };
 
 export type ChartPoint = { t: number; v: number; b?: number }; // v = value, b = benchmark value
-export type ChartData = { points: ChartPoint[]; baseline: number; benchBaseline?: number; intraday: boolean; markers?: { t: number; side: string; price: number; label: string }[] };
+export type ChartData = { points: ChartPoint[]; baseline: number; benchBaseline?: number; intraday: boolean; label?: string; markers?: { t: number; side: string; price: number; label: string }[] };
 
 const at = (s: Series, t: number, from: number) => {
   let i = from;
@@ -99,12 +99,40 @@ export async function portfolioSeries(range: Range, book?: Book): Promise<ChartD
 }
 
 export async function symbolSeries(symbol: string, range: Range, book?: Book): Promise<ChartData & { name: string; last: number; prevClose: number }> {
-  const { interval, range: r } = CFG[range];
+  const { interval: iv, range: r } = CFG[range];
+  // Options trade a few times an hour at best: Yahoo's 30m/1h bars for them skip whole days (1M drew 4 points and
+  // missed a -35% day), so ranges past 1D use daily closes.
+  const interval = parseOption(symbol) && range !== "1D" ? "1d" : iv;
   let s = await getSeries(symbol, interval, r);
   // Thinly traded contracts (most options) have no intraday bars: fall back to daily bars for 1W/1M.
   if (s.t.length < 2 && range !== "1D" && interval !== "1d") {
     const daily = await getSeries(symbol, "1d", r).catch(() => null);
     if (daily && daily.t.length > s.t.length) s = daily;
+  }
+  // 1D with no bars today (thin stock that hasn't traded yet): show the most recent session instead of an empty box.
+  let label: string | undefined;
+  if (range === "1D" && s.t.length < 2) {
+    const wk = await getSeries(symbol, "5m", "5d").catch(() => null);
+    if (wk && wk.t.length >= 2) {
+      const day = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      const lastDay = day(wk.t[wk.t.length - 1]);
+      const keep = wk.t.map((t, i) => i).filter((i) => day(wk.t[i]) === lastDay);
+      if (keep.length >= 2) {
+        s = { ...s, t: keep.map((i) => wk.t[i]), c: keep.map((i) => wk.c[i]) };
+        label = "Last session, " + new Date(s.t[0]).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
+      }
+    }
+  }
+  // Showing an earlier session: compare it to the close of the day before it, not to the latest close.
+  // Compared by New York date, since daily bars are stamped at the open for stocks but at midnight for options.
+  let prevClose = s.prevClose;
+  if (label) {
+    const daily = await getSeries(symbol, "1d", "1mo").catch(() => null);
+    const nyDay = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    const sessionDay = nyDay(s.t[0]);
+    for (let k = (daily?.t.length ?? 0) - 1; k >= 0; k--) {
+      if (nyDay(daily!.t[k]) < sessionDay) { prevClose = daily!.c[k]; break; }
+    }
   }
   book ??= await computeBook();
   const t0 = s.t[0] ?? 0;
@@ -117,11 +145,12 @@ export async function symbolSeries(symbol: string, range: Range, book?: Book): P
   if (!points.length && s.last && s.lastTime) points.push({ t: s.lastTime, v: s.last });
   return {
     points,
-    baseline: range === "1D" ? s.prevClose : (points[0]?.v ?? s.prevClose),
+    baseline: range === "1D" ? prevClose : (points[0]?.v ?? prevClose),
     intraday: range === "1D" || range === "1W" || range === "1M",
     markers,
+    label,
     name: s.name,
     last: s.last,
-    prevClose: s.prevClose,
+    prevClose,
   };
 }

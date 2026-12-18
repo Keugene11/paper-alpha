@@ -61,20 +61,26 @@ export default function PriceChart({
     return () => ro.disconnect();
   }, []);
 
+  const want = useRef<Range>(initialRange);
   const pick = async (r: Range) => {
-    setRange(r);
+    want.current = r;
     setHover(null);
-    if (cache[r]) return;
+    if (cache[r]) return setRange(r);
     setLoading(true);
     try {
       const res = await fetch(`/api/series?range=${r}${symbol ? `&symbol=${encodeURIComponent(symbol)}` : ""}${fund ? `&fund=${encodeURIComponent(fund)}` : ""}`);
       const d = (await res.json().catch(() => null)) as ChartData | null;
       // A failed fetch (rate limit, Yahoo down) must not crash the chart: keep the current view; clicking again retries.
-      if (res.ok && d && Array.isArray(d.points)) setCache((c) => ({ ...c, [r]: d }));
+      // Switch only once the data is here (and only if it's still the range last clicked), so the
+      // buttons never show "1M" over the 1D line.
+      if (res.ok && d && Array.isArray(d.points)) {
+        setCache((c) => ({ ...c, [r]: d }));
+        if (want.current === r) setRange(r);
+      }
     } catch {
       // network error: same as above
     } finally {
-      setLoading(false);
+      if (want.current === r) setLoading(false);
     }
   };
 
@@ -105,7 +111,9 @@ export default function PriceChart({
     const x = (i: number) => PAD.l + (i / slots) * (w - PAD.l - PAD.r);
     const y = (v: number) => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b);
     const line = (f: (i: number) => number) => pts.map((_, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(f(i)).toFixed(1)}`).join("");
-    return { n, slots, x, y, lo, hi, ref, val, bval, main: line(val), bench: showBench ? line(bval) : "", ticks: niceTicks(lo, hi) };
+    const ticks = niceTicks(lo, hi);
+    const step = ticks.length > 1 ? ticks[1] - ticks[0] : hi - lo || 1;
+    return { n, slots, x, y, lo, hi, ref, val, bval, main: line(val), bench: showBench ? line(bval) : "", ticks, step };
   }, [pts, w, H, range, showBench, base, bBase]);
 
   const last = pts.length - 1;
@@ -127,8 +135,14 @@ export default function PriceChart({
     for (let k = 0; k < pts.length; k++) if (pts[k].t <= t + 60e3) best = k;
     return best;
   };
+  // fewest decimals that print the tick step exactly (0.25 -> 2, 0.5 -> 1, 5 -> 0)
+  const dec = (step: number) => [0, 1, 2, 3, 4].find((d) => Math.abs(Math.round(step * 10 ** d) - step * 10 ** d) < 1e-6 * 10 ** d) ?? 4;
   const fmtAxis = (v: number) =>
-    showBench ? (v * 100).toFixed((v * 100) % 1 ? 1 : 0) + "%" : v >= 1000 ? "$" + (v / 1000).toFixed(v >= 1e5 ? 0 : 1) + "k" : "$" + v.toFixed(v < 10 ? 2 : 0);
+    showBench
+      ? (v * 100).toFixed(dec(geo.step * 100)) + "%"
+      : v >= 1000 && geo.step >= 100
+        ? "$" + (v / 1000).toFixed(dec(geo.step / 1000)) + "k"
+        : "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec(geo.step), maximumFractionDigits: dec(geo.step) });
 
   // Levels outside the visible price range become edge tags instead of squashing the line.
   const offAbove = showBench ? [] : levels.filter((l) => l.value > geo.hi);
@@ -141,7 +155,7 @@ export default function PriceChart({
         <div className="pc-value">{usd(cur ? cur.v : base)}</div>
         <div className={`pc-change ${change >= 0 ? "up" : "down"}`}>
           {signed(change, (x) => usd(x))} ({pct(base ? change / base : 0)})
-          <span className="pc-when">{hover !== null && cur ? fmtTime(cur.t, range) : rangeLabel[range]}</span>
+          <span className="pc-when">{hover !== null && cur ? fmtTime(cur.t, range) : (data.label ?? rangeLabel[range])}</span>
         </div>
         {showBench && benchChange !== null && cur && (
           <div className="pc-legend">
