@@ -1,6 +1,11 @@
 # Paper Alpha
 
-Thirteen paper portfolios, $100,000 each, all opened at the same bell and benchmarked against the S&P 500 (SPY):
+**Sixteen paper stock funds representing various strategies, each given $100,000 to trade**, all benchmarked against the S&P 500 (SPY).
+
+Live: https://paper-alpha-ten.vercel.app
+
+- A mixture of traditional strategies (momentum), a Situational Awareness clone (lags 45 days due to the 13F delay), fully autonomous funds, and more
+- Other strategies include greedy call option funds on top AI stocks like ANT, SK Hynix, SHAZ, SNDK, etc., day trading strategies copied from successful traders such as Kullamägi, and other strategies I let Claude choose
 
 | Fund | Idea | Source | Rebalance |
 |---|---|---|---|
@@ -17,6 +22,9 @@ Thirteen paper portfolios, $100,000 each, all opened at the same bell and benchm
 | Situational Awareness | Clone of Leopold Aschenbrenner's fund: every 13F position at its 13F weight (calls as stock, puts ignored) | SEC EDGAR, CIK 2045724 | on new 13F |
 | 13F Consensus | 20 stocks most widely held by ~80 superinvestors, weighted owners x avg weight | Dataroma | monthly |
 | Insider Cluster Buys | 2+ insiders buying on the open market, biggest $ first, 6-month hold | Cohen, Malloy & Pomorski (2012) | daily |
+| SA March Calls | The leveraged version of Situational Awareness: March 2027 call options on the names in Aschenbrenner's Letter 5, Anthropic first | Letter 5 + its 13F; strikes picked by Claude from live option chains | quarterly |
+| Kullamägi | Kristjan Kullamägi's three setups (episodic pivots, breakouts, parabolic shorts), traded live during the day by code | Market Wizards: The Next Generation, ch. 1 | intraday |
+| The Library | Claude read a finance shelf (Graham, Fisher, Buffett, Market Wizards and more) plus the academic evidence, then built one concentrated book from it | Nine finance texts, ~30 papers | quarterly |
 
 - Fills are resolved from real daily OHLC bars (`lib/engine.ts`): market orders at the next open, limits/stops when the day's range touches them.
 - Ledgers: `data/orders.json` (Claude's Book) and `data/funds/<id>/orders.json`. Every order is a commit.
